@@ -8,7 +8,9 @@ authoring:
     the soup and pudding takes are code-owned producers with no card
     targeted row, so their steps print no Actions line for them.
     Topic-xor-no-dish is refed at the clue step for the same code-owned
-    take reason, before any dish is taken. The
+    take reason, before any dish is taken. The trial puzzles open the
+    sigil cases on solve by setting the unlocked: and open: flags, so the
+    cases are the sigils' producer locations. The
     burners, the portraits and the press handle have migrated card rows and
     do print Actions. The XOR and NOT black seal flavour topics are
     enrichment alternatives and are deliberately unrefed. The coal fire
@@ -91,7 +93,12 @@ quests:
               - id: step-and-bells
                 outline: Pull both bell cords with AND.
                 refs:
-                  items: [item-left-bell-cord, item-right-bell-cord]
+                  items:
+                    [
+                      item-left-bell-cord,
+                      item-right-bell-cord,
+                      item-sigil-case-and,
+                    ]
                   puzzles: [puzzle-and-trial]
                   hints: [hint-and-trial]
               - id: step-and-quiz
@@ -122,6 +129,7 @@ quests:
               - id: step-or-tea
                 outline: Give OR the tea order.
                 refs:
+                  items: [item-sigil-case-or]
                   actors: [npc-or-operator]
                   actorStates: [actorstate-or-before, actorstate-or-recruited]
                   topics: [topic-or-tea-order]
@@ -176,6 +184,7 @@ quests:
               - id: step-not-door
                 outline: Tell NOT the door is closed.
                 refs:
+                  items: [item-sigil-case-not]
                   actors: [npc-not-operator]
                   topics: [topic-not-door-closed]
                   puzzles: [puzzle-not-trial]
@@ -206,6 +215,7 @@ quests:
               - id: step-xor-choice
                 outline: Say the one course to XOR.
                 refs:
+                  items: [item-sigil-case-xor]
                   actors: [npc-xor-operator]
                   topics: [topic-xor-one-course]
                   puzzles: [puzzle-xor-trial]

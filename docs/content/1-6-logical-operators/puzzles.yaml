@@ -69,7 +69,8 @@ puzzles:
       - { kind: flag-set, flag: and-left-bell-rung }
       - { kind: flag-set, flag: and-right-bell-rung }
     onSolve:
-      - { kind: grant-item, itemId: item-sigil-dot }
+      - { kind: set-flag, flag: unlocked:item-sigil-case-and, value: true }
+      - { kind: set-flag, flag: open:item-sigil-case-and, value: true }
       - { kind: set-flag, flag: and-recruited, value: true }
       - {
           kind: set-actor-state,
@@ -80,17 +81,19 @@ puzzles:
         text: >-
           Both bells answer at once, one note each and one note between them.
           AND lets go of the cords and looks at his hands as if a pair of hands
-          has finally done a pair of things. He gives you the dot mark, warm
-          from his pocket. "Both of us," he says, and for once it is not a
-          question. The board is still, and the dot is yours.
+          has finally done a pair of things. He unlocks the dot sigil case
+          beside the board. The case clicks unlocked and swings open, and the
+          dot mark sits warm on its pad, waiting for your hand. "Both of us,"
+          he says, and for once it is not a question.
+          The board is still, and the dot sits there for you.
     topicId: logical-operators
     score: 1
     dependsOn: []
     authoring:
       pillar: P-b, P-c and P-d. The bell board is AND's table in furniture, and his need for a partner is the personality the table has.
       task: >-
-        Make AND serve. The double bell board wants both cords rung, and AND
-        will not ring either one alone.
+        Make AND serve and open his sigil case. The double bell board wants
+        both cords rung, and AND will not ring either one alone.
       blocker: >-
         One bell rings nothing. A single cord gives 0 and 1, and AND gives 0
         for that row. The card under the board says so in a firm hand, and AND
@@ -104,11 +107,15 @@ puzzles:
         src/core/commands/interactionTables.ts set the two flags: USE left bell
         cord sets and-left-bell-rung (item-left-bell-cord useNotes) and USE
         right bell cord sets and-right-bell-rung (item-right-bell-cord
-        useNotes). Neither is a conversation flag. This puzzle's onSolve grants
-        item-sigil-dot, sets and-recruited and sets actorstate-and-recruited.
+        useNotes). Neither is a conversation flag. This puzzle's onSolve sets
+        unlocked:item-sigil-case-and and open:item-sigil-case-and, freeing
+        item-sigil-dot in its case for the player to take, and sets
+        and-recruited and actorstate-and-recruited.
       note: >-
         Puzzle ID, requirement flags and onSolve flag are pinned in the brief
-        and already exist in the rooms and npcs cards. quiz-and is in this
+        and already exist in the rooms and npcs cards. The sigil is not
+        granted here: this puzzle opens item-sigil-case-and, and the player
+        takes item-sigil-dot from the case afterwards. quiz-and is in this
         batch: its onPass and onFail restore actorstate-and-recruited,
         because a quiz end resets the actor to actorstate-and-before
         (npcs.md §6).
@@ -138,7 +145,8 @@ puzzles:
       - { kind: flag-set, flag: or-burner-lit }
       - { kind: flag-set, flag: or-order-given }
     onSolve:
-      - { kind: grant-item, itemId: item-sigil-plus }
+      - { kind: set-flag, flag: unlocked:item-sigil-case-or, value: true }
+      - { kind: set-flag, flag: open:item-sigil-case-or, value: true }
       - { kind: set-flag, flag: or-recruited, value: true }
       - {
           kind: set-actor-state,
@@ -149,16 +157,19 @@ puzzles:
         text: >-
           One burner is enough. The kettle takes the flame, ticks, and settles
           into a song it was always going to sing. OR pours the tea before you
-          have chosen a cup, agrees with the kettle about everything, and gives
-          you the plus mark from her apron pocket. "Either one," she says.
-          "See? Both would have done, and one did, and I am just as happy."
+          have chosen a cup, agrees with the kettle about everything, and
+          unlocks the plus sigil case beside the range. The case clicks
+          unlocked and swings open, and inside the plus mark sits waiting for
+          your hand. "Either one," she says. "See? Both would
+          have done, and one did, and I am just as happy."
     topicId: logical-operators
     score: 1
     dependsOn: []
     authoring:
       pillar: P-b, P-c and P-d. The range is OR's table, and her glad agreement with whichever burner is her voice.
       task: >-
-        Make OR serve tea. Warm either burner, then give her the order.
+        Make OR serve tea and open her sigil case. Warm either burner, then
+        give her the order.
       blocker: >-
         The range is cold and the kettle is colder. OR will not choose for
         you, and an order spoken over a cold kettle is only talk. She agrees
@@ -173,11 +184,15 @@ puzzles:
         item-left-burner and item-right-burner, each targeting item-kettle in
         room-servants-hall. npc-or-operator's topic-or-tea-order sets
         or-order-given once
-        that flag holds (npcs card). This puzzle's onSolve grants
-        item-sigil-plus, sets or-recruited and sets actorstate-or-recruited.
+        that flag holds (npcs card). This puzzle's onSolve sets
+        unlocked:item-sigil-case-or and open:item-sigil-case-or, freeing
+        item-sigil-plus in its case for the player to take, and sets
+        or-recruited and actorstate-or-recruited.
       note: >-
         Puzzle ID, requirement flags and onSolve flag are pinned in the brief
-        and already exist in the rooms and npcs cards. quiz-or is in this
+        and already exist in the rooms and npcs cards. The sigil is not
+        granted here: this puzzle opens item-sigil-case-or, and the player
+        takes item-sigil-plus from the case afterwards. quiz-or is in this
         batch: its onPass and onFail restore actorstate-or-recruited, because a
         quiz end resets the actor to actorstate-or-before (npcs.md §6).
       clues:
@@ -202,7 +217,8 @@ puzzles:
       - { kind: flag-set, flag: not-sign-turned }
       - { kind: flag-set, flag: not-door-asked }
     onSolve:
-      - { kind: grant-item, itemId: item-sigil-negation }
+      - { kind: set-flag, flag: unlocked:item-sigil-case-not, value: true }
+      - { kind: set-flag, flag: open:item-sigil-case-not, value: true }
       - { kind: set-flag, flag: not-recruited, value: true }
       - {
           kind: set-actor-state,
@@ -214,17 +230,20 @@ puzzles:
           The sign turns to CLOSED, and the bolt stays shot. NOT watches it
           agree with what was said, with the expression of a man whose
           objection has been upheld. "It was closed," he says. "I said so. The
-          door agrees now." He hands you the bar mark, which is a denial
-          shaped like a gift. One claim, one flip, and a true claim leaves the
-          door shut.
+          door agrees now." He unlocks the negation sigil case beside the
+          bolted door. The case is unlocked and open, and the bar mark sits on
+          its pad, a denial shaped like a gift left for you. One claim, one
+          flip, and a true claim leaves
+          the door shut.
     topicId: logical-operators
     score: 1
     dependsOn: []
     authoring:
       pillar: P-b, P-c and P-d. NOT's refusal is his table, and the sign and the bolt are its two rows.
       task: >-
-        Make NOT agree the bolted back door is shut. Turn the sign to agree
-        with the bolt, then make one plain claim about the door.
+        Make NOT agree the bolted back door is shut and open his sigil case.
+        Turn the sign to agree with the bolt, then make one plain claim about
+        the door.
       blocker: >-
         The sign reads OPEN above a bolted door. NOT refuses the sign and
         enjoys it. He has no reason to agree that the door is shut until a
@@ -235,11 +254,16 @@ puzzles:
       producedBy: >-
         USE sign sets not-sign-turned (code-owned AUTHORED_USES row, item-sign
         useNotes). npc-not-operator's topic-not-door-closed sets not-door-asked
-        (npcs card). This puzzle's onSolve grants item-sigil-negation, sets
-        not-recruited and sets actorstate-not-recruited.
+        (npcs card). This puzzle's onSolve sets
+        unlocked:item-sigil-case-not and open:item-sigil-case-not, freeing
+        item-sigil-negation in its case for the player to take, and sets
+        not-recruited and actorstate-not-recruited.
       note: >-
         Puzzle ID, requirement flags and onSolve flag are pinned in the brief
-        and already exist in the rooms and npcs cards. quiz-not is in this
+        and already exist in the rooms and npcs cards. The sigil is not
+        granted here: this puzzle opens item-sigil-case-not, and the player
+        takes item-sigil-negation from the case afterwards. quiz-not is in
+        this
         batch: its onPass and onFail restore actorstate-not-recruited,
         because a quiz end resets the actor to actorstate-not-before
         (npcs.md §6).
@@ -266,7 +290,8 @@ puzzles:
       - { kind: flag-set, flag: xor-one-dish }
       - { kind: flag-set, flag: xor-choice-said }
     onSolve:
-      - { kind: grant-item, itemId: item-sigil-xor }
+      - { kind: set-flag, flag: unlocked:item-sigil-case-xor, value: true }
+      - { kind: set-flag, flag: open:item-sigil-case-xor, value: true }
       - { kind: set-flag, flag: xor-recruited, value: true }
       - {
           kind: set-actor-state,
@@ -277,8 +302,10 @@ puzzles:
         text: >-
           One dish, one word, one plate. XOR sets the second dish back on the
           tray with the finality of a full stop and serves the first. The
-          ringed plus is exactly as heavy as one course, and she gives it to
-          you with both hands, which is one pair. "One," she says. "You said it
+          ringed plus is exactly as heavy as one course, and she unlocks its
+          case beside the tray with both hands, which is one pair. The case
+          clicks unlocked and swings open, leaving the ringed plus on its pad
+          for your hand. "One," she says. "You said it
           once. That is the whole of the service."
     topicId: logical-operators
     score: 1
@@ -286,7 +313,8 @@ puzzles:
     authoring:
       pillar: P-b, P-c and P-d. The tray is XOR's table, and her refusal of two answers is her voice.
       task: >-
-        Make XOR serve exactly one course. Take one dish, then say it once.
+        Make XOR serve exactly one course and open her sigil case. Take one
+        dish, then say it once.
       blocker: >-
         Two dishes sit on the tray under a card that says ONE COURSE ONLY. A
         second take is refused by the housekeeper's hand, and a choice left
@@ -298,11 +326,14 @@ puzzles:
         TAKE soup or TAKE pudding claims xor-one-dish through the code-owned
         TAKE_INTERACTIONS group (item-soup and item-pudding useNotes).
         npc-xor-operator's topic-xor-one-course sets xor-choice-said (npcs
-        card). This puzzle's onSolve grants item-sigil-xor, sets xor-recruited
-        and sets actorstate-xor-recruited.
+        card). This puzzle's onSolve sets unlocked:item-sigil-case-xor and
+        open:item-sigil-case-xor, freeing item-sigil-xor in its case for the
+        player to take, and sets xor-recruited and actorstate-xor-recruited.
       note: >-
         Puzzle ID, requirement flags and onSolve flag are pinned in the brief
-        and already exist in the rooms and npcs cards. quiz-xor is in this
+        and already exist in the rooms and npcs cards. The sigil is not
+        granted here: this puzzle opens item-sigil-case-xor, and the player
+        takes item-sigil-xor from the case afterwards. quiz-xor is in this
         batch: its onPass and onFail restore actorstate-xor-recruited,
         because a quiz end resets the actor to actorstate-xor-before
         (npcs.md §6).
@@ -366,7 +397,8 @@ puzzles:
       note: >-
         Puzzle ID, requirement flags and onSolve flag are pinned in the brief.
         The four stamps are the rooms card's targetedUses, and the four sigils
-        are granted by the four trial puzzles, hence the four dependsOn edges.
+        are freed from their cases by the four trial puzzles and taken from
+        the cases by the player, hence the four dependsOn edges.
       clues:
         - >-
           room-notation-cabinet, item-press-plate description: four sockets

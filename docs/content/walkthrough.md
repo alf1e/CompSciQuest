@@ -524,13 +524,15 @@ summary beat.
   **AND:** ask `topic-and-trial-clue` (bell board card), optionally wrap the
   hand bell in the tea towel (`topic` none; card row sets
   `pop-quiz-muffled`) and lash the rubbish chute (`chute-lashed`), pull both
-  bell cords → `puzzle-and-trial` onSolve (`item-sigil-dot`,
-  `and-recruited`, `actorstate-and-recruited`); `topic-and-quiz` →
+  bell cords → `puzzle-and-trial` onSolve (opens
+  `item-sigil-case-and`; TAKE `item-sigil-dot` from it; `and-recruited`,
+  `actorstate-and-recruited`); `topic-and-quiz` →
   `quiz-and` (3 q) → pass (`actorstate-and-recruited` restored).
   **OR:** ask `topic-or-trial-clue`; USE a burner ON the kettle (card
   `targetedUses` row) → `or-burner-lit`; `topic-or-tea-order` →
-  `or-order-given` → `puzzle-or-trial` onSolve (`item-sigil-plus`,
-  `or-recruited`); `quiz-or` (3 q) → pass. Do not ring an unmuffled hand
+  `or-order-given` → `puzzle-or-trial` onSolve (opens
+  `item-sigil-case-or`; TAKE `item-sigil-plus` from it; `or-recruited`);
+  `quiz-or` (3 q) → pass. Do not ring an unmuffled hand
   bell: `hazard-pop-quiz` triggers once, one life, return to the Main Hall.
   Looking in an unlashed chute triggers `hazard-rubbish-chute` likewise;
   putting a carried item in the chute destroys it (`/dev/null`), refused
@@ -546,12 +548,14 @@ summary beat.
   key on brass valve → `boiler-cooled` (lasting disarm); ask
   `topic-not-trial-clue`; USE the sign (code-owned row) →
   `not-sign-turned`; `topic-not-door-closed` → `not-door-asked` →
-  `puzzle-not-trial` onSolve (`item-sigil-negation`, `not-recruited`); the
+  `puzzle-not-trial` onSolve (opens `item-sigil-case-not`; TAKE
+  `item-sigil-negation` from it; `not-recruited`); the
   door stays bolted and the sign now agrees with it; `quiz-not` (3 q) →
   pass. **XOR:** ask `topic-xor-trial-clue`; TAKE one dish (soup or pudding;
   code-owned take group sets `xor-one-dish`); `topic-xor-one-course` →
-  `xor-choice-said` → `puzzle-xor-trial` onSolve (`item-sigil-xor`,
-  `xor-recruited`); `quiz-xor` (3 q) → pass.
+  `xor-choice-said` → `puzzle-xor-trial` onSolve (opens
+  `item-sigil-xor`'s case `item-sigil-case-xor`; TAKE `item-sigil-xor` from
+  it; `xor-recruited`); `quiz-xor` (3 q) → pass.
 - **24 — Portraits and crossing.** PUT XOR portrait in XOR frame and NOT
   portrait in NOT frame (back stairs); east to the Upper Landing, down to
   the Main Hall, down to the servants' hall; PUT AND portrait in AND frame

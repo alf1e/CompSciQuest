@@ -138,8 +138,8 @@
           "item-portrait-or",
           "item-frame-and",
           "item-frame-or",
-          "item-sigil-dot",
-          "item-sigil-plus"
+          "item-sigil-case-and",
+          "item-sigil-case-or"
         ]
       },
       "room-pantry": {
@@ -166,8 +166,8 @@
           "item-frame-xor",
           "item-frame-not",
           "item-row-note",
-          "item-sigil-negation",
-          "item-sigil-xor"
+          "item-sigil-case-not",
+          "item-sigil-case-xor"
         ]
       },
       "room-upper-landing": {
@@ -231,6 +231,18 @@
       },
       "item-prompt-press": {
         "inventory": ["item-boole-system-prompt"]
+      },
+      "item-sigil-case-and": {
+        "inventory": ["item-sigil-dot"]
+      },
+      "item-sigil-case-or": {
+        "inventory": ["item-sigil-plus"]
+      },
+      "item-sigil-case-not": {
+        "inventory": ["item-sigil-negation"]
+      },
+      "item-sigil-case-xor": {
+        "inventory": ["item-sigil-xor"]
       },
       "item-assistance-practice-cabinet": {
         "inventory": ["item-assistance-practice-key", "item-duck-clive"]

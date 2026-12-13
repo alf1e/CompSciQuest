@@ -1706,10 +1706,62 @@
       }
     },
     {
+      "id": "content_item_sigil_case_and",
+      "label": "item-sigil-case-and",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L113",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
+      "id": "content_item_sigil_case_or",
+      "label": "item-sigil-case-or",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L114",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
+      "id": "content_item_sigil_case_not",
+      "label": "item-sigil-case-not",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L115",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
+      "id": "content_item_sigil_case_xor",
+      "label": "item-sigil-case-xor",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L116",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
       "id": "content_item_sigil_dot",
       "label": "item-sigil-dot",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L113",
+      "source_location": "L117",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1722,7 +1774,7 @@
       "id": "content_item_sigil_plus",
       "label": "item-sigil-plus",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L114",
+      "source_location": "L118",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1735,7 +1787,7 @@
       "id": "content_item_sigil_negation",
       "label": "item-sigil-negation",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L115",
+      "source_location": "L119",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1748,7 +1800,7 @@
       "id": "content_item_sigil_xor",
       "label": "item-sigil-xor",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L116",
+      "source_location": "L120",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1761,7 +1813,7 @@
       "id": "content_item_assistance_tally_token",
       "label": "item-assistance-tally-token",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L117",
+      "source_location": "L121",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1774,7 +1826,7 @@
       "id": "content_item_assistance_lyrics_sheet",
       "label": "item-assistance-lyrics-sheet",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L118",
+      "source_location": "L122",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1787,7 +1839,7 @@
       "id": "content_item_assistance_practice_key",
       "label": "item-assistance-practice-key",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L119",
+      "source_location": "L123",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1800,7 +1852,7 @@
       "id": "content_item_assistance_practice_cabinet",
       "label": "item-assistance-practice-cabinet",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L120",
+      "source_location": "L124",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1813,7 +1865,7 @@
       "id": "content_item_assistance_practice_block",
       "label": "item-assistance-practice-block",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L121",
+      "source_location": "L125",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1826,7 +1878,7 @@
       "id": "content_item_assistance_practice_bell",
       "label": "item-assistance-practice-bell",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L122",
+      "source_location": "L126",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1839,7 +1891,7 @@
       "id": "content_item_assistance_computer_screen",
       "label": "item-assistance-computer-screen",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L123",
+      "source_location": "L127",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1852,7 +1904,7 @@
       "id": "content_item_assistance_desktop",
       "label": "item-assistance-desktop",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L124",
+      "source_location": "L128",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1865,7 +1917,7 @@
       "id": "content_item_assistance_closet_cat",
       "label": "item-assistance-closet-cat",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L125",
+      "source_location": "L129",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1878,7 +1930,7 @@
       "id": "content_item_assistance_striped_hat",
       "label": "item-assistance-striped-hat",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L126",
+      "source_location": "L130",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1891,7 +1943,7 @@
       "id": "content_item_priya_poster",
       "label": "item-priya-poster",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L127",
+      "source_location": "L131",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1904,7 +1956,7 @@
       "id": "content_item_assistance_gill_sans_font",
       "label": "item-assistance-gill-sans-font",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L128",
+      "source_location": "L132",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1917,7 +1969,7 @@
       "id": "content_item_assistance_recovery_board",
       "label": "item-assistance-recovery-board",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L129",
+      "source_location": "L133",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1930,7 +1982,7 @@
       "id": "content_item_assistance_calibration_dial",
       "label": "item-assistance-calibration-dial",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1943,7 +1995,7 @@
       "id": "content_item_duck_clive",
       "label": "item-duck-clive",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L131",
+      "source_location": "L135",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1956,7 +2008,7 @@
       "id": "content_item_port_label",
       "label": "item-port-label",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L132",
+      "source_location": "L136",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1969,7 +2021,7 @@
       "id": "content_item_patch_bay_legend",
       "label": "item-patch-bay-legend",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L133",
+      "source_location": "L137",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1982,7 +2034,7 @@
       "id": "content_item_master_key",
       "label": "item-master-key",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
+      "source_location": "L138",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -1995,7 +2047,7 @@
       "id": "content_item_change_form",
       "label": "item-change-form",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L135",
+      "source_location": "L139",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -2008,7 +2060,7 @@
       "id": "content_item_swatch_book",
       "label": "item-swatch-book",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L136",
+      "source_location": "L140",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -2021,7 +2073,7 @@
       "id": "content_item_tenancy_agreement",
       "label": "item-tenancy-agreement",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L137",
+      "source_location": "L141",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8289,7 +8341,7 @@
       "id": "content_cat_hatted",
       "label": "cat-hatted",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L125",
+      "source_location": "L129",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8317,7 +8369,7 @@
       "id": "content_priya_poster_gill_sans",
       "label": "priya-poster-gill-sans",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L128",
+      "source_location": "L132",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8902,6 +8954,62 @@
       }
     },
     {
+      "id": "content_unlocked_item_sigil_case_and",
+      "label": "unlocked:item-sigil-case-and",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L14",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
+      "id": "content_open_item_sigil_case_and",
+      "label": "open:item-sigil-case-and",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L14",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
+      "id": "content_unlocked_item_sigil_case_or",
+      "label": "unlocked:item-sigil-case-or",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L15",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
+      "id": "content_open_item_sigil_case_or",
+      "label": "open:item-sigil-case-or",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L15",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
       "id": "content_not_sign_turned",
       "label": "not-sign-turned",
       "source_file": "src/content/authored/puzzles.ts",
@@ -8913,6 +9021,62 @@
         "card_path": "1-6-logical-operators/puzzles.yaml",
         "area_id": "1-6-logical-operators",
         "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_unlocked_item_sigil_case_not",
+      "label": "unlocked:item-sigil-case-not",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
+      "id": "content_open_item_sigil_case_not",
+      "label": "open:item-sigil-case-not",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
+      "id": "content_unlocked_item_sigil_case_xor",
+      "label": "unlocked:item-sigil-case-xor",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
+      }
+    },
+    {
+      "id": "content_open_item_sigil_case_xor",
+      "label": "open:item-sigil-case-xor",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "onSolve"
       }
     },
     {
@@ -9021,7 +9185,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "_origin": "derived",
       "metadata": {
         "producer": "interaction-table",
@@ -9035,7 +9199,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "_origin": "derived",
       "metadata": {
         "producer": "interaction-table",
@@ -9049,7 +9213,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "_origin": "derived",
       "metadata": {
         "producer": "interaction-table",
@@ -9063,7 +9227,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "_origin": "derived",
       "metadata": {
         "producer": "interaction-table",
@@ -9077,7 +9241,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "_origin": "derived",
       "metadata": {
         "producer": "interaction-table",
@@ -9091,7 +9255,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L130",
+      "source_location": "L134",
       "_origin": "derived",
       "metadata": {
         "producer": "interaction-table",
@@ -9310,12 +9474,68 @@
       }
     },
     {
+      "source": "content_item_sigil_case_and",
+      "target": "content_unlocked_item_sigil_case_and",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "engine-unlock-verb",
+        "flag": "unlocked:item-sigil-case-and",
+        "itemId": "item-sigil-case-and"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_or",
+      "target": "content_unlocked_item_sigil_case_or",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L114",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "engine-unlock-verb",
+        "flag": "unlocked:item-sigil-case-or",
+        "itemId": "item-sigil-case-or"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_not",
+      "target": "content_unlocked_item_sigil_case_not",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L115",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "engine-unlock-verb",
+        "flag": "unlocked:item-sigil-case-not",
+        "itemId": "item-sigil-case-not"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_xor",
+      "target": "content_unlocked_item_sigil_case_xor",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L116",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "engine-unlock-verb",
+        "flag": "unlocked:item-sigil-case-xor",
+        "itemId": "item-sigil-case-xor"
+      }
+    },
+    {
       "source": "content_item_assistance_practice_cabinet",
       "target": "content_unlocked_item_assistance_practice_cabinet",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L120",
+      "source_location": "L124",
       "_origin": "derived",
       "metadata": {
         "producer": "engine-unlock-verb",
@@ -13556,7 +13776,7 @@
     },
     {
       "source": "content_room_servants_hall",
-      "target": "content_item_sigil_dot",
+      "target": "content_item_sigil_case_and",
       "relation": "holds",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/rooms.ts",
@@ -13567,12 +13787,60 @@
       }
     },
     {
+      "source": "content_room_servants_hall",
+      "target": "content_item_sigil_case_or",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-servants-hall"
+      }
+    },
+    {
+      "source": "content_room_back_stairs",
+      "target": "content_item_sigil_case_not",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_room_back_stairs",
+      "target": "content_item_sigil_case_xor",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_and",
+      "target": "content_item_sigil_dot",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "item-sigil-case-and"
+      }
+    },
+    {
       "source": "content_item_sigil_dot",
       "target": "content_item_notation_press",
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L113",
+      "source_location": "L117",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-notation-press",
@@ -13597,7 +13865,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L113",
+      "source_location": "L117",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -13606,15 +13874,15 @@
       }
     },
     {
-      "source": "content_room_servants_hall",
+      "source": "content_item_sigil_case_or",
       "target": "content_item_sigil_plus",
       "relation": "holds",
       "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L17",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L114",
       "_origin": "derived",
       "metadata": {
-        "initialRoom": "room-servants-hall"
+        "initialRoom": "item-sigil-case-or"
       }
     },
     {
@@ -13623,7 +13891,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L114",
+      "source_location": "L118",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-notation-press",
@@ -13648,7 +13916,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L114",
+      "source_location": "L118",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -13657,15 +13925,15 @@
       }
     },
     {
-      "source": "content_room_back_stairs",
+      "source": "content_item_sigil_case_not",
       "target": "content_item_sigil_negation",
       "relation": "holds",
       "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L19",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L115",
       "_origin": "derived",
       "metadata": {
-        "initialRoom": "room-back-stairs"
+        "initialRoom": "item-sigil-case-not"
       }
     },
     {
@@ -13674,7 +13942,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L115",
+      "source_location": "L119",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-notation-press",
@@ -13699,7 +13967,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L115",
+      "source_location": "L119",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -13708,15 +13976,15 @@
       }
     },
     {
-      "source": "content_room_back_stairs",
+      "source": "content_item_sigil_case_xor",
       "target": "content_item_sigil_xor",
       "relation": "holds",
       "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L19",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L116",
       "_origin": "derived",
       "metadata": {
-        "initialRoom": "room-back-stairs"
+        "initialRoom": "item-sigil-case-xor"
       }
     },
     {
@@ -13725,7 +13993,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L116",
+      "source_location": "L120",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-notation-press",
@@ -13750,7 +14018,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L116",
+      "source_location": "L120",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -13788,7 +14056,7 @@
       "relation": "holds",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L120",
+      "source_location": "L124",
       "_origin": "derived",
       "metadata": {
         "initialRoom": "item-assistance-practice-cabinet"
@@ -13812,7 +14080,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L121",
+      "source_location": "L125",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-assistance-practice-cabinet",
@@ -13834,7 +14102,7 @@
       "relation": "transfers-item",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L121",
+      "source_location": "L125",
       "_origin": "derived",
       "metadata": {
         "effectKind": "transfer-item",
@@ -13847,7 +14115,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L119",
+      "source_location": "L123",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-assistance-practice-cabinet"
@@ -13919,7 +14187,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L126",
+      "source_location": "L130",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-assistance-closet-cat",
@@ -13954,7 +14222,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L126",
+      "source_location": "L130",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -13968,7 +14236,7 @@
       "relation": "transfers-item",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L126",
+      "source_location": "L130",
       "_origin": "derived",
       "metadata": {
         "effectKind": "transfer-item",
@@ -13981,7 +14249,7 @@
       "relation": "removes-item",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L126",
+      "source_location": "L130",
       "_origin": "derived",
       "metadata": {
         "effectKind": "remove-item",
@@ -14030,7 +14298,7 @@
       "relation": "acts-on",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L128",
+      "source_location": "L132",
       "_origin": "derived",
       "metadata": {
         "targetId": "item-priya-poster",
@@ -14067,7 +14335,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L128",
+      "source_location": "L132",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -14081,7 +14349,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L128",
+      "source_location": "L132",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -14095,7 +14363,7 @@
       "relation": "sets-actor-state",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L128",
+      "source_location": "L132",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-actor-state",
@@ -14133,7 +14401,7 @@
       "relation": "holds",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L120",
+      "source_location": "L124",
       "_origin": "derived",
       "metadata": {
         "initialRoom": "item-assistance-practice-cabinet"
@@ -24911,15 +25179,30 @@
     },
     {
       "source": "content_puzzle_and_trial",
-      "target": "content_item_sigil_dot",
-      "relation": "grants-item",
+      "target": "content_unlocked_item_sigil_case_and",
+      "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/puzzles.ts",
       "source_location": "L14",
       "_origin": "derived",
       "metadata": {
-        "effectKind": "grant-item",
-        "itemId": "item-sigil-dot"
+        "effectKind": "set-flag",
+        "flag": "unlocked:item-sigil-case-and",
+        "value": true
+      }
+    },
+    {
+      "source": "content_puzzle_and_trial",
+      "target": "content_open_item_sigil_case_and",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "open:item-sigil-case-and",
+        "value": true
       }
     },
     {
@@ -24990,15 +25273,30 @@
     },
     {
       "source": "content_puzzle_or_trial",
-      "target": "content_item_sigil_plus",
-      "relation": "grants-item",
+      "target": "content_unlocked_item_sigil_case_or",
+      "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/puzzles.ts",
       "source_location": "L15",
       "_origin": "derived",
       "metadata": {
-        "effectKind": "grant-item",
-        "itemId": "item-sigil-plus"
+        "effectKind": "set-flag",
+        "flag": "unlocked:item-sigil-case-or",
+        "value": true
+      }
+    },
+    {
+      "source": "content_puzzle_or_trial",
+      "target": "content_open_item_sigil_case_or",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "open:item-sigil-case-or",
+        "value": true
       }
     },
     {
@@ -25069,15 +25367,30 @@
     },
     {
       "source": "content_puzzle_not_trial",
-      "target": "content_item_sigil_negation",
-      "relation": "grants-item",
+      "target": "content_unlocked_item_sigil_case_not",
+      "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/puzzles.ts",
       "source_location": "L16",
       "_origin": "derived",
       "metadata": {
-        "effectKind": "grant-item",
-        "itemId": "item-sigil-negation"
+        "effectKind": "set-flag",
+        "flag": "unlocked:item-sigil-case-not",
+        "value": true
+      }
+    },
+    {
+      "source": "content_puzzle_not_trial",
+      "target": "content_open_item_sigil_case_not",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "open:item-sigil-case-not",
+        "value": true
       }
     },
     {
@@ -25148,15 +25461,30 @@
     },
     {
       "source": "content_puzzle_xor_trial",
-      "target": "content_item_sigil_xor",
-      "relation": "grants-item",
+      "target": "content_unlocked_item_sigil_case_xor",
+      "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/puzzles.ts",
       "source_location": "L17",
       "_origin": "derived",
       "metadata": {
-        "effectKind": "grant-item",
-        "itemId": "item-sigil-xor"
+        "effectKind": "set-flag",
+        "flag": "unlocked:item-sigil-case-xor",
+        "value": true
+      }
+    },
+    {
+      "source": "content_puzzle_xor_trial",
+      "target": "content_open_item_sigil_case_xor",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "open:item-sigil-case-xor",
+        "value": true
       }
     },
     {
@@ -30601,12 +30929,116 @@
       }
     },
     {
+      "source": "content_item_sigil_case_and",
+      "target": "content_open_item_sigil_case_and",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "open:item-sigil-case-and"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_and",
+      "target": "content_item_sigil_dot",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-dot"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_or",
+      "target": "content_open_item_sigil_case_or",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L114",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "open:item-sigil-case-or"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_or",
+      "target": "content_item_sigil_plus",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L114",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-plus"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_not",
+      "target": "content_open_item_sigil_case_not",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L115",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "open:item-sigil-case-not"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_not",
+      "target": "content_item_sigil_negation",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L115",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-negation"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_xor",
+      "target": "content_open_item_sigil_case_xor",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L116",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "open:item-sigil-case-xor"
+      }
+    },
+    {
+      "source": "content_item_sigil_case_xor",
+      "target": "content_item_sigil_xor",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L116",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-xor"
+      }
+    },
+    {
       "source": "content_item_assistance_computer_screen",
       "target": "content_mateo_system32_deleted",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L123",
+      "source_location": "L127",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -30619,7 +31051,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L123",
+      "source_location": "L127",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -30632,7 +31064,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L124",
+      "source_location": "L128",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -30645,7 +31077,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L124",
+      "source_location": "L128",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -30658,7 +31090,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L125",
+      "source_location": "L129",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -30671,7 +31103,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L127",
+      "source_location": "L131",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
