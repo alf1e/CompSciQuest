@@ -72,8 +72,11 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
 - **Interaction rows.** An item may carry `targetedUses` rows. A row with
   `targetId` is targeted; a row with no `targetId` is the bare form and
   applies in its `roomId`. A bare row carries either `requires` or a
-  `condition` object (`all`, `none`, `rows`, `reset`), never both, and no
-  `message` effect. An item may carry `targetedTakes` rows on the taken
+  `condition` object (`all`, `none`, `rows`, `reset`), never both, and may
+  carry a `message` effect. On success, a message-carrying bare row speaks
+  only its row messages and no derived line is appended; a message-less
+  row takes derived prose ([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
+  states the suppression rule). An item may carry `targetedTakes` rows on the taken
   item, each `{ roomId, effects }` with exactly one `set-flag` effect whose
   value is `true` and no other effect kinds. The schema shapes
   (`targetedUseShape`, `targetedTakeShape` in
@@ -81,8 +84,8 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   belongs to `targetedUseFindings` and `targetedTakeFindings` in
   `tools/content/gates/common.ts` (re-exported through the `content-ids`
   gate, §4): a targeted row's target must name a declared item or scenery
-  entry, a bare row must not carry both `requires` and `condition` or a
-  `message` effect, effect kinds must be in the `Effect` union, a
+  entry, a bare row must not carry both `requires` and `condition`,
+  effect kinds must be in the `Effect` union, a
   `targetedTakes` `roomId` must name a declared room, and a `targetedTakes`
   row must carry exactly one `set-flag` effect with value `true`. Authoring
   meaning is owned by [areas.md §7](areas.md#7-card-format); runtime

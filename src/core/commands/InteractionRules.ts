@@ -8,7 +8,7 @@ import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
 import { withArticle, withArticleSentence } from '../displayNames';
 import { selectText } from '../rules/TextSelection';
-import { resolveItemText } from './ItemText';
+import { type ResolvedItemText, resolveItemText } from './ItemText';
 import { type NameCandidate, resolveName } from './NameMatching';
 import {
   buildNameIndex,
@@ -156,69 +156,100 @@ function isFlagSet(context: TurnContext, flag: string): boolean {
   return context.state.flags[flag] === true;
 }
 
-// One bare card row, resolved against its own item card. Prose is derived
-// from the item (`interactionText`, then `useText`, then description) and
-// appended after the row effects on success; the row never carries prose.
-// Plain flavour (no `condition`): with no text at all, met prerequisites
-// speak the description only and apply no effects, and unmet prerequisites
-// speak `blocked` or decline (undefined) when there is none. Condition
-// flavour: success applies effects and derived success, failure applies the
-// reset clears and derived blocked, naming the first disagreeing expected
-// row in `{row}` only on a `rows` mismatch, and never declines. When both
-// `requires` and `condition` somehow reach runtime the condition governs.
-// Bare rows never enter the spoken guard: a repeat re-runs the row.
-function bareCardUseEffects(
-  item: ItemDefinition,
-  row: NonNullable<ItemDefinition['targetedUses']>[number],
+// One bare card row, resolved against its own item card. When the row
+// carries a message effect, that message is the success prose and no
+// derived text appends on success. A message-less row derives prose from
+// the item (`interactionText`, then `useText`, then description) and
+// appends it after the row effects on success. Plain flavour (no
+// `condition`): with no text at all, a message-less met row speaks the
+// description only and applies no effects, a message-carrying met row
+// returns its own effects, and unmet prerequisites speak `blocked` or
+// decline (undefined) when there is none. Condition flavour: success
+// applies effects and derived success (or row effects only when the row
+// carries a message), failure applies the reset clears and derived
+// blocked, naming the first disagreeing expected row in `{row}` only on a
+// `rows` mismatch, and never declines. Failure flavours never speak the
+// row success message. When both `requires` and `condition` somehow reach
+// runtime the condition governs. Bare rows never enter the spoken guard:
+// a repeat re-runs the row.
+type BareUseRow = NonNullable<ItemDefinition['targetedUses']>[number];
+
+function bareConditionUseEffects(
+  row: BareUseRow,
+  resolved: ResolvedItemText,
   context: TurnContext,
-): readonly Effect[] | undefined {
-  const resolved = resolveItemText(item, context);
+  hasMessage: boolean,
+): readonly Effect[] {
+  const condition = row.condition ?? {};
   const text = resolved.interactionText ?? resolved.useText;
-  if (row.condition !== undefined) {
-    const condition = row.condition;
-    const description = resolved.description;
-    const allSet = (condition.all ?? []).every((flag) =>
-      isFlagSet(context, flag),
-    );
-    const noneSet = (condition.none ?? []).every(
-      (flag) => !isFlagSet(context, flag),
-    );
-    const mismatch = (condition.rows ?? []).find(
-      (entry) => isFlagSet(context, entry.flag) !== entry.lit,
-    );
-    if (allSet && noneSet && mismatch === undefined) {
-      return [
-        ...row.effects,
-        { kind: 'message', text: text?.success ?? description },
-      ];
-    }
-    const effects: Effect[] = (condition.reset ?? []).map((flag) =>
-      setFlag(flag, false),
-    );
-    const blocked = text?.blocked ?? description;
-    effects.push({
-      kind: 'message',
-      text:
-        mismatch === undefined
-          ? blocked
-          : blocked.replaceAll('{row}', () => mismatch.label),
-    });
-    return effects;
+  const description = resolved.description;
+  const allSet = (condition.all ?? []).every((flag) =>
+    isFlagSet(context, flag),
+  );
+  const noneSet = (condition.none ?? []).every(
+    (flag) => !isFlagSet(context, flag),
+  );
+  const mismatch = (condition.rows ?? []).find(
+    (entry) => isFlagSet(context, entry.flag) !== entry.lit,
+  );
+  if (allSet && noneSet && mismatch === undefined) {
+    return hasMessage
+      ? row.effects
+      : [
+          ...row.effects,
+          { kind: 'message', text: text?.success ?? description },
+        ];
   }
+  const effects: Effect[] = (condition.reset ?? []).map((flag) =>
+    setFlag(flag, false),
+  );
+  const blocked = text?.blocked ?? description;
+  effects.push({
+    kind: 'message',
+    text:
+      mismatch === undefined
+        ? blocked
+        : blocked.replaceAll('{row}', () => mismatch.label),
+  });
+  return effects;
+}
+
+function barePlainUseEffects(
+  row: BareUseRow,
+  resolved: ResolvedItemText,
+  context: TurnContext,
+  hasMessage: boolean,
+): readonly Effect[] | undefined {
+  const text = resolved.interactionText ?? resolved.useText;
   const allFlagsSet = (row.requires ?? []).every((flag) =>
     isFlagSet(context, flag),
   );
   if (text === undefined) {
-    return allFlagsSet
-      ? [{ kind: 'message', text: resolved.description }]
-      : undefined;
+    if (!allFlagsSet) return undefined;
+    return hasMessage
+      ? row.effects
+      : [{ kind: 'message', text: resolved.description }];
   }
   if (!allFlagsSet) {
     return text.blocked === undefined
       ? undefined
       : [{ kind: 'message', text: text.blocked }];
   }
-  return [...row.effects, { kind: 'message', text: text.success }];
+  return hasMessage
+    ? row.effects
+    : [...row.effects, { kind: 'message', text: text.success }];
+}
+
+function bareCardUseEffects(
+  item: ItemDefinition,
+  row: BareUseRow,
+  context: TurnContext,
+): readonly Effect[] | undefined {
+  const resolved = resolveItemText(item, context);
+  const hasMessage = row.effects.some((effect) => effect.kind === 'message');
+  return row.condition === undefined
+    ? barePlainUseEffects(row, resolved, context, hasMessage)
+    : bareConditionUseEffects(row, resolved, context, hasMessage);
 }
 
 // An authored targeted-use row has no `repeated` copy and no persisted

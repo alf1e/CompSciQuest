@@ -13688,6 +13688,97 @@
       }
     },
     {
+      "source": "content_item_press_handle",
+      "target": "content_notation_mastered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "notation-mastered",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_dinner_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "dinner-settled",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_pantry_open",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "pantry-open",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_portraits_matched",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "portraits-matched",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_table_tested",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "table-tested",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_quiz_passed_quiz_testimony",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "quiz-passed:quiz-testimony",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_quiz_passed_quiz_compound_rows",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "quiz-passed:quiz-compound-rows",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
       "source": "content_item_prompt_press",
       "target": "content_item_boole_system_prompt",
       "relation": "holds",

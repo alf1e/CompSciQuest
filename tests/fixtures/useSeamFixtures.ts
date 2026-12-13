@@ -7,7 +7,8 @@
 // assistance-ward cards, so the declined-row and description-only branches
 // are driven through the card pipeline. Room ids and the dial prerequisite
 // flags below are declared constants mirroring those cards. Every other item
-// id is local and carries no bare row.
+// id is local and carries no bare row, except the rule lever below,
+// which carries a condition bare row for PRESS66-03.
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { GameState } from '../../src/core/GameState';
@@ -48,6 +49,16 @@ export const PEBBLE_ID = 'item-w7f-plain-pebble';
 export const MALLET_ID = 'item-w7f-use-mallet';
 export const ORB_ID = 'item-w7f-use-orb';
 export const LANTERN_ID = 'item-w7f-use-lantern';
+// PRESS66-03: a condition (rule) bare row carrying a message effect, with
+// distinct derived useText so a wrongly appended derived line is visible.
+export const RULE_LEVER_ID = 'item-w7f-rule-lever';
+export const RULE_READY = 'w7f-rule-ready';
+export const RULE_STALE = 'w7f-rule-stale';
+export const RULE_DONE = 'w7f-rule-done';
+export const RULE_ROW_MESSAGE = 'The rule lever clunks home and stays put.';
+export const RULE_DERIVED_SUCCESS =
+  'The rule lever hums as if its row were silent.';
+export const RULE_BLOCKED = 'The rule lever waits for its ready mark.';
 export const PRISM_ID = 'item-w7f-target-prism';
 
 // A second local room: one of the prism's targeted-use rows points here, so
@@ -127,6 +138,28 @@ export function pebbleItem(): ItemDefinition {
     portable: true,
     description: 'A plain pebble.',
     initialRoom: USE_SEAM_ROOM_ID,
+  };
+}
+
+export function ruleLeverItem(): ItemDefinition {
+  return {
+    id: RULE_LEVER_ID,
+    name: 'Rule lever',
+    aliases: scopedAliases('rule lever'),
+    portable: true,
+    description: 'A lever with a ready mark.',
+    initialRoom: USE_SEAM_ROOM_ID,
+    useText: { success: RULE_DERIVED_SUCCESS, blocked: RULE_BLOCKED },
+    targetedUses: [
+      {
+        roomId: USE_SEAM_ROOM_ID,
+        condition: { all: [RULE_READY], reset: [RULE_STALE] },
+        effects: [
+          { kind: 'set-flag', flag: RULE_DONE, value: true },
+          { kind: 'message', text: RULE_ROW_MESSAGE },
+        ],
+      },
+    ],
   };
 }
 

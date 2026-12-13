@@ -595,7 +595,9 @@ summary beat.
   `quiz-passed:quiz-compound-rows`) → `press-warmed`, `boole-unmasked`,
   `actorstate-boole-caught`, `item-boole-system-prompt` granted and the
   prompt printed (step scene in the player-facing render). Bare `use press
-handle` is neutral and prints nothing false.
+handle` matches the bare card `targetedUses` row with the same requirements
+  and effects, and `pull press handle` rewrites to the targeted form through
+  the handle's verb alias.
 - **31 — Confession.** Talk to `npc-boole` → `topic-boole-confession`
   (once; enters `node-boole-confession`) → `topic-boole-prompt-defined`
   (still opens "Great question."; sets `actorstate-boole-unmasked`) →

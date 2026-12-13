@@ -39,6 +39,13 @@ import {
   PRISM_ID,
   PRISM_SUCCESS,
   prismItem,
+  RULE_BLOCKED,
+  RULE_DONE,
+  RULE_LEVER_ID,
+  RULE_READY,
+  RULE_ROW_MESSAGE,
+  RULE_STALE,
+  ruleLeverItem,
   USE_SEAM_ROOM_ID,
   useSeamBundle,
   useSeamState,
@@ -300,5 +307,56 @@ describe('plain-use seam — a matched authored row owns the response (applicati
 
     expect(effects).toEqual([{ kind: 'message', text: BELL_DESCRIPTION }]);
     expect(stateSnapshot(state)).toBe(before);
+  });
+
+  it('PRESS66-03a: a condition bare row carrying a message speaks only its row message on success, with no derived append', async () => {
+    const table = await loadVerbTable();
+    const state = useSeamState({
+      roomId: USE_SEAM_ROOM_ID,
+      roomInventory: [RULE_LEVER_ID],
+      flags: { [RULE_READY]: true, [RULE_STALE]: true },
+    });
+    const bundle = useSeamBundle([ruleLeverItem()]);
+    const command = useCommandFrom('use rule lever', state, bundle);
+    expect(command.targetId, `'use rule lever' must be bare`).toBeUndefined();
+
+    const effects = handleUse(table, 'use rule lever', state, bundle);
+
+    // The row effects only: its own message speaks and no derived
+    // useText.success line appends after it.
+    expect(effects).toEqual([
+      { kind: 'set-flag', flag: RULE_DONE, value: true },
+      { kind: 'message', text: RULE_ROW_MESSAGE },
+    ]);
+    expect(useInteraction(command, useContext(command, state, bundle))).toEqual(
+      [
+        { kind: 'set-flag', flag: RULE_DONE, value: true },
+        { kind: 'message', text: RULE_ROW_MESSAGE },
+      ],
+    );
+  });
+
+  it('PRESS66-03b: the same condition row on failure resets its flags and speaks derived blocked, never the row message', async () => {
+    const table = await loadVerbTable();
+    const state = useSeamState({
+      roomId: USE_SEAM_ROOM_ID,
+      roomInventory: [RULE_LEVER_ID],
+      flags: { [RULE_STALE]: true },
+    });
+    const bundle = useSeamBundle([ruleLeverItem()]);
+    const command = useCommandFrom('use rule lever', state, bundle);
+
+    const effects = handleUse(table, 'use rule lever', state, bundle);
+
+    expect(effects).toEqual([
+      { kind: 'set-flag', flag: RULE_STALE, value: false },
+      { kind: 'message', text: RULE_BLOCKED },
+    ]);
+    expect(useInteraction(command, useContext(command, state, bundle))).toEqual(
+      [
+        { kind: 'set-flag', flag: RULE_STALE, value: false },
+        { kind: 'message', text: RULE_BLOCKED },
+      ],
+    );
   });
 });
