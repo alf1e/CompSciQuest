@@ -61,6 +61,10 @@ quizzes:
           Both of us, then. You read my table like a partner, and I am
           recruited for it. One row makes 1 under the dot, and you knew which.
     onFail:
+      - kind: message
+        text: >-
+          Failed. We did not ring together. Come back to the Servants' Hall
+          and ask me again.
       - kind: change-lives
         delta: -1
         reason: >-
@@ -102,6 +106,10 @@ quizzes:
           There, love, you agreed with the table and the table agreed with
           you. I am recruited. Either way was right, and you found the way.
     onFail:
+      - kind: message
+        text: >-
+          That attempt failed, love. Come back to the Servants' Hall and ask
+          me again. One warm side will be enough when you look again.
       - kind: change-lives
         delta: -1
         reason: >-
@@ -142,6 +150,10 @@ quizzes:
           Recruited. I did not expect it. I never do. 0 becomes 1, 1 becomes
           0, and you did not blink.
     onFail:
+      - kind: message
+        text: >-
+          Refused. The attempt failed. Return to the Back Stairs and ask me
+          again.
       - kind: change-lives
         delta: -1
         reason: >-
@@ -182,6 +194,10 @@ quizzes:
           One answer. Correct. I am recruited, and I shall serve it once. One
           course, no muddle.
     onFail:
+      - kind: message
+        text: >-
+          Failed. Exactly one answer was wanted, and that attempt gave a
+          muddle. Return to the Back Stairs and ask me again.
       - kind: change-lives
         delta: -1
         reason: >-
@@ -223,6 +239,10 @@ quizzes:
           is settled, and I am exactly who I appear to be, which is to say, a
           professor with a comfortable study. I digress.
     onFail:
+      - kind: message
+        text: >-
+          Regrettably, the testimony finds against you. That attempt failed.
+          Return to the study and ask me again.
       - kind: change-lives
         delta: -1
         reason: >-
@@ -264,6 +284,10 @@ quizzes:
           with you, so I will not argue with chalk. The rest I still refuse.
           Do not expect me to say it again.
     onFail:
+      - kind: message
+        text: >-
+          Refused. Bracket, flip, plus went wrong somewhere. Return to the
+          Back Stairs and ask me again.
       - kind: change-lives
         delta: -1
         reason: >-
@@ -325,6 +349,10 @@ quizzes:
           leave the house now. I will open the way out for you. I had hoped to
           keep you a little longer.
     onFail:
+      - kind: message
+        text: >-
+          Demonstration failed. The way out stays shut. Return to the Prompt
+          Press and ask the AI again.
       - kind: change-lives
         delta: -1
         reason: >-

@@ -29678,6 +29678,71 @@
       }
     },
     {
+      "source": "content_room_1_6_concourse",
+      "target": "content_study_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "study-settled"
+      }
+    },
+    {
+      "source": "content_room_entrance_hall",
+      "target": "content_study_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "study-settled"
+      }
+    },
+    {
+      "source": "content_room_boole_study",
+      "target": "content_item_black_seal",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-black-seal"
+      }
+    },
+    {
+      "source": "content_room_servants_hall",
+      "target": "content_portrait_and_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-and-hung"
+      }
+    },
+    {
+      "source": "content_room_servants_hall",
+      "target": "content_portrait_or_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-or-hung"
+      }
+    },
+    {
       "source": "content_room_servants_hall",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
@@ -29688,6 +29753,32 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "or-burner-lit"
+      }
+    },
+    {
+      "source": "content_room_back_stairs",
+      "target": "content_portrait_xor_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-xor-hung"
+      }
+    },
+    {
+      "source": "content_room_back_stairs",
+      "target": "content_portrait_not_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-not-hung"
       }
     },
     {
@@ -30250,6 +30341,71 @@
       }
     },
     {
+      "source": "content_item_pendulum_clock",
+      "target": "content_study_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L54",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "study-settled"
+      }
+    },
+    {
+      "source": "content_item_candle_00",
+      "target": "content_candle_00_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L63",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-00-lit"
+      }
+    },
+    {
+      "source": "content_item_candle_01",
+      "target": "content_candle_01_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L64",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-01-lit"
+      }
+    },
+    {
+      "source": "content_item_candle_10",
+      "target": "content_candle_10_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L65",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-10-lit"
+      }
+    },
+    {
+      "source": "content_item_candle_11",
+      "target": "content_candle_11_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L66",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-11-lit"
+      }
+    },
+    {
       "source": "content_item_left_burner",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
@@ -30315,6 +30471,32 @@
       }
     },
     {
+      "source": "content_item_frame_and",
+      "target": "content_portrait_and_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-and-hung"
+      }
+    },
+    {
+      "source": "content_item_frame_or",
+      "target": "content_portrait_or_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L85",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-or-hung"
+      }
+    },
+    {
       "source": "content_item_back_door",
       "target": "content_not_sign_turned",
       "relation": "requires-flag",
@@ -30351,6 +30533,32 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "boiler-cooled"
+      }
+    },
+    {
+      "source": "content_item_frame_xor",
+      "target": "content_portrait_xor_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L97",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-xor-hung"
+      }
+    },
+    {
+      "source": "content_item_frame_not",
+      "target": "content_portrait_not_hung",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L98",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "portrait-not-hung"
       }
     },
     {

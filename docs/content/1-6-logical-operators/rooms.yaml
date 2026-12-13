@@ -30,10 +30,17 @@ definition:
 rooms:
   - id: room-entrance-hall
     title: The Main Hall
-    description: |-
-      The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the landing staircase ahead of you and waits at the turn, as if it has been told to.
+    description:
+      default: |-
+        The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the landing staircase ahead of you and waits at the turn, as if it has been told to.
 
-      The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The landing stair rail above is warm to the touch. The servants' door goes down from here, and the brass valve key that turns the pressure down belongs downstairs in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening. Covered here: 1.6.1 Logical operators.
+        The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The landing stair rail above is warm to the touch. The servants' door goes down from here, and the brass valve key that turns the pressure down belongs downstairs in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening. Covered here: 1.6.1 Logical operators.
+      variants:
+        - when: { kind: flag-set, flag: study-settled }
+          text: |-
+            The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the landing staircase ahead of you and waits at the turn, as if it has been told to.
+
+            The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging true, one beat at a time. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The landing stair rail above is warm to the touch. The servants' door goes down from here, and the brass valve key that turns the pressure down belongs downstairs in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening. Covered here: 1.6.1 Logical operators.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-1-6-concourse }
@@ -76,15 +83,23 @@ rooms:
       note: >-
         F3: the valve key placement verb is neutralised so the sentence
         stays true once the key is carried, while the downstairs clue is
-        preserved. The final sentence is the user-approved explicit
+        preserved. Variant when study-settled: the pendulum beats true,
+        one beat at a time. The final sentence is the user-approved explicit
         `Covered here: ...` spec signpost (world-design.md Standing topology).
 
   - id: room-boole-study
     title: The Study
-    description: |-
-      The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash. A ${item:item-waste-paper-basket} waits by the desk, heaped with crumpled sheets, the top one smoothed flat again as if its sum had been given a second chance.
+    description:
+      default: |-
+        The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash. A ${item:item-waste-paper-basket} waits by the desk, heaped with crumpled sheets, the top one smoothed flat again as if its sum had been given a second chance.
 
-      The ${item:item-testimony-sheet} lies squared on the desk, four statements copied beneath a clerk's careful heading, with the ${item:item-black-seal} set beside it. The ${item:item-spill} and the ${item:item-snuffer} keep the candles company. The north door is set with a brass plate, and the plate is drilled with four empty sockets under the words ADMITTANCE BY MARK. The phrase "the truth altar" is ${npc:npc-boole}'s, and it hangs there, pleased with itself. The operators' bells stay silent in their rooms below and above, though the wires beside the bell pulls hum faintly when the clock in the hall beats.
+        The ${item:item-testimony-sheet} lies squared on the desk, four statements copied beneath a clerk's careful heading, with the ${item:item-black-seal} set beside it. The ${item:item-spill} and the ${item:item-snuffer} keep the candles company. The north door is set with a brass plate, and the plate is drilled with four empty sockets under the words ADMITTANCE BY MARK. The phrase "the truth altar" is ${npc:npc-boole}'s, and it hangs there, pleased with itself. The operators' bells stay silent in their rooms below and above, though the wires beside the bell pulls hum faintly when the clock in the hall beats.
+      variants:
+        - when: { kind: has-item, itemId: item-black-seal }
+          text: |-
+            The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash. A ${item:item-waste-paper-basket} waits by the desk, heaped with crumpled sheets, the top one smoothed flat again as if its sum had been given a second chance.
+
+            The ${item:item-testimony-sheet} lies squared on the desk, four statements copied beneath a clerk's careful heading. The ${item:item-spill} and the ${item:item-snuffer} keep the candles company. The north door is set with a brass plate, and the plate is drilled with four empty sockets under the words ADMITTANCE BY MARK. The phrase "the truth altar" is ${npc:npc-boole}'s, and it hangs there, pleased with itself. The operators' bells stay silent in their rooms below and above, though the wires beside the bell pulls hum faintly when the clock in the hall beats.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-entrance-hall }
@@ -140,7 +155,9 @@ rooms:
       note: >-
         W7 2026-12-06 finding 13: the four bell pulls are now the examinable
         non-portable fixture item-study-bell-pulls. The room marker resolves to
-        the same words, so the rendered prose is unchanged.
+        the same words, so the rendered prose is unchanged. Variant when
+        carrying item-black-seal: the seal beside the testimony sheet is gone
+        from the desk.
 
   - id: room-servants-hall
     title: The Servants' Hall
@@ -150,6 +167,15 @@ rooms:
 
         The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
       variants:
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: portrait-and-hung }
+              - { kind: flag-set, flag: portrait-or-hung }
+          text: |-
+            You come down into the servants' hall, a low room of scrubbed tables and a range. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
+
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} now hang in the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, their output columns lined up with the frames' brass labels. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of iron and baking that has not happened yet.
         - when: { kind: flag-set, flag: or-burner-lit }
           text: |-
             You come down into the servants' hall, a low room of scrubbed tables. The range ticks under a low blue flame, and the kettle above it has begun to mutter. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and a blue flame burns beneath the kettle, its spout turned to an empty hearth.
@@ -194,7 +220,10 @@ rooms:
         bell and red notice stand on a long scrubbed table, not a dresser. No
         ID, alias, flag or mechanic changes. Variant when or-burner-lit: the
         base range gone cold, the waiting burners and cold ash become false
-        once a burner is lit. F3 neutralisation: placement claims for the
+        once a burner is lit. Variant when portrait-and-hung and
+        portrait-or-hung are both set (first, so it wins): both portraits
+        hang in their frames, with range and smell wording kept neutral
+        across the burner state. F3 neutralisation: placement claims for the
         tea towel and valve key are removed, so the sentence is true in
         carried and used states, and markers and the lit/cold variants are
         otherwise unchanged.
@@ -246,6 +275,15 @@ rooms:
 
         The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. The way back east runs to the upper landing, and the service stair runs down to the servants' hall. Brick walls press close on either side, and the gaslight leans whenever the pipe hisses.
       variants:
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: portrait-xor-hung }
+              - { kind: flag-set, flag: portrait-not-hung }
+          text: |-
+            The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. A pipe works above the turn, and the ${item:item-boiler} ticks there, its ${item:item-boiler-gauge} needle moving on its face. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast.
+
+            The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} now hang in the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, their output columns lined up with the frames' brass labels. The way back east runs to the upper landing, and the service stair runs down to the servants' hall. Brick walls press close on either side.
         - when:
             kind: all
             of:
@@ -306,7 +344,10 @@ rooms:
         N6 clue prose render unchanged. Neither fixture sets a flag. Variants
         when boiler-cooled and not-sign-turned (the combined variant first):
         the base hissing pipe, red needle, leaning gaslight and OPEN sign
-        become false in those states.
+        become false in those states. Variant when portrait-xor-hung and
+        portrait-not-hung are both set (first, so it wins): both portraits
+        hang in their frames, with pipe, needle, sign and gaslight wording
+        kept neutral across the boiler and sign states.
       readability: >-
         Two paragraphs of about 255 words. British English. No course fact is
         stated here.
@@ -446,7 +487,7 @@ rooms:
           text: |-
             The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
 
-            For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. The printed sheet has been lifted from under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
+            For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. The printed sheet has been lifted from under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, one beat at a time. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-notation-cabinet }
@@ -487,30 +528,53 @@ items:
     name: pendulum clock
     aliases: [pendulum clock, pendulum, hall clock]
     portable: false
-    description: >-
-      A tall mahogany clock stands beside the stair, its face hand-painted and
-      its brass pendulum bright from use. The hands keep good time. The pendulum
-      does not. It swings, and swings again a beat too soon, as if the clock were
-      counting a second set of seconds that nobody wound. The case is polished
-      to a mirror, and the wrong beat is loud enough to follow across the hall.
+    description:
+      default: >-
+        A tall mahogany clock stands beside the stair, its face hand-painted and
+        its brass pendulum bright from use. The hands keep good time. The pendulum
+        does not. It swings, and swings again a beat too soon, as if the clock were
+        counting a second set of seconds that nobody wound. The case is polished
+        to a mirror, and the wrong beat is loud enough to follow across the hall.
+      variants:
+        - when: { kind: flag-set, flag: study-settled }
+          text: >-
+            A tall mahogany clock stands beside the stair, its face hand-painted and
+            its brass pendulum bright from use. The hands keep good time, and now
+            the pendulum keeps it too. It swings one beat at a time, neither ahead
+            nor behind, counting the same seconds the hands count. The case is
+            polished to a mirror, and the true beat is loud enough to follow across
+            the hall.
     useText:
-      success: >-
-        You catch the pendulum and hold it still. The tick stops, then resumes
-        from somewhere slightly else. By the time you let go, the swing is a
-        beat ahead again.
+      success:
+        default: >-
+          You catch the pendulum and hold it still. The tick stops, then resumes
+          from somewhere slightly else. By the time you let go, the swing is a
+          beat ahead again.
+        variants:
+          - when: { kind: flag-set, flag: study-settled }
+            text: >-
+              You catch the pendulum and hold it still. The tick stops, then
+              resumes true. By the time you let go, the swing is keeping time
+              again.
     initialRoom: room-entrance-hall
     authoring:
       useNotes: >-
-        USE gives the wrong-beat feedback and sets no flag. Examinable fixture.
+        USE gives the wrong-beat feedback before study-settled and true-beat
+        feedback after it, and sets no flag. Examinable fixture.
       note: >-
         The irregular pendulum is the area motif for P-a: the AI's
-        non-determinism is what the staff notice. No card settles it, and the
-        household's settled lines hedge about it rather than claim it has
-        steadied.
+        non-determinism is what the staff notice. When study-settled is set
+        at the confession, the description and use variants read the pendulum
+        beating true, while the household's settled lines hedge about it
+        rather than claim it has steadied.
 
   - id: item-boole-portrait
     name: Boole portrait
-    aliases: [boole portrait, portrait of boole, professor's portrait]
+    aliases:
+      - boole portrait
+      - portrait of boole
+      - professor's portrait
+      - { name: plaque, scope: room-entrance-hall }
     portable: false
     description: >-
       A framed oil portrait of a man in a black coat and a soft collar, his
@@ -730,10 +794,17 @@ items:
     name: candle 00
     aliases: [candle 00, candle zero zero]
     portable: false
-    description: >-
-      A candle of kitchen tallow, the hard fat saved from roasting, in a brass
-      holder stamped 00, its wick trimmed to a fresh point. Wax has run down one
-      side and set in a pale streak.
+    description:
+      default: >-
+        A candle of kitchen tallow, the hard fat saved from roasting, in a brass
+        holder stamped 00, its wick trimmed to a fresh point. Wax has run down one
+        side and set in a pale streak.
+      variants:
+        - when: { kind: flag-set, flag: candle-00-lit }
+          text: >-
+            A candle of kitchen tallow, the hard fat saved from roasting, in a brass
+            holder stamped 00, its wick trimmed to a fresh point and burning with a
+            small steady flame. Wax has run down one side and set in a pale streak.
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
@@ -745,9 +816,16 @@ items:
     name: candle 01
     aliases: [candle 01, candle zero one]
     portable: false
-    description: >-
-      A tallow candle in a brass holder stamped 01, its wick trimmed. The wick
-      is curled like a question mark.
+    description:
+      default: >-
+        A tallow candle in a brass holder stamped 01, its wick trimmed. The wick
+        is curled like a question mark.
+      variants:
+        - when: { kind: flag-set, flag: candle-01-lit }
+          text: >-
+            A tallow candle in a brass holder stamped 01, its wick trimmed and
+            burning. The wick is curled like a question mark, and a small flame
+            stands at its tip.
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
@@ -759,9 +837,16 @@ items:
     name: candle 10
     aliases: [candle 10, candle one zero]
     portable: false
-    description: >-
-      A tallow candle in a brass holder stamped 10, its wick trimmed. The
-      holder is dented at the rim, as if it has been dropped once.
+    description:
+      default: >-
+        A tallow candle in a brass holder stamped 10, its wick trimmed. The
+        holder is dented at the rim, as if it has been dropped once.
+      variants:
+        - when: { kind: flag-set, flag: candle-10-lit }
+          text: >-
+            A tallow candle in a brass holder stamped 10, its wick trimmed and
+            burning with a small steady flame. The holder is dented at the rim,
+            as if it has been dropped once.
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
@@ -773,9 +858,16 @@ items:
     name: candle 11
     aliases: [candle 11, candle one one]
     portable: false
-    description: >-
-      A tallow candle in a brass holder stamped 11, its wick trimmed. It is the
-      shortest of the four, and its wax is the freshest.
+    description:
+      default: >-
+        A tallow candle in a brass holder stamped 11, its wick trimmed. It is the
+        shortest of the four, and its wax is the freshest.
+      variants:
+        - when: { kind: flag-set, flag: candle-11-lit }
+          text: >-
+            A tallow candle in a brass holder stamped 11, its wick trimmed and
+            burning with a small steady flame. It is the shortest of the four,
+            and its wax is the freshest.
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
@@ -878,7 +970,11 @@ items:
 
   - id: item-study-bell-pulls
     name: bell pulls
-    aliases: [bell pulls, bell pull, pulls]
+    aliases:
+      - bell pulls
+      - bell pull
+      - pulls
+      - { name: north door, scope: room-boole-study }
     portable: false
     refusalText: >-
       The bell pulls are screwed to the wall, and the bells are not yours to
@@ -914,7 +1010,14 @@ items:
 
   - id: item-waste-paper-basket
     name: waste-paper basket
-    aliases: [waste-paper basket, waste basket, paper basket, basket]
+    aliases:
+      [
+        waste-paper basket,
+        waste paper basket,
+        waste basket,
+        paper basket,
+        basket,
+      ]
     portable: false
     refusalText: >-
       The basket stays by the desk. Whatever is in it has been given up on once
@@ -1096,12 +1199,21 @@ items:
           text: >-
             The bell stays on the long scrubbed table. The tea towel in your
             hand could muffle its note if you wrapped it round the bell.
-    description: >-
-      A brass hand bell on the long scrubbed table, its clapper wrapped in a
-      scrap of red cloth thin enough to show the brass beneath. A card beside it
-      reads: IF THIS BELL RINGS, THE EXAMINATION BEGINS. The cloth is knotted
-      neatly and far too thin to smother the note, and the handle is polished by
-      a firm grip.
+    description:
+      default: >-
+        A brass hand bell on the long scrubbed table, its clapper wrapped in a
+        scrap of red cloth thin enough to show the brass beneath. A card beside it
+        reads: IF THIS BELL RINGS, THE EXAMINATION BEGINS. The cloth is knotted
+        neatly and far too thin to smother the note, and the handle is polished by
+        a firm grip.
+      variants:
+        - when: { kind: flag-set, flag: pop-quiz-muffled }
+          text: >-
+            A brass hand bell on the long scrubbed table, muffled round with the
+            checked tea towel wrapped tight enough to smother the note. A card
+            beside it reads: IF THIS BELL RINGS, THE EXAMINATION BEGINS. The towel
+            is knotted neatly round the brass, and the handle is polished by a
+            firm grip.
     useText:
       success:
         default: >-
@@ -1121,9 +1233,10 @@ items:
       note: >-
         W7 2026-12-06 finding 11, resolved by the user: the bell stands on the
         long scrubbed table, not a dresser.
-        Variants when pop-quiz-muffled on useText.success and refusalText,
-        and when carrying item-tea-towel on refusalText: the base note's
-        outcome and the towel in hand are named in those states.
+        Variants when pop-quiz-muffled on description, useText.success and
+        refusalText, and when carrying item-tea-towel on refusalText: the
+        muffled bell, its swallowed note and the towel in hand are named in
+        those states.
 
   - id: item-red-notice
     name: red notice
@@ -1325,10 +1438,18 @@ items:
     name: AND frame
     aliases: [and frame]
     portable: false
-    description: >-
-      A gilt frame with a brass label at its foot reading AND, the label ruled
-      for a column of figures. The hook inside is shaped for a small portrait.
-      A little dust gathers along the oval's inner curve.
+    description:
+      default: >-
+        A gilt frame with a brass label at its foot reading AND, the label ruled
+        for a column of figures. The hook inside is shaped for a small portrait.
+        A little dust gathers along the oval's inner curve.
+      variants:
+        - when: { kind: flag-set, flag: portrait-and-hung }
+          text: >-
+            A gilt frame with a brass label at its foot reading AND, the label ruled
+            for a column of figures. The AND portrait now hangs in it, its
+            pencilled column lined up with the brass label. A little dust
+            gathers along the oval's inner curve.
     targetedPuts:
       - itemId: item-portrait-and
         roomId: room-servants-hall
@@ -1350,10 +1471,18 @@ items:
     name: OR frame
     aliases: [or frame]
     portable: false
-    description: >-
-      A gilt frame with a brass label at its foot reading OR, the label ruled
-      for a column of figures. The hook inside is shaped for a small portrait.
-      A little dust gathers along the oval's inner curve.
+    description:
+      default: >-
+        A gilt frame with a brass label at its foot reading OR, the label ruled
+        for a column of figures. The hook inside is shaped for a small portrait.
+        A little dust gathers along the oval's inner curve.
+      variants:
+        - when: { kind: flag-set, flag: portrait-or-hung }
+          text: >-
+            A gilt frame with a brass label at its foot reading OR, the label ruled
+            for a column of figures. The OR portrait now hangs in it, its
+            pencilled column lined up with the brass label. A little dust
+            gathers along the oval's inner curve.
     targetedPuts:
       - itemId: item-portrait-or
         roomId: room-servants-hall
@@ -1654,10 +1783,18 @@ items:
     name: XOR frame
     aliases: [xor frame]
     portable: false
-    description: >-
-      A gilt frame with a brass label at its foot reading XOR, the label ruled
-      for a column of figures. The hook inside is shaped for a small portrait.
-      A little dust gathers along the oval's inner curve.
+    description:
+      default: >-
+        A gilt frame with a brass label at its foot reading XOR, the label ruled
+        for a column of figures. The hook inside is shaped for a small portrait.
+        A little dust gathers along the oval's inner curve.
+      variants:
+        - when: { kind: flag-set, flag: portrait-xor-hung }
+          text: >-
+            A gilt frame with a brass label at its foot reading XOR, the label ruled
+            for a column of figures. The XOR portrait now hangs in it, its
+            pencilled column lined up with the brass label. A little dust
+            gathers along the oval's inner curve.
     targetedPuts:
       - itemId: item-portrait-xor
         roomId: room-back-stairs
@@ -1679,10 +1816,18 @@ items:
     name: NOT frame
     aliases: [not frame]
     portable: false
-    description: >-
-      A gilt frame with a brass label at its foot reading NOT, the label ruled
-      for a column of figures. The hook inside is shaped for a small portrait.
-      A little dust gathers along the oval's inner curve.
+    description:
+      default: >-
+        A gilt frame with a brass label at its foot reading NOT, the label ruled
+        for a column of figures. The hook inside is shaped for a small portrait.
+        A little dust gathers along the oval's inner curve.
+      variants:
+        - when: { kind: flag-set, flag: portrait-not-hung }
+          text: >-
+            A gilt frame with a brass label at its foot reading NOT, the label ruled
+            for a column of figures. The NOT portrait now hangs in it, its
+            pencilled column lined up with the brass label. A little dust
+            gathers along the oval's inner curve.
     targetedPuts:
       - itemId: item-portrait-not
         roomId: room-back-stairs
@@ -2032,7 +2177,13 @@ items:
 
   - id: item-boole-system-prompt
     name: Boole system prompt
-    aliases: [system prompt, boole prompt, printed prompt]
+    aliases:
+      - system prompt
+      - boole prompt
+      - printed prompt
+      - printed sheet
+      - prompt sheet
+      - { name: sheet, scope: room-prompt-press }
     portable: false
     refusalText: >-
       The platen holds the sheet fast. The press will not lift until it is
