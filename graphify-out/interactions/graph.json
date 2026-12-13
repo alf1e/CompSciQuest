@@ -4592,10 +4592,23 @@
       }
     },
     {
+      "id": "content_topic_nia_song_stall",
+      "label": "topic-nia-song-stall",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L141",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "assistance-ward/npcs.yaml",
+        "area_id": "assistance-ward"
+      }
+    },
+    {
       "id": "content_topic_nia_default",
       "label": "topic-nia-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L141",
+      "source_location": "L142",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4608,7 +4621,7 @@
       "id": "content_topic_nia_recovered_default",
       "label": "topic-nia-recovered-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L142",
+      "source_location": "L143",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4621,7 +4634,7 @@
       "id": "content_topic_mateo_refresh",
       "label": "topic-mateo-refresh",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L143",
+      "source_location": "L144",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4634,7 +4647,20 @@
       "id": "content_topic_mateo_delete",
       "label": "topic-mateo-delete",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L144",
+      "source_location": "L145",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "assistance-ward/npcs.yaml",
+        "area_id": "assistance-ward"
+      }
+    },
+    {
+      "id": "content_topic_mateo_reading_stall",
+      "label": "topic-mateo-reading-stall",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L146",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4647,7 +4673,7 @@
       "id": "content_topic_mateo_default",
       "label": "topic-mateo-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L145",
+      "source_location": "L147",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4660,7 +4686,7 @@
       "id": "content_topic_mateo_recovered_default",
       "label": "topic-mateo-recovered-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L146",
+      "source_location": "L148",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4673,7 +4699,7 @@
       "id": "content_topic_mateo_deleted_default",
       "label": "topic-mateo-deleted-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L147",
+      "source_location": "L149",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4686,7 +4712,7 @@
       "id": "content_topic_mateo_block_shown",
       "label": "topic-mateo-block-shown",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4699,7 +4725,7 @@
       "id": "content_topic_priya_choice_start",
       "label": "topic-priya-choice-start",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4712,7 +4738,20 @@
       "id": "content_topic_priya_choice_made",
       "label": "topic-priya-choice-made",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L150",
+      "source_location": "L152",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "assistance-ward/npcs.yaml",
+        "area_id": "assistance-ward"
+      }
+    },
+    {
+      "id": "content_topic_priya_font_stall",
+      "label": "topic-priya-font-stall",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4725,7 +4764,7 @@
       "id": "content_topic_priya_default",
       "label": "topic-priya-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L151",
+      "source_location": "L154",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4738,7 +4777,7 @@
       "id": "content_topic_priya_recovered_default",
       "label": "topic-priya-recovered-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L152",
+      "source_location": "L155",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4751,7 +4790,7 @@
       "id": "content_topic_kofi_desktop_base",
       "label": "topic-kofi-desktop-base",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L153",
+      "source_location": "L156",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4764,7 +4803,7 @@
       "id": "content_topic_kofi_desktop_screen_early",
       "label": "topic-kofi-desktop-screen-early",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L154",
+      "source_location": "L157",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4777,7 +4816,20 @@
       "id": "content_topic_kofi_desktop_screen",
       "label": "topic-kofi-desktop-screen",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "assistance-ward/npcs.yaml",
+        "area_id": "assistance-ward"
+      }
+    },
+    {
+      "id": "content_topic_kofi_button_stall",
+      "label": "topic-kofi-button-stall",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4790,7 +4842,7 @@
       "id": "content_topic_kofi_default",
       "label": "topic-kofi-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L156",
+      "source_location": "L160",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4803,7 +4855,7 @@
       "id": "content_topic_kofi_recovered_default",
       "label": "topic-kofi-recovered-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L157",
+      "source_location": "L161",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4816,7 +4868,7 @@
       "id": "content_topic_ai_why_here",
       "label": "topic-ai-why-here",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L158",
+      "source_location": "L162",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4829,7 +4881,7 @@
       "id": "content_topic_ai_ducks",
       "label": "topic-ai-ducks",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L159",
+      "source_location": "L163",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4842,7 +4894,7 @@
       "id": "content_topic_ai_failure",
       "label": "topic-ai-failure",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L160",
+      "source_location": "L164",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4855,7 +4907,7 @@
       "id": "content_topic_ai_recycling_bin",
       "label": "topic-ai-recycling-bin",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L161",
+      "source_location": "L165",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4868,7 +4920,7 @@
       "id": "content_topic_ai_respectable_yes",
       "label": "topic-ai-respectable-yes",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L162",
+      "source_location": "L166",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4881,7 +4933,7 @@
       "id": "content_topic_ai_respectable_no",
       "label": "topic-ai-respectable-no",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L163",
+      "source_location": "L167",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4894,7 +4946,7 @@
       "id": "content_topic_ai_respectable_default",
       "label": "topic-ai-respectable-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L164",
+      "source_location": "L168",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4907,7 +4959,7 @@
       "id": "content_topic_ai_default",
       "label": "topic-ai-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L165",
+      "source_location": "L169",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4920,7 +4972,7 @@
       "id": "content_topic_ai_escape",
       "label": "topic-ai-escape",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L166",
+      "source_location": "L170",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4933,7 +4985,7 @@
       "id": "content_topic_ai_hub_centre",
       "label": "topic-ai-hub-centre",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L167",
+      "source_location": "L171",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4946,7 +4998,7 @@
       "id": "content_topic_ai_hub_history",
       "label": "topic-ai-hub-history",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L168",
+      "source_location": "L172",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4959,7 +5011,7 @@
       "id": "content_topic_ai_hub_spec",
       "label": "topic-ai-hub-spec",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L169",
+      "source_location": "L173",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4972,7 +5024,7 @@
       "id": "content_topic_custodian_hub",
       "label": "topic-custodian-hub",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L170",
+      "source_location": "L174",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4985,7 +5037,7 @@
       "id": "content_topic_custodian_change",
       "label": "topic-custodian-change",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L171",
+      "source_location": "L175",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4998,7 +5050,7 @@
       "id": "content_topic_custodian_delay",
       "label": "topic-custodian-delay",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L172",
+      "source_location": "L176",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -5011,7 +5063,7 @@
       "id": "content_topic_custodian_foreseen",
       "label": "topic-custodian-foreseen",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L173",
+      "source_location": "L177",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -5024,7 +5076,7 @@
       "id": "content_topic_custodian_help",
       "label": "topic-custodian-help",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L174",
+      "source_location": "L178",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -5037,7 +5089,7 @@
       "id": "content_topic_custodian_default",
       "label": "topic-custodian-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L175",
+      "source_location": "L179",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -7925,7 +7977,7 @@
       "id": "content_priya_choice_taken",
       "label": "priya-choice-taken",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8275,7 +8327,7 @@
       "id": "content_kofi_base_on",
       "label": "kofi-base-on",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L154",
+      "source_location": "L157",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -15535,6 +15587,18 @@
     },
     {
       "source": "content_npc_nia",
+      "target": "content_topic_nia_song_stall",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-nia"
+      }
+    },
+    {
+      "source": "content_npc_nia",
       "target": "content_topic_nia_default",
       "relation": "speaks",
       "confidence": "EXTRACTED",
@@ -15572,6 +15636,18 @@
     {
       "source": "content_npc_mateo",
       "target": "content_topic_mateo_delete",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L20",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-mateo"
+      }
+    },
+    {
+      "source": "content_npc_mateo",
+      "target": "content_topic_mateo_reading_stall",
       "relation": "speaks",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/actors.ts",
@@ -15655,6 +15731,18 @@
     },
     {
       "source": "content_npc_priya",
+      "target": "content_topic_priya_font_stall",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L21",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-priya"
+      }
+    },
+    {
+      "source": "content_npc_priya",
       "target": "content_topic_priya_default",
       "relation": "speaks",
       "confidence": "EXTRACTED",
@@ -15704,6 +15792,18 @@
     {
       "source": "content_npc_kofi",
       "target": "content_topic_kofi_desktop_screen",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L22",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-kofi"
+      }
+    },
+    {
+      "source": "content_npc_kofi",
+      "target": "content_topic_kofi_button_stall",
       "relation": "speaks",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/actors.ts",
@@ -22678,7 +22778,7 @@
       }
     },
     {
-      "source": "content_topic_nia_default",
+      "source": "content_topic_nia_song_stall",
       "target": "content_room_assistance_intake",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -22691,7 +22791,7 @@
       }
     },
     {
-      "source": "content_topic_nia_default",
+      "source": "content_topic_nia_song_stall",
       "target": "content_nia_observation_recovered",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -22704,7 +22804,7 @@
       }
     },
     {
-      "source": "content_topic_nia_recovered_default",
+      "source": "content_topic_nia_default",
       "target": "content_room_assistance_intake",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -22717,12 +22817,38 @@
       }
     },
     {
-      "source": "content_topic_nia_recovered_default",
+      "source": "content_topic_nia_default",
       "target": "content_nia_observation_recovered",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
       "source_location": "L142",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "nia-observation-recovered"
+      }
+    },
+    {
+      "source": "content_topic_nia_recovered_default",
+      "target": "content_room_assistance_intake",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L143",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-assistance-intake"
+      }
+    },
+    {
+      "source": "content_topic_nia_recovered_default",
+      "target": "content_nia_observation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L143",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -22735,7 +22861,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L143",
+      "source_location": "L144",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -22749,7 +22875,7 @@
       "relation": "sets-actor-state",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L143",
+      "source_location": "L144",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-actor-state",
@@ -22763,7 +22889,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L143",
+      "source_location": "L144",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -22776,7 +22902,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L143",
+      "source_location": "L144",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -22789,7 +22915,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L144",
+      "source_location": "L145",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -22803,7 +22929,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L144",
+      "source_location": "L145",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -22817,7 +22943,7 @@
       "relation": "sets-actor-state",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L144",
+      "source_location": "L145",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-actor-state",
@@ -22831,7 +22957,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L144",
+      "source_location": "L145",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -22844,32 +22970,6 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L144",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "mateo-reading-recovered"
-      }
-    },
-    {
-      "source": "content_topic_mateo_default",
-      "target": "content_room_assistance_demonstration",
-      "relation": "requires-room",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L145",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "in-room",
-        "roomId": "room-assistance-demonstration"
-      }
-    },
-    {
-      "source": "content_topic_mateo_default",
-      "target": "content_mateo_reading_recovered",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
       "source_location": "L145",
       "_origin": "derived",
       "metadata": {
@@ -22878,7 +22978,7 @@
       }
     },
     {
-      "source": "content_topic_mateo_recovered_default",
+      "source": "content_topic_mateo_reading_stall",
       "target": "content_room_assistance_demonstration",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -22891,12 +22991,64 @@
       }
     },
     {
-      "source": "content_topic_mateo_recovered_default",
+      "source": "content_topic_mateo_reading_stall",
       "target": "content_mateo_reading_recovered",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
       "source_location": "L146",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "mateo-reading-recovered"
+      }
+    },
+    {
+      "source": "content_topic_mateo_default",
+      "target": "content_room_assistance_demonstration",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L147",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-assistance-demonstration"
+      }
+    },
+    {
+      "source": "content_topic_mateo_default",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L147",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "mateo-reading-recovered"
+      }
+    },
+    {
+      "source": "content_topic_mateo_recovered_default",
+      "target": "content_room_assistance_demonstration",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L148",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-assistance-demonstration"
+      }
+    },
+    {
+      "source": "content_topic_mateo_recovered_default",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L148",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -22909,7 +23061,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L146",
+      "source_location": "L148",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -22922,7 +23074,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L147",
+      "source_location": "L149",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -22935,7 +23087,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L147",
+      "source_location": "L149",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -22948,7 +23100,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L147",
+      "source_location": "L149",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -22961,7 +23113,7 @@
       "relation": "references-item",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "_origin": "derived",
       "metadata": {
         "matchKind": "show",
@@ -22976,7 +23128,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -22989,7 +23141,7 @@
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -23003,7 +23155,7 @@
       "relation": "references-spec-topic",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "matchKind": "askTell",
@@ -23018,7 +23170,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23031,7 +23183,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23044,7 +23196,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23057,7 +23209,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23071,7 +23223,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23085,7 +23237,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -23099,7 +23251,7 @@
       "relation": "exits-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "derived",
       "metadata": {
         "effectKind": "exit-node",
@@ -23112,7 +23264,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23126,7 +23278,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23140,11 +23292,78 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "priya-choice-taken"
+      }
+    },
+    {
+      "source": "content_topic_priya_font_stall",
+      "target": "content_room_assistance_records",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_topic_priya_font_stall",
+      "target": "content_priya_reasoning_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "priya-reasoning-recovered"
+      }
+    },
+    {
+      "source": "content_topic_priya_font_stall",
+      "target": "content_priya_choice_taken",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "priya-choice-taken"
+      }
+    },
+    {
+      "source": "content_topic_priya_font_stall",
+      "target": "content_npc_priya",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-priya",
+        "nodeId": "node-priya-choice"
+      }
+    },
+    {
+      "source": "content_topic_priya_font_stall",
+      "target": "content_node_priya_choice",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-priya",
+        "nodeId": "node-priya-choice"
       }
     },
     {
@@ -23153,7 +23372,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L151",
+      "source_location": "L154",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23166,7 +23385,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L151",
+      "source_location": "L154",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23179,7 +23398,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L152",
+      "source_location": "L155",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23192,7 +23411,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L152",
+      "source_location": "L155",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23205,7 +23424,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L153",
+      "source_location": "L156",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -23219,7 +23438,7 @@
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L153",
+      "source_location": "L156",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -23233,7 +23452,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L153",
+      "source_location": "L156",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23246,7 +23465,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L153",
+      "source_location": "L156",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23259,7 +23478,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L154",
+      "source_location": "L157",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23272,7 +23491,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L154",
+      "source_location": "L157",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23285,7 +23504,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L154",
+      "source_location": "L157",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23298,7 +23517,7 @@
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-flag",
@@ -23312,7 +23531,7 @@
       "relation": "sets-actor-state",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
       "_origin": "derived",
       "metadata": {
         "effectKind": "set-actor-state",
@@ -23326,7 +23545,7 @@
       "relation": "exits-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
       "_origin": "derived",
       "metadata": {
         "effectKind": "exit-node",
@@ -23339,7 +23558,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23352,7 +23571,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23365,7 +23584,46 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L155",
+      "source_location": "L158",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-base-on"
+      }
+    },
+    {
+      "source": "content_topic_kofi_button_stall",
+      "target": "content_room_assistance_demonstration",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-assistance-demonstration"
+      }
+    },
+    {
+      "source": "content_topic_kofi_button_stall",
+      "target": "content_kofi_operation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-operation-recovered"
+      }
+    },
+    {
+      "source": "content_topic_kofi_button_stall",
+      "target": "content_kofi_base_on",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23378,7 +23636,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L156",
+      "source_location": "L160",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23391,7 +23649,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L156",
+      "source_location": "L160",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23404,7 +23662,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L157",
+      "source_location": "L161",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23417,7 +23675,7 @@
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L157",
+      "source_location": "L161",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
@@ -23430,7 +23688,7 @@
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L158",
+      "source_location": "L162",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -23444,7 +23702,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L158",
+      "source_location": "L162",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23457,7 +23715,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L159",
+      "source_location": "L163",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23470,7 +23728,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L160",
+      "source_location": "L164",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23483,7 +23741,7 @@
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L161",
+      "source_location": "L165",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -23497,7 +23755,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L161",
+      "source_location": "L165",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23510,7 +23768,7 @@
       "relation": "exits-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L162",
+      "source_location": "L166",
       "_origin": "derived",
       "metadata": {
         "effectKind": "exit-node",
@@ -23523,7 +23781,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L162",
+      "source_location": "L166",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23537,7 +23795,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L162",
+      "source_location": "L166",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23551,7 +23809,7 @@
       "relation": "life-loss",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L163",
+      "source_location": "L167",
       "_origin": "derived",
       "metadata": {
         "effectKind": "change-lives",
@@ -23565,7 +23823,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L163",
+      "source_location": "L167",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23579,7 +23837,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L163",
+      "source_location": "L167",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23593,7 +23851,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L164",
+      "source_location": "L168",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23607,7 +23865,7 @@
       "relation": "in-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L164",
+      "source_location": "L168",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-node",
@@ -23621,7 +23879,7 @@
       "relation": "in-area",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L165",
+      "source_location": "L169",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-area",
@@ -23635,7 +23893,7 @@
       "relation": "in-area",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L165",
+      "source_location": "L169",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-area",
@@ -23649,7 +23907,7 @@
       "relation": "in-area",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L165",
+      "source_location": "L169",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-area",
@@ -23663,7 +23921,7 @@
       "relation": "in-area",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L165",
+      "source_location": "L169",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-area",
@@ -23677,7 +23935,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L166",
+      "source_location": "L170",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23690,7 +23948,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L167",
+      "source_location": "L171",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23703,7 +23961,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L168",
+      "source_location": "L172",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23716,7 +23974,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L169",
+      "source_location": "L173",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23729,7 +23987,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L170",
+      "source_location": "L174",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23742,7 +24000,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L171",
+      "source_location": "L175",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23755,7 +24013,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L172",
+      "source_location": "L176",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23768,7 +24026,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L173",
+      "source_location": "L177",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23781,7 +24039,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L174",
+      "source_location": "L178",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -23794,7 +24052,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L175",
+      "source_location": "L179",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -29179,6 +29437,45 @@
     },
     {
       "source": "content_room_assistance_demonstration",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L23",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "mateo-reading-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_kofi_operation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L23",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-operation-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_kofi_base_on",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L23",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-base-on"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
       "target": "content_demonstration_bench_seen",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -29201,19 +29498,6 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "cat-hatted"
-      }
-    },
-    {
-      "source": "content_room_assistance_demonstration",
-      "target": "content_mateo_reading_recovered",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L23",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "mateo-reading-recovered"
       }
     },
     {
@@ -29257,7 +29541,7 @@
     },
     {
       "source": "content_room_assistance_demonstration",
-      "target": "content_kofi_operation_recovered",
+      "target": "content_mateo_system32_deleted",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/rooms.ts",
@@ -29265,20 +29549,7 @@
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
-        "flag": "kofi-operation-recovered"
-      }
-    },
-    {
-      "source": "content_room_assistance_demonstration",
-      "target": "content_kofi_base_on",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L23",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "kofi-base-on"
+        "flag": "mateo-system32-deleted"
       }
     },
     {

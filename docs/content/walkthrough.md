@@ -123,11 +123,15 @@ their counterplay are noted where they matter.
   Commands: `look`, `examine lyrics sheet`, `take`/`drop` the tally token,
   `inventory`, `score`, `help`. Ward score 0; no hazard.
 
-- **C2.2 — Nia recovery.** Source: `lyrics sheet` (examine it). `talk-to nia`,
-  choose "Did you find my song, Nia?" (`topic-nia-observation`): sets
-  `nia-observation-recovered`, applies `actorstate-nia-observant`, prints the
-  signed OBSERVE record naming `east`. `topic-nia-default` before recovery,
-  `topic-nia-recovered-default` after. No gate depends on carrying the sheet.
+- **C2.2 — Nia recovery (DESCRIBE).** Source: `lyrics sheet` (examine it).
+  `talk-to nia`: the stall pre-beat `topic-nia-song-stall` "(Can you name the
+  song, Nia?)" (sequence, two steps, no effects, second menu line) shows her
+  mouthing the title, stopping before she says it, and looking to the AI,
+  which will not check or name it for her. Choose "Did you find my song, Nia?"
+  (`topic-nia-observation`): sets `nia-observation-recovered`, applies
+  `actorstate-nia-observant`, prints the signed DESCRIBE record naming `east`.
+  `topic-nia-default` before recovery, `topic-nia-recovered-default` after.
+  No gate depends on carrying the sheet or on picking the stall topic.
 
 - **C2.2a — Intake interface lessons and guidance.** The five interface topics
   in C2.1 follow the opening explanation and command tour; the conversation
@@ -141,7 +145,12 @@ their counterplay are noted where they matter.
   `practice bell`, `computer screen`, `desktop`, `closet cat`, `striped hat`.
   Guidance variants keyed on `demonstration-bench-seen`, `cat-hatted`,
   `unlocked:item-assistance-practice-cabinet`, `has-item` on the practice key
-  and block, and the two pupil records; refreshed by `look`.
+  and block, and the two pupil records, plus two ahead variants keyed on
+  `kofi-operation-recovered` and `kofi-base-on` without
+  `mateo-reading-recovered` so Kofi-first staging stays state-true (bench
+  variants carry neutral Kofi staging), plus three deleted-state variants
+  keyed on `mateo-system32-deleted` crossed with the Kofi states ahead of
+  the refresh-recovered variants; refreshed by `look`.
   `topic-ai-ward-demonstration` owns the bench lesson. Commands:
   `put hat on cat` (cat `targetedPuts`: practice key moves from the closed
   cabinet to the room, hat leaves play), `take practice key`,
@@ -161,14 +170,20 @@ cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
   quiz, hint, life or win condition depends on this beat.
 
 - **C2.4 — Mateo and Kofi recoveries.** Mateo: examine `computer screen`, then
-  `talk-to mateo` and choose `topic-mateo-refresh` or `topic-mateo-delete`;
-  either signs READ. The delete also sets `mateo-system32-deleted`, blacks the
-  screen and activates `topic-ai-sadistic-streak` in this room. Defaults:
+  `talk-to mateo`: the stall pre-beat `topic-mateo-reading-stall` "(Read me
+  the screen, Mateo.)" (sequence, two steps, no effects) shows him stopping
+  before the refresh wording, waiting for a finish the AI will not give.
+  Choose `topic-mateo-refresh` or `topic-mateo-delete`; either signs READ.
+  The delete also sets `mateo-system32-deleted`, blacks the screen and
+  activates `topic-ai-sadistic-streak` in this room. Defaults:
   `topic-mateo-default`, `topic-mateo-recovered-default`,
-  `topic-mateo-deleted-default`. Kofi: examine `desktop`, `talk-to kofi`,
-  choose `topic-kofi-desktop-base` (sets `kofi-base-on`, enters sticky
-  `node-kofi-desktop`), then `topic-kofi-desktop-screen` (sets
-  `kofi-operation-recovered`, applies `actorstate-kofi-cycling`).
+  `topic-mateo-deleted-default`. Kofi: examine `desktop`, `talk-to kofi`: the
+  stall pre-beat `topic-kofi-button-stall` "(Why have you not pressed a
+  button, Kofi?)" (sequence, two steps, no effects, also gated on not
+  `kofi-base-on`) shows his hand waiting above the buttons for an order the
+  AI will not give. Choose `topic-kofi-desktop-base` (sets `kofi-base-on`,
+  enters sticky `node-kofi-desktop`), then `topic-kofi-desktop-screen`
+  (sets `kofi-operation-recovered`, applies `actorstate-kofi-cycling`).
   `topic-kofi-desktop-screen-early` signs nothing. Defaults:
   `topic-kofi-default`, `topic-kofi-recovered-default`. The recoveries are
   order-independent.
@@ -183,8 +198,11 @@ cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
   after the quiz, `use calibration dial`; after the puzzle, `west`. Refreshed
   by `look`; level-3 hint carries the full chain.
 
-- **C2.6 — Priya recovery.** `talk-to priya`, choose
-  `topic-priya-choice-start` (enters sticky `node-priya-choice`), then
+- **C2.6 — Priya recovery.** `talk-to priya`: the stall pre-beat
+  `topic-priya-font-stall` "(Can you choose a font, Priya?)" (sequence, two
+  steps, no effects, gated on not in `node-priya-choice`) states her Comic
+  Sans premise and Gill Sans instinct and her wait for AI confirmation.
+  Choose `topic-priya-choice-start` (enters sticky `node-priya-choice`), then
   `topic-priya-choice-made`: sets `priya-choice-taken`; Priya chooses Gill Sans.
   Then `take gill sans font`, `use gill sans font on poster`: the poster's
   `targetedUses` row (requires `priya-choice-taken`) is the only producer of
@@ -220,11 +238,13 @@ cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
 
 - **C2.11 — West to `room-network-hub`.** Ward exits are ungated and the ward
   can be skipped: intake `north` and records `west` both reach the hub.
-  Producers: OBSERVE `topic-nia-observation`; READ `topic-mateo-refresh` or
+  Producers: DESCRIBE `topic-nia-observation`; READ `topic-mateo-refresh` or
   `topic-mateo-delete`; REASON the poster's `targetedUses` after
   `topic-priya-choice-made`; OPERATE `topic-kofi-desktop-screen` after
   `topic-kofi-desktop-base`; ORIENTATION PASS `quiz-assistance-orientation`
-  onPass; calibration `use calibration dial`. The chain is acyclic, ends at
+  onPass; calibration `use calibration dial`. The four stall topics set no
+  flag and gate nothing; each is refed from its pupil step in `quests.yaml`.
+  The chain is acyclic, ends at
   `puzzle-calibrate-assistance`, and gates no teaching port. Both nodes are
   re-enterable; the quiz retries freely; optional `give` transfers strand
   nothing.

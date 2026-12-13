@@ -315,7 +315,7 @@ test.describe('generated zone-1 content', () => {
       renderedDescription(lyricsSheet.description),
     );
     await submitCommand(page, 'hint');
-    await expect(page.locator('.output-log')).toContainText(
+    await expect(page.locator('.hint-panel')).toContainText(
       'If the ward is complete',
     );
     expect(

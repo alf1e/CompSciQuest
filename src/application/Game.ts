@@ -104,13 +104,7 @@ const END_STATE_COMMANDS: ReadonlySet<Command['kind']> = new Set([
 ]);
 
 export function menuLabel(prompt: string | undefined): string {
-  if (prompt === undefined) return '';
-  const stripped = prompt.replaceAll(/[()]/gu, '').trim();
-  if (stripped.length <= 60) return stripped;
-  const truncated = stripped.slice(0, 60);
-  const lastSpace = truncated.lastIndexOf(' ');
-  const cut = lastSpace > 0 ? lastSpace : truncated.length;
-  return truncated.slice(0, cut) + '…';
+  return prompt === undefined ? '' : prompt.replaceAll(/[()]/gu, '').trim();
 }
 
 export function createGame(dependencies: GameDependencies): Game {
@@ -148,8 +142,9 @@ export function createGame(dependencies: GameDependencies): Game {
   // only from the NPC event stream; the panel never computes a prompt itself.
   let conversationPrompt: string | undefined;
   // Transient hint-view state: a new quiz attempt hides hints from the
-  // previous attempt, and moving to a different room hides them until a fresh
-  // hint-shown. Both are view-only; persisted HintStateDto records, hint
+  // previous attempt, moving to a different room hides them until a fresh
+  // hint-shown, and starting a conversation clears them until a fresh
+  // hint-shown. All are view-only; persisted HintStateDto records, hint
   // penalties, cooldown counters and quiz scoring are never touched.
   let isHintViewSuppressed = false;
   let isHintViewCleared = false;
@@ -244,6 +239,10 @@ export function createGame(dependencies: GameDependencies): Game {
       }
       case 'conversation-ended': {
         conversationPrompt = undefined;
+        break;
+      }
+      case 'conversation-started': {
+        isHintViewCleared = true;
         break;
       }
       case 'quiz-started': {

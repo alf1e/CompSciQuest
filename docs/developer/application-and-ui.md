@@ -690,15 +690,15 @@ pure formatter that turns the batch into transcript lines and panel updates.
 
 Channels are split by whether the text may be interpreted as Markdown:
 
-| Channel                                                                                                                                     | Mode                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| Player command echo (`> raw input`)                                                                                                         | Plain only           |
-| Status bar text, save status, errors                                                                                                        | Plain                |
-| Sidebar score panel                                                                                                                         | Plain                |
-| Formatted game events (`message`, `npc-spoke`, `hint-shown`, `answer-evaluated`, `room-entered`, `question-asked`, score/lives/topic lines) | Markdown block       |
-| Quiz options                                                                                                                                | Markdown inline only |
-| Quiz prompt and explanation                                                                                                                 | Markdown block       |
-| Hint text                                                                                                                                   | Markdown block       |
+| Channel                                                                                                                       | Mode                 |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| Player command echo (`> raw input`)                                                                                           | Plain only           |
+| Status bar text, save status, errors                                                                                          | Plain                |
+| Sidebar score panel                                                                                                           | Plain                |
+| Formatted game events (`message`, `npc-spoke`, `answer-evaluated`, `room-entered`, `question-asked`, score/lives/topic lines) | Markdown block       |
+| Quiz options                                                                                                                  | Markdown inline only |
+| Quiz prompt and explanation                                                                                                   | Markdown block       |
+| Hint text                                                                                                                     | Markdown block       |
 
 Room entry text is a snapshot. `buildRoomSummary()` in
 `src/core/locations/index.ts` resolves the entered room's description with a
@@ -714,7 +714,8 @@ the two paths cannot drift.
 | Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers resolved to visible names; markers are authored only in `rooms[].description`                       | —                           |
-| `message` (ordinary), `npc-spoke`, `hint-shown`                                                                                          | Markdown block, text as given                                                                                                            | —                           |
+| `message` (ordinary), `npc-spoke`                                                                                                        | Markdown block, text as given                                                                                                            | —                           |
+| `hint-shown`                                                                                                                             | suppressed — no transcript line; `HintPanel` presents it via `GameViewData.hints` (§7.2)                                                 | HintPanel via view data     |
 | `topic-suggested`                                                                                                                        | suppressed — no transcript line; `Game` keeps its text as `ConversationView.prompt` metadata (§7.2)                                      | —                           |
 | `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                           |
 | `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                     | ScorePanel via view data    |
@@ -976,9 +977,10 @@ This section states only builder-derivation rules.
 - `ConversationView` is built from the runtime conversation session. Its
   `prompt` is set from the latest `topic-suggested` event and cleared when the
   conversation ends. `options` carries one-based entries for the session actor,
-  each label derived from the topic's `prompt` via `menuLabel`, which strips
-  the surrounding parentheses. While a quiz is active, `options` is empty, the
-  `Talking with X.` chrome remains, and a bare number is an `answer` (§5).
+  each label the full parenthesis-stripped topic `prompt` via `menuLabel`; the
+  label is never truncated or ellipsised. While a quiz is active, `options` is
+  empty, the `Talking with X.` chrome remains, and a bare number is an
+  `answer` (§5).
   When no session is open, `conversation` is undefined. A load, import, restart
   or new game creates no session.
 - `ducksCollected` and `ducksTotal` are supplied on every
@@ -1011,10 +1013,12 @@ This section states only builder-derivation rules.
   answers in the live attempt, clamped at zero, where `questionCount` is
   `QuizStateDto.questionIds.length`. Both are derived at view-build time.
 - `GameViewData.hints` lists hint levels shown in the persisted state. A new
-  quiz attempt or a room change empties that list in the view, and the next
-  `hint-shown` restores it. A ladder stops appearing once its target puzzle or
-  quiz completes, while other displayed ladders stay. These clears are
-  view-only: persisted hint records, counters, penalties and cooldowns are
+  quiz attempt, a room change or a conversation starting empties that list in
+  the view, and the next `hint-shown` restores it. Ending the conversation
+  with `bye` does not restore it without a fresh `hint-shown`. A ladder stops
+  appearing once its target puzzle or quiz completes, while other displayed
+  ladders stay. These clears are view-only: persisted hint records, counters,
+  penalties and cooldowns are
   unchanged ([hints.md §3](hints.md#3-commands-and-delivery),
   [combat.md §3](combat.md#3-flow)). State replacement clears this hint view
   with the other transient view state.
