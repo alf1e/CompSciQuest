@@ -322,6 +322,7 @@ quests:
             - item-candle-11
             - item-check-dial
             - item-truth-table
+          scenery: [scenery-study-candles]
           puzzles: [puzzle-compound-rows]
           hints: [hint-compound-rows]
       - id: step-compound-quiz

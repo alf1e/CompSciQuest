@@ -188,6 +188,47 @@ fact.
   ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
   CLIVE in the Assistance Ward is the implemented instance of this contract.
 
+### Locked-container portable items
+
+Gate a puzzle-granted portable item by containment, not by `portable: false`:
+a non-portable fixture that is dropped can never be retaken, because
+`takeGate` refuses non-portable items
+([`itemHandlers.ts`](../../src/core/commands/verbs/itemHandlers.ts)). Place
+the portable item inside a fixed locked container at its station and let the
+producing puzzle open the container on solve:
+
+- **Container:** a `fixture: container` item with `portable: false`,
+  `lockable: true`, `locked: true` and `unlockedBy: []`, a lock no key fits
+  (shape and lock coherence: [§7](#7-card-format);
+  [application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+  Name the container in the room prose at its station.
+- **Item:** `portable: true` with `initialRoom` naming the container. Its
+  contents stay hidden from name resolution and `take` until the container
+  opens
+  ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+- **Producing puzzle:** `onSolve` sets `unlocked:<containerId>` and
+  `open:<containerId>` true and does not grant the item
+  ([puzzles.md](puzzles.md)). After opening, the item is visible and takeable
+  and behaves as ordinary portable: droppable, retakable, and satisfying
+  `has-item` gates.
+
+Authoring checklist for such a case:
+
+- The case `description` names its contents and the unlock condition in world.
+- The case `refusalText` carries the gating voice before opening, in place of
+  any refusal on the contained item.
+- `description` variants keyed on `open:<containerId>`, alone and with
+  `has-item` for the contained item, keep the case text truthful after opening
+  and after taking ([§7](#7-card-format)).
+- Quest refs put the case on the producing puzzle's step.
+
+The Boole Study sigil cases in
+[`docs/content/1-6-logical-operators/rooms.yaml`](../content/1-6-logical-operators/rooms.yaml)
+are the worked instance: each trial puzzle in
+[`puzzles.yaml`](../content/1-6-logical-operators/puzzles.yaml) sets
+`unlocked:` and `open:` on its case, freeing its `portable: true` sigil
+inside for an ordinary take.
+
 Tally and side panel rules are owned by
 [application-and-ui.md §7.2](application-and-ui.md#72-view-data); persistence
 by [storage-schema.md §3.3](storage-schema.md#33-invariants).

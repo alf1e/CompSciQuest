@@ -7725,6 +7725,19 @@
       }
     },
     {
+      "id": "content_scenery_study_candles",
+      "label": "scenery-study-candles",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
       "id": "content_scenery_upper_landing_window",
       "label": "scenery-upper-landing-window",
       "source_file": "src/content/authored/rooms.ts",
@@ -30419,6 +30432,58 @@
       "metadata": {
         "conditionKind": "has-item",
         "itemId": "item-integer-type-tag"
+      }
+    },
+    {
+      "source": "content_scenery_study_candles",
+      "target": "content_candle_00_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-00-lit"
+      }
+    },
+    {
+      "source": "content_scenery_study_candles",
+      "target": "content_candle_01_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-01-lit"
+      }
+    },
+    {
+      "source": "content_scenery_study_candles",
+      "target": "content_candle_10_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-10-lit"
+      }
+    },
+    {
+      "source": "content_scenery_study_candles",
+      "target": "content_candle_11_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "candle-11-lit"
       }
     },
     {
