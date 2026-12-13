@@ -103,8 +103,9 @@ their counterplay are noted where they matter.
   (The Lexicon Dome), `north` to `room-1-4-concourse` (The House of Wisdom) and
   `in` to `room-1-6-concourse` (the Garden Gate). In the hub,
   `topic-ai-escape` "(Which route is open?)", scoped to this room, explains the
-  `south`, `east`, `north` and `west` routes; its response does not name the
-  `in` Garden Gate exit. `topic-ai-hub-centre`, `topic-ai-hub-history` and
+  `south`, `east` and `north` routes, names the `in` Garden Gate route to the
+  Boole Study, and gives the `west` return. `topic-ai-hub-centre`,
+  `topic-ai-hub-history` and
   `topic-ai-hub-spec` are once-only, no-effect, no-coverage picks.
   `npc-custodian` has five once-only topics plus a catch-all; they set no flag
   and gate nothing. `tutorial-complete` is set on ward solve but gates nothing.
