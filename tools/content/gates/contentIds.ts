@@ -372,14 +372,17 @@ function referenceFindings(cards: ParsedCardSet): readonly Finding[] {
 }
 
 // Entity markers belong in room descriptions only. Other authored strings may
-// keep Markdown emphasis, but a `${npc:` / `${item:` marker there is a finding.
-const MARKER_START = /\$\{(npc|item):/gu;
+// keep Markdown emphasis, but a `${npc:` / `${item:` / `${scenery:` marker
+// there is a finding.
+const MARKER_START = /\$\{(npc|item|scenery):/gu;
 
 type MarkerScope = 'card' | 'room' | 'description';
-type MarkerIds = Readonly<Record<'npc' | 'item', ReadonlySet<string>>>;
+type MarkerIds = Readonly<
+  Record<'npc' | 'item' | 'scenery', ReadonlySet<string>>
+>;
 
 interface MarkerOccurrence {
-  readonly kind: 'npc' | 'item';
+  readonly kind: 'npc' | 'item' | 'scenery';
   readonly literal: string;
   readonly id: string;
 }
@@ -390,7 +393,9 @@ function markerOccurrences(text: string): readonly MarkerOccurrence[] {
     const prefix = match[0];
     const start = match.index;
     if (prefix === undefined || start === undefined) continue;
-    const kind = match[1] === 'npc' ? 'npc' : 'item';
+    let kind: MarkerOccurrence['kind'] = 'item';
+    if (match[1] === 'npc') kind = 'npc';
+    else if (match[1] === 'scenery') kind = 'scenery';
     const close = text.indexOf('}', start + prefix.length);
     if (close === -1) {
       found.push({ kind, literal: text.slice(start), id: '' });
@@ -470,21 +475,26 @@ function markerTextFindings(
   if (typeof value !== 'object' || value === null) return [];
   const record = value as Record<string, unknown>;
   const nextEntry = typeof record['id'] === 'string' ? record['id'] : entry;
-  return Object.entries(record).flatMap(([key, nested]) =>
-    markerTextFindings(
-      nested,
-      scope === 'room' && key === 'description' ? 'description' : scope,
-      path,
-      nextEntry,
-      ids,
-    ),
-  );
+  return Object.entries(record).flatMap(([key, nested]) => {
+    // `room` scope is the room record itself, reached through the
+    // `rooms` array above it. Only that record's own `description`
+    // key promotes to description scope; every other key demotes to
+    // `card` scope, so a nested `description` on scenery or exits
+    // can never promote. Description scope propagates unchanged
+    // through its variant blocks.
+    let childScope = scope;
+    if (scope === 'room') {
+      childScope = key === 'description' ? 'description' : 'card';
+    }
+    return markerTextFindings(nested, childScope, path, nextEntry, ids);
+  });
 }
 
 function entityMarkerFindings(cards: ParsedCardSet): readonly Finding[] {
   const ids: MarkerIds = {
     npc: idsOf(collection(cards, 'actors')),
     item: idsOf(collection(cards, 'items')),
+    scenery: declaredSceneryIds(cards),
   };
   return cards.cards.flatMap((card) =>
     Object.entries(card.data).flatMap(([key, value]) =>

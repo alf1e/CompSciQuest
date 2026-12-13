@@ -712,7 +712,9 @@ step printing it.
 
 Outside player-facing mode, room description markers render as the referenced
 name plus its ID in brackets, such as "the professor (npc-boole)", so player
-text and reference targets are both visible.
+text and reference targets are both visible. A scenery marker renders as its
+first alias plus `(scenery-id)`, such as "brass rail (scenery-brass-rail)". A
+marker whose ID does not resolve stays as the raw `${...}` marker verbatim.
 
 ### Player-facing mode
 
@@ -759,9 +761,10 @@ sequence of scenes, one per step. Each scene prints these blocks in order:
    No condition syntax appears. This is the mode's only diagnostic line.
 
 2. **Opening scene text.** The state-resolved room description for the
-   arriving state, with entity markers replaced by display name only and no ID
-   in brackets, wrapped at 100 columns. Then the player-facing texts of the
-   step's refed artefacts in ref-slot order: item display name and each
+   arriving state, with entity markers (`npc`, `item` and `scenery`) replaced
+   by display name only and no ID in brackets, wrapped at 100 columns. Then
+   the player-facing texts of the step's refed artefacts in ref-slot order:
+   item display name and each
    authored item text field under its existing bold label (Description,
    Refusal, Unlock text, Use text (success), Use text (blocked), Interaction
    text (success), Interaction text (blocked)); scenery display name and
@@ -844,10 +847,11 @@ in player prose is not a reason to drop the prose.
 Conditioned text prints one text, resolved closed world against the step's
 arriving facts: the first authored variant whose condition is true, otherwise
 the authored default, otherwise nothing. This is the room description rule
-above extended to every conditioned field the mode prints. Entity markers in
-resolved text substitute the display name only. A marker whose referenced
-entry does not resolve prints nothing. Topic prompts and choose lines print as
-authored, mirroring the live menu, and are not marker-resolved. No raw
+above extended to every conditioned field the mode prints. Entity markers
+(`npc`, `item` and `scenery`) in resolved text substitute the display name
+only. A marker whose referenced entry does not resolve prints nothing.
+Topic prompts and choose lines print as authored, mirroring the live menu,
+and are not marker-resolved. No raw
 `${...}` marker, ID or invented placeholder prints in resolved text, and the
 surrounding authored prose stays. No variant labels or condition lists print.
 

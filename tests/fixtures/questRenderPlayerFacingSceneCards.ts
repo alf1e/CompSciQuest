@@ -12,6 +12,7 @@ export const SPEC_TOPICS_PATH = 'spec-topics.yaml';
 
 export const SPEC_TOPIC = 'data-types';
 
+export const ROOM_RAIL = 'room-pf-scene-rail';
 export const ROOM_VAULT = 'room-pf-scene-vault';
 export const ROOM_GALLERY = 'room-pf-scene-gallery';
 export const ROOM_COURT = 'room-pf-scene-court';
@@ -48,6 +49,7 @@ export const ITEM_STAMP = 'item-pf-scene-stamp';
 export const ITEM_LEDGER = 'item-pf-scene-ledger';
 
 export const SCENERY_FRAME = 'scenery-pf-scene-frame';
+export const SCENERY_RAIL = 'scenery-pf-scene-rail';
 
 export const ACTOR_COMPOSITOR = 'npc-pf-scene-compositor';
 export const ACTOR_WARDEN = 'npc-pf-scene-warden';
@@ -133,6 +135,21 @@ export function roomsCard(): Data {
       },
     ],
     rooms: [
+      {
+        id: ROOM_RAIL,
+        title: 'The Rail Hall',
+        description:
+          'A hall where ${scenery:scenery-pf-scene-rail} gleams and ${scenery:scenery-pf-scene-ghost} fades beside a plain bench.',
+        exits: [],
+        score: 0,
+        scenery: [
+          {
+            id: SCENERY_RAIL,
+            aliases: ['brass rail', 'shiny handrail'],
+            description: 'The brass rail runs the hall.',
+          },
+        ],
+      },
       {
         id: ROOM_VAULT,
         title: 'The Vault of Signs',

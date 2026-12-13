@@ -287,7 +287,13 @@ first. Alias entries use the same form as items and actors, except that a plain
 string defaults to the owning room's scope; an explicit `scope` overrides it.
 `description` is a covered text field, so it accepts a variant block; because
 one description is shown at a time, its variants must be pairwise exclusive
-([content-toolchain.md §4](content-toolchain.md#4-validation)).
+([content-toolchain.md §4](content-toolchain.md#4-validation)). When a bold
+or plain scenery noun in a room description is migrated, prefer
+`${scenery:<scenery-id>}` on its first mention with that prose noun as the
+first alias, so the marker shows the same noun. The article and adjectives
+around the noun stay ordinary prose, and repeat mentions stay plain. Plain
+and bold scenery prose remains valid, so migrate room by room when the
+description is next edited.
 
 A covered text field may be a plain string or a block with a required
 `default` and an ordered `variants` array. Each variant carries only `when`

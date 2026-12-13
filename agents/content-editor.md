@@ -136,7 +136,7 @@ A brief covering teachable interactions names the **Teacher guidance** sections 
 
 ### Card prose
 
-Card prose follows `docs/developer/application-and-ui.md` (N10), which owns the full rules. In room descriptions, mark interactables with `${npc:<actor-id>}` and `${item:<item-id>}`; bold marks scenery, and exits carry no styling; italic is only the note on a generated location line. In item descriptions, dialogue and Help, bold marks a handleable thing and bold italic a person the player can address; hints, quiz prompts, options and explanations carry no emphasis. Every marker and styled span must resolve and appear on first mention only. Use a literal `|` block for multi-paragraph prose; a folded `>-` scalar destroys paragraph breaks.
+Card prose follows `docs/developer/application-and-ui.md` (N10), which owns the full rules. In room descriptions, mark a person with `${npc:<actor-id>}`, a thing with `${item:<item-id>}` and scenery with `${scenery:<scenery-id>}`; bold scenery prose is the valid unmigrated-prose form, and exits carry no styling; italic is only the note on a generated location line. In item descriptions, dialogue and Help, bold marks a handleable thing and bold italic a person the player can address; hints, quiz prompts, options and explanations carry no emphasis. Every marker and styled span must resolve and appear on first mention only. Use a literal `|` block for multi-paragraph prose; a folded `>-` scalar destroys paragraph breaks.
 
 ### Depth floors
 

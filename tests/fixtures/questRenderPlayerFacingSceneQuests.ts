@@ -48,6 +48,7 @@ import {
   ROOM_OFFICE,
   ROOM_PRINT,
   ROOM_QUIET,
+  ROOM_RAIL,
   ROOM_REPLIES,
   ROOM_SPEECH,
   ROOM_STAGE,
@@ -151,6 +152,16 @@ export function noticeQuest(): Data {
     'The Printed Slip',
     ROOM_NOTICE,
     [step('step-pf-scene-notice', ROOM_NOTICE, { puzzles: [PUZZLE_PROOF] })],
+    PUZZLE_PROOF,
+  );
+}
+
+export function sceneryMarkerQuest(): Data {
+  return quest(
+    'quest-pf-scene-scenery-marker',
+    'The Brass Rail',
+    ROOM_RAIL,
+    [step('step-pf-scene-rail', ROOM_RAIL, { puzzles: [PUZZLE_PROOF] })],
     PUZZLE_PROOF,
   );
 }
