@@ -308,7 +308,9 @@ prompt.
    `onEnter` effects. Opening writes no state and applies no authored `onExit`
    effects. Only one session exists. Addressing another actor ends the first
    session with `conversation-ended` and leaves its actor in the authored state
-   it already holds. The session actor is the only speaker and supplies the
+   it already holds. That end stands even when the new address is then refused
+   for absence under step 3, in which case no new session opens. The session
+   actor is the only speaker and supplies the
    single `ConversationView`
    ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). A close
    made by `bye`, by addressing another actor, by leaving the room or by terminal
@@ -335,12 +337,16 @@ prompt.
    topic's effects may apply `set-actor-state` freely. The menu stays open and
    the authored presentation state persists through and after the conversation.
 
-   An actor addressed from outside the room with no selectable topic or
-   default gets `You cannot see that here.` through the canonical `message`
-   effect path, with no topic effects or use-count change
-   (`isActorOutOfRoom` in `src/core/npcs/TopicSelection.ts` owns the absence
-   test); `onEnter` effects from conversation start (step 1) may already have
-   applied.
+   When addressing an actor from outside the room would open a new session,
+   and the actor has no active topic and no topic or default that would
+   answer the address (including an unmatched `give`/`show`), the address is
+   refused before the session opens: no `conversation-started`, no `onEnter`
+   effects and no session. The one absence message, `You cannot see that here.`,
+   stands through the canonical `message` effect path, with no topic
+   effects or use-count change (`isActorOutOfRoom` in
+   `src/core/npcs/TopicSelection.ts` owns the absence test). If a session with
+   that actor is already open, the refusal does not run: under the same
+   conditions the absence message still stands and the session stays open.
 
 4. `bye`/`goodbye` while in conversation emits a single plain `message`
    `Goodbye.` and then closes the session. It applies no authored `onExit`
