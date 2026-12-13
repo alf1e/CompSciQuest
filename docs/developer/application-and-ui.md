@@ -471,8 +471,11 @@ including node exit and the handling of a default topic
 
 An out of range or inactive index produces an engine generated refusal
 message rather than a parser error: `Choose a number from 1 to <n>.`, where
-`<n>` is the count of available topics. With no active topics the reply is
-`There are no topics to choose from.` instead.
+`<n>` is the count of available topics. With no active topics in an open
+session the reply is `There are no topics to choose from.` instead. An
+absent-actor address never creates that empty session
+([npcs.md §4](npcs.md#4-conversation-flow)), so this reply is reachable only
+with a session already open.
 
 Handlers **return** effects and emit no events directly; `EffectApplier` is the
 only state mutator. Name resolution is tiered: room scope first, then area, then world, with

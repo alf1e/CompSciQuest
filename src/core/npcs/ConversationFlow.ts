@@ -14,6 +14,7 @@ export {
   createNpcTopicResolver,
   handleConversationTopic,
   handleIdleTopic,
+  shouldRefuseAbsentActorBeforeOpen,
 } from './conversation-flow/TopicResponse';
 export {
   hasHandledNpcTurn,

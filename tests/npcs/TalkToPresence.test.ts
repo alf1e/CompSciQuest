@@ -15,7 +15,10 @@ import {
   eventTypesOf,
   FIRST_ACTOR_ID,
   FIRST_ALIAS,
+  INITIAL_STATE_ID,
   messagesOf,
+  PRESENTATION_STATE_ID,
+  SECOND_ACTOR_ID,
   seedConversation,
   sessionBundle,
   sessionGame,
@@ -23,7 +26,7 @@ import {
   spokenOf,
 } from '../fixtures/conversationSession';
 import { scopedAliases } from '../fixtures/aliases';
-import { topic } from '../fixtures/npcs';
+import { actorState, topic } from '../fixtures/npcs';
 
 const ABSENCE = 'You cannot see that here.';
 const NON_MESSAGE_CHANGE_TYPES = new Set([
@@ -42,9 +45,23 @@ const LAMP: ItemDefinition = {
 };
 const ELSEWHERE_ROOM = 'room-elsewhere';
 const ELSEWHERE_TOPIC_ID = 'topic-elsewhere-room';
+const ENTER_FLAG = 'absent-actor-entered';
+const PRESENT_TOPIC_ID = 'topic-present-room';
+const PRESENT_REPLY = 'The fixture speaker answers the present topic.';
+const NO_TOPICS = 'There are no topics to choose from.';
 
-function outOfRoomBundle() {
+function enterFlagStates() {
+  return [
+    actorState(INITIAL_STATE_ID, {
+      onEnter: [{ kind: 'set-flag', flag: ENTER_FLAG, value: true }],
+    }),
+    actorState(PRESENTATION_STATE_ID),
+  ];
+}
+
+function outOfRoomBundle(hasEnterFlag = false) {
   return sessionBundle({
+    ...(hasEnterFlag && { states: enterFlagStates() }),
     items: [LAMP],
     topics: [
       topic({
@@ -111,7 +128,8 @@ describe('talk-to presence and absence (npcs.md §3, §4 step 3)', () => {
     const events = game.submit(`show ${FIRST_ALIAS} lamp`);
 
     expect(messagesOf(events)).toEqual([ABSENCE]);
-    expect(conversationOf(live)?.actorId).toBe(FIRST_ACTOR_ID);
+    expect(eventTypesOf(events)).toEqual(['message']);
+    expect(conversationOf(live)).toBeUndefined();
     expect(
       events.filter((event) => NON_MESSAGE_CHANGE_TYPES.has(event.type)),
       'the absence branch applies no topic effects',
@@ -203,5 +221,136 @@ describe('talk-to presence and absence (npcs.md §3, §4 step 3)', () => {
     expect(spokenOf(events)).toEqual([DEFAULT_REPLY]);
     expect(eventTypesOf(events)).toEqual(['npc-spoke']);
     expect(messagesOf(events)).toEqual([]);
+  });
+
+  // Slice 61 guard: an absent actor addressed with no session open is refused
+  // before any session (or its onEnter effects) runs (npcs.md §4 steps 1-3).
+  it('NPC-PRESENCE-04: an absent talk-to with no session open refuses before opening a session', () => {
+    const bundle = outOfRoomBundle(true);
+    const state = sessionState();
+    const { game, state: live } = sessionGame({ bundle, state });
+    const beforeTurn = snapshot(live);
+    const usesBefore = JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses);
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(eventTypesOf(events)).toEqual(['message']);
+    expect(messagesOf(events)).toEqual([ABSENCE]);
+    expect(conversationOf(live)).toBeUndefined();
+    expect(spokenOf(events), 'the refusal speaks no npc-spoke').toEqual([]);
+    expect(
+      JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses),
+      'the refusal counts no topic use',
+    ).toBe(usesBefore);
+    expect(live.flags[ENTER_FLAG], 'onEnter must not run').toBeUndefined();
+    expect(snapshot(live), 'the refusal changes no gameplay state').toBe(
+      beforeTurn,
+    );
+
+    const pick = game.submit('1');
+    expect(
+      messagesOf(pick),
+      'a bare 1 with no session is not a panel pick',
+    ).not.toContain(NO_TOPICS);
+    expect(conversationOf(live)).toBeUndefined();
+  });
+
+  it.each(['give', 'show'])(
+    'NPC-PRESENCE-04-GS: an absent %s with a carried item refuses before opening a session',
+    (verb) => {
+      const bundle = outOfRoomBundle(true);
+      const state = sessionState();
+      const { game, state: live } = sessionGame({ bundle, state });
+      const beforeTurn = snapshot(live);
+      const usesBefore = JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses);
+
+      const events = game.submit(`${verb} ${FIRST_ALIAS} ${LAMP_ID}`);
+
+      expect(eventTypesOf(events)).toEqual(['message']);
+      expect(messagesOf(events)).toEqual([ABSENCE]);
+      expect(conversationOf(live)).toBeUndefined();
+      expect(spokenOf(events), 'the refusal speaks no npc-spoke').toEqual([]);
+      expect(live.player.inventory).toContain(LAMP_ID);
+      expect(
+        JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses),
+        'the refusal counts no topic use',
+      ).toBe(usesBefore);
+      expect(live.flags[ENTER_FLAG], 'onEnter must not run').toBeUndefined();
+      expect(snapshot(live), 'the refusal changes no gameplay state').toBe(
+        beforeTurn,
+      );
+    },
+  );
+
+  // Guard control: expected green before and after the slice 61 fix.
+  it('NPC-PRESENCE-04-GUARD-TOPICS: a present actor with topics and no default still opens a session', () => {
+    const bundle = sessionBundle({
+      topics: [
+        topic({
+          id: PRESENT_TOPIC_ID,
+          actorId: FIRST_ACTOR_ID,
+          match: { kind: 'askTell', objectIds: ['item-present'] },
+          isActive: { kind: 'in-room', roomId: 'room-stub-start' },
+          responses: [PRESENT_REPLY],
+          strategy: { kind: 'sequence' },
+        }),
+      ],
+    });
+    const state = sessionState();
+    const { game, state: live } = sessionGame({ bundle, state });
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(eventTypesOf(events)).toContain('conversation-started');
+    expect(messagesOf(events)).not.toContain(ABSENCE);
+    expect(conversationOf(live)?.actorId).toBe(FIRST_ACTOR_ID);
+
+    const pick = game.submit('1');
+
+    expect(spokenOf(pick)).toEqual([PRESENT_REPLY]);
+    expect(messagesOf(pick)).not.toContain(ABSENCE);
+  });
+
+  // Guard control: expected green before and after the slice 61 fix.
+  // Unseeded counterpart of NPC-PRESENCE-03-GUARD.
+  it('NPC-PRESENCE-04-GUARD-DEFAULT: a present actor with an in-room default only still opens a session and speaks it', () => {
+    const bundle = sessionBundle({
+      topics: [defaultScopedTo('room-stub-start')],
+    });
+    const state = sessionState();
+    const { game, state: live } = sessionGame({ bundle, state });
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(eventTypesOf(events)).toContain('conversation-started');
+    expect(spokenOf(events)).toEqual([DEFAULT_REPLY]);
+    expect(messagesOf(events)).not.toContain(ABSENCE);
+    expect(conversationOf(live)?.actorId).toBe(FIRST_ACTOR_ID);
+  });
+
+  it('NPC-PRESENCE-04-OTHER: addressing an absent actor ends the open session first, then refuses without opening one', () => {
+    const bundle = outOfRoomBundle(true);
+    const state = seedConversation(sessionState(), SECOND_ACTOR_ID);
+    const { game, state: live } = sessionGame({ bundle, state });
+    const beforeTurn = snapshot(live);
+    const usesBefore = JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses);
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(eventTypesOf(events)).toEqual(['conversation-ended', 'message']);
+    expect(events[0]).toMatchObject({
+      type: 'conversation-ended',
+      actorId: SECOND_ACTOR_ID,
+    });
+    expect(messagesOf(events)).toEqual([ABSENCE]);
+    expect(conversationOf(live)).toBeUndefined();
+    expect(live.flags[ENTER_FLAG], 'onEnter must not run').toBeUndefined();
+    expect(
+      JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses),
+      'the refusal counts no topic use for the absent actor',
+    ).toBe(usesBefore);
+    expect(snapshot(live), 'the refusal changes no gameplay state').toBe(
+      beforeTurn,
+    );
   });
 });

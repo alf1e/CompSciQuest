@@ -12,6 +12,7 @@ import {
   handleIdleTopic,
   hasHandledNpcTurn,
   isLeavingRoom,
+  shouldRefuseAbsentActorBeforeOpen,
   startConversation,
 } from './ConversationFlow';
 import type { NpcDependencies } from './NpcDependencies';
@@ -107,6 +108,17 @@ export function createDialogueSystem(
       if (context.state.npcs[actorId] === undefined) return events;
       endOtherConversations(context, actorId, events);
       if (conversationOf(context.state)?.actorId !== actorId) {
+        if (
+          shouldRefuseAbsentActorBeforeOpen(
+            context,
+            actorId,
+            dependencies,
+            resolver,
+            events,
+          )
+        ) {
+          return events;
+        }
         startConversation(context, actorId, dependencies, events);
       }
       if (command.kind === 'talk-to') {

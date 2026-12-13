@@ -365,6 +365,64 @@ function speakAbsence(
   );
 }
 
+// npcs.md §4 steps 1-3: before a new session opens, an actor addressed from
+// outside the room with no topic or default that would answer and no active
+// topics is refused with the one absence line. No session opens and no
+// onEnter effects apply. Selection here is pure, so the handler recomputes
+// the same selection when the guard passes. Returns true when refused.
+export function shouldRefuseAbsentActorBeforeOpen(
+  context: TurnContext,
+  actorId: string,
+  dependencies: NpcDependencies,
+  resolver: TopicResolver,
+  events: GameEvent[],
+): boolean {
+  const command = context.command;
+  const node = activeNode(context.bundle, context.state, actorId);
+  let hasAnsweringTopic: boolean;
+  if (command.kind === 'talk-to') {
+    hasAnsweringTopic =
+      findDefaultTopic(context, dependencies.evaluator, actorId, node) !==
+      undefined;
+  } else if (command.kind === 'give' || command.kind === 'show') {
+    const resolved = resolver.resolve(
+      command.itemId,
+      context.state,
+      node,
+      actorId,
+    );
+    const selected = fallBackAfterOnce(
+      context,
+      dependencies,
+      actorId,
+      node,
+      selectTopic(
+        context,
+        dependencies.evaluator,
+        actorId,
+        node,
+        resolved,
+        command.itemId.trim().toLowerCase(),
+      ),
+    );
+    hasAnsweringTopic =
+      selected !== undefined ||
+      findDefaultTopic(context, dependencies.evaluator, actorId, node) !==
+        undefined;
+  } else {
+    return false;
+  }
+  if (
+    hasAnsweringTopic ||
+    activeTopicsFor(context.bundle, context.state, actorId).length > 0 ||
+    !isActorOutOfRoom(context, dependencies.evaluator, actorId)
+  ) {
+    return false;
+  }
+  speakAbsence(context, actorId, dependencies, events);
+  return true;
+}
+
 export function handleConversationTopic(
   context: TurnContext,
   actorId: string,
