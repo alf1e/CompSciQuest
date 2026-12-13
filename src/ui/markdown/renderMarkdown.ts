@@ -8,13 +8,15 @@ import { isAllowedLink } from './links';
 const ALIGNMENTS = new Set(['left', 'center', 'right']);
 const HEADING_LEVELS = 6;
 // Resolved markers carry a fixed class name only; no authored value can choose
-// one. The authoring form `${npc:id}` / `${item:id}` never appears here: the
-// event formatter has already replaced resolvable IDs with this form.
+// one. The authoring form `${npc:id}` / `${item:id}` / `${scenery:id}` never
+// appears here: the event formatter has already replaced resolvable IDs with
+// this form.
 const ENTITY_CLASSES: Readonly<Record<string, string>> = {
   npc: 'entity-npc',
   item: 'entity-item',
+  scenery: 'entity-scenery',
 };
-const RESOLVED_MARKER = /\$\{entity-(npc|item):([^}]+)\}/gu;
+const RESOLVED_MARKER = /\$\{entity-(npc|item|scenery):([^}]+)\}/gu;
 
 function collapseNewlines(text: string): string {
   return text.replaceAll(/\n+/g, ' ');

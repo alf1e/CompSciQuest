@@ -402,9 +402,10 @@ aside[hidden],
 }
 
 /* Entity affordances mark resolved NPC and item names with an accent and
-   italics. NPC names alone are bold, and only dark mode adds an accent
-   tinted underline to them. The name itself carries the meaning; the
-   styling is an extra cue only. */
+   italics. NPC and scenery names are bold; scenery is bold only, with no
+   accent or italics, and only dark mode adds an accent tinted underline to
+   NPC names. The name itself carries the meaning; the styling is an extra
+   cue only. */
 .output-log .entity-npc,
 .output-log .entity-item {
   color: var(--accent);
@@ -412,6 +413,10 @@ aside[hidden],
 }
 
 .output-log .entity-npc {
+  font-weight: 700;
+}
+
+.output-log .entity-scenery {
   font-weight: 700;
 }
 

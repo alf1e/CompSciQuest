@@ -4,14 +4,9 @@
 // scene block reads the card set the same way.
 
 import { asText } from '../../gates/common.ts';
-import { slotLabel } from '../artefacts/labels.ts';
+import { visibleName } from '../artefacts/labels.ts';
 import type { Atom } from '../facts.ts';
-import {
-  kindOf,
-  referenceMap,
-  type ReferenceSlot,
-  type RenderIndex,
-} from '../index.ts';
+import { kindOf, type RenderIndex } from '../index.ts';
 import { blockLabel, wrapProse } from '../markdown.ts';
 import {
   resolveConditionedText,
@@ -19,19 +14,6 @@ import {
   type TextResolution,
 } from '../roomProse.ts';
 import { substituteMarkerNames } from '../variants.ts';
-
-// The player sees a display name or nothing: an absent entry and an ID-shaped
-// label both mean no name, and nothing ever substitutes an ID.
-export function visibleName(
-  index: RenderIndex,
-  slot: ReferenceSlot,
-  id: string,
-): string | undefined {
-  const entry = referenceMap(index, slot).get(id);
-  if (entry === undefined) return undefined;
-  const label = slotLabel(slot, id, entry);
-  return label === id ? undefined : label;
-}
 
 // A row target resolves through the slot that owns it, because a use row can
 // name an item or a scenery entry.

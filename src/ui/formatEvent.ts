@@ -7,10 +7,11 @@
 // resolved here before the Markdown lexer runs; other message strings keep
 // their authored text byte-for-byte.
 import type { ContentBundle } from '../content/ContentBundle';
+import { entityMarkerName } from '../core/displayNames';
 import { roomEntryLines } from '../core/RoomText';
 import type { GameEvent } from '../core/events/GameEvent';
 
-const AUTHOR_MARKER = /\$\{(npc|item):([^}]*)\}/gu;
+const AUTHOR_MARKER = /\$\{(npc|item|scenery):([^}]*)\}/gu;
 const SENTENCE_END = /[.!?]\s+$/u;
 
 function topicLabel(bundle: ContentBundle, topicId: string): string {
@@ -22,25 +23,11 @@ function capitaliseFirst(text: string): string {
   return first === undefined ? text : `${first.toUpperCase()}${text.slice(1)}`;
 }
 
-function visibleName(
-  bundle: ContentBundle,
-  kind: string,
-  id: string,
-): string | undefined {
-  if (kind === 'npc') {
-    const actor = bundle.actors.getById(id);
-    const name = actor?.displayName ?? actor?.aliases[0]?.name;
-    return name === undefined || name === '' ? undefined : name;
-  }
-  const name = bundle.items.getById(id)?.name;
-  return name === undefined || name === '' ? undefined : name;
-}
-
 function resolveEntityMarkers(text: string, bundle: ContentBundle): string {
   return text.replaceAll(
     AUTHOR_MARKER,
     (marker: string, kind: string, id: string, offset: number): string => {
-      const name = visibleName(bundle, kind, id);
+      const name = entityMarkerName(bundle, kind, id);
       if (name === undefined) return marker;
       const isSentenceStart =
         offset === 0 || SENTENCE_END.test(text.slice(0, offset));

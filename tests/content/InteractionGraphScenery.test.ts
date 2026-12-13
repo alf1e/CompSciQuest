@@ -52,6 +52,35 @@ function cardsWithScenery(): ReturnType<typeof graphCardSet> {
   };
 }
 
+// SM-RN-05: the same fixture with a declared scenery marker in the room
+// description (content-toolchain.md §8; branch matrix G7 — no marker edge is
+// asserted, build success and the scenery node only).
+function cardsWithSceneryMarker(): ReturnType<typeof graphCardSet> {
+  const base = cardsWithScenery();
+  return {
+    cards: base.cards.map((card) => {
+      if (card.path !== AREA_PATH) return card;
+      const rooms = Array.isArray(card.data['rooms'])
+        ? (card.data['rooms'] as readonly Data[])
+        : [];
+      return {
+        ...card,
+        data: {
+          ...card.data,
+          rooms: rooms.map((room) =>
+            room['id'] === ROOM_ID
+              ? {
+                  ...room,
+                  description: `A bay with \${scenery:${SCENERY_ID}} gleaming.`,
+                }
+              : room,
+          ),
+        },
+      };
+    }),
+  };
+}
+
 // One code-owned use row whose target is injected, with every other table empty
 // so no real table row reaches the graph.
 function sources(targetId: string): GraphSources {
@@ -133,6 +162,30 @@ describe('GAP-TC-05: interaction-graph scenery references', () => {
         `'${id}' must cite the owning room entry line, not its own default`,
       ).toBe(roomLocation?.source_location);
     }
+  });
+
+  it('SM-RN-05: graph build completes with a declared scenery marker in the room description and emits the scenery node citing the room', async () => {
+    const { graph, index } = await buildGraphWithIndex(
+      cardsWithSceneryMarker(),
+      sources(SCENERY_ID),
+    );
+    const roomLocation = index[ROOM_ID];
+
+    const matches = graph.nodes.filter((node) => node.label === SCENERY_ID);
+    expect(matches, `'${SCENERY_ID}' must have exactly one node`).toHaveLength(
+      1,
+    );
+    const node = matches[0];
+    expect(node?.metadata['node_type']).toBe('scenery');
+    expect(node?.metadata['card_path']).toBe(AREA_PATH);
+    expect(
+      node?.source_file,
+      `'${SCENERY_ID}' must cite the generated room catalogue`,
+    ).toBe('src/content/authored/rooms.ts');
+    expect(
+      node?.source_location,
+      `'${SCENERY_ID}' must cite the owning room entry line`,
+    ).toBe(roomLocation?.source_location);
   });
 
   it('GAP-TC-05: an undeclared scenery target leaves no node and no acts-on edge', async () => {

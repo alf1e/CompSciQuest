@@ -16,6 +16,7 @@ import {
 } from '../../../src/content/VariantTextValidation.ts';
 import type { Condition } from '../../../src/core/rules/Condition';
 import { asRecord } from '../gates/common.ts';
+import { aliasNames } from './artefacts/labels.ts';
 import { conditionBullets, conditionText } from './conditions.ts';
 import type { RenderIndex } from './index.ts';
 import { blockLabel, wrapProse } from './markdown.ts';
@@ -99,14 +100,19 @@ export function markerName(
     const name = entry?.data['displayName'] ?? entry?.data['name'];
     return typeof name === 'string' && name.length > 0 ? name : undefined;
   }
+  if (kind === 'scenery') {
+    const entry = index.scenery.get(id);
+    return aliasNames(entry?.data['aliases'])[0];
+  }
   return undefined;
 }
 
-// `${item:<id>}` and `${npc:<id>}` become `<name> (<id>)`; an unknown ID keeps
-// the raw marker so the reference stays visible instead of vanishing.
+// `${item:<id>}`, `${npc:<id>}` and `${scenery:<id>}` become
+// `<name> (<id>)`; an unknown ID keeps the raw marker so the reference stays
+// visible instead of vanishing.
 export function substituteMarkers(index: RenderIndex, text: string): string {
   return text.replaceAll(
-    /\$\{(item|npc):([^}]+)\}/gu,
+    /\$\{(item|npc|scenery):([^}]+)\}/gu,
     (whole: string, kind: string, id: string) => {
       const name = markerName(index, kind, id);
       return name === undefined ? whole : `${name} (${id})`;
@@ -114,16 +120,16 @@ export function substituteMarkers(index: RenderIndex, text: string): string {
   );
 }
 
-// The player-facing reading of the same markers: the display name only, and a
-// marker whose entry does not resolve prints nothing. No raw `${...}` marker,
-// ID or invented placeholder reaches the reader, and the surrounding authored
-// prose stays.
+// The player-facing reading of the same markers (scenery included): the
+// display name only, and a marker whose entry does not resolve prints
+// nothing. No raw `${...}` marker, ID or invented placeholder reaches the
+// reader, and the surrounding authored prose stays.
 export function substituteMarkerNames(
   index: RenderIndex,
   text: string,
 ): string {
   return text.replaceAll(
-    /\$\{(item|npc):([^}]+)\}/gu,
+    /\$\{(item|npc|scenery):([^}]+)\}/gu,
     (_whole: string, kind: string, id: string) =>
       markerName(index, kind, id) ?? '',
   );

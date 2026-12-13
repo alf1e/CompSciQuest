@@ -73,6 +73,19 @@ export function slotLabel(
   }
 }
 
+// The player sees a display name or nothing: an absent entry and an ID-shaped
+// label both mean no name, and nothing ever substitutes an ID.
+export function visibleName(
+  index: RenderIndex,
+  slot: ReferenceSlot,
+  id: string,
+): string | undefined {
+  const entry = referenceMap(index, slot).get(id);
+  if (entry === undefined) return undefined;
+  const label = slotLabel(slot, id, entry);
+  return label === id ? undefined : label;
+}
+
 // A target's bare display name, with no ID suffix: the room-prose change label
 // is a human-facing lead-in, so it drops the ID the Actions line carries.
 export function targetName(index: RenderIndex, id: string): string {

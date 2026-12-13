@@ -70,9 +70,9 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   last with a backslash hard break; a blank line starts a new paragraph and
   needs none. Use the backslash, not trailing spaces, which formatters strip
   ([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping)).
-  A room description may carry `${npc:<actor-id>}` or `${item:<item-id>}`
-  markers; syntax, resolution and placement are checked by `content-ids` (§4)
-  and the convention is owned by
+  A room description may carry `${npc:<actor-id>}`, `${item:<item-id>}` or
+  `${scenery:<scenery-id>}` markers; syntax, resolution and placement are
+  checked by `content-ids` (§4) and the convention is owned by
   [application-and-ui.md §6.2 N10](application-and-ui.md#62-authored-markdown-affordances-n10).
 
 ```yaml
@@ -231,8 +231,8 @@ executable definition.
   and the fixed prefix set; every reference resolves; an item declaring
   `lockable`, `locked` or `unlockedBy`, or a non-portable item owning
   contents, declares `fixture`; room references name rooms, never scenery;
-  room-description
-  entity markers are valid, resolve and appear only in `rooms[].description`
+  room-description entity markers (`npc`, `item` and `scenery`) are valid,
+  resolve to a declared entry and appear only in `rooms[].description`
   ([areas.md §6](areas.md#6-gates)).
 - `quiz-content`: see [combat.md §9](combat.md#9-gates).
 - `puzzle-graph`: see [puzzles.md §10](puzzles.md#10-gates).
@@ -339,7 +339,9 @@ the JSON. The graph is derived; the cards remain the record (§2).
 Nodes cite the generated catalogue entry as `source_file`/`source_location`,
 keep `card_path` as metadata and carry `_origin: derived`; links carry the
 same fields with `confidence: EXTRACTED`. Scenery, nested in its room entry,
-gets one node per declared entry citing that room's catalogue entry. Query
+gets one node per declared entry citing that room's catalogue entry.
+Room-description markers emit no interaction-graph edge; scenery nodes come
+from declarations only. Query
 with `--graph graphify-out/interactions/graph.json` or the
 `interactions-local` MCP server. Cite `source_file` and `source_location` for
 claims about authored content, and treat an edge as a lead to confirm in the

@@ -4,6 +4,7 @@
 // hint. Quizzes, hazards and exits are omitted by structure, never by keyword.
 
 import { asNumber, asObjectArray, asText } from '../../gates/common.ts';
+import { visibleName } from '../artefacts/labels.ts';
 import {
   actorOfState,
   annotationFacts,
@@ -25,7 +26,6 @@ import {
   arrivingClueLine,
   rawProseLines,
   resolvedTextLines,
-  visibleName,
   type RoomTracker,
 } from './text.ts';
 

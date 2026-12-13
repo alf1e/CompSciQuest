@@ -5,6 +5,7 @@
 
 import { asObjectArray, asText } from '../../gates/common.ts';
 import { replyLeadIn } from '../artefacts/actors-topics.ts';
+import { visibleName } from '../artefacts/labels.ts';
 import { atomsAfter, type Atom, type FactsWalk } from '../facts.ts';
 import type { IndexEntry, RenderIndex } from '../index.ts';
 import { blockLabel, wrapLabelledLeadIn } from '../markdown.ts';
@@ -22,7 +23,6 @@ import {
   advanceRoomProse,
   rawProseLines,
   resolvedTextLines,
-  visibleName,
   type RoomTracker,
 } from './text.ts';
 

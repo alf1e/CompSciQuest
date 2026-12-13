@@ -13,6 +13,7 @@ import {
   PF_AREA_ID,
   printQuest,
   renderIo,
+  sceneryMarkerQuest,
   silentStateQuest,
   stdoutOf,
   type Data,
@@ -150,6 +151,25 @@ describe('player-facing opening prose (quests.md §8 items 1-2, Text resolution,
     for (const line of linesOf(out)) {
       expect(line.length).toBeLessThanOrEqual(100);
     }
+  });
+
+  it('SM-RN-03: player-facing scenery marker substitutes the first alias only with no id suffix', () => {
+    const out = renderPlayerFacing([sceneryMarkerQuest()]);
+    const collapsed = out.replaceAll(/\s+/gu, ' ');
+
+    expect(collapsed).toContain('A hall where brass rail gleams');
+    expect(out).not.toContain('shiny handrail');
+    expect(out).not.toContain('(scenery-pf-scene-rail)');
+    expect(out).not.toContain('${scenery:scenery-pf-scene-rail}');
+  });
+
+  it('SM-RN-04: player-facing unknown scenery marker prints nothing and surrounding prose stays intact', () => {
+    const out = renderPlayerFacing([sceneryMarkerQuest()]);
+    const collapsed = out.replaceAll(/\s+/gu, ' ');
+
+    expect(collapsed).toContain('gleams and fades beside a plain bench.');
+    expect(out).not.toContain('${scenery:');
+    expect(out).not.toContain('scenery-pf-scene-ghost');
   });
 });
 
