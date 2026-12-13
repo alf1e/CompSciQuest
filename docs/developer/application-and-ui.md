@@ -863,6 +863,11 @@ key a room's own description or exit preconditions on that room's visit.
 `look` produces the same shape through the shared `roomEntryLines()` helper, so
 the two paths cannot drift.
 
+Each exit name is the destination room title verbatim, including any leading
+article that title carries, so the exit list matches the heading on arrival.
+If the destination room is absent from the bundle catalogue, the exit name is
+the exit's `targetRoomId`.
+
 | Event(s)                                                                                                                                 | Transcript                                                                                                                                    | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers (`npc`, `item`, `scenery`) resolved to visible names; markers are authored only in `rooms[].description` | —                           |
@@ -870,7 +875,7 @@ the two paths cannot drift.
 | `hint-shown`                                                                                                                             | suppressed — no transcript line; `HintPanel` presents it via `GameViewData.hints` (§7.2)                                                      | HintPanel via view data     |
 | `topic-suggested`                                                                                                                        | suppressed — no transcript line; `Game` keeps its text as `ConversationView.prompt` metadata (§7.2)                                           | —                           |
 | `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                               | —                           |
-| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                          | ScorePanel via view data    |
+| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Destination room title - *note*`)             | ScorePanel via view data    |
 | `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                            | QuizPanel                   |
 | `score-changed`                                                                                                                          | no line without a real gain; on a real gain, one friendly gain line with the bold value, no internal `reason` string and no room ID           | ScorePanel via view data    |
 | `topic-completed`                                                                                                                        | one friendly completion line with the bold title derived from `topicId` via the bundle                                                        | ScorePanel via view data    |

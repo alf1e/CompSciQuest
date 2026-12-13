@@ -1,5 +1,5 @@
 // Red tests for the generated-location-options model (slice S1).
-// Covers E-GLO-10,11,12,20,21,22,23,30,31,32,33,34,35,36 and C-GLO-06 (builder side).
+// Covers E-GLO-10,11,12,20,21,22,23,24,25,30,31,32,33,34,35,36 and C-GLO-06 (builder side).
 // Plan: docs/feature-plans/generated-location-options.md
 import { describe, expect, it } from 'vitest';
 import type { GameState } from '../../../src/core/GameState';
@@ -10,6 +10,7 @@ import {
   makeStateDto,
   catalogueOf,
 } from '../../fixtures/persistence';
+import { authoredBundle, authoredState } from '../../fixtures/authored';
 
 const LOCATIONS_SPECIFIER = '../../../src/core/locations/index';
 const LOCATIONS_REASON =
@@ -195,7 +196,7 @@ describe('E-GLO location model (feature plan §State, §Destination name, §Play
     }
   });
 
-  it('E-GLO-20: cross-area exit name is the destination area authored name', async () => {
+  it('E-GLO-20: cross-area exit name is the destination room title', async () => {
     const buildLocationOptions = await loadBuilder();
     const bundle = makeLocationBundle();
     const options = buildLocationOptions({
@@ -206,10 +207,10 @@ describe('E-GLO location model (feature plan §State, §Destination name, §Play
     });
 
     const south = options.find((option) => option.direction === 'south');
-    expect(south?.name).toBe('Network Hub');
+    expect(south?.name).toBe('Hub Room');
   });
 
-  it('E-GLO-21/22: same-area exit name is the destination room title (resolved via areaPairForRoom relation)', async () => {
+  it('E-GLO-21/22: same-area exit names are the destination room title', async () => {
     const buildLocationOptions = await loadBuilder();
     const bundle = makeLocationBundle();
     const options = buildLocationOptions({
@@ -221,11 +222,14 @@ describe('E-GLO location model (feature plan §State, §Destination name, §Play
 
     const north = options.find((option) => option.direction === 'north');
     expect(north?.name).toBe('Side Room');
+    const east = options.find((option) => option.direction === 'east');
+    expect(east?.name).toBe('Side Room');
   });
 
-  it('E-GLO-23: destination name keeps its authored article', async () => {
+  it('E-GLO-23: cross-area exit name is the destination room title verbatim, keeping its own article', async () => {
     const buildLocationOptions = await loadBuilder();
-    // Cross-area destination area name carries an article.
+    // Destination area name carries an article, and the destination room
+    // title carries its own. The exit name is the room title verbatim.
     const base = makeLocationBundle();
     const bundle = {
       ...base,
@@ -264,7 +268,7 @@ describe('E-GLO location model (feature plan §State, §Destination name, §Play
         },
         {
           id: ROOM_B1,
-          title: 'Intake',
+          title: 'The Intake',
           description: 'Intake.',
           exits: [],
           entryEffects: [],
@@ -280,7 +284,78 @@ describe('E-GLO location model (feature plan §State, §Destination name, §Play
       world: worldWith(() => true),
     });
 
-    expect(options[0]?.name).toBe('The Assistance Ward');
+    expect(options[0]?.name).toBe('The Intake');
+  });
+
+  it('E-GLO-24: authored Garden Gate north exit name is the destination room title', async () => {
+    const buildLocationOptions = await loadBuilder();
+    const destinationRoom = authoredBundle.rooms.getById('room-entrance-hall');
+    const destinationArea = authoredBundle.areas.all.find((area) =>
+      area.roomIds.includes('room-entrance-hall'),
+    );
+    const concourseRoom = authoredBundle.rooms.getById('room-1-6-concourse');
+
+    const gateOptions = buildLocationOptions({
+      roomId: 'room-1-6-concourse',
+      state: authoredState({ roomId: 'room-1-6-concourse' }),
+      bundle: authoredBundle,
+      world: worldWith(() => true),
+    });
+    const north = gateOptions.find((option) => option.direction === 'north');
+    expect(north?.name).toBe(destinationRoom?.title);
+    expect(north?.name).not.toBe(destinationArea?.name);
+
+    const hallOptions = buildLocationOptions({
+      roomId: 'room-entrance-hall',
+      state: authoredState({ roomId: 'room-entrance-hall' }),
+      bundle: authoredBundle,
+      world: worldWith(() => true),
+    });
+    const south = hallOptions.find((option) => option.direction === 'south');
+    expect(south?.name).toBe(concourseRoom?.title);
+  });
+
+  it('E-GLO-25: missing destination room falls back to targetRoomId', async () => {
+    const buildLocationOptions = await loadBuilder();
+    const base = makeBundle();
+    const bundle = {
+      ...base,
+      areas: catalogueOf([
+        {
+          id: AREA_A,
+          worldId: WORLD_ID,
+          name: 'Area A',
+          roomIds: [ROOM_A1],
+          startRoomId: ROOM_A1,
+          lives: 3,
+        },
+      ]),
+      rooms: catalogueOf([
+        {
+          id: ROOM_A1,
+          title: 'Hub',
+          description: 'Hub.',
+          exits: [
+            {
+              direction: 'south' as const,
+              targetRoomId: 'room-missing',
+              preconditions: [],
+            },
+          ],
+          entryEffects: [],
+          score: 0,
+        },
+      ]),
+    };
+
+    const options = buildLocationOptions({
+      roomId: ROOM_A1,
+      state: makeState(),
+      bundle,
+      world: worldWith(() => true),
+    });
+
+    expect(options[0]?.name).toBe('room-missing');
   });
 
   it('E-GLO-30/31: locations sort by display order north,east,south,west,up,down,in,out', async () => {

@@ -11,6 +11,7 @@ import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
 import { conversationTopics } from '../src/content/authored/conversation-topics';
 import { quizzes } from '../src/content/authored/quizzes';
+import { rooms } from '../src/content/authored/rooms';
 import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
 import {
@@ -26,6 +27,7 @@ import {
 
 const WORLD = worlds[0]?.id ?? '';
 const ENTRANCE_HALL_ROOM = 'room-entrance-hall';
+const GARDEN_GATE_ROOM = 'room-1-6-concourse';
 const BOOLE_AREA = 'area-1-6-logical-operators';
 const RELAY_HALL_ROOM = 'room-relay-hall';
 const RELAY_AREA = 'area-1-2-1-data-representation';
@@ -230,9 +232,21 @@ test('E2E-62-01 — looping south and north across the Garden Gate boundary neve
   await continueFrom(page, raw);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 
+  const entranceHall = requireById(rooms, ENTRANCE_HALL_ROOM, 'room');
+  const gardenGate = requireById(rooms, GARDEN_GATE_ROOM, 'room');
+  const booleArea = requireArea(BOOLE_AREA);
+  expect(entranceHall.title).not.toBe(booleArea.name);
+
   const south = await command(page, 'south');
   expect(south).toContain('> south');
   expect(south).toContain('The Garden Gate');
+  // §6.1: an exit names the destination room title, not its area.
+  expect(
+    south.some((line) => line.includes(`North: ${entranceHall.title}`)),
+  ).toBe(true);
+  expect(south.some((line) => line.includes(`North: ${booleArea.name}`))).toBe(
+    false,
+  );
   expect(south.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 
@@ -240,6 +254,9 @@ test('E2E-62-01 — looping south and north across the Garden Gate boundary neve
   expect(north).toContain('> north');
   // Accepted BME card title for room-entrance-hall (rooms.yaml).
   expect(north).toContain('The Main Hall');
+  expect(
+    north.some((line) => line.includes(`South: ${gardenGate.title}`)),
+  ).toBe(true);
   expect(north.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 
