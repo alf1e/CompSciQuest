@@ -546,13 +546,13 @@ summary beat.
 - **23 — Upstairs trials (any order).** `up` the service stair (or landing
   west) → `room-back-stairs`, carrying the valve key. **NOT:** USE valve
   key on brass valve → `boiler-cooled` (lasting disarm); ask
-  `topic-not-trial-clue`; USE the sign (code-owned row) →
+  `topic-not-trial-clue`; USE the sign (bare card `targetedUses` row) →
   `not-sign-turned`; `topic-not-door-closed` → `not-door-asked` →
   `puzzle-not-trial` onSolve (opens `item-sigil-case-not`; TAKE
   `item-sigil-negation` from it; `not-recruited`); the
   door stays bolted and the sign now agrees with it; `quiz-not` (3 q) →
   pass. **XOR:** ask `topic-xor-trial-clue`; TAKE one dish (soup or pudding;
-  code-owned take group sets `xor-one-dish`); `topic-xor-one-course` →
+  card `targetedTakes` row sets `xor-one-dish`); `topic-xor-one-course` →
   `xor-choice-said` → `puzzle-xor-trial` onSolve (opens
   `item-sigil-xor`'s case `item-sigil-case-xor`; TAKE `item-sigil-xor` from
   it; `xor-recruited`); `quiz-xor` (3 q) → pass.
@@ -574,12 +574,12 @@ summary beat.
   `quiz-testimony` (3 q) → pass.
 - **27 — Pantry row.** Servants' hall east → `room-pantry`. Read the riddle
   plate (`A . NOT B`); USE lever A, leave lever B, USE check plate
-  (code-owned judgement row) → `pantry-row-set` → `puzzle-pantry-row`
+  (bare card `targetedUses` condition row) → `pantry-row-set` → `puzzle-pantry-row`
   onSolve → `pantry-open`. A wrong row is refused and both levers spring
   back, so the attempt repeats.
 - **28 — Compound rows and quiz.** Study: USE spill on candles 00, 01 and
   11 (snuffer on 10 if lit) → the three lit flags; USE check dial
-  (code-owned pattern row) → `compound-rows-lit` →
+  (bare card `targetedUses` condition row) → `compound-rows-lit` →
   `puzzle-compound-rows` onSolve → `table-tested`. Back stairs: SHOW
   negation sigil to NOT → `topic-not-compound-quiz` (gated on the compound
   puzzle solved, `not-recruited`, `quiz-not` passed and not
