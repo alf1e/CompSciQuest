@@ -44,7 +44,7 @@ const REMAINING_OPTION_LABELS = OPTION_LABELS.filter(
 const DEFAULT_REPLY =
   'From the arrival bay, east leads to the Network Hub, where the lessons begin. South leads to the Assistance Ward and the controls tutorial, if you want it. I have every confidence in you.';
 const ROUTE_REPLY =
-  'A very sensible question. The south route leads to the optional Assistance Ward tutorial. East and north reach teaching areas. You may start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
+  'A very sensible question. The south route leads to the optional Assistance Ward tutorial. East and north reach teaching areas. The in route leads through the Garden Gate to the Boole Study. You may start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
 const UNKNOWN_REPLY =
   'Nothing here answers to that. Have a look around, or type help for the controls.';
 const FOCUS_OUTLINE = {
