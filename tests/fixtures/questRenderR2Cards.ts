@@ -64,7 +64,7 @@ function galleryRoom(): Data {
     id: ROOM_GALLERY,
     title: 'Variant Gallery',
     description: {
-      default: `A gallery where ${marker('item', ITEM_PLATE)} glints, ${marker('npc', ACTOR)} waits and ${marker('item', 'item-missing')} is unknown. *Plain emphasis* stays.`,
+      default: `A gallery where ${marker('item', ITEM_PLATE)} glints, ${marker('npc', ACTOR)} waits, ${marker('scenery', SCENERY_CARD)} stands by and ${marker('scenery', 'scenery-missing')} is unknown beside ${marker('item', 'item-missing')}. *Plain emphasis* stays.`,
       variants: [
         {
           when: { kind: 'flag-set', flag: 'bins-labelled' },

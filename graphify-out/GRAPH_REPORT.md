@@ -1,117 +1,178 @@
-# Graph Report - neon-moon  (2026-12-13)
+# Graph Report - nimble-eagle  (2026-12-13)
 
 ## Corpus Check
-- 1352 files · ~718,241 words
+- 1364 files · ~722,084 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .toml 13, (none) 9, .jsonc 1)
 
 ## Summary
-- 10097 nodes · 25823 edges · 820 communities (812 shown, 8 thin omitted)
+- 10161 nodes · 25914 edges · 843 communities (834 shown, 9 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1003 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `50699148`
+- Built from commit: `b1502d75`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- PlainUseSeam.test.ts
-- asText
-- rooms-items.ts
-- variantText.ts
-- questRenderRoomProseQuests.ts
-- variantsOf
-- questContentGate.ts
-- rubbishChute.ts
-- vitest
-- unlockedBy.ts
-- GameState.ts
-- HintFallbackSolved.test.ts
-- Game.ts
-- compilerOptions
-- AuthoringKeyCoverage.test.ts
-- commandReference.ts
-- scopedAliases
-- transportNames.ts
-- QuestRenderTopicAttribution.test.ts
-- SaveManager.ts
-- Checkpoint results
-- asRecord
-- Inventory.test.ts
-- npcs.ts
-- facts.ts
-- sync-vibe.ts
-- InteractionRules.ts
-- content.ts
-- topicOverlap.ts
-- Areas, rooms and items
-- VariantTextValidation.ts
-- render/document.ts
-- steps
-- Unified locking for doors and containers
-- 7. Checks
-- conditionalItems.ts
-- questRenderPlayerFacingSceneQuests.ts
-- TutorialSkipFixture.test.ts
-- FakeRandom
-- 7. Checks
-- Q: acceptedCards() expectedZone1Counts() zone1CardSet() AcceptedContentHandoff.test.ts ContentBundle conversationTopics ConversationTopic ConversationNode validateCards() parseCardSet() CardSet ParsedCardSet
-- booleProducers.ts
-- persistence.ts
-- PlayerFacingPunctuation.test.ts
-- readStorage
-- Q: Which node owns the title overlay layout and the app window height?
-- SourceHygiene.test.ts
-- renderMarkdown.ts
-- QuestRenderPlayerFacingCli.test.ts
-- HintSystem.ts
-- Documentation style guide
-- TopicResponse.ts
-- questRenderR2Cards.ts
-- OutputLog
-- unifiedLocking.ts
-- agents/content-editor.md
-- prompts/content-editor.md
-- opencode.json
-- scripts
-- content-generated.spec.ts
-- Q: Where is RuntimeGameState canonically declared, which fixture redeclared it, and what repair leaves the canonical owner as the only declaration?
-- logscroll.spec.ts
-- questRender.ts
-- BooleTrials.test.ts
-- conversationSession.ts
-- interactionGraph.ts
+- ContentBundle
 - ui.ts
-- Content toolchain
-- NameScoping.ts
-- NameMatching.ts
+- InteractionRules.ts
+- vitest
+- GameEvent.ts
+- asText
+- ContentBundle.ts
+- questContentGate.ts
+- parser.ts
+- makeBundle
+- GameWindow.ts
+- interactionGraph.ts
+- persistence.ts
+- content.ts
+- booleProducers.ts
+- questRenderR2Cards.ts
+- questRenderPlayerFacingSceneQuests.ts
+- TopicResponse.ts
+- commandResolution.ts
+- parsedCard
+- facts.ts
+- variantText.ts
+- rooms-items.ts
+- GameStateDto
+- questRenderRoomProseQuests.ts
+- cli.ts
+- GameWindow
 - QuestRenderArtefacts.test.ts
-- EffectApplier.ts
-- HintRoomRanking.test.ts
-- Q: Which graph node is canonical for Weft Counter hint ladder selection and else plate put seating in the Pattern Mill retest?
-- Q: Which canonical UI node owns the output-log transcript, its append channels and command echo, and where are the turn-completion points for scroll-to-latest?
-- Q: Is there a second owner of scroll-to-latest behaviour or a cross-layer edge after adding OutputLog.scrollToLatest()?
-- Agent and config sync between OpenCode and Vibe
-- read-aloud.spec.ts
-- ConversationView.test.ts
+- quest.ts
+- Game.ts
+- targetedPuts.ts
+- render/document.ts
+- commandReference.ts
+- asRecord
+- render/index.ts
+- QuestRenderPlayerFacingCli.test.ts
+- GameViewData.ts
+- SaveManager.ts
+- questRender.ts
+- conditionalItems.ts
+- scopedAliases
+- content/index.ts
+- GameState.ts
+- transportNames.ts
+- ducks.ts
+- QuestRenderTopicAttribution.test.ts
+- readStorage
+- graph.ts
+- QuestRenderActions.test.ts
+- PlainUseSeam.test.ts
 - nameScoping.ts
-- Q: feature-32 S2a review fixes nested null subtree suppression missing kind ownership room label unification unknown-room
-- Q: Which helpers own isActive evaluation, once exhaustion and runtime node membership for the topic menu enumeration?
+- validateContent.ts
+- package.json
+- npcs.ts
+- conversationSession.ts
+- ImportTranscript.test.ts
+- questPins.ts
+- HintSystem.ts
+- steps
+- zone1.ts
+- mechanics.ts
+- submit
+- QuestRenderPlayerFacingSceneSpeech.test.ts
+- First-steps guidance and command reference
+- QuestRenderEntryState.test.ts
+- prompts/content-editor.md
+- AskTellAliases.test.ts
+- helpers.ts
+- NameScoping.ts
+- FakeRandom
+- model.ts
+- terminal-theme.spec.ts
+- W7TopicCompletionPublish.test.ts
 - questRenderPlayerFacingStripGuard.ts
-- Q: Does an existing owner already enumerate active conversation topics for a menu?
-- Q: Where is the Husky pre-commit PLAYTEST cleanup and staged lint helper owned?
-- Quiz combat
-- conditionalRooms.ts
-- ConversationMenuSelection.test.ts
-- Q: Where are authored USE interactions, set-flag effects, content validation and the ItemDefinition seam implemented?
-- Q: Which canonical nodes own use/put interactions, scenery description, hint delivery and score formatting before the W7 Pattern Mill fixes?
-- Q: Which canonical nodes derive the tutorial-complete save fixture envelope after the Pattern Mill regeneration?
-- Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?
-- Q: slice3-examine-npc: where is the current NPC stateDesc read for examine, and is there a canonical lookup helper to reuse?
+- SourceHygiene.test.ts
+- questRenderPlayerFacingStripData.ts
+- unlockedBy.ts
+- compilerOptions
+- Checkpoint results
+- read-aloud.spec.ts
+- WardItemShowGive.test.ts
+- QuestRenderPlayerFacingStrip.test.ts
+- shapes.ts
+- 7. Checks
+- 7. Checks
+- opencode.json
+- agents/content-editor.md
+- playwright
+- renderMarkdown.ts
+- VariantTextValidation.ts
+- PuzzleItemProtection.test.ts
+- agents/code-lead.md
+- tables.ts
+- questRenderR2Output.ts
+- questRenderPlayerFacingStripNotice.ts
+- agents/pck-reviewer.md
+- prompts/pck-reviewer.md
+- scripts
+- topicOverlap.ts
+- ResponseVariantSelection.test.ts
+- loadSeam
+- Activation.test.ts
+- actions.ts
+- Quests
+- ScopedAliasShadows.test.ts
+- SuccessSignalling.test.ts
+- types.ts
+- sync-vibe.ts
+- AuthoringKeyCoverage.test.ts
+- NameMatching.ts
+- markdownRendering.test.ts
+- ScoreTracker.ts
+- Documentation style guide
+- doesEntail
+- life-gate.spec.ts
+- The House of Wisdom and the Pattern Mill
+- Areas, rooms and items
+- logscroll.spec.ts
+- ContentIdsScenery.test.ts
+- ShowDisplayContract.test.ts
+- Unified locking for doors and containers
 - agents/play-tester.md
-- Q: ConversationPanel .refresh() ConversationView formatEvent() OutputLog appendMarkdownBlock() GameViewData GameEvent — which canonical node owns the suggested prompt after the duplicate panel render was removed?
-- Q: Where is item schema, effect validation and generation owned in toolchain?
+- SpecTopicCatalogue
+- prompts/play-tester.md
+- ConditionValidation.ts
+- The content pipeline (W3–W7)
+- Documentation agent instructions
+- Quiz combat
+- Content toolchain
+- Hazards
+- Puzzles
+- prompts/code-lead.md
+- Documentation agent instructions
+- PlayerFacingPunctuation.test.ts
+- Hints
+- npcRetiredKeywords.ts
+- Favicon.test.ts
+- TurnTextBuilder
+- Devcontainer environment
+- Writer skill and contract document pattern
+- GiveShowTopics.test.ts
+- CalibrationReplyMarkdown.test.ts
+- PuzzleGraph.ts
+- TalkToPresence.test.ts
+- agents/code-reviewer.md
+- Area writing
+- Hazard writing
+- Hint writing
+- NPC writing
+- Puzzle writing
+- Quiz writing
+- Agent and config sync between OpenCode and Vibe
+- prompts/code-reviewer.md
+- ScoreCoverageValidation.ts
+- agents/test-planner.md
+- agents/writer.md
+- Coverage rules
 - Q: Where are the ESLint flat config, NPM scripts, strict compilerOptions and Vite base configured?
 - Q: Did adding typescript-eslint introduce duplicate canonical configs or cross-layer edges?
 - Q: Where are the persistence contracts canonical: SaveManager, StorageAdapter, GameStateDto, LoadResult and LoadFailureReason, Save quarantine, ScoreTracker?
@@ -323,23 +384,9 @@
 - Q: After the SaveManager fix, does a save written with the practice block placed in the fixture cabinet reload with Continue enabled, and is the invalid-json quarantine path still intact?
 - Q: Where is the out-of-room give/show absence feedback handled and is a new Command variant required?
 - Q: WR4-C1-FIX browser QA: which canonical nodes own out-of-room give/show feedback and the real transcript/state fields?
-- .prettierrc.json
-- Q: Where is P-TAKE-01 takeHandler and what governs portable items?
-- Q: Find a document heading node named Room entry text
-- Q: graphify section '6.1' — which document owns the event to view mapping?
-- Q: Which coverage-graph nodes document the tutorial-complete gate for hub east/north?
-- Q: Where are use interaction effects, ItemDefinition and useHandler owned?
-- node-shims.d.ts
-- application-and-ui.md
-- quest.ts
-- prompts/play-tester.md
-- Q: Where is the authoring-only key set and the stray-authoring-key placement check owned, and which collections does the walk visit?
-- Q: Query formatEvent, GameEvent, GameWindow, OutputLog, scrollToLatest, pinnedToLatest for UI-LOGSCROLL scroll geometry E2E
 - Q: MD-RENDER-01: which canonical UI node owns the marked DOM-only renderer boundary for transcript and panel Markdown?
 - Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?
-- Q: Where is the stray authoring-key guard defined and is AUTHORING_KEYS the sole owner?
 - Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?
-- Q: pinnedToLatest node in graphify-out/graph.json
 - Q: MD-RENDER-01: which canonical UI node owns the Markdown to DOM boundary?
 - Q: MD-RENDER-01: is there an existing link allowlist or text-node helper to reuse?
 - Q: MD-RENDER-01: why do seven tests fail after the renderer is implemented?
@@ -362,38 +409,27 @@
 - Q: MD-CSS-01–07 browser QA: which canonical nodes own transcript CSS, table/fence DOM shape and the Pages footer link?
 - Q: CommandSpec CommandTableModule ParserLike PutFixture npcState resolveNpcRaw import owners for tests/parser/CommandTable.test.ts
 - Q: MD-STATUS-02 roomEntryLines room description paragraph break look message; W6H-COUNTS-01 accepted card item count
-- Q: Do style.css, .output-log and .table-scroll exist as labels in graphify-out/graph.json for MD-CSS browser QA?
-- Q: Does the coverage graph (docs/graphify-out/graph.json) describe the Markdown transcript CSS requirements in spec sections 8 and 10.12?
-- Q: Where does the inventory reply name items and which helper owns the display article?
-- SeededRandom
+- Q: acceptedCards() expectedZone1Counts() zone1CardSet() AcceptedContentHandoff.test.ts ContentBundle conversationTopics ConversationTopic ConversationNode validateCards() parseCardSet() CardSet ParsedCardSet
+- Q: Which canonical UI node owns the output-log transcript, its append channels and command echo, and where are the turn-completion points for scroll-to-latest?
+- Q: Is there a second owner of scroll-to-latest behaviour or a cross-layer edge after adding OutputLog.scrollToLatest()?
 - Q: Which UI node owns resize/reflow re-pinning of the overflowing transcript, and can an existing owner of scroll positioning be reused?
 - Q: Which node owns the authoring-key placement rule in the YAML content schema, and where is the authoring-only key set?
-- submit
-- Q: Which surface duplicates the authored conversation prompt in slice2-convprompt (UI-CONVPROMPT-01)?
+- Q: Where is the authoring-only key set and the stray-authoring-key placement check owned, and which collections does the walk visit?
+- Q: Query formatEvent, GameEvent, GameWindow, OutputLog, scrollToLatest, pinnedToLatest for UI-LOGSCROLL scroll geometry E2E
+- Q: pinnedToLatest node in graphify-out/graph.json
+- Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?
+- Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?
 - Q: describeTarget() examineHandler() ActorState DialogueSystem describeScenery() message() SINGLE_ALIASES Command ParsedCommand EffectApplier .react() inferAskActor() — where is examine-on-NPC wording owned?
+- Q: Which surface duplicates the authored conversation prompt in slice2-convprompt (UI-CONVPROMPT-01)?
 - Q: Is there a second owner of the panel prompt render after removing the duplicate?
 - Q: DialogueSystem .react() endConversation() ConversationFlow.ts ActorState byeCommand npcHandler() message() formatEvent CommandTable.ts — silent bye acknowledgement
-- The House of Wisdom and the Pattern Mill
-- Q: Which canonical UI node owns block Markdown ordered-list rendering and which authored catalogue supplies the ward calibration topic response?
-- Q: Does the running Assistance Ward load the regenerated intake prose, tally token description and Nia default dialogue?
-- Q: Where do the shared unknown-command response, the hint cooldown refusal, the out-of-quiz answer message and the sidebar topic label live?
-- Q: Where are the canonical owners for shared unknown command feedback, hint cooldown refusal, out-of-quiz answer, ward completion label and published topic-completion notices?
-- Q: Where is an existing owner of section lights text and puzzle item protection before adding new helpers?
-- Q: ENG13 inventory pins after the withArticle fix: what does the inventory reply print for resolved and unresolved items?
-- Q: Where do the Pattern Mill quiz counts and pass marks, the Dierdre gate, the Weft Tally prompt and the browser save seeding seam live?
-- Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?
-- Q: Where is the item-slip-tooth use row on item-counting-ratchet owned and what prose does it return?
-- Q: Which canonical node gates the quiz win set for game-won and restore?
+- Q: slice3-examine-npc: where is the current NPC stateDesc read for examine, and is there a canonical lookup helper to reuse?
+- Q: ConversationPanel .refresh() ConversationView formatEvent() OutputLog appendMarkdownBlock() GameViewData GameEvent — which canonical node owns the suggested prompt after the duplicate panel render was removed?
 - Q: Is the Goodbye. acknowledgement reimplemented outside DialogueSystem?
 - Q: Which existing owner applies a message effect into buffered events in core?
 - Q: Where is the in-conversation bye acknowledgement and conversation-exit seam owned?
 - Q: Which surface owns the authored conversation prompt after slice2-convprompt, and what do ConversationPanel.refresh and formatEvent render?
 - Q: Which real authored content IDs drive the arrival AI yes/no suggested prompt?
-- Q: After the application viewData split, are areaViews, quizView and hintViews duplicated or bypassed?
-- Q: After adding the targeted-use seam, are there duplicate canonical nodes or bypasses of the targetedUses hubs?
-- Q: Where are the canonical owners for shared unknown feedback, hint cooldown refusal, out-of-quiz answer, sidebar ward label and published topic-completion filtering?
-- Q: Bypass audit: do the new shared strings or the publish filter reappear outside their canonical hubs?
-- markdownRendering.test.ts
 - Q: Where are the canonical SaveManager slot API, validation reasons and in-memory persistence fixtures for the slots-core red tests?
 - Q: Which hand built SaveManager fakes in tests need the new slot methods so typecheck stays green?
 - Q: Do any production files bypass slotKey, cursor advancement or validate outside SaveManager?
@@ -410,49 +446,41 @@
 - Q: Which nodes own slot keys, slot summaries and the accessibility keyboard order constant for the slots e2e pass?
 - Q: Do the accepted arrival AI card and generated bundle contain the phrase Failure is deletion for topic-ai-failure?
 - Q: Which canonical anchors re anchor the twelve stale E2E expectations?
+- Q: Where is the stray authoring-key guard defined and is AUTHORING_KEYS the sole owner?
+- Q: Which canonical UI node owns block Markdown ordered-list rendering and which authored catalogue supplies the ward calibration topic response?
+- Q: Does the running Assistance Ward load the regenerated intake prose, tally token description and Nia default dialogue?
+- Q: Where do the shared unknown-command response, the hint cooldown refusal, the out-of-quiz answer message and the sidebar topic label live?
+- Q: Where are the canonical owners for shared unknown command feedback, hint cooldown refusal, out-of-quiz answer, ward completion label and published topic-completion notices?
+- Q: Where are the canonical owners for shared unknown feedback, hint cooldown refusal, out-of-quiz answer, sidebar ward label and published topic-completion filtering?
+- Q: Bypass audit: do the new shared strings or the publish filter reappear outside their canonical hubs?
+- Q: After the application viewData split, are areaViews, quizView and hintViews duplicated or bypassed?
 - Q: Which canonical nodes own the calibration checklist reply rendering and its test, and how should the W6-REGEN assertion survive response reordering?
+- Q: Where are authored USE interactions, set-flag effects, content validation and the ItemDefinition seam implemented?
+- Q: Where is item schema, effect validation and generation owned in toolchain?
+- Q: Where are use interaction effects, ItemDefinition and useHandler owned?
+- Q: After adding the targeted-use seam, are there duplicate canonical nodes or bypasses of the targetedUses hubs?
 - Q: Which canonical node owns the hint-content unlock-key check for nested any/all counter-at-least Conditions?
-- ScopedAliasShadows.test.ts
-- Q: GLO-S5 article bypasses: which nodes own the three name-bearing verb templates and the withArticle rule?
-- lint-staged.sh
-- Documentation agent instructions
-- Q: Which canonical nodes own the UI DOM layout, help copy, Markdown renderer and save/slot panels for the terminal-theme slice?
-- topic
-- Q: Where is AUTHORING_KEYS defined, what is its membership, and how does strayFindings use it for the stray-authoring-key walk per content-toolchain.md §2 D4 and §5 authoring-block handling?
-- Q: Why did the W7PM-06 hint ladder report exhaustion at turns-since 3?
 - Q: Which node owns the hint-content unlock counter-key validation and is there an existing collector for nested any/all counter-at-least keys?
-- Q: Where do the turn-event test files (ScorePanelState, LogIds, ScoreGain, Activation, SuccessIds, AnswerFeedback, formatEvent, SharedRules, AreaChangeLifeGate, CommandTable, HelpOutput) and e2e specs (save-import, meta-and-endstates, autosave, onboarding, sidebar-state, content-generated) live in the code graph, for a comment-only provenance cleanup?
-- Q: EXPANSION: 'Weft Tally' 'hint ladder' 'stuck counter' authoredHintText() 'hints-shown' weftCounter cooldown refusal
 - Q: Is COLLECTION_KEYS a duplicate canonical node across tools/content/schema.ts and tools/content/generate.ts, and is there a bypass of the AUTHORING_KEYS stray-key hub?
 - Q: Where are AUTHORING_KEYS, COLLECTION_KEYS, strayFindings(), shapeFinding() and parseCardSet() defined, and how does AKP-06 probe authoring-block keys?
 - Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping for generator and bundle?
 - Q: Which canonical nodes own the three item use producer test files and authored use set-flag effects?
 - Q: Which canonical nodes own the authored room, quiz and count fixtures that pin stale Switchyard IDs after the Relay Tower card regeneration?
-- Q: Is RuntimeGameState a duplicate canonical node across src/core/GameState.ts and tests/fixtures/persistence.ts, and how was it resolved?
-- Q: How must a crafted valid v1 save be shaped so that actor and item resolution work in browser QA seeding for the Lexicon Dome flows
-- Q: Does the gated area-change lives reset apply on both legs through room-1-2-concourse in the return direction from room-archive-loft
-- Q: fixture-tutorial-skip standing contract check for tests/fixtures/saves/tutorial-complete.json
-- helpers.ts
-- QuestRenderActions.test.ts
-- Q: Where should the browser theme preference live without duplicating game save storage?
-- Q: Dead code pass: which helpers made unreachable by dropping ask/tell, free text and keyword topic matching?
-- Q: How can the Game tabpanel own ARIA wiring while the native main landmark and its five transcript children stay intact for the frozen layout tests?
-- QuestRenderPlayerFacingSceneSpeech.test.ts
-- Q: Which node owns the visual order of the Help, Game and Saves tabs while Game remains the default?
-- Q: Which node owns the dark palette values and what values keep DOS styling and contrast after the background moves to #00004d?
-- Q: Can the pre-existing Vite dev server on port 5173 be used for terminal-theme browser exploration in this worktree?
-- Q: W6-15/W6-16 duplication round: COLLECTION_KEYS is a canonical label defined twice (tools/content/schema.ts L146 13 members used by strayFindings; tools/content/generate.ts L122 8 members used in collectCard). Minimal no-behaviour-change resolution?
-- Q: Which canonical nodes own the terminal theme tab strip, help renderer, theme preference and save button seam for terminal-theme browser QA?
-- Q: Which CSS rule owns title overlay button colours and focus ring contrast in both themes?
-- Q: After graphify update, are the retired nodes gone and are there duplicate hubs, bypasses or cross-layer imports?
 - Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping and generated question emission (GEN-QOPT-01/02)?
 - Q: Is there a duplicate canonical node or a bypass for quiz option stringification after adding optionTextOf()?
 - Q: Where are the canonical whole-game V4 trace and accepted Relay Tower NPC handoff topics after regeneration?
 - Q: Where are the canonical ContentBundle, QuizSystem, HintSystem and HintSequence owners for re-anchoring quiz/hint Vitest fixtures after the Relay Tower card regeneration?
 - Q: What are the authored Assistance Ward orientation quiz answers and the exact Priya recovery commands?
 - Q: Where are the SaveControls export and import seam and the v1 save envelope validated?
+- Q: Which canonical nodes own the UI DOM layout, help copy, Markdown renderer and save/slot panels for the terminal-theme slice?
+- Q: Where should the browser theme preference live without duplicating game save storage?
+- Q: How can the Game tabpanel own ARIA wiring while the native main landmark and its five transcript children stay intact for the frozen layout tests?
 - Q: W7 Relay Tower finding 5: do hints lagging the room and outliving the puzzle indicate a code defect in HintSystem?
-- Q: Which canonical nodes own the stale re-anchored tests for w6-lexicon-dome W6-01 zone1CardSet accepted card set, W6-12/W6-13 room-1-2-concourse RoomEntryTranscript, W6-13/W6-14 AuthoredWinPath W7R-QUIZ-01 hub east/loft west dome hop?
+- Q: Which node owns the visual order of the Help, Game and Saves tabs while Game remains the default?
+- Q: Which node owns the dark palette values and what values keep DOS styling and contrast after the background moves to #00004d?
+- Q: Can the pre-existing Vite dev server on port 5173 be used for terminal-theme browser exploration in this worktree?
+- Q: Which canonical nodes own the terminal theme tab strip, help renderer, theme preference and save button seam for terminal-theme browser QA?
+- Q: Which CSS rule owns title overlay button colours and focus ring contrast in both themes?
 - Q: Where is the themed title overlay button rule and overlay padding defined for the terminal theme recheck?
 - Q: Which canonical UI nodes own the Game/Help/Saves tabs, Saves panel controls, help text and themed title overlay buttons for terminal-theme E2E?
 - Q: Which canonical nodes and E2E guards own stale content fixtures after the Relay Tower reauthor?
@@ -461,24 +489,45 @@
 - Q: Where does the Topic completed line appear for the Assistance Ward orientation checkpoint, and what does the save quiz state hold after completion?
 - Q: Where should restart clear the output-log transcript so both the typed alias and the Restart button cover it?
 - Q: Does GameWindow SaveActions restart clear the output log for both typed restart and the Restart button?
+- Q: Which canonical nodes own the stale re-anchored tests for w6-lexicon-dome W6-01 zone1CardSet accepted card set, W6-12/W6-13 room-1-2-concourse RoomEntryTranscript, W6-13/W6-14 AuthoredWinPath W7R-QUIZ-01 hub east/loft west dome hop?
 - Q: Which seams and authored strings anchor the restart-clears-transcript E2E and the stale dial/saving prose pins?
+- Q: Where is AUTHORING_KEYS defined, what is its membership, and how does strayFindings use it for the stray-authoring-key walk per content-toolchain.md §2 D4 and §5 authoring-block handling?
 - Q: Does a completed quiz legitimately persist the reset quiz shape (endQuiz calls resetQuiz, index 0, questionIds [], answers [], activeQuizId omitted)?
+- Q: W6-15/W6-16 duplication round: COLLECTION_KEYS is a canonical label defined twice (tools/content/schema.ts L146 13 members used by strayFindings; tools/content/generate.ts L122 8 members used in collectCard). Minimal no-behaviour-change resolution?
+- Q: Where is RuntimeGameState canonically declared, which fixture redeclared it, and what repair leaves the canonical owner as the only declaration?
+- Q: Is RuntimeGameState a duplicate canonical node across src/core/GameState.ts and tests/fixtures/persistence.ts, and how was it resolved?
 - Q: Where does the Topic completed line appear for a shared-topic quiz, and what does the dial turn show?
 - Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?
 - Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?
 - Q: Does the rotating topic-ai-default reply deterministically after a prior default use in one session
+- Q: How must a crafted valid v1 save be shaped so that actor and item resolution work in browser QA seeding for the Lexicon Dome flows
+- Q: Does the gated area-change lives reset apply on both legs through room-1-2-concourse in the return direction from room-archive-loft
 - Q: Which nodes own the GitHub Pages deploy workflow steps and job dependencies?
+- Q: fixture-tutorial-skip standing contract check for tests/fixtures/saves/tutorial-complete.json
+- Q: Which helpers own isActive evaluation, once exhaustion and runtime node membership for the topic menu enumeration?
+- Q: Does an existing owner already enumerate active conversation topics for a menu?
 - Q: Where is the four-sheet note chain copy and the dome greeting defined?
 - Q: formatEvent GameEvent TitleScreen SaveControls GameViewData QuizView real names for round-2 re-anchor assertions
 - Q: round-2 e2e repair: which hazard-free quiz anchor replaces quiz-relay-prologue and how is it reached
-- Q: Which engine channels carry task success and failure feedback to the player, and where is the success signalling contract documented?
-- Q: How do the Lexicon Dome E2E tests start past the ward and what should they pin?
-- Q: Which nodes own quizView(), the quiz bundle fixtures and the active-quiz view wiring for the conversation-session fixture fix?
+- Q: zone1 card set fixture declaration
+- Q: Onboarding objective DEFAULT_TITLE_COPY transcript
+- Q: Why did .title-objective show different copy at different times during title-copy-sync verification
+- Q: Which canonical nodes derive the tutorial-complete save fixture envelope after the Pattern Mill regeneration?
+- Q: Where do the Pattern Mill quiz counts and pass marks, the Dierdre gate, the Weft Tally prompt and the browser save seeding seam live?
+- Q: Where are the regenerated Pattern Mill deferral copy, reward joins and Bobbin Window exit sentence verified in the running app?
+- Q: Pattern Mill W7 findings: ratchet ratchet use, plate put phrases, npc give show item loss, section lights, weft hint ladder, give word order, score grammar
+- Q: putInteraction() transferItem() useHandler() examineHandler() sceneryInRoom() HintSystem explicitHint() formatEvent() resolveGameCommand() ParseResult ScoreTracker GiveShowMatch
+- Q: Which E2E file and driver own the full authored win, and where is the suite declaration?
+- Q: Which canonical nodes own use/put interactions, scenery description, hint delivery and score formatting before the W7 Pattern Mill fixes?
+- Q: Where is an existing owner of section lights text and puzzle item protection before adding new helpers?
+- Q: Why did the W7PM-06 hint ladder report exhaustion at turns-since 3?
+- Q: EXPANSION: 'Weft Tally' 'hint ladder' 'stuck counter' authoredHintText() 'hints-shown' weftCounter cooldown refusal
 - Q: ExpANSION: ratchet plate 'section lights' 'hint ladder' seedStorage import putInteraction() useHandler() HintSystem explicitHint() SaveManager 'browser save seeding'
-- validateContent.ts
-- Q: Conversation session refactor browser QA: where do session lifecycle, menu enumeration, view data and event formatting live?
-- prompts/code-lead.md
-- Q: unlock-text-seam: where do unlockText, itemShape, bundleOf() and unlockHandler() live and who consumes the field?
+- Q: Which graph node is canonical for Weft Counter hint ladder selection and else plate put seating in the Pattern Mill retest?
+- Q: Which canonical owners resolve typed hint targets, room ladder selection by stuck counter, and plate frame slot aliases for W7PM-09 and W7PM-10?
+- Q: Which code seams and authored hint IDs decide Weft Counter ladder selection, else plate slot wording and Warp Walk section lights?
+- Q: Can a seeded else plate save leave the plate in both the player inventory and room-colour-court?
+- Q: Where is the Husky pre-commit PLAYTEST cleanup and staged lint helper owned?
 - Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?
 - Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?
 - Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?
@@ -488,151 +537,99 @@
 - Q: Where is the authored set-actor-state effect applied and why does it clear the engine talking role for C-05?
 - Q: Which e2e specs type retired ask/tell commands and where is reachRelayHall defined?
 - Q: Which tests and fixtures pin retired conversation behaviour and which kept files import the shared wardW7Fixes fixture before the conversation session refactor?
-- Q: Which canonical owners resolve typed hint targets, room ladder selection by stuck counter, and plate frame slot aliases for W7PM-09 and W7PM-10?
-- Q: Where are the regenerated Pattern Mill deferral copy, reward joins and Bobbin Window exit sentence verified in the running app?
-- Q: Pattern Mill W7 findings: ratchet ratchet use, plate put phrases, npc give show item loss, section lights, weft hint ladder, give word order, score grammar
-- Q: putInteraction() transferItem() useHandler() examineHandler() sceneryInRoom() HintSystem explicitHint() formatEvent() resolveGameCommand() ParseResult ScoreTracker GiveShowMatch
-- Q: Which E2E file and driver own the full authored win, and where is the suite declaration?
-- Q: Which code seams and authored hint IDs decide Weft Counter ladder selection, else plate slot wording and Warp Walk section lights?
-- Q: Which nodes own the put and take container display lines (GLO-S5 follow-up sites)?
-- Q: Can a seeded else plate save leave the plate in both the player inventory and room-colour-court?
 - Q: Where are the conversation session lifecycle, activeTopicsFor menu selection, Game.getViewData conversation source, endQuiz session close and the npc content special keyword gate implemented?
 - Q: Why does the TN-08 chrome test see an empty panel, and which canonical owner supplies the conversation view name?
 - Q: seedConversation conversationOf sessionState sessionGame
+- Q: Dead code pass: which helpers made unreachable by dropping ask/tell, free text and keyword topic matching?
+- Q: After graphify update, are the retired nodes gone and are there duplicate hubs, bypasses or cross-layer imports?
+- Q: Which engine channels carry task success and failure feedback to the player, and where is the success signalling contract documented?
+- Q: Which nodes own quizView(), the quiz bundle fixtures and the active-quiz view wiring for the conversation-session fixture fix?
+- Q: Conversation session refactor browser QA: where do session lifecycle, menu enumeration, view data and event formatting live?
 - Q: Review finding 1: should quizView keep the empty prompt branch for a quiz with no current question?
 - Q: Cleanup: where are quizView, the bare integer comment and the catch-all comment owned?
 - Q: Where is the content:verify npm script chain configured and what nodes own it?
 - Q: Where is the Direction union defined and which nodes own the content:verify Prettier gate?
 - Q: Where are the canonical nodes for authored conversation topic completion, flag-changed and topic-completed events, menu prompt labels and the E-02 Priya success-signalling pins?
-- score-consistency.test.ts
-- Q: Which canonical nodes own the ask/tell talk-to alias and actor-before-about resolution?
-- Q: Bypass audit: is there a second built-in give transfer or show display-line owner outside conversationTransfer()?
-- QuizOptionNormalisation.test.ts
-- Q: Where should the W7C-26 conversation note be added to grouped help?
 - Q: Dead-code cleanup verification after conversation refactor and ward special match migration: are AskTellMatch/isAskTellMatch, findDeclaredObjectPhrase, retiredKeywordFindings, the talking role or any zero-reference export genuinely unreachable?
-- Q: linksForCondition Condition edges
-- Q: Which canonical seams and DTOs own the interaction-graph emitter: parseCardSet(), bundleOf(), generateContent(), emitCatalogue(), cleanEntry(), ContentBundle, Puzzle, Hazard, HintSequence, Quiz, Condition, Effect?
-- Q: Where do the w7-followups rows live: repeat-unlock guard, plain-use seam, leading-article use resolution?
-- agents/pck-reviewer.md
-- PuzzleItemProtection.test.ts
-- CalibrationReplyMarkdown.test.ts
-- Q: Which canonical seams and DTOs own interaction graph construction?
-- Q: zone1 card set fixture declaration
-- Q: Onboarding objective DEFAULT_TITLE_COPY transcript
-- Q: Why did .title-objective show different copy at different times during title-copy-sync verification
-- Q: Where is the Reading the room / help legend owned, and where to add exit-direction and lock-state conventions?
-- Q: hintCooldownMessage activeCooldown sequenceReply explicitHint HintSystem authoredBundle authoredState authoredGame messageTexts readSave
 - Q: Where are dark transcript emphasis styles and the terminal theme E2E probe defined?
 - Q: Where are the dark transcript emphasis styles and the theme foreground tokens that UI-DARK-EMPHASIS-01 needs?
-- Devcontainer environment
-- Q: Does graphify path item-clock-key -> flag-master-set resolve against the generated interaction graph?
-- Q: Where is the conversation option click submitted and how is the focus ring styled? ConversationPanel GameWindow handleCommand selectTopic menuLabel FocusRing
 - Q: Where do show and give share the built-in transfer and handover announcement?
-- catalogueOf
 - Q: Which node owns the give/show item announcement after NPC-SHOW-GIVE-01?
 - Q: W6-ASSISTANCE-WARD: which node owns the Priya reason turn's message/flag/exit-node events and the single tutorial-mechanics topic-completed, and where do the E-02 SuccessSignalling pins read authored copy?
+- Q: Which canonical seams and DTOs own the interaction-graph emitter: parseCardSet(), bundleOf(), generateContent(), emitCatalogue(), cleanEntry(), ContentBundle, Puzzle, Hazard, HintSequence, Quiz, Condition, Effect?
 - Q: Where is the canonical show/give transfer gate and how do the generated ward names feed the display line?
 - Q: Where is the canonical give-only transfer gate and the item display line owned for show/give?
-- Q: Which node owns the title overlay overflow fix, and what keeps the top reachable at small viewports?
-- runCli
-- parsedCard
-- Q: Regression round 1: which canonical nodes own the interaction-graph flag provenance mismatch where metadata.namedBy disagrees with source_file/source_location (for example content_master_set at items.ts L8 with namedBy isActive)?
-- prompts/pck-reviewer.md
-- package.json
-- Q: coverageOptions io seam, registry findings, topic duplicate check for coverage-removal slice
-- Q: Which files own ask/tell topic matching comments?
+- Q: Bypass audit: is there a second built-in give transfer or show display-line owner outside conversationTransfer()?
+- Q: hintCooldownMessage activeCooldown sequenceReply explicitHint HintSystem authoredBundle authoredState authoredGame messageTexts readSave
+- Q: Which canonical seams and DTOs own interaction graph construction?
+- Q: Does graphify path item-clock-key -> flag-master-set resolve against the generated interaction graph?
 - Q: Where is the canonical cooldown refusal copy produced and is there a duplicate owner?
-- Q: issue-62 red tests: canonical nodes for area-completion lives restore (EffectApplier complete-topic/set-flag branches, move-player entry, formatEvent lives rendering)
+- Q: Where is the conversation option click submitted and how is the focus ring styled? ConversationPanel GameWindow handleCommand selectTopic menuLabel FocusRing
+- Q: Regression round 1: which canonical nodes own the interaction-graph flag provenance mismatch where metadata.namedBy disagrees with source_file/source_location (for example content_master_set at items.ts L8 with namedBy isActive)?
 - Q: Can the pre-existing port 5173 dev server be used to verify a fix made in the current working tree?
 - Q: W7 conversation click: how does the option button submit its index and where do the labels and replies come from?
-- Q: feature-32 browser QA conditional text buildRoomSummary resolveItemText formatEvent COMMAND_TABLE
 - Q: Why did flag node content_master_set cite items.ts while recording namedBy isActive, and what rule fixes provenance?
 - Q: How does the W7 conversation option click submit its index and which nodes own the DOM and transcript contract?
 - Q: Which graphify MCP tool queries the codebase graph?
-- Q: p-comments P-14 P-15 P-18 P-19 banned comment phrases canonical nodes
-- model.ts
-- questRenderPlayerFacingStripData.ts
-- Q: FS7 revision 1: Terminal submit focus return and terminal-enter disabled style owner
-- zone1.ts
-- Q: feature-32 CT-E2E authoring helpers submit transcript buildRoomSummary resolveItemText
-- Q: UL unified locking: which nodes own the flag namespace, condition validation and engine lock prefixes?
-- Puzzle writing
-- questPins.ts
-- Q: UL unified locking: which nodes own the flag namespace, unlock keys, fixture gates and condition kinds?
+- Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?
+- Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?
+- Q: coverageOptions io seam, registry findings, topic duplicate check for coverage-removal slice
 - Q: where are authoring-block key names enforced
-- Q: Which canonical node owns the kind value emitted by scaffoldArea() and parsed by parseCardSet() for per-area YAML scaffolds?
-- Q: Which canonical nodes own player-facing punctuation literals and how should the W7C-25 scanner detect them?
-- agents/writer.md
-- Q: Why does 'unlock practice cabinet with practice key' not reach unlockHandler's success path in the browser?
-- Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?
-- Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?
-- prompts/writer.md
-- Q: Where do the item lock-field findings and the bare unlock nudge checks live after splitting the 649-line common.ts?
-- Q: Which code enforces the authoring-only key set for stray non-authoring keys?
-- Q: Where is the conversation topic note emitted in grouped help?
-- Q: Where are the title copy and boot transcript pre-seed asserted, and how does the overlay dismiss?
+- Q: linksForCondition Condition edges
 - Q: unlock-text-seam: where do unlockText seam and card-to-bundle plumb live
-- Q: Which canonical nodes own the ask/tell talk-to aliases, the read examine alias and engine player-facing punctuation?
-- Q: Where are the win-set topics and quiz gating computed, and is there a duplicate owner?
-- Q: W6 gate after prose-only card edits (one AI compliment sentence in topic-ai-ward-calibration, state-aware east-pointing sentences in hint-assistance-intake levels 2-3): does rebuilding graphify-out/interactions/graph.json change anything?
-- Q: Which canonical node owns the scaffold kind: header and the plural file-group to schema-kind mapping?
-- Q: Where is the READING_THE_ROOM legend defined?
-- QuestRenderEntryState.test.ts
+- Q: unlock-text-seam: where do unlockText, itemShape, bundleOf() and unlockHandler() live and who consumes the field?
+- Q: Where do the turn-event test files (ScorePanelState, LogIds, ScoreGain, Activation, SuccessIds, AnswerFeedback, formatEvent, SharedRules, AreaChangeLifeGate, CommandTable, HelpOutput) and e2e specs (save-import, meta-and-endstates, autosave, onboarding, sidebar-state, content-generated) live in the code graph, for a comment-only provenance cleanup?
+- Q: Where do the w7-followups rows live: repeat-unlock guard, plain-use seam, leading-article use resolution?
 - Q: Where do the unlockHandler repeat guard, the plain-use useText fallback in useInteraction, and the use-verb leading-article stripping land?
 - Q: which handler owns unlock success and the already-unlocked no-op
-- Q: FS7 recheck disabled styling and focus return after Enter button activation
-- Q: Where does the press quiz gate live and how is quiz-passed seeded in tests?
-- Q: Did the engine-issue-* test-file renames (13 files) propagate to the code graph, with no tests/ engine-issue nodes left?
-- Q: FS8 commandReferenceView GameViewData Terminal setText builder seam tokens expansion
-- Q: Which e2e specs pin the stale conversation replies and the dark-emphasis The AI locator, and where are their helpers defined?
-- Q: room description npc item render markdown style text
-- Q: Which canonical nodes own room-description entity marker resolution, DOM-only rendering and content-ids validation?
+- Q: Why does 'unlock practice cabinet with practice key' not reach unlockHandler's success path in the browser?
 - Q: theme-toggle className aria-pressed pressed style owner
 - Q: OutputLog scroll region deliberate tab stop
 - Q: Where do the bell useText ring prose and the ConditionalUseSeam W6S-03/W6S-04 expectations live?
-- markdown.spec.ts
+- Q: Which code enforces the authoring-only key set for stray non-authoring keys?
+- Q: Which canonical nodes own the ask/tell talk-to aliases, the read examine alias and engine player-facing punctuation?
+- Q: Which canonical nodes own the ask/tell talk-to alias and actor-before-about resolution?
+- Q: Which files own ask/tell topic matching comments?
+- Q: Which canonical nodes own player-facing punctuation literals and how should the W7C-25 scanner detect them?
+- Q: Where is the conversation topic note emitted in grouped help?
+- Q: Where should the W7C-26 conversation note be added to grouped help?
+- Q: Which e2e specs pin the stale conversation replies and the dark-emphasis The AI locator, and where are their helpers defined?
+- Q: room description npc item render markdown style text
+- Q: Which canonical nodes own room-description entity marker resolution, DOM-only rendering and content-ids validation?
 - Q: Where are the canonical owners for entity-marker resolution, DOM rendering and content validation?
-- Q: p-storage-restore SaveManager hasValidReferences hasValidSchedule continueGame restore
-- Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence
-- Q: Where do targetedPuts validator findings and interaction graph producers live?
-- NameSurfaceResolution.test.ts
-- Q: EM-11: which canonical nodes own look room-description re-read, the message discriminator and marker resolution, and is any node duplicated or bypassed?
-- Q: Where do the retired Relay Hall route-clue prose fragments live after the direction-sentence retirement?
-- Q: Where do Relay Hall and Switch Gallery sit relative to the Relay Dock, and how is the location line built?
 - Q: Where do entity affordance markers resolve and render?
 - Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() RoomSummary roomSummary() applyEntityEffect() renderEntityText() message() loadFormatEvent() markerBundle
-- Q: Where should room exit stateText/italic-direction validation live (roomExitProblems) and which seams must report it?
-- Q: Where do entity affordance markers resolve and render, and did the EM-03 W7 playtest confirm the converted room descriptions?
+- Q: EM-11: which canonical nodes own look room-description re-read, the message discriminator and marker resolution, and is any node duplicated or bypassed?
 - Q: EM-03 re-run: after code-lead added the roomDescription discriminator, does look in converted rooms resolve entity markers to names with spans and capitalisation, and are tone wedges/register/mark still plain bold?
 - Q: EM-02: where do entity marker resolution, fixed classes, transcript style probes and the generated-description E2E helper live?
 - Q: Why did the first EM-02-01 computed-style probe fail with 'missing .entity-npc span' after navigating to Intake Bay?
+- Q: Where is the item-slip-tooth use row on item-counting-ratchet owned and what prose does it return?
+- Q: Which canonical node gates the quiz win set for game-won and restore?
+- Q: Where are the win-set topics and quiz gating computed, and is there a duplicate owner?
+- Q: Where are room summary/room-entry rendering owners (RoomSummary, roomEntryLines, formatEvent, initialBatch, describeRoom, EffectApplier roomSummary, TurnContext, World/createWorld) for generated location options?
+- Q: Where should room exit stateText/italic-direction validation live (roomExitProblems) and which seams must report it?
+- Q: Where is the Reading the room / help legend owned, and where to add exit-direction and lock-state conventions?
+- Q: Where is the READING_THE_ROOM legend defined?
+- Q: Where do the retired Relay Hall route-clue prose fragments live after the direction-sentence retirement?
+- Q: Where do Relay Hall and Switch Gallery sit relative to the Relay Dock, and how is the location line built?
 - Q: Which node owns the inventory reply's item naming and which helper owns the display article rule?
-- Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() ENTITY_CLASSES renderMarkdown.ts entityMarkerFindings() checkContentIds() renderEntityText
-- Q: Which node owns the paragraph rendering of DEFAULT_TITLE_COPY.objective in the title overlay?
+- Q: Where does the inventory reply name items and which helper owns the display article?
+- Q: ENG13 inventory pins after the withArticle fix: what does the inventory reply print for resolved and unresolved items?
+- Q: GLO-S5 article bypasses: which nodes own the three name-bearing verb templates and the withArticle rule?
+- Q: Which nodes own the put and take container display lines (GLO-S5 follow-up sites)?
+- Q: Which canonical node owns the kind value emitted by scaffoldArea() and parsed by parseCardSet() for per-area YAML scaffolds?
+- Q: Which canonical node owns the scaffold kind: header and the plural file-group to schema-kind mapping?
+- Q: Where does the press quiz gate live and how is quiz-passed seeded in tests?
 - Q: Where does the prompt press require quiz-passed:quiz-testimony in AUTHORED_USES?
-- Q: Which nodes own the chute put rows the RubbishChutePut tests read?
-- wardW7Infrastructure.ts
 - Q: Does any code bypass the AUTHORING_KEYS hub when naming authoring-only keys?
-- Q: Which node owns the arrival scenery text and alias resolution pinned by tests/turn/ArrivalScenery.test.ts?
 - Q: Where is AUTHORING_KEYS defined and how does strayFindings use it?
 - Q: Where do use whole-phrase resolution and open-on-non-openable target live?
-- Q: Where are room summary/room-entry rendering owners (RoomSummary, roomEntryLines, formatEvent, initialBatch, describeRoom, EffectApplier roomSummary, TurnContext, World/createWorld) for generated location options?
 - Q: Where do use whole-phrase resolution and open/close target gating live?
-- ContentBundle
-- Q: How is the modal title overlay made inert and dismissed?
-- QuestRenderPlayerFacingStrip.test.ts
-- Q: Where are the .entity-npc/.entity-item CSS rules?
-- Q: Which nodes own TitleScreen copy slots, the GameWindow boot transcript pre-seed and overlay dismissal, and is there a duplicate or bypass?
-- main.ts
-- Q: Who owns the arrival register scenery text, and where do stale copies of the verdict sentence remain?
 - Q: Does an existing helper own openable-container detection or whole-phrase item use?
-- PuzzleGraph.ts
+- Q: Where are the .entity-npc/.entity-item CSS rules?
 - Q: w7-hint-room-ranking: where does room hint ladder ranking live and who owns turns-since counters?
 - Q: How is the tutorial-complete save fixture regenerated when generated content gains a non-portable fixture?
 - Q: w7-boole-rerun-code-fixes: where do room hint ranking and bare put resolution live?
-- Q: Which node owns the arrival scenery text and aliases for room-arrival?
-- Q: which nodes own the arrival scenery text and the AI default topic reply
-- Q: Where do the title overlay modality, chrome inertness and theme toggle live for E2E-3 to E2E-7?
 - Q: Which existing nodes own room hint ranking and bare put resolution?
 - Q: Room hint ranking: which ladder wins when a room-targeted ladder and a topic-only ladder are both active in one room?
 - Q: Room hint ranking: which ladder wins when a room-targeted and a topic-only active puzzle both compete?
@@ -658,94 +655,72 @@
 - Q: verbs-split: where do the verb handler helpers live after splitting src/core/commands/verbs/index.ts by domain?
 - Q: Where do putResultText, the unknown verb handler and unlockHandler live after the verbs split?
 - Q: quiz-numeric-option: where is a purely numeric token intercepted before the numeric answer seam?
+- Q: Where are the title copy and boot transcript pre-seed asserted, and how does the overlay dismiss?
+- Q: Which nodes own TitleScreen copy slots, the GameWindow boot transcript pre-seed and overlay dismissal, and is there a duplicate or bypass?
+- Q: Who owns the arrival register scenery text, and where do stale copies of the verdict sentence remain?
+- Q: Which node owns the title overlay overflow fix, and what keeps the top reachable at small viewports?
+- Q: Which node owns the paragraph rendering of DEFAULT_TITLE_COPY.objective in the title overlay?
 - Q: Where is the transient hint view cleared on state replacement, and which node rebuilds it from persisted hints?
+- Q: Which node owns the arrival scenery text and alias resolution pinned by tests/turn/ArrivalScenery.test.ts?
+- Q: How is the modal title overlay made inert and dismissed?
+- Q: Which node owns the arrival scenery text and aliases for room-arrival?
+- Q: which nodes own the arrival scenery text and the AI default topic reply
 - Q: Why did the seeded hint view vanish after Continue, and how does a live explicit hint restore it?
+- Q: Where do the title overlay modality, chrome inertness and theme toggle live for E2E-3 to E2E-7?
+- Q: Which node owns the title overlay layout and the app window height?
 - Q: Does the code graph model the :has() scoping selector or CSS rule ownership?
 - Q: title-overlay layout at 1280x800 and 390x844 after :has scoping
-- Parser.ts
-- Q: Where should the room-scoped scenery catalogue live when InteractionRules.ts is split by responsibility for the 600-line cap?
-- NpcGates.test.ts
-- ScoreTracker
-- Q: Where do targetedPuts validator findings and interaction graph producers live?
-- Q: PUT_INTERACTIONS putInteraction() TargetedPut cartridgeChuteRow() wildcardChuteRow() chuteRows() RubbishChutePut.test.ts putHandler() interactionTables.ts
 - Q: TP-S1: which canonical nodes own targetedPuts schema, adaptation into ContentBundle ItemDefinition and shape findings?
+- Q: targetedPuts types, schema and adapter: where do itemShape, targetedUseShape, bundleOf() and ItemDefinition live?
+- Q: TP-S2: where do card-authored targetedPuts rows resolve, guard affected items and attribute produced flags?
+- Q: Where should the room-scoped scenery catalogue live when InteractionRules.ts is split by responsibility for the 600-line cap?
+- Q: Where do targetedPuts validator findings and interaction graph producers live?
+- Q: Where do targetedPuts validator findings and interaction graph producers live?
+- Q: Where do targetedPuts validator findings and interaction graph producers live?
+- Q: Which nodes own the chute put rows the RubbishChutePut tests read?
+- Q: PUT_INTERACTIONS putInteraction() TargetedPut cartridgeChuteRow() wildcardChuteRow() chuteRows() RubbishChutePut.test.ts putHandler() interactionTables.ts
 - Q: Which put resolution test pins table-specific over card-wildcard after the chute migration?
 - Q: Which put-resolution tests still have live table competitors after the rubbish-chute migration?
 - Q: HintSystem autoCandidates sequenceForRoom hintTargetId checkHint authoredBundle
-- Q: targetedPuts types, schema and adapter: where do itemShape, targetedUseShape, bundleOf() and ItemDefinition live?
-- Q: TP-S2: where do card-authored targetedPuts rows resolve, guard affected items and attribute produced flags?
-- GameEvent.ts
 - Q: HintSystem autoCandidates sequenceForRoom isReachableFromRoom hint auto room scope
-- ComposedReaction.ts
-- Q: Which node owns item-effect relation naming in the interaction graph?
-- Q: feature-32 S2b variant condition interaction graph registration
-- Q: feature-32 S3 room description resolution buildRoomSummary move-player extraction World.getRoom deletion canonical nodes
-- Q: commandReferenceView cappedReferenceView isOpenable
-- Q: Which node owns item-effect relation naming in the interaction graph?
-- Q: Where are the unlock handler, ItemDefinition and interaction-graph FIELD_PRIORITY seams for the unlock-key gate slice?
-- Q: feature-32 S1 canonical ConditionEvaluator TurnContext menuContext for TextSelection tests
-- Q: ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId
-- Q: Where do targetedPuts validator findings and interaction graph producers live?
-- Q: unlock-key gate: where do unlockHandler, ItemDefinition, unlockKeyFindings, collectUnlockKeyFlags and emitUnlockKeyEdges live and do they duplicate or bypass an existing owner?
-- Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings
 - Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById
-- Q: Does an idle talk-to on an out-of-room actor with an elsewhere-scoped default still have a blank-turn gap?
-- Q: Where is autoOfferAfter declared in HintRoomTargets.test.ts?
-- Q: feature-32 S1 selectText variantsOf neutralContext ConditionEvaluator TurnContext TopicMenu menuContext ContentBundle GameState isConditionMet
-- Q: feature-32 S2a variant text validation canonical seams: validateContent checkContentIds sharedFindings bundleOf parseCardSet refusalTextFindings useTextOf roomExitProblems literalKey doesEntail isExclusive topicOverlap
-- Q: ENGINE_PRODUCED_PREFIXES unlocked: flagGraph tables emitEngineVerbEdges isEngineProduced
-- Q: Where should the no-op SaveManager slot stubs live so tests/fixtures has no import cycle?
 - Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById
 - Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence
-- Q: How do the SuccessSignalling and ConditionalUseSeam tests exercise the Priya poster targeted use and the confirmation topic?
-- Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates
-- GameWindow.ts
-- Q: formatEvent topic-suggested ConversationPanel getViewData ConversationView activeTopicsFor FS5 suppression canonical owner
-- Q: Where does the bare unlock nudge choose the spoken text and how does a card field reach the runtime item?
-- Q: buildRoomSummary buildLocationOptions applyEntityEffect areaChangeEvents EffectApplier World getRoom Room RoomDefinition neutralContext selectText canTraverse
-- cli.ts
-- Q: feature-32 S4 CT-ITEM item text resolution: where are ItemDefinition text fields read (describeTarget, useInteraction, takeInteraction, takeGate, unlockHandler, putReplyText) and what is the fixture pattern for block fields before the type flip?
+- Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence
+- Q: feature-32 S1 canonical ConditionEvaluator TurnContext menuContext for TextSelection tests
+- Q: feature-32 S1 selectText variantsOf neutralContext ConditionEvaluator TurnContext TopicMenu menuContext ContentBundle GameState isConditionMet
+- Q: feature-32 S2a variant text validation canonical seams: validateContent checkContentIds sharedFindings bundleOf parseCardSet refusalTextFindings useTextOf roomExitProblems literalKey doesEntail isExclusive topicOverlap
 - Q: feature-32 S2a variant text validation canonical owners ConditionValidation ConditionEntailment VariantTextValidation SelfVisit validateContent checkContentIds sharedFindings
-- Q: isUnlocked isFlagSet hasPendingRowFlag unlockHandler
+- Q: feature-32 S2a review fixes nested null subtree suppression missing kind ownership room label unification unknown-room
 - Q: feature-32 S2a round2 hasNullRecordValue suppression predicate record-value nulls only bare array-element nulls schema finding
 - Q: feature-32 S2b interaction graph variant condition registration canonical seams
+- Q: feature-32 S2b variant condition interaction graph registration
+- Q: feature-32 S3 room description resolution buildRoomSummary move-player extraction World.getRoom deletion canonical nodes
+- Q: buildRoomSummary buildLocationOptions applyEntityEffect areaChangeEvents EffectApplier World getRoom Room RoomDefinition neutralContext selectText canTraverse
+- Q: feature-32 S4 CT-ITEM item text resolution: where are ItemDefinition text fields read (describeTarget, useInteraction, takeInteraction, takeGate, unlockHandler, putReplyText) and what is the fixture pattern for block fields before the type flip?
 - Q: feature-32 S4 CT-ITEM item text resolution resolveItemText ItemDefinition describeTarget useInteraction authoredUseEffects authoredUseRuleEffects takeInteraction takeGate unlockHandler putReplyText
 - Q: feature-32 S5a persistence SaveManager GameState toDto selectText buildRoomSummary resolveItemText TurnContext canonical nodes for conditional text save restore
 - Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?
-- Q: FS8 commandReferenceView GameViewData itemVisibility putInteraction takeInteraction isOpenable isActorOutOfRoom displayNameOf Terminal setText
-- Content: tutorial interaction map
-- Q: flagsSetBy hasPendingRowFlag targetedPuts isItemRequiredByUnsolvedPuzzle
-- Writer skill and contract document pattern
-- questRenderPlayerFacingStripNotice.ts
-- agents/code-lead.md
-- Q: RA-2: where do the read-aloud toolbar, turn wrappers, speech lifecycle and composition-root ports belong?
-- ContentBundle.ts
-- Q: FS5 browser QA: does conversation show bracketed topic-suggested line above menu?
-- commandResolution.ts
-- Q: Terminal submit GameWindow handleCommand FS7 enter button seam
 - Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?
 - Q: F1 test-comment fix: which canonical node owns COMMAND_TABLE SINGLE_ALIASES ring alias?
-- questRenderR2Output.ts
-- Q: Where does the bare unlock nudge choose the spoken text from an item card?
-- formatEvent
-- Q: p-comments P-14 P-15 P-18 comment sweep ResponseStrategy CollectionTally EffectApplier SpecTopicCatalogue GameViewData
-- Documentation agent instructions
-- Q: p-sched-hazards: Scheduler ScheduledEvent repeatEveryTurns HazardSystem isInitialRoom on-schedule ComposedReaction EffectApplier daemon materialisation and fire-time scheduled delivery owners
-- Q: Terminal submit GameWindow handleCommand FS7 enter button owner and seam
-- Q: Terminal submit terminal-enter Enter button FS7 browser QA seam
-- Q: FS6 menu chrome hint paragraph canonical owner ConversationPanel GameViewData refresh
-- Q: fs8-playtest-fixes revision 2 priority v3: which canonical node owns CommandReferenceView cap priority for open/close above carried
-- Q: formatEvent topic-suggested ConversationPanel getViewData
+- Q: feature-32 browser QA conditional text buildRoomSummary resolveItemText formatEvent COMMAND_TABLE
 - Q: Which node owns the stray authoring-key walk and does AUTHORING_KEYS enforce 'arc' after AKP-06?
+- Q: feature-32 CT-E2E authoring helpers submit transcript buildRoomSummary resolveItemText
 - Q: Where is the idle talk-to absence message emitted?
 - Q: Where does the idle talk-to absence branch belong when no default topic answers, and which helpers own it?
 - Q: hint-fallback-solved: where are the bare hint fallbacks and is there an existing solved-puzzle binding helper?
 - Q: How do the bare hint fallbacks skip a ladder bound to a solved puzzle, and how are the OR binding arms isolated in tests?
+- Q: Which node owns item-effect relation naming in the interaction graph?
+- Q: Which node owns item-effect relation naming in the interaction graph?
 - Q: Which node owns the repeated targeted-use reply and its capitalised item name?
 - Q: Where do the scoped-name seams live: resolveName/PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId/getByAreaId, isEquivalentName, stripLeadingArticle?
+- Q: Where are the unlock handler, ItemDefinition and interaction-graph FIELD_PRIORITY seams for the unlock-key gate slice?
 - Q: Why did the possession-only ITEM-USE-05 fixture pre-satisfy puzzle-frame-the-mosaic after puzzle-file-the-marks began requiring three flags?
+- Q: unlock-key gate: where do unlockHandler, ItemDefinition, unlockKeyFindings, collectUnlockKeyFlags and emitUnlockKeyEdges live and do they duplicate or bypass an existing owner?
 - Q: Where are the variant text enumerator, topic response selection and their canonical owners?
 - Q: Where are the variant text enumerator, topic response selection and their call sites?
+- Q: Where is autoOfferAfter declared in HintRoomTargets.test.ts?
+- Q: How do the SuccessSignalling and ConditionalUseSeam tests exercise the Priya poster targeted use and the confirmation topic?
 - Q: S3 scenery-dto: where do SceneryDefinition, textVariantsOf, sceneryOwnersIn, describeScenery and isExclusive live and what reads them?
 - Q: S3 revision 1: after adapting the transitional name-only scenery identity, do the variant enumerator and graph entity emitters still have one owner for the scenery field list?
 - Q: S3 revision 2: should the scenery pairwise exclusivity skip an earlier-entails-later pair because one direction entails?
@@ -754,6 +729,8 @@
 - Q: S4a revision 1: should boot accept legacy string problems and should sharedFindings subtract alias-gate messages?
 - Q: Where do runtime scenery reads live and which code-owned scenery modules are being deleted (RS-07)?
 - Q: RS-07: where do runtime scenery reads live and which code-owned scenery remains?
+- Q: UL unified locking: which nodes own the flag namespace, condition validation and engine lock prefixes?
+- Q: UL unified locking: which nodes own the flag namespace, unlock keys, fixture gates and condition kinds?
 - Q: Where do the scenery reference checks live for the content-ids gate and the interaction graph?
 - Q: where do the scenery reference checks live for the S4b scenery-gates slice?
 - Q: where does the interaction graph resolve a code-owned table row targeting card scenery?
@@ -762,36 +739,35 @@
 - Q: Where do the shared alias entry shape, room-shape retired-key findings, FIELD_PRIORITY and the variant flag/edge collectors live?
 - Q: aliasEntryShape itemShape actorShape roomShape blockedTextFindings FIELD_PRIORITY responses
 - Q: buildNameIndex locationTiers isScopeInTier IndexedOwner areaId roomId ScopedNameAreaTier
-- Q: Where do the scoped name seams live: resolveName, PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId, getByAreaId, isEquivalentName, stripLeadingArticle?
-- Q: How are scoped aliases, areaId and the legacy SCENERY table indexed after revision 1?
-- Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?
-- Q: Where is the one scenery candidate source and how does the runtime resolver get its tiers?
-- Q: topicBodyLines() nodeLines() wrapProse() topicPrompt() conversationTopicShape responseFor() ResponseStrategy — topic attribution
+- Q: ENGINE_PRODUCED_PREFIXES unlocked: flagGraph tables emitEngineVerbEdges isEngineProduced
+- Q: Where should the no-op SaveManager slot stubs live so tests/fixtures has no import cycle?
+- Q: Where does the bare unlock nudge choose the spoken text and how does a card field reach the runtime item?
+- Q: Where does the bare unlock nudge choose the spoken text from an item card?
+- Q: Where do the item lock-field findings and the bare unlock nudge checks live after splitting the 649-line common.ts?
+- Q: Does an idle talk-to on an out-of-room actor with an elsewhere-scoped default still have a blank-turn gap?
+- Q: formatEvent topic-suggested ConversationPanel getViewData ConversationView activeTopicsFor FS5 suppression canonical owner
+- Q: formatEvent topic-suggested ConversationPanel getViewData
+- Q: FS5 browser QA: does conversation show bracketed topic-suggested line above menu?
+- Q: Terminal submit GameWindow handleCommand FS7 enter button seam
+- Q: Terminal submit GameWindow handleCommand FS7 enter button owner and seam
+- Q: Terminal submit terminal-enter Enter button FS7 browser QA seam
+- Q: FS7 revision 1: Terminal submit focus return and terminal-enter disabled style owner
+- Q: FS7 recheck disabled styling and focus return after Enter button activation
+- Q: FS8 commandReferenceView GameViewData Terminal setText builder seam tokens expansion
+- Q: FS6 menu chrome hint paragraph canonical owner ConversationPanel GameViewData refresh
 - Q: ConversationPanel refresh GameViewData FS6 menu chrome hint
 - Q: fs8-playtest-fixes red tests: commandReferenceView ConversationPanel Terminal fixtureOf visibleContainerName canonical seams for priority revision, targeted-put container gate, menu focus return
-- Q: p-sched-hazards revision routed-back alignments H-GAP-01 E-PHASE-02 E-CASC-01 Z-STATE-01 canonical HazardSystem isInitialRoom Scheduler
-- Q: Where do the read-aloud foundation ports, speech, text index, highlight and shared stored-value helper live?
-- Q: P-03 ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId canonical gate owner
+- Q: fs8-playtest-fixes revision 2 priority v3: which canonical node owns CommandReferenceView cap priority for open/close above carried
 - Q: targetedUseEffects unlockHandler resolveItemText
-- Q: Review revision finding 1, 2, 3 and 7: where do messageTexts, setStateEffects, stateIdsOf, topicChanges and stepFinalAtoms belong, and which printing-topic predicate gates setStateIds?
-- Q: commandReferenceView Terminal GameWindow fixtureOf visibleContainerName ConversationPanel
-- Q: RA-2b: is the quiz question-asked turn collected before ReadAloud.setTurn, and is the toolbar button height owned by one selector?
-- Q: p-sched-hazards red tests P-01 P-02 P-16 P-17 P-19 canonical owners Scheduler ScheduledEvent HazardSystem isInitialRoom ComposedReaction EffectApplier
-- Q: Vibe reload sync-vibe owner arc exemption
-- renderIo
-- Quests
-- Q: Which canonical renderer nodes own the player-facing scene, speech, command and text contract?
-- shapes.ts
-- Q: Where do state-resolved room description entry, action and step change blocks belong in the quest renderer?
-- Q: Which renderer owner prints a repeated room's credited row change block, and where is its step-block suppression?
-- Q: Where does a repeated room body lose the blank line before a following refs.rooms room lead-in?
-- CommandTable.ts
+- Q: flagsSetBy hasPendingRowFlag targetedPuts isItemRequiredByUnsolvedPuzzle
 - Q: Which nodes carry the quest schema kind, stray-key walk, scaffold registration and generation ignore?
-- Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings
-- Q: SaveManager restore validate hasValidReferences hasValidSchedule nextAutoSlot continueGame createFromDto refreshMaxima
 - Q: R0 quest schema kind and scaffold: where are KINDS, cardShape, FILES, RULES, SCAFFOLD_KINDS and bodyFor registered?
+- Q: isUnlocked isFlagSet hasPendingRowFlag unlockHandler
 - Q: Revision 1 QR-R0-01: does a negative quests card discriminate the quests entriesShape registration?
+- Q: Where do the read-aloud foundation ports, speech, text index, highlight and shared stored-value helper live?
+- Q: RA-2: where do the read-aloud toolbar, turn wrappers, speech lifecycle and composition-root ports belong?
 - Q: Where do renderCommand, finding, SLOT_LABELS, REF_SLOTS, RenderOutcome and CliRun live in the content toolchain and who owns each contract?
+- Q: RA-2b: is the quiz question-asked turn collected before ReadAloud.setTurn, and is the toolbar button height owned by one selector?
 - Q: entryStateLines exitStateLines artefactLines conditionText variantLines buildFactsWalk annotationFacts DedupeRegistry VARIANT_TEXT_FIELDS
 - Q: traced facts retraction remove-item destructive put; registry-driven room scenery printers; refed actor state owning actor; producer table extraction; producing artefact attribution; targeted row atoms refed targets scenery; empty fact set entailment; duplicate variant owner kind fieldValue; effect list wrappers; render step ID list; slot dedupe policy
 - Q: R2b remaining artefact printers: where do actors, topics, nodes, puzzles, quizzes, hazards, hints and level-charged hazards render?
@@ -810,32 +786,79 @@
 - Q: quest-render-format slice: canonical renderer nodes for variant display, headings, dedupe pointer and artefact lead-ins
 - Q: quest-render-format Revision 2: canonical nodes for slot-independent embedded-topic dedupe and helper forms
 - Q: ActorState specialDesc stateDesc actorStateLines
-- terminal-theme.spec.ts
-- Q: quest renderer targeted row credit attribution F1 F2 actorOfState exitEffects
-- Q: variantLines coveredTextLines heading artefactLines renderDocument (quest-render-format owners)
-- Q: variantTextOf descriptionOf useTextOf (quest-render-format Revision 1 defaultless preservation)
-- Q: artefactLines topicBodyLines nodeLines DedupeRegistry seenEarlierLine (quest-render-format Revision 2 embedded-topic dedupe)
-- WardItemShowGive.test.ts
-- GameStateDto
-- ResponseVariantSelection.test.ts
-- Favicon.test.ts
-- Q: Which canonical player-facing renderer nodes own a node-topic room change and a non-printing topic state, and where does the CLI reject a conflicting --out?
+- Q: p-sched-hazards red tests P-01 P-02 P-16 P-17 P-19 canonical owners Scheduler ScheduledEvent HazardSystem isInitialRoom ComposedReaction EffectApplier
+- Q: p-sched-hazards: Scheduler ScheduledEvent repeatEveryTurns HazardSystem isInitialRoom on-schedule ComposedReaction EffectApplier daemon materialisation and fire-time scheduled delivery owners
+- Q: p-sched-hazards revision routed-back alignments H-GAP-01 E-PHASE-02 E-CASC-01 Z-STATE-01 canonical HazardSystem isInitialRoom Scheduler
+- Q: P-03 ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId canonical gate owner
+- Q: ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId
+- Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings
+- Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings
+- Q: SaveManager restore validate hasValidReferences hasValidSchedule nextAutoSlot continueGame createFromDto refreshMaxima
+- Q: p-comments P-14 P-15 P-18 P-19 banned comment phrases canonical nodes
+- Q: Where do state-resolved room description entry, action and step change blocks belong in the quest renderer?
+- Q: Which renderer owner prints a repeated room's credited row change block, and where is its step-block suppression?
 - Q: Where does a repeated room print its credited row change block beside its resolved prose?
-- PuzzleItemProtection.ts
-- npcRetiredKeywords.ts
+- Q: Where does a repeated room body lose the blank line before a following refs.rooms room lead-in?
 - Q: Where does a repeated room body lose the blank line before a later refs.rooms room?
 - Q: Where does the quest renderer CLI parse the player-facing flag and dispatch the render?
 - Q: How do the player-facing guard, strip and harness tests locate the quest renderer output contract?
 - Q: Which canonical renderer nodes own the player-facing scene contract for PF-05 to PF-15?
+- Q: Which canonical renderer nodes own the player-facing scene, speech, command and text contract?
+- Q: Which canonical player-facing renderer nodes own a node-topic room change and a non-printing topic state, and where does the CLI reject a conflicting --out?
+- Q: Review revision finding 1, 2, 3 and 7: where do messageTexts, setStateEffects, stateIdsOf, topicChanges and stepFinalAtoms belong, and which printing-topic predicate gates setStateIds?
+- Q: issue-63 Slice 1 red tests: which canonical nodes own runtime scenery marker resolution and open/close scenery refusal?
+- Q: issue-63 slice1 scenery markers ENTITY_CLASSES visibleName openOrClose isSceneryVisible
+- Q: issue-62 red tests: canonical nodes for area-completion lives restore (EffectApplier complete-topic/set-flag branches, move-player entry, formatEvent lives rendering)
+- Q: issue-63 slice1 browser QA: openOrClose formatEvent ENTITY_CLASSES scenery markers
+- Q: WinSet winSetTopics winGatingQuizzes EffectApplier areaChangeEvents applyStateEffect GameEvent formatEvent AreaDefinition lives-changed for issue-62 area-completion lives restore
+- Q: issue-63 Slice 2 red tests: which canonical nodes own the content-ids entity marker gate, both quest render marker substitutions, and interaction graph scenery nodes?
+- Q: issue-62 browser QA E2E-62-01 E2E-62-02 area-completion lives restore sentence
+- Q: Issue 63 Slice 2: contentIds scenery marker gate and variants markerName scenery first-alias render — existing owners declaredSceneryIds and aliasNames?
+- Q: SM-GT-04 F1: which node owns the content-ids marker placement walk for scenery descriptions?
+- Q: markerTextFindings MarkerScope disallowedMarkerFindings description room scenery contentIds marker placement scope
+- Q: MIG-01 test fix: ImportTranscript hasRoom() expected description prefix after scenery marker migration to room-arrival description; which canonical node resolves entity markers to the rendered transcript text?
+- Q: formatEvent() resolveEntityMarkers() roomEntryLines() renderedDescription() GameEvent GameViewData TitleScreen SaveControls — why did e2e renderedDescription capitalise The AI?
+- prompts/test-planner.md
+- prompts/writer.md
+- .prettierrc.json
 - areaDefinition
-- life-gate.spec.ts
+- Q: Where is P-TAKE-01 takeHandler and what governs portable items?
+- Q: Find a document heading node named Room entry text
+- Q: graphify section '6.1' — which document owns the event to view mapping?
+- Q: Which coverage-graph nodes document the tutorial-complete gate for hub east/north?
+- Q: Do style.css, .output-log and .table-scroll exist as labels in graphify-out/graph.json for MD-CSS browser QA?
+- Q: Does the coverage graph (docs/graphify-out/graph.json) describe the Markdown transcript CSS requirements in spec sections 8 and 10.12?
+- Q: How do the Lexicon Dome E2E tests start past the ward and what should they pin?
+- Q: W6 gate after prose-only card edits (one AI compliment sentence in topic-ai-ward-calibration, state-aware east-pointing sentences in hint-assistance-intake levels 2-3): does rebuilding graphify-out/interactions/graph.json change anything?
+- Q: Did the engine-issue-* test-file renames (13 files) propagate to the code graph, with no tests/ engine-issue nodes left?
+- Q: Where do entity affordance markers resolve and render, and did the EM-03 W7 playtest confirm the converted room descriptions?
+- Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() ENTITY_CLASSES renderMarkdown.ts entityMarkerFindings() checkContentIds() renderEntityText
+- Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates
+- Q: Where do the scoped name seams live: resolveName, PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId, getByAreaId, isEquivalentName, stripLeadingArticle?
+- Q: How are scoped aliases, areaId and the legacy SCENERY table indexed after revision 1?
+- Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?
+- Q: Where is the one scenery candidate source and how does the runtime resolver get its tiers?
+- Q: FS8 commandReferenceView GameViewData itemVisibility putInteraction takeInteraction isOpenable isActorOutOfRoom displayNameOf Terminal setText
+- Q: commandReferenceView Terminal GameWindow fixtureOf visibleContainerName ConversationPanel
+- Q: commandReferenceView cappedReferenceView isOpenable
+- Q: quest renderer targeted row credit attribution F1 F2 actorOfState exitEffects
+- Q: variantLines coveredTextLines heading artefactLines renderDocument (quest-render-format owners)
+- Q: variantTextOf descriptionOf useTextOf (quest-render-format Revision 1 defaultless preservation)
+- Q: artefactLines topicBodyLines nodeLines DedupeRegistry seenEarlierLine (quest-render-format Revision 2 embedded-topic dedupe)
+- Q: Vibe reload sync-vibe owner arc exemption
+- Q: p-storage-restore SaveManager hasValidReferences hasValidSchedule continueGame restore
+- Q: p-comments P-14 P-15 P-18 comment sweep ResponseStrategy CollectionTally EffectApplier SpecTopicCatalogue GameViewData
+- Q: topicBodyLines() nodeLines() wrapProse() topicPrompt() conversationTopicShape responseFor() ResponseStrategy — topic attribution
+- Q: issue-63 step 3a visibleName consolidation entityMarkerName displayNames labels slotLabel
+- TabBar.ts
+- node-shims.d.ts
+- lint-staged.sh
 - CliModule
-- SuccessSignalling.test.ts
-- ScoreCoverageValidation.ts
+- ValidationModule
 
 ## God Nodes (most connected - your core abstractions)
 1. `vitest` - 312 edges
-2. `ContentBundle` - 204 edges
+2. `ContentBundle` - 205 edges
 3. `asText()` - 198 edges
 4. `GameState` - 166 edges
 5. `GameEvent` - 148 edges
@@ -848,3284 +871,3360 @@
 ## Surprising Connections (you probably didn't know these)
 - `9. Gates` --references--> `menuLabel()`  [INFERRED]
   docs/developer/hints.md → src/application/Game.ts
-- `8.1 Design standards` --references--> `SaveManager`  [INFERRED]
-  docs/developer/architecture.md → src/application/SaveManager.ts
 - `4. Failure consequences` --references--> `AreaDefinition`  [INFERRED]
   docs/developer/hazards.md → src/content/AreaDefinition.ts
 - `8. Slice sequence` --references--> `ScopedAlias`  [INFERRED]
   docs/feature-plans/scoped-names-and-variants.md → src/content/NameScope.ts
 - `4. Reading and scoring` --references--> `RoomDefinition`  [INFERRED]
   docs/developer/areas.md → src/content/RoomDefinition.ts
+- `Authoring rules` --references--> `RoomDefinition`  [INFERRED]
+  docs/developer/content-toolchain.md → src/content/RoomDefinition.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (820 total, 8 thin omitted)
+## Communities (843 total, 9 thin omitted)
 
-### Community 0 - "PlainUseSeam.test.ts"
-Cohesion: 0.09
-Nodes (40): loadParser(), authoredUseRow(), BELL_DESCRIPTION, BELL_ID, BELL_ROOM_ID, bellItem(), CRYSTAL_ID, CRYSTAL_SUCCESS (+32 more)
+### Community 0 - "ContentBundle"
+Cohesion: 0.02
+Nodes (158): Acceptance, Authority, Constraints, Done, Graphify, Findings, Graphify as the map, Required coverage (+150 more)
 
-### Community 1 - "asText"
+### Community 1 - "ui.ts"
+Cohesion: 0.03
+Nodes (97): QuizView, ContentProblem, DEFAULT_TITLE_COPY, TitleCopy, makeEnvelope(), QUARANTINE_KEY, SAVE_KEY, absentElement() (+89 more)
+
+### Community 2 - "InteractionRules.ts"
+Cohesion: 0.04
+Nodes (139): 5.2 Verb table and handler signature, Authoring shape, Conditional text variants, Content pipeline, Documentation, Read sites, Relationship to exit `stateText`, Runtime contract (+131 more)
+
+### Community 3 - "vitest"
+Cohesion: 0.04
+Nodes (92): vitest, Data, gateFindings(), expectScaffoldKind(), PER_AREA_PATHS, cardsWithRefusalText(), cardsWithRetiredKey(), expectOneShapeFinding() (+84 more)
+
+### Community 4 - "GameEvent.ts"
+Cohesion: 0.03
+Nodes (83): 2. Model, HintLevel, HintSequence, unreachableAttempt(), activeQuiz(), answerCorrectly(), quizDispatch(), quizState() (+75 more)
+
+### Community 5 - "asText"
 Cohesion: 0.06
-Nodes (130): findingsFor(), ParsedCardSet, aliasFindings(), itemNameArticleFindings(), allEffects(), areaLikes(), asNumber(), asObjectArray() (+122 more)
+Nodes (132): CardSet, Finding, GeneratedFile, GenerationResult, ParsedCardSet, ParseResult, ValidateResult, ValidationOptions (+124 more)
 
-### Community 2 - "rooms-items.ts"
+### Community 6 - "ContentBundle.ts"
+Cohesion: 0.04
+Nodes (87): 3.2 World, area, room and item definitions, Content definitions, 1. Scope, 2. Model, 2. Model, 2. Model, 9. Validation, 10. Documentation (+79 more)
+
+### Community 7 - "questContentGate.ts"
 Cohesion: 0.07
-Nodes (96): actionEntries(), ActionEntry, DeclaredRow, declaredRows(), effectSummary(), entryOf(), putCommand(), putEntries() (+88 more)
+Nodes (122): commandFindings(), questWithoutFinalPuzzle(), candidateStep(), declaringItem(), heldMutate(), producerStep(), TOKENS, useRow() (+114 more)
 
-### Community 3 - "variantText.ts"
+### Community 8 - "parser.ts"
+Cohesion: 0.03
+Nodes (97): 5. Module responsibilities, Application services, ParsedCommand, getCommandHandler, CommandSpec, CommandTableModule, DirectionSpec, hasCommandToken() (+89 more)
+
+### Community 9 - "makeBundle"
+Cohesion: 0.03
+Nodes (96): SpecTopic, BuildLocationOptions, LocationOptionShape, makeLocationBundle(), makeState(), makeRoomBundle(), makeState(), completionState() (+88 more)
+
+### Community 10 - "GameWindow.ts"
+Cohesion: 0.04
+Nodes (48): 2. Boot, title screen and session start, Persistence and UI, Module layout, Persistence, Game, helpText(), createEventBus(), bootstrap() (+40 more)
+
+### Community 11 - "interactionGraph.ts"
+Cohesion: 0.03
+Nodes (89): EXPECTED_ITEMS_TEXT, EXPECTED_ROOMS_TEXT, Graph, linksFrom(), nodeMap(), nodeOf(), targetLabels(), edgeBetween() (+81 more)
+
+### Community 12 - "persistence.ts"
+Cohesion: 0.05
+Nodes (58): SlotSummary, SessionStatus, Position, LOCAL_NORTH_ROOM_ID, asRuntime(), danglingStateDtos(), EffectApplierDependencies, EMPTY_SLOT_SUMMARIES (+50 more)
+
+### Community 13 - "content.ts"
+Cohesion: 0.04
+Nodes (76): aliasPair(), contentIdsFindings(), CreateInitial, bootProblems(), cardSet(), ERROR_YAML, LevelledFinding, parsedOf() (+68 more)
+
+### Community 14 - "booleProducers.ts"
+Cohesion: 0.05
+Nodes (95): AND_FRAME_ID, AND_LEFT, AND_PORTRAIT_ID, AND_RIGHT, booleBundle(), booleItem(), BooleItemKey, booleItems() (+87 more)
+
+### Community 15 - "questRenderR2Cards.ts"
+Cohesion: 0.05
+Nodes (87): render(), render(), render(), render(), loadResolveOutPath(), QUESTS_PATH, ROOM_BAY, TOPIC_TYPES (+79 more)
+
+### Community 16 - "questRenderPlayerFacingSceneQuests.ts"
+Cohesion: 0.05
+Nodes (95): ACTOR_CLERK, ACTOR_COMPOSITOR, ACTOR_WARDEN, FLAG_ACTIVE, FLAG_ANNEX, FLAG_DRAWER, FLAG_GALLERY_OPEN, FLAG_LAMP (+87 more)
+
+### Community 17 - "TopicResponse.ts"
+Cohesion: 0.05
+Nodes (81): 10. Structural validation gates, 11.1 Definition of done, 11.2 Hard constraints and escalation, 11. Agent acceptance for NPC cards, 5. Conversation nodes, 6. Link to quiz combat, 9. Reviewer and playtest checks, Authoring conversation rules (A) (+73 more)
+
+### Community 18 - "commandResolution.ts"
 Cohesion: 0.06
-Nodes (68): ADAPTED_PLAQUE, ADAPTED_RAIL, asRecord(), cardsWithScenery(), Data, RAIL_DESCRIPTION, VARIANT_PROSE_FIELDS, linkBetween() (+60 more)
+Nodes (82): actorAndRemainder(), answerCommand(), bareAnswerCommand(), barePanelCommand(), conversationCommand(), DIRECTION_BY_TOKEN, directionCommand(), exactOptionAnswerCommand() (+74 more)
 
-### Community 4 - "questRenderRoomProseQuests.ts"
+### Community 19 - "parsedCard"
+Cohesion: 0.04
+Nodes (68): ACCEPTED_ALIASES, actorCard(), itemCard(), MALFORMED_ALIASES, MALFORMED_CASES, MalformedCase, OwnerCase, OWNERS (+60 more)
+
+### Community 20 - "facts.ts"
+Cohesion: 0.05
+Nodes (91): StepWithParent, questPinFindings(), additionsOf(), addProducer(), clueRouteFindings(), ConsumedAtomAtSite, consumedOf(), contradictionFindings() (+83 more)
+
+### Community 21 - "variantText.ts"
+Cohesion: 0.06
+Nodes (72): ADAPTED_PLAQUE, ADAPTED_RAIL, asRecord(), cardsWithScenery(), Data, RAIL_DESCRIPTION, VARIANT_PROSE_FIELDS, asRecord() (+64 more)
+
+### Community 22 - "rooms-items.ts"
+Cohesion: 0.08
+Nodes (79): isRecord(), variantsOf(), fieldValue(), VariantOwnerKind, actorEntryLines(), actorStateLines(), nodeLines(), replyLeadIn() (+71 more)
+
+### Community 23 - "GameStateDto"
+Cohesion: 0.05
+Nodes (37): 4.1 Meta actions, 4. Game façade and meta actions, 10. Out of scope, 1. Scope and goals, 4. Source layout, 6.1 Bootstrap (`src/main.ts`), 6.2 One command turn, 6.4 Save, load, download and import (+29 more)
+
+### Community 24 - "questRenderRoomProseQuests.ts"
 Cohesion: 0.07
 Nodes (72): render(), expectBareEntry(), NO_ROOM_DISPLAY_LABELS, render(), collapse(), entryOf(), expectBareEntry(), mustSection() (+64 more)
 
-### Community 5 - "variantsOf"
-Cohesion: 0.07
-Nodes (29): Output structure, Authoring shape, Conditional text variants, Content pipeline, Documentation, Relationship to exit `stateText`, Runtime contract, Selection (+21 more)
+### Community 25 - "cli.ts"
+Cohesion: 0.05
+Nodes (69): 10. Open points for the implementing slices, 11. Documentation, 12. Verification, 1. Context, 2. Ratified decisions, 3. Architecture, 4. Prerequisite slice R0: `quest` kind registration, 5.10 Modes, slices, dedupe and headings (+61 more)
 
-### Community 6 - "questContentGate.ts"
-Cohesion: 0.07
-Nodes (121): commandFindings(), questWithoutFinalPuzzle(), candidateStep(), declaringItem(), heldMutate(), producerStep(), TOKENS, useRow() (+113 more)
+### Community 26 - "GameWindow"
+Cohesion: 0.06
+Nodes (22): UI: command bar Enter button, Browser support and limitations, Controls and accessibility, Documentation, Player-facing behaviour, Read aloud with auto-read and word highlighting, Speech, Testing (+14 more)
 
-### Community 7 - "rubbishChute.ts"
-Cohesion: 0.04
-Nodes (117): PROTECTED_ITEM_REFUSAL, LOCAL_AREA_ID, LOCAL_WORLD_ID, applyEffects(), chuteLine(), contextFor(), interactionLine(), isMessage() (+109 more)
+### Community 27 - "QuestRenderArtefacts.test.ts"
+Cohesion: 0.08
+Nodes (63): strayActorStateIo(), renderR2b(), DUP_FIRST_POINTER, expectOk(), render(), renderR2b(), renderR2b(), renderR2b() (+55 more)
 
-### Community 8 - "vitest"
-Cohesion: 0.04
-Nodes (86): vitest, Data, gateFindings(), CardData, contentIdsFindings(), expectScaffoldKind(), PER_AREA_PATHS, cardsWithRefusalText() (+78 more)
+### Community 28 - "quest.ts"
+Cohesion: 0.06
+Nodes (68): 5.2 Input assembly, assembleCatalogues(), AssembledCatalogues, cardPathsOf(), CatalogueName, CatalogueOutput, collectCard(), collectIds() (+60 more)
 
-### Community 9 - "unlockedBy.ts"
-Cohesion: 0.12
-Nodes (28): FixtureFields, fixtureItem(), flagEffectsOf(), handleCommand(), itemsBundle(), makeUnlockCommand(), messageTextsOf(), SceneOptions (+20 more)
+### Community 29 - "Game.ts"
+Cohesion: 0.05
+Nodes (49): createComposedReaction(), adoptSeed(), createGame(), END_STATE_COMMANDS, recordSeed(), areaViews(), hintViews(), initialBatch() (+41 more)
 
-### Community 10 - "GameState.ts"
-Cohesion: 0.13
-Nodes (15): 3. Condition, 3.2 Entity and system state, AreaProgress, ConversationSession, RuntimeGameState, stateToDto(), HazardStateDto, HintStateDto (+7 more)
+### Community 30 - "targetedPuts.ts"
+Cohesion: 0.08
+Nodes (65): contextFor(), isMessage(), putEffects(), ENTRANCE_HALL_ID, SERVANTS_HALL_ID, CARD_FLAG, CARD_TEXT, flagEffect() (+57 more)
 
-### Community 11 - "HintFallbackSolved.test.ts"
-Cohesion: 0.07
-Nodes (35): describeRoom(), RoomSummary, createHintSystem(), buildRoomSummary(), capitaliseDirection(), locationLine(), ROOM_HEADING, roomEntryLines() (+27 more)
+### Community 31 - "render/document.ts"
+Cohesion: 0.08
+Nodes (61): hazardPlacementLines(), artefactBlock(), chainHeadingLines(), contextFor(), dedupeContextFor(), DocumentSelection, expandedStepLines(), groupHazardLines() (+53 more)
 
-### Community 12 - "Game.ts"
-Cohesion: 0.13
-Nodes (29): Committed save fixtures, createComposedReaction(), adoptSeed(), createGame(), END_STATE_COMMANDS, recordSeed(), areaViews(), hintViews() (+21 more)
-
-### Community 13 - "compilerOptions"
-Cohesion: 0.07
-Nodes (28): compilerOptions, allowImportingTsExtensions, allowUnreachableCode, allowUnusedLabels, erasableSyntaxOnly, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules (+20 more)
-
-### Community 14 - "AuthoringKeyCoverage.test.ts"
-Cohesion: 0.18
-Nodes (18): AuthoringPair, CardRecord, collectAuthoringNames(), deriveAuthoringPairs(), DerivedAuthoring, enforcementFailure(), expectOneStrayKeyFinding(), Finding (+10 more)
-
-### Community 15 - "commandReference.ts"
+### Community 32 - "commandReference.ts"
 Cohesion: 0.08
 Nodes (64): CommandReferenceView, expectNotOffered(), expectOffered(), putCommands(), View, actorHeavyCabinetBundle(), actorHeavyCabinetState(), expectNotOffered() (+56 more)
 
-### Community 16 - "scopedAliases"
-Cohesion: 0.09
-Nodes (47): collectionBundle(), flagEvents(), scopedAliases(), toScopedAlias(), applyEffects(), BLOCK_ITEM_ID, collectedFlag(), CreateInitial (+39 more)
-
-### Community 17 - "transportNames.ts"
-Cohesion: 0.08
-Nodes (48): AliasInput, AI_FALLBACK_ID, AI_ID, BLOCK_ID, BLOCK_NAME, CABINET_ID, CABINET_NAME, CAPS_ID (+40 more)
-
-### Community 18 - "QuestRenderTopicAttribution.test.ts"
+### Community 33 - "asRecord"
 Cohesion: 0.07
-Nodes (48): actionLine(), BLOCK_OR_SLOT, expectActionAbove(), EXPECTED_REPLY_TEXT, expectOk(), linesOf(), PROMPTS, render() (+40 more)
+Nodes (60): 4.1 Field registry, 6. Toolchain and gates, aliasOwners(), aliasProblems(), variantConditionProblems(), hasLeadingArticle(), scopedAliasProblems(), hasShapeFinding() (+52 more)
 
-### Community 19 - "SaveManager.ts"
-Cohesion: 0.13
-Nodes (34): createSaveManager(), ENTITY_RECORD_KEYS, hasOptionalNumber(), hasUniqueItemOwnership(), hasUniqueProgress(), hasValidEntityRecordReferences(), hasValidFlagReferences(), hasValidHazards() (+26 more)
-
-### Community 20 - "Checkpoint results"
-Cohesion: 0.07
-Nodes (28): 1. Ring is not an accepted verb for the hand bell, 2. Bell still described as muffled with the tea towel after the towel is lashed to the chute, 3. Static fixture lines still claim taken items are in place, 4. Both-burners-lit LOOK keeps the exactly-one wording, 5. OR's examine text says the kettle is cold while burners are lit, 6. Several nouns named in room prose are not recognised, 7. Safe description unchanged after the safe opens, 8. “Name its maker with the black seal” does not work on the sheet itself (+20 more)
-
-### Community 21 - "asRecord"
-Cohesion: 0.09
-Nodes (51): 4.1 Field registry, 6. Toolchain and gates, variantConditionProblems(), conditionTargetsOf(), aliasEntries(), bundleOf(), declarationAreaIdOf(), descriptionOf() (+43 more)
-
-### Community 22 - "Inventory.test.ts"
-Cohesion: 0.08
-Nodes (31): CommandSpec, CommandTableModule, DirectionSpec, hasCommandToken(), HELP_GROUPS, HelpGroup, loadCommandTable(), CONVERSATION_TOPIC_NOTE_TEXT (+23 more)
-
-### Community 23 - "npcs.ts"
-Cohesion: 0.06
-Nodes (28): ACTOR_ALIAS, ACTOR_ID, always, byeCommand, ConditionEvaluatorCondition, CountingRandom, DEFAULT_REPLY, DEFAULT_TOPIC_ID (+20 more)
-
-### Community 24 - "facts.ts"
-Cohesion: 0.04
-Nodes (142): additionsOf(), addProducer(), clueRouteFindings(), ConsumedAtomAtSite, consumedOf(), contradictionFindings(), counterFinding(), FactsWalkOf (+134 more)
-
-### Community 25 - "sync-vibe.ts"
-Cohesion: 0.13
-Nodes (17): CANONICAL_DIRECTORY, checkSharedSkills(), checkSkill(), GENERATED_AGENTS_DIRECTORY, OPENCODE_CONFIG_PATH, OpencodeConfig, OpencodeServer, renderVibeConfig() (+9 more)
-
-### Community 26 - "InteractionRules.ts"
-Cohesion: 0.06
-Nodes (102): 5.2 Verb table and handler signature, Data, Open issues for the deferred code session, 5. Scenery in YAML, 3. Code design, cappedReferenceView(), carriedReferenceEntries(), commandReferenceView() (+94 more)
-
-### Community 27 - "content.ts"
-Cohesion: 0.04
-Nodes (73): CreateInitial, bootProblems(), cardSet(), ERROR_YAML, LevelledFinding, parsedOf(), hasShapeFinding(), NO_OPTIONS (+65 more)
-
-### Community 28 - "topicOverlap.ts"
-Cohesion: 0.18
-Nodes (20): ALWAYS_TRUE, ASK_TELL_KINDS, checkTopicOverlap(), conditionOf(), DataRecord, declarationRank(), earlierOf(), GIVE_SHOW_KINDS (+12 more)
-
-### Community 29 - "Areas, rooms and items"
-Cohesion: 0.12
-Nodes (16): 2. Ownership and worlds, 3. Exits and items, 4. Reading and scoring, 5. Integration points, 6. Gates, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done (+8 more)
-
-### Community 30 - "VariantTextValidation.ts"
-Cohesion: 0.05
-Nodes (129): 8. Interaction graph, 10.1 Free-text topic-overlap proof, 10. Structural validation gates, Validation, asRecord(), collectSelfVisit(), selfVisitProblems(), asRecord() (+121 more)
-
-### Community 31 - "render/document.ts"
+### Community 34 - "render/index.ts"
 Cohesion: 0.10
-Nodes (54): hazardPlacementLines(), artefactBlock(), chainHeadingLines(), contextFor(), dedupeContextFor(), DocumentSelection, expandedStepLines(), groupHazardLines() (+46 more)
+Nodes (57): visibleName(), QuestRenderContext, atomOfCondition(), atomsAfter(), FactsWalk, buildRenderIndex(), IndexEntry, joinQuizQuestions() (+49 more)
 
-### Community 32 - "steps"
-Cohesion: 0.06
-Nodes (38): runs-on, steps, concurrency, cancel-in-progress, group, environment, if, needs (+30 more)
-
-### Community 33 - "Unified locking for doors and containers"
-Cohesion: 0.13
-Nodes (14): 1. Context, 2.1 One flag namespace per item, 2.2 Explicit card fields replace the name heuristic, 2.3 Scenery stays out of the lock system, 2.4 Exits can follow a fixture, 2.5 Alternatives rejected, 2. Decisions, 4. Content design (+6 more)
-
-### Community 34 - "7. Checks"
-Cohesion: 0.08
-Nodes (24): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+16 more)
-
-### Community 35 - "conditionalItems.ts"
-Cohesion: 0.10
-Nodes (36): getCommandHandler, block(), canonicalAliases(), CT_ITEM_ID, CT_ROOM, ctBundle(), ctContext(), ctItem() (+28 more)
-
-### Community 36 - "questRenderPlayerFacingSceneQuests.ts"
-Cohesion: 0.05
-Nodes (86): ACTOR_CLERK, ACTOR_COMPOSITOR, ACTOR_WARDEN, FLAG_ACTIVE, FLAG_ANNEX, FLAG_DRAWER, FLAG_GALLERY_OPEN, FLAG_LAMP (+78 more)
-
-### Community 37 - "TutorialSkipFixture.test.ts"
-Cohesion: 0.10
-Nodes (19): 10. Out of scope, 1. Scope and goals, 3. Layers and dependency direction, 4. Source layout, 6.1 Bootstrap (`src/main.ts`), 6.2 One command turn, 6.5 Losing a life and winning, 6. Key flows (+11 more)
-
-### Community 38 - "FakeRandom"
-Cohesion: 0.07
-Nodes (70): createEffectApplier(), createScoreTracker(), CompletionEvent, gameFor(), ScoreEvent, applierFor(), puzzleDefinition(), applierFor() (+62 more)
-
-### Community 39 - "7. Checks"
-Cohesion: 0.08
-Nodes (24): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+16 more)
-
-### Community 40 - "Q: acceptedCards() expectedZone1Counts() zone1CardSet() AcceptedContentHandoff.test.ts ContentBundle conversationTopics ConversationTopic ConversationNode validateCards() parseCardSet() CardSet ParsedCardSet"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: acceptedCards() expectedZone1Counts() zone1CardSet() AcceptedContentHandoff.test.ts ContentBundle conversationTopics ConversationTopic ConversationNode validateCards() parseCardSet() CardSet ParsedCardSet, Source Nodes
-
-### Community 41 - "booleProducers.ts"
-Cohesion: 0.06
-Nodes (74): AND_FRAME_ID, AND_PORTRAIT_ID, booleItem(), booleItems(), booleSnapshot(), BooleStateOptions, CANDLE_00, CANDLE_01 (+66 more)
-
-### Community 42 - "persistence.ts"
-Cohesion: 0.03
-Nodes (124): Required coverage, Required coverage, GameDependencies, SlotSummary, MovePlayerResult, GameEvent, Session, PuzzlePhase (+116 more)
-
-### Community 43 - "PlayerFacingPunctuation.test.ts"
-Cohesion: 0.29
-Nodes (10): charsIn(), describeChar(), FORBIDDEN, isLiteralNode(), lineAt(), LiteralHit, offenders(), scanLiteralText() (+2 more)
-
-### Community 44 - "readStorage"
-Cohesion: 0.08
-Nodes (23): LiveEnvelope, liveEnvelope(), continueSavedGame(), liveTurn(), DOWNLOAD_NAME, makeQuarantine(), makeSave(), makeState() (+15 more)
-
-### Community 45 - "Q: Which node owns the title overlay layout and the app window height?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the title overlay layout and the app window height?, Source Nodes
-
-### Community 46 - "SourceHygiene.test.ts"
-Cohesion: 0.07
-Nodes (26): BARE_SECTION_11, BARE_SECTION_13, COLLECTION_TALLY_SOURCE, CONTENT_SOURCES, DUCK_OLD_ANCHOR, EFFECT_APPLIER_SOURCE, HAZARD_SECTION_8, HAZARD_STEP_5 (+18 more)
-
-### Community 47 - "renderMarkdown.ts"
-Cohesion: 0.25
-Nodes (23): isAllowedLink(), ALIGNMENTS, boldItalicMarker(), childTokens(), collapseNewlines(), elementOfNodes(), ENTITY_CLASSES, inlineElement() (+15 more)
-
-### Community 48 - "QuestRenderPlayerFacingCli.test.ts"
+### Community 35 - "QuestRenderPlayerFacingCli.test.ts"
 Cohesion: 0.05
 Nodes (54): CliRun, DEFAULT_RENDER, expectFailure(), expectQuestContent(), expectUsage(), isData(), questWithBlankTitle(), questWithStepOneReferences() (+46 more)
 
-### Community 49 - "HintSystem.ts"
-Cohesion: 0.10
-Nodes (38): 1. Context, 2.1 Room targets are restrictive, 2.2 Scope of the content change, 2.3 Not-started local puzzle: the room ladder still answers (Option A), 2.4 Alternatives rejected, 2. Decisions, 3. Code design, 4. Content design (+30 more)
-
-### Community 50 - "Documentation style guide"
-Cohesion: 0.12
-Nodes (17): Audience and writing style, Choose where a doc lives, Decisions, Documentation style guide, Don't duplicate the code, Formatting, Keep changes proportional, Naming (+9 more)
-
-### Community 51 - "TopicResponse.ts"
+### Community 36 - "GameViewData.ts"
 Cohesion: 0.06
-Nodes (71): C6 — Data correctness, Checklist, Definition of done, Graph check, Mandatory reading, NPC writing, Passes, 5.3 Display names in generated lines (+63 more)
+Nodes (32): 7.1 DOM layout, 7.2 View data, 7. UI structure and view-model, 6. Events and UI, 7. State, events and UI, Ownership, Placement, Sequence (+24 more)
 
-### Community 52 - "questRenderR2Cards.ts"
-Cohesion: 0.06
-Nodes (79): ITEM_PLATE, ROOM_BAY, TOPIC_TYPES, EXACT_WIDTH_TEXT, flagSet(), formatExtraItems(), formatExtraPuzzles(), LONG_BULLET (+71 more)
-
-### Community 53 - "OutputLog"
+### Community 37 - "SaveManager.ts"
 Cohesion: 0.07
-Nodes (26): Accessibility, Content: room guidance blocks, Dialogue, First-steps guidance and command reference, Open questions, Pinned samples, Principles, Prose trim (+18 more)
+Nodes (52): 10. API contracts, 11. Flow, 12. Out of scope, 1. Scope and authority, 4. Counters and stuckness, 5. Quiz attempts, 6. Content dependencies, 8.1 Strictness (+44 more)
 
-### Community 54 - "unifiedLocking.ts"
-Cohesion: 0.24
-Nodes (17): bundleWith(), CHEST, CHILD, DOOR, flagEffects(), item(), KEY, messagesOf() (+9 more)
-
-### Community 55 - "agents/content-editor.md"
+### Community 38 - "questRender.ts"
 Cohesion: 0.06
-Nodes (35): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+27 more)
+Nodes (46): expectOk(), expectOk(), expectOk(), expectOk(), render(), render(), expectOk(), expectOk() (+38 more)
 
-### Community 56 - "prompts/content-editor.md"
-Cohesion: 0.06
-Nodes (35): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+27 more)
-
-### Community 57 - "opencode.json"
-Cohesion: 0.08
-Nodes (25): agents, compaction, model, command, cwd, type, default_agent, experimental (+17 more)
-
-### Community 58 - "scripts"
-Cohesion: 0.09
-Nodes (22): scripts, build, content:generate, content:graph, content:render, content:scaffold, content:validate, content:verify (+14 more)
-
-### Community 59 - "content-generated.spec.ts"
-Cohesion: 0.09
-Nodes (15): area, capitaliseFirst(), renderedDescription(), resolveMarkers(), START_POSITION, startRoom, visibleName(), areaHeaders() (+7 more)
-
-### Community 60 - "Q: Where is RuntimeGameState canonically declared, which fixture redeclared it, and what repair leaves the canonical owner as the only declaration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is RuntimeGameState canonically declared, which fixture redeclared it, and what repair leaves the canonical owner as the only declaration?, Source Nodes
-
-### Community 61 - "logscroll.spec.ts"
-Cohesion: 0.14
-Nodes (19): scorePanel(), expectNoStaleArrival(), expectRestoredHub(), FIXTURE, importFixture(), importInvalid(), openImport(), expectLogSemantics() (+11 more)
-
-### Community 62 - "questRender.ts"
-Cohesion: 0.06
-Nodes (49): expectOk(), expectOk(), strayActorStateIo(), expectOk(), expectOk(), expectOk(), expectOk(), expectOk() (+41 more)
-
-### Community 63 - "BooleTrials.test.ts"
-Cohesion: 0.11
-Nodes (23): AND_LEFT, AND_RIGHT, booleBundle(), BooleItemKey, booleState(), LEFT_BELL_ID, LEFT_BELL_SUCCESS, LEFT_BURNER_ID (+15 more)
-
-### Community 64 - "conversationSession.ts"
-Cohesion: 0.11
-Nodes (24): conversationOf(), ConversationSlot, INITIAL_STATE_ID, NODE_PROMPT, NODE_REPLY, NODE_TOPIC_ID, PRESENTATION_STATE_ID, QUIZ_REPLY (+16 more)
-
-### Community 65 - "interactionGraph.ts"
-Cohesion: 0.03
-Nodes (87): EXPECTED_ITEMS_TEXT, EXPECTED_ROOMS_TEXT, Graph, linksFrom(), nodeMap(), nodeOf(), targetLabels(), edgeBetween() (+79 more)
-
-### Community 66 - "ui.ts"
-Cohesion: 0.03
-Nodes (99): QuizView, ContentProblem, loadFailureMessage(), ValidateContent, makeEnvelope(), absentElement(), allText(), Bootstrap (+91 more)
-
-### Community 67 - "Content toolchain"
-Cohesion: 0.22
-Nodes (9): 1. Purpose, 3. Scaffolds, 4. Validation, 5. Generation, 6. Ownership, 7. Coverage-graph extraction, 9. Quest render, Content toolchain (+1 more)
-
-### Community 68 - "NameScoping.ts"
-Cohesion: 0.10
-Nodes (31): NameScope, NameKind, AliasEntry, aliasEntryOf(), AliasOwner, AREA_SCOPE, asRecord(), buildNameIndex() (+23 more)
-
-### Community 69 - "NameMatching.ts"
-Cohesion: 0.19
-Nodes (18): 3.3 One candidate index, one tiered resolver, hasLeadingArticle(), isEquivalentName(), isPluralEquivalent(), MatchStrength, NameResolution, normalise(), phaseOf() (+10 more)
-
-### Community 70 - "QuestRenderArtefacts.test.ts"
-Cohesion: 0.13
-Nodes (43): ACTOR, HAZARD, HINT, ITEM_CACHE, NODE_TYPES, PUZZLE, QUESTION_ONE, QUESTION_TWO (+35 more)
-
-### Community 71 - "EffectApplier.ts"
-Cohesion: 0.09
-Nodes (40): areaPairForTopic(), ensureProgressRow(), maxScoreOf(), collectionTally, MARKER, acquisitionEvents(), applyBookkeepingEffect(), applyEffect() (+32 more)
-
-### Community 72 - "HintRoomRanking.test.ts"
-Cohesion: 0.08
-Nodes (32): makeTopic(), EXHAUSTED_LADDER, EXHAUSTED_PUZZLE, FIRST_LADDER, FIRST_PUZZLE, hintBundle(), hintHallRooms(), ROOM_LADDER (+24 more)
-
-### Community 73 - "Q: Which graph node is canonical for Weft Counter hint ladder selection and else plate put seating in the Pattern Mill retest?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which graph node is canonical for Weft Counter hint ladder selection and else plate put seating in the Pattern Mill retest?, Source Nodes
-
-### Community 74 - "Q: Which canonical UI node owns the output-log transcript, its append channels and command echo, and where are the turn-completion points for scroll-to-latest?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical UI node owns the output-log transcript, its append channels and command echo, and where are the turn-completion points for scroll-to-latest?, Source Nodes
-
-### Community 75 - "Q: Is there a second owner of scroll-to-latest behaviour or a cross-layer edge after adding OutputLog.scrollToLatest()?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is there a second owner of scroll-to-latest behaviour or a cross-layer edge after adding OutputLog.scrollToLatest()?, Source Nodes
-
-### Community 76 - "Agent and config sync between OpenCode and Vibe"
-Cohesion: 0.33
-Nodes (5): Agent and config sync between OpenCode and Vibe, Boundaries, How a change flows, Layout, What each CLI reads
-
-### Community 77 - "read-aloud.spec.ts"
-Cohesion: 0.11
-Nodes (15): AUTO_READ_KEY, autoReadToggle(), emitBoundary(), endUtterance(), highlightedText(), installSpeechStub(), installUnsupportedSpeech(), playButton() (+7 more)
-
-### Community 78 - "ConversationView.test.ts"
-Cohesion: 0.17
-Nodes (10): menuLabel(), ConversationEndedEvent, staleDto(), staleSaveManager(), viewBundle(), FIRST_ACTOR_ID, sessionBundle(), concourseState() (+2 more)
-
-### Community 79 - "nameScoping.ts"
-Cohesion: 0.10
-Nodes (36): NameCandidate, ActorFixture, AreaFixture, areaScope(), BuildNameIndex, CandidatesInTier, catalogueBundle(), ItemFixture (+28 more)
-
-### Community 80 - "Q: feature-32 S2a review fixes nested null subtree suppression missing kind ownership room label unification unknown-room"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: feature-32 S2a review fixes nested null subtree suppression missing kind ownership room label unification unknown-room, Source Nodes
-
-### Community 81 - "Q: Which helpers own isActive evaluation, once exhaustion and runtime node membership for the topic menu enumeration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which helpers own isActive evaluation, once exhaustion and runtime node membership for the topic menu enumeration?, Source Nodes
-
-### Community 82 - "questRenderPlayerFacingStripGuard.ts"
-Cohesion: 0.08
-Nodes (30): ACTOR_KEEPER, FLAG_ROSTER_READ, GUARD_ACTOR_NAME, GUARD_HINT_LATER_TEXT, GUARD_HINT_TEXT, GUARD_PUZZLE_MESSAGE, GUARD_TOPIC_MESSAGE, GUARD_TRACE_TEXT (+22 more)
-
-### Community 83 - "Q: Does an existing owner already enumerate active conversation topics for a menu?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does an existing owner already enumerate active conversation topics for a menu?, Source Nodes
-
-### Community 84 - "Q: Where is the Husky pre-commit PLAYTEST cleanup and staged lint helper owned?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the Husky pre-commit PLAYTEST cleanup and staged lint helper owned?, Source Nodes
-
-### Community 85 - "Quiz combat"
-Cohesion: 0.18
-Nodes (11): 1. Scope, 4. Commands and events, 5. Hints, 6. Card format, 7. Reviewer and playtest checks, 8.1 Definition of done, 8.2 Hard constraints and escalation, 8. Agent acceptance (+3 more)
-
-### Community 86 - "conditionalRooms.ts"
-Cohesion: 0.14
-Nodes (24): GetRoomAbsent, ALL_ROOM_IDS, AREA_A, AREA_B, AREA_OF_ROOM, CROSSED_ID, ctBundle(), ctRooms() (+16 more)
-
-### Community 87 - "ConversationMenuSelection.test.ts"
-Cohesion: 0.20
-Nodes (14): NODE_ID, SessionState, sessionState(), node(), npcBundle(), npcContext(), npcDto(), npcGameDependencies() (+6 more)
-
-### Community 88 - "Q: Where are authored USE interactions, set-flag effects, content validation and the ItemDefinition seam implemented?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are authored USE interactions, set-flag effects, content validation and the ItemDefinition seam implemented?, Source Nodes
-
-### Community 89 - "Q: Which canonical nodes own use/put interactions, scenery description, hint delivery and score formatting before the W7 Pattern Mill fixes?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own use/put interactions, scenery description, hint delivery and score formatting before the W7 Pattern Mill fixes?, Source Nodes
-
-### Community 90 - "Q: Which canonical nodes derive the tutorial-complete save fixture envelope after the Pattern Mill regeneration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes derive the tutorial-complete save fixture envelope after the Pattern Mill regeneration?, Source Nodes
-
-### Community 91 - "Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?, Source Nodes
-
-### Community 92 - "Q: slice3-examine-npc: where is the current NPC stateDesc read for examine, and is there a canonical lookup helper to reuse?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: slice3-examine-npc: where is the current NPC stateDesc read for examine, and is there a canonical lookup helper to reuse?, Source Nodes
-
-### Community 93 - "agents/play-tester.md"
-Cohesion: 0.15
-Nodes (12): Content playability and effectiveness review, Definition of done, Focus, Functional verification, Getting the browser, Golden rule, How to play, Purpose marker (+4 more)
-
-### Community 94 - "Q: ConversationPanel .refresh() ConversationView formatEvent() OutputLog appendMarkdownBlock() GameViewData GameEvent — which canonical node owns the suggested prompt after the duplicate panel render was removed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ConversationPanel .refresh() ConversationView formatEvent() OutputLog appendMarkdownBlock() GameViewData GameEvent — which canonical node owns the suggested prompt after the duplicate panel render was removed?, Source Nodes
-
-### Community 95 - "Q: Where is item schema, effect validation and generation owned in toolchain?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is item schema, effect validation and generation owned in toolchain?, Source Nodes
-
-### Community 96 - "Q: Where are the ESLint flat config, NPM scripts, strict compilerOptions and Vite base configured?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the ESLint flat config, NPM scripts, strict compilerOptions and Vite base configured?, Source Nodes
-
-### Community 97 - "Q: Did adding typescript-eslint introduce duplicate canonical configs or cross-layer edges?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Did adding typescript-eslint introduce duplicate canonical configs or cross-layer edges?, Source Nodes
-
-### Community 98 - "Q: Where are the persistence contracts canonical: SaveManager, StorageAdapter, GameStateDto, LoadResult and LoadFailureReason, Save quarantine, ScoreTracker?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the persistence contracts canonical: SaveManager, StorageAdapter, GameStateDto, LoadResult and LoadFailureReason, Save quarantine, ScoreTracker?, Source Nodes
-
-### Community 99 - "Q: Where are the runtime seams SaveManager Game createInitial EffectApplier Session BrowserStorage defined and how do they connect?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the runtime seams SaveManager Game createInitial EffectApplier Session BrowserStorage defined and how do they connect?, Source Nodes
-
-### Community 100 - "Q: Bypass check: do compsciquest:save:v1, door-open: or earnedScore have code paths outside the canonical hubs?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Bypass check: do compsciquest:save:v1, door-open: or earnedScore have code paths outside the canonical hubs?, Source Nodes
-
-### Community 101 - "Q: Revision 1: did removing the root-level lives mirror and stub default restore canonical GameStateDto and initial turn 0?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision 1: did removing the root-level lives mirror and stub default restore canonical GameStateDto and initial turn 0?, Source Nodes
-
-### Community 102 - "Q: Which graph nodes are canonical for content bundle loading, declaration-order catalogues and structural validation gates?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which graph nodes are canonical for content bundle loading, declaration-order catalogues and structural validation gates?, Source Nodes
-
-### Community 103 - "Q: Which canonical nodes own ContentBundle, validateContent, structural validation gates and score budgets?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own ContentBundle, validateContent, structural validation gates and score budgets?, Source Nodes
-
-### Community 104 - "Q: Does the new validator create a hub, cross-layer edge or cycle?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the new validator create a hub, cross-layer edge or cycle?, Source Nodes
-
-### Community 105 - "Q: Is there an existing owner for content validation or effect-scanning that should be reused?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is there an existing owner for content validation or effect-scanning that should be reused?, Source Nodes
-
-### Community 106 - "Q: Which graph nodes are canonical for the parser and one-command turn pipeline seams used by slice parser-turn?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which graph nodes are canonical for the parser and one-command turn pipeline seams used by slice parser-turn?, Source Nodes
-
-### Community 107 - "Q: Which canonical nodes own parser, turn pipeline and event formatting responsibilities?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own parser, turn pipeline and event formatting responsibilities?, Source Nodes
-
-### Community 108 - "Q: Do any bypasses reimplement earnedScore, door-open flags, event bus, unknown message or exits formatting outside their canonical hubs?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do any bypasses reimplement earnedScore, door-open flags, event bus, unknown message or exits formatting outside their canonical hubs?, Source Nodes
-
-### Community 109 - "Q: Which canonical node owns content validation for the YAML-first toolchain red tests?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns content validation for the YAML-first toolchain red tests?, Source Nodes
-
-### Community 110 - "Q: Which canonical nodes own content validation, content loading, stub bundle and NPC conversation types before adding toolchain modules?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own content validation, content loading, stub bundle and NPC conversation types before adding toolchain modules?, Source Nodes
-
-### Community 111 - "Q: Revision 1: which canonical nodes own façade Command resolution for put noun in target, and the already-open door/container precondition message?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision 1: which canonical nodes own façade Command resolution for put noun in target, and the already-open door/container precondition message?, Source Nodes
-
-### Community 112 - "Q: Revision 1: which canonical nodes own put-command resolution, short-name alias resolution and the already-open precondition?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision 1: which canonical nodes own put-command resolution, short-name alias resolution and the already-open precondition?, Source Nodes
-
-### Community 113 - "Q: Revision 1 graph audit: any new bypasses, cross-layer edges or unexpected hub?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision 1 graph audit: any new bypasses, cross-layer edges or unexpected hub?, Source Nodes
-
-### Community 114 - "Q: Do the new content toolchain nodes bypass the canonical runtime validator or catalogue factory?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do the new content toolchain nodes bypass the canonical runtime validator or catalogue factory?, Source Nodes
-
-### Community 115 - "Q: Did the toolchain slice introduce a new catch-all hub, cross-layer import or import cycle?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Did the toolchain slice introduce a new catch-all hub, cross-layer import or import cycle?, Source Nodes
-
-### Community 116 - "Q: ConversationNode ConversationTopic generateContent generateNodes npcData generatedFile topicActorFindings nodeTopicFindings NpcGates.test.ts"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ConversationNode ConversationTopic generateContent generateNodes npcData generatedFile topicActorFindings nodeTopicFindings NpcGates.test.ts, Source Nodes
-
-### Community 117 - "Q: Which canonical nodes own area-like declarations, exit normalisation and todo detection for the content toolchain?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own area-like declarations, exit normalisation and todo detection for the content toolchain?, Source Nodes
-
-### Community 118 - "Q: Do the revision-1 helpers bypass validateContent(), finding() or collection()?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do the revision-1 helpers bypass validateContent(), finding() or collection()?, Source Nodes
-
-### Community 119 - "Q: Where do boot, title overlay, GameViewData, validation and save quarantine live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do boot, title overlay, GameViewData, validation and save quarantine live?, Source Nodes
-
-### Community 120 - "Q: Which canonical node audits covered-topic completion sources?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node audits covered-topic completion sources?, Source Nodes
-
-### Community 121 - "Q: Which production nodes own GameWindow, Terminal, OutputLog, ScorePanel, SaveControls and TitleScreen responsibilities?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which production nodes own GameWindow, Terminal, OutputLog, ScorePanel, SaveControls and TitleScreen responsibilities?, Source Nodes
-
-### Community 122 - "Q: Does boot have an existing validation owner other than validateContent(), and where do LoadFailureReason copy and quarantine live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does boot have an existing validation owner other than validateContent(), and where do LoadFailureReason copy and quarantine live?, Source Nodes
-
-### Community 123 - "Q: Which owner builds the audited area set and drives covered-topic completion in the world-graph gate?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which owner builds the audited area set and drives covered-topic completion in the world-graph gate?, Source Nodes
-
-### Community 124 - "Q: CT-GATE-08: which node owns the hint-content unlock-key namespace check and why is hints-shown:<hintId> rejected?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: CT-GATE-08: which node owns the hint-content unlock-key namespace check and why is hints-shown:<hintId> rejected?, Source Nodes
-
-### Community 125 - "Q: Which gate validates hint unlock counter-key prefixes and which prefixes are agreed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which gate validates hint unlock counter-key prefixes and which prefixes are agreed?, Source Nodes
-
-### Community 126 - "Q: C3 generator and handoff contracts: generateContent(), indentJson(), emitCatalogue(), stripAuthoring(), loadContent(), createInitial(), stubBundle, validateContent(), GeneratedFile, specTopics, parsedSet(), topicHeadings"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: C3 generator and handoff contracts: generateContent(), indentJson(), emitCatalogue(), stripAuthoring(), loadContent(), createInitial(), stubBundle, validateContent(), GeneratedFile, specTopics, parsedSet(), topicHeadings(), Source Nodes
-
-### Community 127 - "Q: C3 generated handoff: which canonical nodes own compact emission, YAML-to-DTO adaptation and the initial-state default bundle?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: C3 generated handoff: which canonical nodes own compact emission, YAML-to-DTO adaptation and the initial-state default bundle?, Source Nodes
-
-### Community 128 - "Q: Why do C-CONTENT-12/17 fail after C3 generation when validate(loadContent(), COVERAGE_TOPIC_IDS) is called?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why do C-CONTENT-12/17 fail after C3 generation when validate(loadContent(), COVERAGE_TOPIC_IDS) is called?, Source Nodes
-
-### Community 129 - "Q: Who owns directory-path declaration ordering for generated catalogues, and how should a slash-less root card path be grouped?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Who owns directory-path declaration ordering for generated catalogues, and how should a slash-less root card path be grouped?, Source Nodes
-
-### Community 130 - "Q: Which UI nodes own the boot title overlay geometry, 360px workspace reflow and transcript live region?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which UI nodes own the boot title overlay geometry, 360px workspace reflow and transcript live region?, Source Nodes
-
-### Community 131 - "Q: Where do the generated zone-1 catalogues, title screen, save controls and view fields come from?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the generated zone-1 catalogues, title screen, save controls and view fields come from?, Source Nodes
-
-### Community 132 - "Q: Where is Vitest test collection configured and how do I exclude e2e specs?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is Vitest test collection configured and how do I exclude e2e specs?, Source Nodes
-
-### Community 133 - "Q: Query formatEvent, GameEvent, TitleScreen, SaveControls and GameViewData so assertions use the real event names and view fields rather than remembered ones"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Query formatEvent, GameEvent, TitleScreen, SaveControls and GameViewData so assertions use the real event names and view fields rather than remembered ones, Source Nodes
-
-### Community 134 - "Q: Does the ES2022-safe copy-then-sort change preserve generator output and satisfy the Array#toSorted lint rule without suppressions?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the ES2022-safe copy-then-sort change preserve generator output and satisfy the Array#toSorted lint rule without suppressions?, Source Nodes
-
-### Community 135 - "Q: Where are the named Playwright boot tests and GameWindow echo path?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the named Playwright boot tests and GameWindow echo path?, Source Nodes
-
-### Community 136 - "Q: Do hazard and puzzle doc concept nodes expose runtime source_location?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do hazard and puzzle doc concept nodes expose runtime source_location?, Source Nodes
-
-### Community 137 - "Q: Which nodes are canonical for hazards, puzzles, scheduler, effects and phase-4 ordering in the hazards-puzzles slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes are canonical for hazards, puzzles, scheduler, effects and phase-4 ordering in the hazards-puzzles slice?, Source Nodes
-
-### Community 138 - "Q: Where is the canonical production Game factory used by main.ts for UI-BOOT-18 wiring?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical production Game factory used by main.ts for UI-BOOT-18 wiring?, Source Nodes
-
-### Community 139 - "Q: Where are the canonical owners for hazard/puzzle/scheduler/effect/score behaviour in the hazards-puzzles slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical owners for hazard/puzzle/scheduler/effect/score behaviour in the hazards-puzzles slice?, Source Nodes
-
-### Community 140 - "Q: Why did H-SCHED-04 fail on fixture wiring after the scheduler was implemented?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did H-SCHED-04 fail on fixture wiring after the scheduler was implemented?, Source Nodes
-
-### Community 141 - "Q: Which collaborators canonically own game-over, score awards and hazard events so test seams should delegate to them?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which collaborators canonically own game-over, score awards and hazard events so test seams should delegate to them?, Source Nodes
-
-### Community 142 - "Q: validateContent() hazardContentFindings() puzzleGraphFindings() content:validate content:scaffold content:generate verbatimModuleSyntax allowImportingTsExtensions loadValidation() loadScaffolder() loadGenerator() ValidationModule"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: validateContent() hazardContentFindings() puzzleGraphFindings() content:validate content:scaffold content:generate verbatimModuleSyntax allowImportingTsExtensions loadValidation() loadScaffolder() loadGenerator() ValidationModule, Source Nodes
-
-### Community 143 - "Q: Which canonical module owns validation and what value imports must carry the .ts extension for plain Node ESM resolution?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical module owns validation and what value imports must carry the .ts extension for plain Node ESM resolution?, Source Nodes
-
-### Community 144 - "Q: room-scoping: which ConditionEvaluator node is canonical for in-room/in-area, visited-room and topic-complete?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: room-scoping: which ConditionEvaluator node is canonical for in-room/in-area, visited-room and topic-complete?, Source Nodes
-
-### Community 145 - "Q: Which canonical nodes own condition scoping (in-room/in-area and progress-wide visited-room/topic-complete), and are there duplicate owners or bypasses after the room-scoping change?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own condition scoping (in-room/in-area and progress-wide visited-room/topic-complete), and are there duplicate owners or bypasses after the room-scoping change?, Source Nodes
-
-### Community 146 - "Q: Where are the canonical owners for the amended event-returning phase-4 composition, hazard triggers, puzzle counters and per-puzzle scoring?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical owners for the amended event-returning phase-4 composition, hazard triggers, puzzle counters and per-puzzle scoring?, Source Nodes
-
-### Community 147 - "Q: How are commands parsed and what event names/view fields exist for assertions?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How are commands parsed and what event names/view fields exist for assertions?, Source Nodes
-
-### Community 148 - "Q: DialogueSystem TopicResolver ConversationTopic ConversationNode ActorState NpcStateDto ResolvedTopic TopicMatch ResponseStrategy ConversationPanel ConditionEvaluator EffectApplier"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: DialogueSystem TopicResolver ConversationTopic ConversationNode ActorState NpcStateDto ResolvedTopic TopicMatch ResponseStrategy ConversationPanel ConditionEvaluator EffectApplier, Source Nodes
-
-### Community 149 - "Q: P-TAKE-01: where is takeHandler() and which canonical nodes gate take/drop and define ItemDefinition?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: P-TAKE-01: where is takeHandler() and which canonical nodes gate take/drop and define ItemDefinition?, Source Nodes
-
-### Community 150 - "Q: P-TAKE-01: where is the canonical take/drop handler and which item fields drive its refusal?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: P-TAKE-01: where is the canonical take/drop handler and which item fields drive its refusal?, Source Nodes
-
-### Community 151 - "Q: F1: does an authored refusalText of '' on a non-portable item use the fallback in takeHandler()?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: F1: does an authored refusalText of '' on a non-portable item use the fallback in takeHandler()?, Source Nodes
-
-### Community 152 - "Q: Where are the NPC runtime seams: TopicResolver, DialogueSystem, ConversationTopic/Node, ActorState, NpcStateDto, EffectApplier and the Game facade?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the NPC runtime seams: TopicResolver, DialogueSystem, ConversationTopic/Node, ActorState, NpcStateDto, EffectApplier and the Game facade?, Source Nodes
-
-### Community 153 - "Q: F1: which handler selects refusalText for a non-portable take, and where is the fallback literal produced?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: F1: which handler selects refusalText for a non-portable take, and where is the fallback literal produced?, Source Nodes
-
-### Community 154 - "Q: Where is room-entered built and formatted, and which nodes carry the catalogue room summary?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is room-entered built and formatted, and which nodes carry the catalogue room summary?, Source Nodes
-
-### Community 155 - "Q: How are use, put and show commands produced and which handlers map them today?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How are use, put and show commands produced and which handlers map them today?, Source Nodes
-
-### Community 156 - "Q: Where are QuizSystem, HintSystem and the composed reaction wired?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are QuizSystem, HintSystem and the composed reaction wired?, Source Nodes
-
-### Community 157 - "Q: npcs slice: NPC runtime behaviour seam locations (DialogueSystem, TopicResolver, ConversationFlow, ConversationTopic/Node, ActorState, NpcStateDto, TopicMatch, ResolvedTopic, ResponseStrategy)"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: npcs slice: NPC runtime behaviour seam locations (DialogueSystem, TopicResolver, ConversationFlow, ConversationTopic/Node, ActorState, NpcStateDto, TopicMatch, ResolvedTopic, ResponseStrategy), Source Nodes
-
-### Community 158 - "Q: Where is the authoring-only refusalText check implemented and what are the other gate owners in tools/content/schema.ts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the authoring-only refusalText check implemented and what are the other gate owners in tools/content/schema.ts?, Source Nodes
-
-### Community 159 - "Q: NPC slice: where is the node-default catch and node expiry implemented and why do NODE-02 and GAP-05 share the same shape"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: NPC slice: where is the node-default catch and node expiry implemented and why do NODE-02 and GAP-05 share the same shape, Source Nodes
-
-### Community 160 - "Q: NPC slice: locate DialogueSystem, TopicResolver, ConversationTopic, ConversationNode, ActorState, NpcStateDto, ResolvedTopic, TopicMatch, ResponseStrategy, ConversationPanel, ConditionEvaluator, EffectApplier"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: NPC slice: locate DialogueSystem, TopicResolver, ConversationTopic, ConversationNode, ActorState, NpcStateDto, ResolvedTopic, TopicMatch, ResponseStrategy, ConversationPanel, ConditionEvaluator, EffectApplier, Source Nodes
-
-### Community 161 - "Q: Where are the canonical connected authored-effects seams for room entry, USE/PUT/SHOW, quiz and hint delivery?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical connected authored-effects seams for room entry, USE/PUT/SHOW, quiz and hint delivery?, Source Nodes
-
-### Community 162 - "Q: Which canonical nodes own the quizzes-hints slice seam, quiz-passed condition, panel rendering and score guard?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the quizzes-hints slice seam, quiz-passed condition, panel rendering and score guard?, Source Nodes
-
-### Community 163 - "Q: Which nodes own quiz and hint delivery in the quiz-hints slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own quiz and hint delivery in the quiz-hints slice?, Source Nodes
-
-### Community 164 - "Q: Which canonical nodes own W7 room/event rendering and the observed non-quiz runtime failures?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own W7 room/event rendering and the observed non-quiz runtime failures?, Source Nodes
-
-### Community 165 - "Q: Quiz and hint revision contracts: seeded Random persistence, set-flag no-op, answer aliases, automatic hint cadence"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Quiz and hint revision contracts: seeded Random persistence, set-flag no-op, answer aliases, automatic hint cadence, Source Nodes
-
-### Community 166 - "Q: Why did the QUIZ-HINT-07 room-context hint resolve to the Binary Hall instead of the switch floor?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did the QUIZ-HINT-07 room-context hint resolve to the Binary Hall instead of the switch floor?, Source Nodes
-
-### Community 167 - "Q: How should a quiz retry re-set emit while ScoreTracker awards once, and which object owns the injected initial state?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How should a quiz retry re-set emit while ScoreTracker awards once, and which object owns the injected initial state?, Source Nodes
-
-### Community 168 - "Q: C7 npc topic overlap gate: where do checkNpc, validateCards, ValidationOptions and Condition exclusivity live and is there an existing overlap owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: C7 npc topic overlap gate: where do checkNpc, validateCards, ValidationOptions and Condition exclusivity live and is there an existing overlap owner?, Source Nodes
-
-### Community 169 - "Q: Where are canonical card sets, coverage topic IDs and quiz/hint wiring defined and consumed by tests?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are canonical card sets, coverage topic IDs and quiz/hint wiring defined and consumed by tests?, Source Nodes
-
-### Community 170 - "Q: How does the generator aggregate card collections and validate coverage headings, and which fixture helpers mirror that order?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How does the generator aggregate card collections and validate coverage headings, and which fixture helpers mirror that order?, Source Nodes
-
-### Community 171 - "Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?, Source Nodes
-
-### Community 172 - "Q: Where are the area-change life reset and the ten Zone A InteractionRules rows owned?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the area-change life reset and the ten Zone A InteractionRules rows owned?, Source Nodes
-
-### Community 173 - "Q: Where are the W7 walkthrough harness, authored win path, area progress and life reset defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the W7 walkthrough harness, authored win path, area progress and life reset defined?, Source Nodes
-
-### Community 174 - "Q: Why did 'ask loomwright about welcome' answer with the pseudo-code text in the Bureau?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did 'ask loomwright about welcome' answer with the pseudo-code text in the Bureau?, Source Nodes
-
-### Community 175 - "Q: Where does the progress panel render the spec topic title, specReference and status that the citation removal must change?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the progress panel render the spec topic title, specReference and status that the citation removal must change?, Source Nodes
-
-### Community 176 - "Q: Where is the sidebar progress-panel spec topic line rendered, and who owns it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the sidebar progress-panel spec topic line rendered, and who owns it?, Source Nodes
-
-### Community 177 - "Q: Which canonical nodes own TitleScreen copy slots, GameWindow first-batch transcript seeding and overlay dismissal for onboarding?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own TitleScreen copy slots, GameWindow first-batch transcript seeding and overlay dismissal for onboarding?, Source Nodes
-
-### Community 178 - "Q: Where is the area-entry life reset implemented and which node owns the issue 15 quiz and puzzle gate?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the area-entry life reset implemented and which node owns the issue 15 quiz and puzzle gate?, Source Nodes
-
-### Community 179 - "Q: Which canonical nodes own the TitleScreen copy slots and the boot transcript seed, and is there a duplicate owner or bypass?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the TitleScreen copy slots and the boot transcript seed, and is there a duplicate owner or bypass?, Source Nodes
-
-### Community 180 - "Q: Where does the area-entry life reset live, and how are quizzes/puzzles mapped to the departed area for the issue-15 gate?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the area-entry life reset live, and how are quizzes/puzzles mapped to the departed area for the issue-15 gate?, Source Nodes
-
-### Community 181 - "Q: How can authored spec topics be made visible in the sidebar for browser verification without playing the whole quiz?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How can authored spec topics be made visible in the sidebar for browser verification without playing the whole quiz?, Source Nodes
-
-### Community 182 - "Q: Where does the progress panel render spec topic lines and how are citations removed for ENG25-CITATION-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the progress panel render spec topic lines and how are citations removed for ENG25-CITATION-01?, Source Nodes
-
-### Community 183 - "Q: Do ordinary browser commands autosave the game state?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do ordinary browser commands autosave the game state?, Source Nodes
-
-### Community 184 - "Q: Where does the area-entry life reset gate live and how can it be exercised in a browser?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the area-entry life reset gate live and how can it be exercised in a browser?, Source Nodes
-
-### Community 185 - "Q: How to override the Playwright baseURL in a scratchpad config?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How to override the Playwright baseURL in a scratchpad config?, Source Nodes
-
-### Community 186 - "Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?, Source Nodes
-
-### Community 187 - "Q: Which canonical nodes own the title-screen copy slots and the first transcript lines?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the title-screen copy slots and the first transcript lines?, Source Nodes
-
-### Community 188 - "Q: Which production node owns the sidebar progress panel and how does it render area cards from GameViewData?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which production node owns the sidebar progress panel and how does it render area cards from GameViewData?, Source Nodes
-
-### Community 189 - "Q: Bypass check: does any source outside ScorePanel reimplement the per-area Score / Rooms visited sidebar lines?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Bypass check: does any source outside ScorePanel reimplement the per-area Score / Rooms visited sidebar lines?, Source Nodes
-
-### Community 190 - "Q: Which production node owns sidebar area-card rendering and how should it select the current area from GameViewData?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which production node owns sidebar area-card rendering and how should it select the current area from GameViewData?, Source Nodes
-
-### Community 191 - "Q: ENG2-HELP-01: which nodes are canonical for the command table, help output and parser alias resolution?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG2-HELP-01: which nodes are canonical for the command table, help output and parser alias resolution?, Source Nodes
-
-### Community 192 - "Q: ENG2-HELP-01: which nodes are canonical for the command table, parser aliases and help reply?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG2-HELP-01: which nodes are canonical for the command table, parser aliases and help reply?, Source Nodes
-
-### Community 193 - "Q: ENG11 browser QA: how should the W7 expectAreaConsistency helper assert sidebar state after the current-area-only change, and where does the headline score come from in a saved v1 DTO?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG11 browser QA: how should the W7 expectAreaConsistency helper assert sidebar state after the current-area-only change, and where does the headline score come from in a saved v1 DTO?, Source Nodes
-
-### Community 194 - "Q: Which production nodes own the sidebar progress panel and how does ScorePanel.renderArea/refresh render area cards from GameViewData for ENG11?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which production nodes own the sidebar progress panel and how does ScorePanel.renderArea/refresh render area cards from GameViewData for ENG11?, Source Nodes
-
-### Community 195 - "Q: Revision 1: how to make the documented talk-to syntax resolvable and remove the literal ? alias from Parser.ts without inventing aliases?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision 1: how to make the documented talk-to syntax resolvable and remove the literal ? alias from Parser.ts without inventing aliases?, Source Nodes
-
-### Community 196 - "Q: Why does generated help text with newlines display as one dense paragraph in the transcript?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does generated help text with newlines display as one dense paragraph in the transcript?, Source Nodes
-
-### Community 197 - "Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent?, Source Nodes
-
-### Community 198 - "Q: ENG2-HELP-01 — which nodes are canonical for the command table, help text, parser aliases and transcript log?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG2-HELP-01 — which nodes are canonical for the command table, help text, parser aliases and transcript log?, Source Nodes
-
-### Community 199 - "Q: ENG2-HELP-01 revision 2: which node owns go <direction> alias resolution when help advertises direction shortcuts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG2-HELP-01 revision 2: which node owns go <direction> alias resolution when help advertises direction shortcuts?, Source Nodes
-
-### Community 200 - "Q: Revision 2: which node owns go <shortcut> resolution and how to bind shortcuts to canonical Directions without a second direction list?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision 2: which node owns go <shortcut> resolution and how to bind shortcuts to canonical Directions without a second direction list?, Source Nodes
-
-### Community 201 - "Q: Which node canonically owns formatEvent transcript rendering for ENG8-LOGID-01 and which events must be suppressed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node canonically owns formatEvent transcript rendering for ENG8-LOGID-01 and which events must be suppressed?, Source Nodes
-
-### Community 202 - "Q: Which node canonically owns transcript formatting and suppression of internal-state GameEvent lines for ENG8-LOGID-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node canonically owns transcript formatting and suppression of internal-state GameEvent lines for ENG8-LOGID-01?, Source Nodes
-
-### Community 203 - "Q: Which node canonically owns transcript rendering for ENG8-LOGID-01 and which events are suppressed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node canonically owns transcript rendering for ENG8-LOGID-01 and which events are suppressed?, Source Nodes
-
-### Community 204 - "Q: Does the W7 trace step's entry title precede the hazard message?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the W7 trace step's entry title precede the hazard message?, Source Nodes
-
-### Community 205 - "Q: Where are the canonical seams for bare quiz answers and ask about <topic> NPC inference?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical seams for bare quiz answers and ask about <topic> NPC inference?, Source Nodes
-
-### Community 206 - "Q: ENG9: which canonical nodes own bare-number quiz answers and ask-about actor inference, and is there an existing presence owner to reuse?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG9: which canonical nodes own bare-number quiz answers and ask-about actor inference, and is there an existing presence owner to reuse?, Source Nodes
-
-### Community 207 - "Q: inventoryHandler() takeHandler() ItemDefinition ContentBundle .getById() formatEvent() verbs/index.ts transferItem() topicLabel"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: inventoryHandler() takeHandler() ItemDefinition ContentBundle .getById() formatEvent() verbs/index.ts transferItem() topicLabel(), Source Nodes
-
-### Community 208 - "Q: ENG13-INVENTORY-01: which nodes own the inventory reply and the raw-ID fallback convention?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG13-INVENTORY-01: which nodes own the inventory reply and the raw-ID fallback convention?, Source Nodes
-
-### Community 209 - "Q: Can the Playwright MCP browser drive the app in this session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser drive the app in this session?, Source Nodes
-
-### Community 210 - "Q: ENG13-INVENTORY-01 — which nodes own inventory rendering, catalogue name resolution and item-moved suppression?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG13-INVENTORY-01 — which nodes own inventory rendering, catalogue name resolution and item-moved suppression?, Source Nodes
-
-### Community 211 - "Q: Why did the first focused e2e run see a moved-from debug line when browser exploration did not?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did the first focused e2e run see a moved-from debug line when browser exploration did not?, Source Nodes
-
-### Community 212 - "Q: Does the exact option text alias work as a bare phrase during a quiz, or only as answer <option text>?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the exact option text alias work as a bare phrase during a quiz, or only as answer <option text>?, Source Nodes
-
-### Community 213 - "Q: ENG9 browser QA: where are the bare quiz answer and inferred ask command seams, and which view/event names should e2e assert?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG9 browser QA: where are the bare quiz answer and inferred ask command seams, and which view/event names should e2e assert?, Source Nodes
-
-### Community 214 - "Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent when Chrome channel is missing?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent when Chrome channel is missing?, Source Nodes
-
-### Community 215 - "Q: ENG22-SUCCESSIDS-01: which canonical node formats puzzle-solved and topic-completed transcript lines, and where is topicLabel() defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG22-SUCCESSIDS-01: which canonical node formats puzzle-solved and topic-completed transcript lines, and where is topicLabel() defined?, Source Nodes
-
-### Community 216 - "Q: Which canonical node formats GameEvents into transcript lines for ENG22-SUCCESSIDS-01, and is there a duplicate owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node formats GameEvents into transcript lines for ENG22-SUCCESSIDS-01, and is there a duplicate owner?, Source Nodes
-
-### Community 217 - "Q: Where is help text generated and which canonical node owns COMMAND_TABLE / helpText() for the ask and answer syntax?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is help text generated and which canonical node owns COMMAND_TABLE / helpText() for the ask and answer syntax?, Source Nodes
-
-### Community 218 - "Q: Is there an existing owner for detail-suffix help rendering that detailSuffix() duplicates?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is there an existing owner for detail-suffix help rendering that detailSuffix() duplicates?, Source Nodes
-
-### Community 219 - "Q: Where is the canonical help copy generated and which node owns COMMAND_TABLE / helpText() for ask and answer syntax?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical help copy generated and which node owns COMMAND_TABLE / helpText() for ask and answer syntax?, Source Nodes
-
-### Community 220 - "Q: Can the Playwright MCP browser drive the app in this session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser drive the app in this session?, Source Nodes
-
-### Community 221 - "Q: Which canonical nodes own formatEvent transcript rendering and suppression of puzzle-solved for ENG22-SUCCESSIDS-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own formatEvent transcript rendering and suppression of puzzle-solved for ENG22-SUCCESSIDS-01?, Source Nodes
-
-### Community 222 - "Q: Where is the browser-rendered help copy generated and which nodes own the issue-9 ask/bare-answer forms?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the browser-rendered help copy generated and which nodes own the issue-9 ask/bare-answer forms?, Source Nodes
-
-### Community 223 - "Q: ENG22-SUCCESSIDS-01 scope extension: which node emits the derived complete-topic effect on a puzzle solve, causing duplicate topic-completed events when onSolve already declares it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG22-SUCCESSIDS-01 scope extension: which node emits the derived complete-topic effect on a puzzle solve, causing duplicate topic-completed events when onSolve already declares it?, Source Nodes
-
-### Community 224 - "Q: Which canonical node derives a puzzle's completion effect, and is there a duplicate derivation bypassing it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node derives a puzzle's completion effect, and is there a duplicate derivation bypassing it?, Source Nodes
-
-### Community 225 - "Q: E2E-22-01: does a single puzzle solve still print the friendly completion line twice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: E2E-22-01: does a single puzzle solve still print the friendly completion line twice?, Source Nodes
-
-### Community 226 - "Q: ENG28-ACTIVATION-01: which node canonically owns formatEvent transcript rendering and suppression of puzzle-activated, and is the effect/event pipeline unchanged?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG28-ACTIVATION-01: which node canonically owns formatEvent transcript rendering and suppression of puzzle-activated, and is the effect/event pipeline unchanged?, Source Nodes
-
-### Community 227 - "Q: ENG28-ACTIVATION-01: which canonical node owns formatEvent transcript rendering for puzzle-activated, and is render-time suppression the only compliant change?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG28-ACTIVATION-01: which canonical node owns formatEvent transcript rendering for puzzle-activated, and is render-time suppression the only compliant change?, Source Nodes
-
-### Community 228 - "Q: Can the Playwright MCP browser tools drive the app in this engine-issue-28 session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools drive the app in this engine-issue-28 session?, Source Nodes
-
-### Community 229 - "Q: ENG28-ACTIVATION-01 which nodes own puzzle-activated suppression and the effect pipeline?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG28-ACTIVATION-01 which nodes own puzzle-activated suppression and the effect pipeline?, Source Nodes
-
-### Community 230 - "Q: Which canonical node owns formatEvent transcript rendering for ENG10-FEEDBACK-01 answer-evaluated prefixes, and is there a duplicate owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns formatEvent transcript rendering for ENG10-FEEDBACK-01 answer-evaluated prefixes, and is there a duplicate owner?, Source Nodes
-
-### Community 231 - "Q: Which authored question prompt should enterSwitchFloorQuiz() wait for in the merged app (q-dr-01 or another)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which authored question prompt should enterSwitchFloorQuiz() wait for in the merged app (q-dr-01 or another)?, Source Nodes
-
-### Community 232 - "Q: Can the Playwright MCP browser tools drive the app in this browser-tester session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools drive the app in this browser-tester session?, Source Nodes
-
-### Community 233 - "Q: Where are the canonical Save/Download confirmation routing nodes and the bus-publish seam for engine-issue-16?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical Save/Download confirmation routing nodes and the bus-publish seam for engine-issue-16?, Source Nodes
-
-### Community 234 - "Q: Which canonical node owns answer-evaluated transcript feedback in ENG10-FEEDBACK-01, and is the fixed Correct./Incorrect. prefix duplicated anywhere else in src?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns answer-evaluated transcript feedback in ENG10-FEEDBACK-01, and is the fixed Correct./Incorrect. prefix duplicated anywhere else in src?, Source Nodes
-
-### Community 235 - "Q: ENG16-SAVECONFIRM-01: which canonical node owns the Save/Download confirmation path and should GameWindow.makeActions() route through it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG16-SAVECONFIRM-01: which canonical node owns the Save/Download confirmation path and should GameWindow.makeActions() route through it?, Source Nodes
-
-### Community 236 - "Q: ENG10 e2e: why did the quiz panel stay hidden when the ask command was submitted immediately after the second east?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG10 e2e: why did the quiz panel stay hidden when the ask command was submitted immediately after the second east?, Source Nodes
-
-### Community 237 - "Q: ENG10 browser QA: which seam reliably enters the switchyard quiz and which event names/fields own answer feedback?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG10 browser QA: which seam reliably enters the switchyard quiz and which event names/fields own answer feedback?, Source Nodes
-
-### Community 238 - "Q: Can the Playwright MCP browser drive the app in this engine-issue-16 session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser drive the app in this engine-issue-16 session?, Source Nodes
-
-### Community 239 - "Q: Why do two engine-issue-9 quick-answer browser tests fail on the engine-issue-16 branch?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why do two engine-issue-9 quick-answer browser tests fail on the engine-issue-16 branch?, Source Nodes
-
-### Community 240 - "Q: ENG16-SAVECONFIRM-01: where do the canonical Save/Download confirmation lines come from and how do sidebar buttons reach them?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG16-SAVECONFIRM-01: where do the canonical Save/Download confirmation lines come from and how do sidebar buttons reach them?, Source Nodes
-
-### Community 241 - "Q: How should browser-tester run e2e on a different port without touching playwright.config.ts for engine-issue-16?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How should browser-tester run e2e on a different port without touching playwright.config.ts for engine-issue-16?, Source Nodes
-
-### Community 242 - "Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived for the view and rendered in the panel?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived for the view and rendered in the panel?, Source Nodes
-
-### Community 243 - "Q: Where are the quiz pass-mark requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the quiz pass-mark requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?, Source Nodes
-
-### Community 244 - "Q: Where is the canonical QuizView shape that the engine-issue-30 pass-mark presentation drift affects?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical QuizView shape that the engine-issue-30 pass-mark presentation drift affects?, Source Nodes
-
-### Community 245 - "Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?, Source Nodes
-
-### Community 246 - "Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?, Source Nodes
-
-### Community 247 - "Q: Where does autosave hook into Game.submit and where is the quarantine download button defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does autosave hook into Game.submit and where is the quarantine download button defined?, Source Nodes
-
-### Community 248 - "Q: Where do autosave after submit and the quarantined-save download button live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do autosave after submit and the quarantined-save download button live?, Source Nodes
-
-### Community 249 - "Q: ENG24 autosave: why does the post-observer trace assertion fail even though the saved DTO has final state?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG24 autosave: why does the post-observer trace assertion fail even though the saved DTO has final state?, Source Nodes
-
-### Community 250 - "Q: Which canonical nodes own autosave on Game.submit and the five SaveControls buttons for ENG24-AUTOSAVE-01 and ENG31-REMOVEQUARANTINE-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own autosave on Game.submit and the five SaveControls buttons for ENG24-AUTOSAVE-01 and ENG31-REMOVEQUARANTINE-01?, Source Nodes
-
-### Community 251 - "Q: Why do 11 unrelated e2e tests fail on the port-5224 run?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why do 11 unrelated e2e tests fail on the port-5224 run?, Source Nodes
-
-### Community 252 - "Q: Where are QuizView.remainingWrong and the fresh-start save writes defined, and which doc sections own them?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are QuizView.remainingWrong and the fresh-start save writes defined, and which doc sections own them?, Source Nodes
-
-### Community 253 - "Q: ENG24-FRESHSTART-01/DEDUP-01: which nodes own fresh-start state construction and the live save write?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG24-FRESHSTART-01/DEDUP-01: which nodes own fresh-start state construction and the live save write?, Source Nodes
-
-### Community 254 - "Q: ENG30-REMAINING-02: where is remainingWrong derived and which QuizView node is canonical for the red tests?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG30-REMAINING-02: where is remainingWrong derived and which QuizView node is canonical for the red tests?, Source Nodes
-
-### Community 255 - "Q: Where are QuizView.remainingWrong, createFreshState and the fresh-start save writes defined, and which seam owns them?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are QuizView.remainingWrong, createFreshState and the fresh-start save writes defined, and which seam owns them?, Source Nodes
-
-### Community 256 - "Q: Does any second node implement a conditional use effect or authored useText mapping outside the canonical producer?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does any second node implement a conditional use effect or authored useText mapping outside the canonical producer?, Source Nodes
-
-### Community 257 - "Q: Where is the conditional use producer, authored useText mapping and condition gate owned for W6S-01..04?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the conditional use producer, authored useText mapping and condition gate owned for W6S-01..04?, Source Nodes
-
-### Community 258 - "Q: ENG24-REANCHOR-UNIT-02: which node owns typed restart and its fresh-state save, and where is the inherited no-write loop?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG24-REANCHOR-UNIT-02: which node owns typed restart and its fresh-state save, and where is the inherited no-write loop?, Source Nodes
-
-### Community 259 - "Q: Where are the pass-line requirementLine helper, the unused QUARANTINE_DOWNLOAD_NAME export, the restart fresh-start writes, and the quiz view fields defined for ENG30 re-anchoring and fresh-start QA?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the pass-line requirementLine helper, the unused QUARANTINE_DOWNLOAD_NAME export, the restart fresh-start writes, and the quiz view fields defined for ENG30 re-anchoring and fresh-start QA?, Source Nodes
-
-### Community 260 - "Q: Revision round 1: where are the two stale e2e expectations that New Game leaves storage empty and typed load restores a seeded score-7 save, now that .newGame() writes a fresh save?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Revision round 1: where are the two stale e2e expectations that New Game leaves storage empty and typed load restores a seeded score-7 save, now that .newGame() writes a fresh save?, Source Nodes
-
-### Community 261 - "Q: ward-w7-fixes: canonical owners for parser aliases, unlock denial, quiz starts, hint targets"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ward-w7-fixes: canonical owners for parser aliases, unlock denial, quiz starts, hint targets, Source Nodes
-
-### Community 262 - "Q: Which seams own load confirmation, transient hint clearing on quiz retry, and the quiz requirement aria-live region?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which seams own load confirmation, transient hint clearing on quiz retry, and the quiz requirement aria-live region?, Source Nodes
-
-### Community 263 - "Q: Why does typing hint after a switchyard quiz retry say there is nothing more to suggest, and how should the browser e2e reach a fresh hint?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does typing hint after a switchyard quiz retry say there is nothing more to suggest, and how should the browser e2e reach a fresh hint?, Source Nodes
-
-### Community 264 - "Q: W7F-01..14: which canonical owners implement parser aliases, unlock splitting, gate denial, blockedText shape/adapt, quiz idempotence, transfer announcement, title copy and room hint targets?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: W7F-01..14: which canonical owners implement parser aliases, unlock splitting, gate denial, blockedText shape/adapt, quiz idempotence, transfer announcement, title copy and room hint targets?, Source Nodes
-
-### Community 265 - "Q: Which canonical nodes supply the approved title copy, help aliases and gate fallback that the four stale e2e assertions must re-anchor?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes supply the approved title copy, help aliases and gate fallback that the four stale e2e assertions must re-anchor?, Source Nodes
-
-### Community 266 - "Q: Why do four W7 browser tests still fail after the string re-anchor, and is it caused by this slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why do four W7 browser tests still fail after the string re-anchor, and is it caused by this slice?, Source Nodes
-
-### Community 267 - "Q: Which canonical nodes own browser save seeding and continuation for gated later-area e2e traces?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own browser save seeding and continuation for gated later-area e2e traces?, Source Nodes
-
-### Community 268 - "Q: Which accepted sources own the hub escape reply and interface room prose re-anchored in W7 Beat C, and the 23-room bundle count?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which accepted sources own the hub escape reply and interface room prose re-anchored in W7 Beat C, and the 23-room bundle count?, Source Nodes
-
-### Community 269 - "Q: After the W6 handoff regeneration, which accepted sources own the revised hub and interface room prose asserted by W7 Beat C?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: After the W6 handoff regeneration, which accepted sources own the revised hub and interface room prose asserted by W7 Beat C?, Source Nodes
-
-### Community 270 - "Q: Which code paths own wrong-order unlock refusal and arrival scenery examine"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which code paths own wrong-order unlock refusal and arrival scenery examine, Source Nodes
-
-### Community 271 - "Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?, Source Nodes
-
-### Community 272 - "Q: Which canonical nodes own the WR2-B1 wrong-order unlock refusal, WR2-B2 item-first unlock preservation and WR2-E1 arrival scenery examine contracts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the WR2-B1 wrong-order unlock refusal, WR2-B2 item-first unlock preservation and WR2-E1 arrival scenery examine contracts?, Source Nodes
-
-### Community 273 - "Q: Who owns arrival register/record/mark scenery prose for WR2-E1?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Who owns arrival register/record/mark scenery prose for WR2-E1?, Source Nodes
-
-### Community 274 - "Q: Who owns wrong-order unlock refusal for a non-portable item offered as the key-like item (WR2-B1)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Who owns wrong-order unlock refusal for a non-portable item offered as the key-like item (WR2-B1)?, Source Nodes
-
-### Community 275 - "Q: Bypass check on WR2-B1 refusal literal and WR2-E1 arrival scenery prose: any reimplementation outside the canonical hub?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Bypass check on WR2-B1 refusal literal and WR2-E1 arrival scenery prose: any reimplementation outside the canonical hub?, Source Nodes
-
-### Community 276 - "Q: Where is the approved dial blocked string pinned in tests, and which authority superseded it in round 2?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the approved dial blocked string pinned in tests, and which authority superseded it in round 2?, Source Nodes
-
-### Community 277 - "Q: Why cannot the ten turns-since hint ladders unlock through ordinary browser commands on the clean win?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why cannot the ten turns-since hint ladders unlock through ordinary browser commands on the clean win?, Source Nodes
-
-### Community 278 - "Q: Do the record and mark aliases in the room-arrival SCENERY entry make resolveScenery ambiguous?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do the record and mark aliases in the room-arrival SCENERY entry make resolveScenery ambiguous?, Source Nodes
-
-### Community 279 - "Q: Why is Continue disabled after reloading a full authored win save?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why is Continue disabled after reloading a full authored win save?, Source Nodes
-
-### Community 280 - "Q: Is the zone-1 turns-since hint dead end a content-authoring issue rather than an engine bug, and what content options exist?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is the zone-1 turns-since hint dead end a content-authoring issue rather than an engine bug, and what content options exist?, Source Nodes
-
-### Community 281 - "Q: Why did eleven e2e tests fail after the round-2 ward card regeneration, and how were stale expectations re-anchored?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did eleven e2e tests fail after the round-2 ward card regeneration, and how were stale expectations re-anchored?, Source Nodes
-
-### Community 282 - "Q: Why does a crafted v1 save with empty room inventories make 'unlock practice cabinet with practice key' return 'I don't understand that.'?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does a crafted v1 save with empty room inventories make 'unlock practice cabinet with practice key' return 'I don't understand that.'?, Source Nodes
-
-### Community 283 - "Q: Can the coverage graph supply the round-2 dial blocked string, the saving keyword and the state-true hub/Interface prose?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the coverage graph supply the round-2 dial blocked string, the saving keyword and the state-true hub/Interface prose?, Source Nodes
-
-### Community 284 - "Q: Where does putHandler() choose toOwnerId for an authored item fixture and how is putInteraction() reused?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does putHandler() choose toOwnerId for an authored item fixture and how is putInteraction() reused?, Source Nodes
-
-### Community 285 - "Q: Does mapping every item PUT target to the current room break existing parser verb contracts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does mapping every item PUT target to the current room break existing parser verb contracts?, Source Nodes
-
-### Community 286 - "Q: Why does a clean authored win save fail hasValidReferences and disable Continue after reload?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does a clean authored win save fail hasValidReferences and disable Continue after reload?, Source Nodes
-
-### Community 287 - "Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, the existing answer paths and the outside-quiz unknown path?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, the existing answer paths and the outside-quiz unknown path?, Source Nodes
-
-### Community 288 - "Q: Which canonical node owns exact displayed quiz option text as an answer, and where should the WR3-A1 fix and shared option-text normalisation live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns exact displayed quiz option text as an answer, and where should the WR3-A1 fix and shared option-text normalisation live?, Source Nodes
-
-### Community 289 - "Q: Which node owns grant-item inventory mutation and how does it keep one owner per item?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns grant-item inventory mutation and how does it keep one owner per item?, Source Nodes
-
-### Community 290 - "Q: Does grant-item need a new helper to remove authored initialRoom copies?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does grant-item need a new helper to remove authored initialRoom copies?, Source Nodes
-
-### Community 291 - "Q: Can a Playwright e2e test retry quiz starts until a target option is not the final question?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can a Playwright e2e test retry quiz starts until a target option is not the final question?, Source Nodes
-
-### Community 292 - "Q: Does a wrong free-text quiz answer receive the quiz's out-of-range string?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does a wrong free-text quiz answer receive the quiz's out-of-range string?, Source Nodes
-
-### Community 293 - "Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, answer N/bare N and the outside-quiz unknown path?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, answer N/bare N and the outside-quiz unknown path?, Source Nodes
-
-### Community 294 - "Q: Why did the full-win e2e fail after the F3 ownership fix, and which failures were e2e fixture mistakes rather than product gaps?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did the full-win e2e fail after the F3 ownership fix, and which failures were e2e fixture mistakes rather than product gaps?, Source Nodes
-
-### Community 295 - "Q: WR4-B1/B2/C1: which canonical nodes own put/take placement feedback, transfer-item ownership and out-of-room give feedback?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: WR4-B1/B2/C1: which canonical nodes own put/take placement feedback, transfer-item ownership and out-of-room give feedback?, Source Nodes
-
-### Community 296 - "Q: Where are item ownership and current-room visibility owned, and can a block placed in a visible fixture stay nameable?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are item ownership and current-room visibility owned, and can a block placed in a visible fixture stay nameable?, Source Nodes
-
-### Community 297 - "Q: Can out-of-room give/show with an unresolvable item emit the canonical absence line without a new Command variant or content card?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can out-of-room give/show with an unresolvable item emit the canonical absence line without a new Command variant or content card?, Source Nodes
-
-### Community 298 - "Q: Who owns the fallback source owner for a take when no visible open container branch applies (WR4-B1 closed-cabinet retrieval)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Who owns the fallback source owner for a take when no visible open container branch applies (WR4-B1 closed-cabinet retrieval)?, Source Nodes
-
-### Community 299 - "Q: Where do putHandler(), takeHandler(), describeTarget(), ItemVisibility, formatEvent(), GameEvent, TitleScreen, SaveControls and GameViewData live, and what real event names and view fields should browser assertions use?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do putHandler(), takeHandler(), describeTarget(), ItemVisibility, formatEvent(), GameEvent, TitleScreen, SaveControls and GameViewData live, and what real event names and view fields should browser assertions use?, Source Nodes
-
-### Community 300 - "Q: Does the assistance orientation quiz always present questions in the authored questionIds order?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the assistance orientation quiz always present questions in the authored questionIds order?, Source Nodes
-
-### Community 301 - "Q: Why does a save written immediately after 'place practice block in practice cabinet' get quarantined as invalid-content on reload?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does a save written immediately after 'place practice block in practice cabinet' get quarantined as invalid-content on reload?, Source Nodes
-
-### Community 302 - "Q: WR4 persistence blocker: which canonical SaveManager nodes reject a state.rooms key that is a fixture item ID holding a placed item?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: WR4 persistence blocker: which canonical SaveManager nodes reject a state.rooms key that is a fixture item ID holding a placed item?, Source Nodes
-
-### Community 303 - "Q: Which SaveManager reference validation quarantines a fixture-owned item inventory key, and what is the smallest canonical fix?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which SaveManager reference validation quarantines a fixture-owned item inventory key, and what is the smallest canonical fix?, Source Nodes
-
-### Community 304 - "Q: After the SaveManager fix, does a save written with the practice block placed in the fixture cabinet reload with Continue enabled, and is the invalid-json quarantine path still intact?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: After the SaveManager fix, does a save written with the practice block placed in the fixture cabinet reload with Continue enabled, and is the invalid-json quarantine path still intact?, Source Nodes
-
-### Community 305 - "Q: Where is the out-of-room give/show absence feedback handled and is a new Command variant required?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the out-of-room give/show absence feedback handled and is a new Command variant required?, Source Nodes
-
-### Community 306 - "Q: WR4-C1-FIX browser QA: which canonical nodes own out-of-room give/show feedback and the real transcript/state fields?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: WR4-C1-FIX browser QA: which canonical nodes own out-of-room give/show feedback and the real transcript/state fields?, Source Nodes
-
-### Community 307 - ".prettierrc.json"
-Cohesion: 0.40
-Nodes (4): printWidth, proseWrap, singleQuote, trailingComma
-
-### Community 308 - "Q: Where is P-TAKE-01 takeHandler and what governs portable items?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Where is P-TAKE-01 takeHandler and what governs portable items?
-
-### Community 309 - "Q: Find a document heading node named Room entry text"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Find a document heading node named Room entry text
-
-### Community 310 - "Q: graphify section '6.1' — which document owns the event to view mapping?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: graphify section '6.1' — which document owns the event to view mapping?
-
-### Community 311 - "Q: Which coverage-graph nodes document the tutorial-complete gate for hub east/north?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Which coverage-graph nodes document the tutorial-complete gate for hub east/north?
-
-### Community 312 - "Q: Where are use interaction effects, ItemDefinition and useHandler owned?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are use interaction effects, ItemDefinition and useHandler owned?, Source Nodes
-
-### Community 314 - "application-and-ui.md"
+### Community 39 - "conditionalItems.ts"
 Cohesion: 0.07
-Nodes (33): Checklist, Definition of done, Graph check, Hazard writing, Mandatory reading, Passes, Checklist, Definition of done (+25 more)
+Nodes (52): TextVariant, GetRoomAbsent, block(), canonicalAliases(), CT_ITEM_ID, CT_ROOM, ctBundle(), CtBundleOptions (+44 more)
 
-### Community 315 - "quest.ts"
+### Community 40 - "scopedAliases"
 Cohesion: 0.07
-Nodes (56): directoryOf(), ParsedCard, absentFindings(), addEffectiveRooms(), addHome(), addQuestHomes(), addRefedId(), addStepHomes() (+48 more)
+Nodes (53): PROTECTED_ITEM_REFUSAL, scopedAliases(), toScopedAlias(), LOCAL_AREA_ID, LOCAL_WORLD_ID, applyEffects(), chuteLine(), interactionLine() (+45 more)
 
-### Community 316 - "prompts/play-tester.md"
-Cohesion: 0.15
-Nodes (12): Content playability and effectiveness review, Definition of done, Focus, Functional verification, Getting the browser, Golden rule, How to play, Purpose marker (+4 more)
+### Community 41 - "content/index.ts"
+Cohesion: 0.06
+Nodes (26): area, bundle, renderedDescription(), START_POSITION, startRoom, SeedState, areaHeaders(), authoredArea() (+18 more)
 
-### Community 318 - "Q: Where is the authoring-only key set and the stray-authoring-key placement check owned, and which collections does the walk visit?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the authoring-only key set and the stray-authoring-key placement check owned, and which collections does the walk visit?, Source Nodes
+### Community 42 - "GameState.ts"
+Cohesion: 0.07
+Nodes (43): 2. Model, 3.2 Entity and system state, 3.3 Invariants, 3. Persisted shape (canonical), areaPairForTopic(), collectionTally, MARKER, acquisitionEvents() (+35 more)
 
-### Community 319 - "Q: Query formatEvent, GameEvent, GameWindow, OutputLog, scrollToLatest, pinnedToLatest for UI-LOGSCROLL scroll geometry E2E"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Query formatEvent, GameEvent, GameWindow, OutputLog, scrollToLatest, pinnedToLatest for UI-LOGSCROLL scroll geometry E2E, Source Nodes
+### Community 43 - "transportNames.ts"
+Cohesion: 0.08
+Nodes (48): AliasInput, AI_FALLBACK_ID, AI_ID, BLOCK_ID, BLOCK_NAME, CABINET_ID, CABINET_NAME, CAPS_ID (+40 more)
 
-### Community 320 - "Q: MD-RENDER-01: which canonical UI node owns the marked DOM-only renderer boundary for transcript and panel Markdown?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01: which canonical UI node owns the marked DOM-only renderer boundary for transcript and panel Markdown?, Source Nodes
-
-### Community 321 - "Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?, Source Nodes
-
-### Community 322 - "Q: Where is the stray authoring-key guard defined and is AUTHORING_KEYS the sole owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the stray authoring-key guard defined and is AUTHORING_KEYS the sole owner?, Source Nodes
-
-### Community 323 - "Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?, Source Nodes
-
-### Community 324 - "Q: pinnedToLatest node in graphify-out/graph.json"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: pinnedToLatest node in graphify-out/graph.json, Source Nodes
-
-### Community 325 - "Q: MD-RENDER-01: which canonical UI node owns the Markdown to DOM boundary?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01: which canonical UI node owns the Markdown to DOM boundary?, Source Nodes
-
-### Community 326 - "Q: MD-RENDER-01: is there an existing link allowlist or text-node helper to reuse?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01: is there an existing link allowlist or text-node helper to reuse?, Source Nodes
-
-### Community 327 - "Q: MD-RENDER-01: why do seven tests fail after the renderer is implemented?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01: why do seven tests fail after the renderer is implemented?, Source Nodes
-
-### Community 328 - "Q: FakeElement FakeDocument .createTextNode() installFakeDocument() OutputLog appendLine() — which node owns the fake text-node tagName casing that caused markdown renderer test failures?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: FakeElement FakeDocument .createTextNode() installFakeDocument() OutputLog appendLine() — which node owns the fake text-node tagName casing that caused markdown renderer test failures?, Source Nodes
-
-### Community 329 - "Q: MD-RENDER-02/11/15: which canonical nodes own the ___person___ bold-italic shape, raw HTML newline preservation and rejected-link label text?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-02/11/15: which canonical nodes own the ___person___ bold-italic shape, raw HTML newline preservation and rejected-link label text?, Source Nodes
-
-### Community 330 - "Q: MD-RENDER-01 round 1: which canonical nodes own bold-italic emphasis, raw-HTML leaf text and rejected-link labels in the markdown renderer?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01 round 1: which canonical nodes own bold-italic emphasis, raw-HTML leaf text and rejected-link labels in the markdown renderer?, Source Nodes
-
-### Community 331 - "Q: MD-RENDER-01 round 1: after adding plainText() and boldItalicMarker(), are there duplicate canonical nodes, bypasses or new cross-layer edges?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01 round 1: after adding plainText() and boldItalicMarker(), are there duplicate canonical nodes, bypasses or new cross-layer edges?, Source Nodes
-
-### Community 332 - "Q: MD-RENDER-01 round 1: is there an existing plain-token-text extractor or triple-marker detector to reuse before adding plainText() and boldItalicMarker()?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-RENDER-01 round 1: is there an existing plain-token-text extractor or triple-marker detector to reuse before adding plainText() and boldItalicMarker()?, Source Nodes
-
-### Community 333 - "Q: Which UI nodes own transcript echo, panel channels and the fake DOM for MD-UI-01 to MD-UI-10?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which UI nodes own transcript echo, panel channels and the fake DOM for MD-UI-01 to MD-UI-10?, Source Nodes
-
-### Community 334 - "Q: QuizPanel .refresh() requirementLine() FakeElement createTextNode() OutputLog — how is the quiz requirement rendered and how does the fake text node expose tagName for UI-PASSMARK-A11Y-03?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: QuizPanel .refresh() requirementLine() FakeElement createTextNode() OutputLog — how is the quiz requirement rendered and how does the fake text node expose tagName for UI-PASSMARK-A11Y-03?, Source Nodes
-
-### Community 335 - "Q: MD-UI-01: which canonical UI nodes own the plain/Markdown transcript channels and how do appendPlain, appendMarkdownBlock and appendMarkdownInline reuse them?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-UI-01: which canonical UI nodes own the plain/Markdown transcript channels and how do appendPlain, appendMarkdownBlock and appendMarkdownInline reuse them?, Source Nodes
-
-### Community 336 - "Q: MD-UI-01 reviewer-FAIL round: which graph nodes own block/inline markdown channels, quiz requirement order and GameWindow event routing?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-UI-01 reviewer-FAIL round: which graph nodes own block/inline markdown channels, quiz requirement order and GameWindow event routing?, Source Nodes
-
-### Community 337 - "Q: MD-UI-01 round 1: which canonical UI node owns block vs inline transcript channels after removing the NUMBERED_OPTION heuristic, and can the first MD-UI-09 test stay green?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-UI-01 round 1: which canonical UI node owns block vs inline transcript channels after removing the NUMBERED_OPTION heuristic, and can the first MD-UI-09 test stay green?, Source Nodes
-
-### Community 338 - "Q: MD-UI-01 round 2: which canonical UI node owns ordered-list numbering (OL start) and the transcript block channel for formatted event lines?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-UI-01 round 2: which canonical UI node owns ordered-list numbering (OL start) and the transcript block channel for formatted event lines?, Source Nodes
-
-### Community 339 - "Q: MD-HELP and MD-STATUS: which canonical nodes own generated help, room entry lines and status copy?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-HELP and MD-STATUS: which canonical nodes own generated help, room entry lines and status copy?, Source Nodes
-
-### Community 340 - "Q: COMMAND_TABLE helpText() CommandSpec DIRECTIONS describeRoom() scoreHandler() formatEvent() topicLabel() RoomSummary — which canonical nodes own grouped help and room-entry text?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: COMMAND_TABLE helpText() CommandSpec DIRECTIONS describeRoom() scoreHandler() formatEvent() topicLabel() RoomSummary — which canonical nodes own grouped help and room-entry text?, Source Nodes
-
-### Community 341 - "Q: MD-HELP-01/MD-STATUS-01 round 1: which canonical nodes own the 21-verb COMMAND_TABLE group split, the Saves help section, and the four-entry room heading?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-HELP-01/MD-STATUS-01 round 1: which canonical nodes own the 21-verb COMMAND_TABLE group split, the Saves help section, and the four-entry room heading?, Source Nodes
-
-### Community 342 - "Q: Which canonical nodes own generated help text, transcript rendering and the four-part room heading for the MD-HELP-01/MD-STATUS-01 e2e updates?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own generated help text, transcript rendering and the four-part room heading for the MD-HELP-01/MD-STATUS-01 e2e updates?, Source Nodes
-
-### Community 343 - "Q: MD-CSS-01–07: which canonical node owns transcript styling, and are there competing stylesheets or inline style writers to bypass?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-CSS-01–07: which canonical node owns transcript styling, and are there competing stylesheets or inline style writers to bypass?, Source Nodes
-
-### Community 344 - "Q: MD-CSS-01–07 browser QA: which canonical nodes own transcript CSS, table/fence DOM shape and the Pages footer link?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-CSS-01–07 browser QA: which canonical nodes own transcript CSS, table/fence DOM shape and the Pages footer link?, Source Nodes
-
-### Community 345 - "Q: CommandSpec CommandTableModule ParserLike PutFixture npcState resolveNpcRaw import owners for tests/parser/CommandTable.test.ts"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: CommandSpec CommandTableModule ParserLike PutFixture npcState resolveNpcRaw import owners for tests/parser/CommandTable.test.ts, Source Nodes
-
-### Community 346 - "Q: MD-STATUS-02 roomEntryLines room description paragraph break look message; W6H-COUNTS-01 accepted card item count"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: MD-STATUS-02 roomEntryLines room description paragraph break look message; W6H-COUNTS-01 accepted card item count, Source Nodes
-
-### Community 347 - "Q: Do style.css, .output-log and .table-scroll exist as labels in graphify-out/graph.json for MD-CSS browser QA?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Do style.css, .output-log and .table-scroll exist as labels in graphify-out/graph.json for MD-CSS browser QA?
-
-### Community 348 - "Q: Does the coverage graph (docs/graphify-out/graph.json) describe the Markdown transcript CSS requirements in spec sections 8 and 10.12?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Does the coverage graph (docs/graphify-out/graph.json) describe the Markdown transcript CSS requirements in spec sections 8 and 10.12?
-
-### Community 349 - "Q: Where does the inventory reply name items and which helper owns the display article?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the inventory reply name items and which helper owns the display article?, Source Nodes
-
-### Community 351 - "Q: Which UI node owns resize/reflow re-pinning of the overflowing transcript, and can an existing owner of scroll positioning be reused?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which UI node owns resize/reflow re-pinning of the overflowing transcript, and can an existing owner of scroll positioning be reused?, Source Nodes
-
-### Community 352 - "Q: Which node owns the authoring-key placement rule in the YAML content schema, and where is the authoring-only key set?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the authoring-key placement rule in the YAML content schema, and where is the authoring-only key set?, Source Nodes
-
-### Community 353 - "submit"
-Cohesion: 0.13
-Nodes (29): act(), expectReply(), LiveState, muffleBell(), replySince(), SIGIL_IDS, startInPantry(), startInServantsHall() (+21 more)
-
-### Community 354 - "Q: Which surface duplicates the authored conversation prompt in slice2-convprompt (UI-CONVPROMPT-01)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which surface duplicates the authored conversation prompt in slice2-convprompt (UI-CONVPROMPT-01)?, Source Nodes
-
-### Community 355 - "Q: describeTarget() examineHandler() ActorState DialogueSystem describeScenery() message() SINGLE_ALIASES Command ParsedCommand EffectApplier .react() inferAskActor() — where is examine-on-NPC wording owned?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: describeTarget() examineHandler() ActorState DialogueSystem describeScenery() message() SINGLE_ALIASES Command ParsedCommand EffectApplier .react() inferAskActor() — where is examine-on-NPC wording owned?, Source Nodes
-
-### Community 356 - "Q: Is there a second owner of the panel prompt render after removing the duplicate?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is there a second owner of the panel prompt render after removing the duplicate?, Source Nodes
-
-### Community 357 - "Q: DialogueSystem .react() endConversation() ConversationFlow.ts ActorState byeCommand npcHandler() message() formatEvent CommandTable.ts — silent bye acknowledgement"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: DialogueSystem .react() endConversation() ConversationFlow.ts ActorState byeCommand npcHandler() message() formatEvent CommandTable.ts — silent bye acknowledgement, Source Nodes
-
-### Community 358 - "The House of Wisdom and the Pattern Mill"
-Cohesion: 0.12
-Nodes (15): 4. The mill's repairs are hard to discover and the prose names unregistered nouns, 5. The Pattern Mill needs knowledge and reasoning well beyond a typical 12-year-old, 6. `put condition plate in exit frame` reports success but the frame stays empty, 7. All four section lights stay dark after several completed repairs, 8. Hints sometimes describe another room's puzzle, 9. Internal identifiers are visible in the Saves panel, Blind playtest report - 2026-12-07, Entry and tutorial (The Arrival Bay -> Assistance Ward) (+7 more)
-
-### Community 359 - "Q: Which canonical UI node owns block Markdown ordered-list rendering and which authored catalogue supplies the ward calibration topic response?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical UI node owns block Markdown ordered-list rendering and which authored catalogue supplies the ward calibration topic response?, Source Nodes
-
-### Community 360 - "Q: Does the running Assistance Ward load the regenerated intake prose, tally token description and Nia default dialogue?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the running Assistance Ward load the regenerated intake prose, tally token description and Nia default dialogue?, Source Nodes
-
-### Community 361 - "Q: Where do the shared unknown-command response, the hint cooldown refusal, the out-of-quiz answer message and the sidebar topic label live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the shared unknown-command response, the hint cooldown refusal, the out-of-quiz answer message and the sidebar topic label live?, Source Nodes
-
-### Community 362 - "Q: Where are the canonical owners for shared unknown command feedback, hint cooldown refusal, out-of-quiz answer, ward completion label and published topic-completion notices?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical owners for shared unknown command feedback, hint cooldown refusal, out-of-quiz answer, ward completion label and published topic-completion notices?, Source Nodes
-
-### Community 363 - "Q: Where is an existing owner of section lights text and puzzle item protection before adding new helpers?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is an existing owner of section lights text and puzzle item protection before adding new helpers?, Source Nodes
-
-### Community 364 - "Q: ENG13 inventory pins after the withArticle fix: what does the inventory reply print for resolved and unresolved items?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENG13 inventory pins after the withArticle fix: what does the inventory reply print for resolved and unresolved items?, Source Nodes
-
-### Community 365 - "Q: Where do the Pattern Mill quiz counts and pass marks, the Dierdre gate, the Weft Tally prompt and the browser save seeding seam live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the Pattern Mill quiz counts and pass marks, the Dierdre gate, the Weft Tally prompt and the browser save seeding seam live?, Source Nodes
-
-### Community 366 - "Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?, Source Nodes
-
-### Community 367 - "Q: Where is the item-slip-tooth use row on item-counting-ratchet owned and what prose does it return?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the item-slip-tooth use row on item-counting-ratchet owned and what prose does it return?, Source Nodes
-
-### Community 368 - "Q: Which canonical node gates the quiz win set for game-won and restore?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node gates the quiz win set for game-won and restore?, Source Nodes
-
-### Community 369 - "Q: Is the Goodbye. acknowledgement reimplemented outside DialogueSystem?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is the Goodbye. acknowledgement reimplemented outside DialogueSystem?, Source Nodes
-
-### Community 370 - "Q: Which existing owner applies a message effect into buffered events in core?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which existing owner applies a message effect into buffered events in core?, Source Nodes
-
-### Community 371 - "Q: Where is the in-conversation bye acknowledgement and conversation-exit seam owned?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the in-conversation bye acknowledgement and conversation-exit seam owned?, Source Nodes
-
-### Community 372 - "Q: Which surface owns the authored conversation prompt after slice2-convprompt, and what do ConversationPanel.refresh and formatEvent render?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which surface owns the authored conversation prompt after slice2-convprompt, and what do ConversationPanel.refresh and formatEvent render?, Source Nodes
-
-### Community 373 - "Q: Which real authored content IDs drive the arrival AI yes/no suggested prompt?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which real authored content IDs drive the arrival AI yes/no suggested prompt?, Source Nodes
-
-### Community 374 - "Q: After the application viewData split, are areaViews, quizView and hintViews duplicated or bypassed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: After the application viewData split, are areaViews, quizView and hintViews duplicated or bypassed?, Source Nodes
-
-### Community 375 - "Q: After adding the targeted-use seam, are there duplicate canonical nodes or bypasses of the targetedUses hubs?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: After adding the targeted-use seam, are there duplicate canonical nodes or bypasses of the targetedUses hubs?, Source Nodes
-
-### Community 376 - "Q: Where are the canonical owners for shared unknown feedback, hint cooldown refusal, out-of-quiz answer, sidebar ward label and published topic-completion filtering?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical owners for shared unknown feedback, hint cooldown refusal, out-of-quiz answer, sidebar ward label and published topic-completion filtering?, Source Nodes
-
-### Community 377 - "Q: Bypass audit: do the new shared strings or the publish filter reappear outside their canonical hubs?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Bypass audit: do the new shared strings or the publish filter reappear outside their canonical hubs?, Source Nodes
-
-### Community 378 - "markdownRendering.test.ts"
-Cohesion: 0.15
-Nodes (15): dependencies, marked@^18, marked, allNodes(), assertClean(), declaredClasses(), elementTags(), fakeNode() (+7 more)
-
-### Community 379 - "Q: Where are the canonical SaveManager slot API, validation reasons and in-memory persistence fixtures for the slots-core red tests?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical SaveManager slot API, validation reasons and in-memory persistence fixtures for the slots-core red tests?, Source Nodes
-
-### Community 380 - "Q: Which hand built SaveManager fakes in tests need the new slot methods so typecheck stays green?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which hand built SaveManager fakes in tests need the new slot methods so typecheck stays green?, Source Nodes
-
-### Community 381 - "Q: Do any production files bypass slotKey, cursor advancement or validate outside SaveManager?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do any production files bypass slotKey, cursor advancement or validate outside SaveManager?, Source Nodes
-
-### Community 382 - "Q: Where do the canonical save slot API, envelope, cursor key and validation contracts live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the canonical save slot API, envelope, cursor key and validation contracts live?, Source Nodes
-
-### Community 383 - "Q: What canonical cursor and rngSeed contracts should the four slots-core fixture mistakes assert?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: What canonical cursor and rngSeed contracts should the four slots-core fixture mistakes assert?, Source Nodes
-
-### Community 384 - "Q: Where are the canonical SlotBank, SlotStatus and SlotSummary definitions and what should the fixture do?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical SlotBank, SlotStatus and SlotSummary definitions and what should the fixture do?, Source Nodes
-
-### Community 385 - "Q: Game MetaAction SaveManager .saveSlot() .loadSlot() .slotSummaries() .dispatch() .getViewData() GameViewData Random .seed() GameState"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Game MetaAction SaveManager .saveSlot() .loadSlot() .slotSummaries() .dispatch() .getViewData() GameViewData Random .seed() GameState, Source Nodes
-
-### Community 386 - "Q: Where do the meta classifier, Game facade, slot SaveManager and view builders live, and can they be shared without duplication?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the meta classifier, Game facade, slot SaveManager and view builders live, and can they be shared without duplication?, Source Nodes
-
-### Community 387 - "Q: Do C-05, E-02 and E-04 slot tests conflict with canonical validation and save semantics?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do C-05, E-02 and E-04 slot tests conflict with canonical validation and save semantics?, Source Nodes
-
-### Community 388 - "Q: Game MetaAction .saveSlot() .loadSlot() .slotSummaries() GameViewData makeStateDto() makeBundle() .validate() Position 4.1 Meta actions 7.2 View data"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Game MetaAction .saveSlot() .loadSlot() .slotSummaries() GameViewData makeStateDto() makeBundle() .validate() Position 4.1 Meta actions 7.2 View data, Source Nodes
-
-### Community 389 - "Q: Which canonical nodes own GameWindow, ScorePanel, SaveControls, SaveActions, GameViewData.slots, SlotSummary and the save-slot and load-slot meta actions for the slots UI slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own GameWindow, ScorePanel, SaveControls, SaveActions, GameViewData.slots, SlotSummary and the save-slot and load-slot meta actions for the slots UI slice?, Source Nodes
-
-### Community 390 - "Q: Does any existing production node render slot summaries as sidebar rows before SlotsPanel is added?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does any existing production node render slot summaries as sidebar rows before SlotsPanel is added?, Source Nodes
-
-### Community 391 - "Q: Which nodes own SlotsPanel, slot summaries and the aside mount order for slots-ui QA?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own SlotsPanel, slot summaries and the aside mount order for slots-ui QA?, Source Nodes
-
-### Community 392 - "Q: Which nodes own slot keys, slot summaries and the accessibility keyboard order constant for the slots e2e pass?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own slot keys, slot summaries and the accessibility keyboard order constant for the slots e2e pass?, Source Nodes
-
-### Community 393 - "Q: Do the accepted arrival AI card and generated bundle contain the phrase Failure is deletion for topic-ai-failure?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Do the accepted arrival AI card and generated bundle contain the phrase Failure is deletion for topic-ai-failure?, Source Nodes
-
-### Community 394 - "Q: Which canonical anchors re anchor the twelve stale E2E expectations?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical anchors re anchor the twelve stale E2E expectations?, Source Nodes
-
-### Community 395 - "Q: Which canonical nodes own the calibration checklist reply rendering and its test, and how should the W6-REGEN assertion survive response reordering?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the calibration checklist reply rendering and its test, and how should the W6-REGEN assertion survive response reordering?, Source Nodes
-
-### Community 396 - "Q: Which canonical node owns the hint-content unlock-key check for nested any/all counter-at-least Conditions?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns the hint-content unlock-key check for nested any/all counter-at-least Conditions?, Source Nodes
-
-### Community 397 - "ScopedAliasShadows.test.ts"
-Cohesion: 0.14
-Nodes (16): bootItem(), bootProblems(), gateFindings(), isErrorMentioning(), isErrorProblemMentioning(), isWarning(), isWarningProblem(), itemCard() (+8 more)
-
-### Community 398 - "Q: GLO-S5 article bypasses: which nodes own the three name-bearing verb templates and the withArticle rule?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: GLO-S5 article bypasses: which nodes own the three name-bearing verb templates and the withArticle rule?, Source Nodes
-
-### Community 400 - "Documentation agent instructions"
-Cohesion: 0.18
-Nodes (10): 0. Mandatory first step, 1. Primary responsibilities, 2. Documentation decision rules, 3. AGENTS and component-doc update rules, 4. Validation workflow, 5. Reporting back, 6. Guardrails, 7. Documentation Landscape (+2 more)
-
-### Community 401 - "Q: Which canonical nodes own the UI DOM layout, help copy, Markdown renderer and save/slot panels for the terminal-theme slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the UI DOM layout, help copy, Markdown renderer and save/slot panels for the terminal-theme slice?, Source Nodes
-
-### Community 402 - "topic"
+### Community 44 - "ducks.ts"
 Cohesion: 0.10
-Nodes (24): DEFAULT_REPLY, eventTypesOf(), messagesOf(), defaultTopic(), topic(), catchAllTopic(), handLines(), LAMP (+16 more)
+Nodes (41): collectionBundle(), flagEvents(), applyEffects(), BLOCK_ITEM_ID, collectedFlag(), CreateInitial, DUCK_ALIASES, DUCK_ITEM_ID (+33 more)
 
-### Community 403 - "Q: Where is AUTHORING_KEYS defined, what is its membership, and how does strayFindings use it for the stray-authoring-key walk per content-toolchain.md §2 D4 and §5 authoring-block handling?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is AUTHORING_KEYS defined, what is its membership, and how does strayFindings use it for the stray-authoring-key walk per content-toolchain.md §2 D4 and §5 authoring-block handling?, Source Nodes
+### Community 45 - "QuestRenderTopicAttribution.test.ts"
+Cohesion: 0.07
+Nodes (48): actionLine(), BLOCK_OR_SLOT, expectActionAbove(), EXPECTED_REPLY_TEXT, expectOk(), linesOf(), PROMPTS, render() (+40 more)
 
-### Community 404 - "Q: Why did the W7PM-06 hint ladder report exhaustion at turns-since 3?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did the W7PM-06 hint ladder report exhaustion at turns-since 3?, Source Nodes
+### Community 46 - "readStorage"
+Cohesion: 0.08
+Nodes (27): LiveEnvelope, liveEnvelope(), continueSavedGame(), liveTurn(), DOWNLOAD_NAME, makeQuarantine(), makeSave(), makeState() (+19 more)
 
-### Community 405 - "Q: Which node owns the hint-content unlock counter-key validation and is there an existing collector for nested any/all counter-at-least keys?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the hint-content unlock counter-key validation and is there an existing collector for nested any/all counter-at-least keys?, Source Nodes
+### Community 47 - "graph.ts"
+Cohesion: 0.21
+Nodes (43): 8. Interaction graph, addItemEffectLink(), addLink(), addRoomConditionLink(), linksForCondition(), linksForEffect(), registerConditionFlags(), registerEffectFlags() (+35 more)
 
-### Community 406 - "Q: Where do the turn-event test files (ScorePanelState, LogIds, ScoreGain, Activation, SuccessIds, AnswerFeedback, formatEvent, SharedRules, AreaChangeLifeGate, CommandTable, HelpOutput) and e2e specs (save-import, meta-and-endstates, autosave, onboarding, sidebar-state, content-generated) live in the code graph, for a comment-only provenance cleanup?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the turn-event test files (ScorePanelState, LogIds, ScoreGain, Activation, SuccessIds, AnswerFeedback, formatEvent, SharedRules, AreaChangeLifeGate, CommandTable, HelpOutput) and e2e specs (save-import, meta-and-endstates, autosave, onboarding, sidebar-state, content-generated) live in the code graph, for a comment-only provenance cleanup?, Source Nodes
-
-### Community 407 - "Q: EXPANSION: 'Weft Tally' 'hint ladder' 'stuck counter' authoredHintText() 'hints-shown' weftCounter cooldown refusal"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: EXPANSION: 'Weft Tally' 'hint ladder' 'stuck counter' authoredHintText() 'hints-shown' weftCounter cooldown refusal, Source Nodes
-
-### Community 408 - "Q: Is COLLECTION_KEYS a duplicate canonical node across tools/content/schema.ts and tools/content/generate.ts, and is there a bypass of the AUTHORING_KEYS stray-key hub?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is COLLECTION_KEYS a duplicate canonical node across tools/content/schema.ts and tools/content/generate.ts, and is there a bypass of the AUTHORING_KEYS stray-key hub?, Source Nodes
-
-### Community 409 - "Q: Where are AUTHORING_KEYS, COLLECTION_KEYS, strayFindings(), shapeFinding() and parseCardSet() defined, and how does AKP-06 probe authoring-block keys?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are AUTHORING_KEYS, COLLECTION_KEYS, strayFindings(), shapeFinding() and parseCardSet() defined, and how does AKP-06 probe authoring-block keys?, Source Nodes
-
-### Community 410 - "Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping for generator and bundle?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping for generator and bundle?, Source Nodes
-
-### Community 411 - "Q: Which canonical nodes own the three item use producer test files and authored use set-flag effects?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the three item use producer test files and authored use set-flag effects?, Source Nodes
-
-### Community 412 - "Q: Which canonical nodes own the authored room, quiz and count fixtures that pin stale Switchyard IDs after the Relay Tower card regeneration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the authored room, quiz and count fixtures that pin stale Switchyard IDs after the Relay Tower card regeneration?, Source Nodes
-
-### Community 413 - "Q: Is RuntimeGameState a duplicate canonical node across src/core/GameState.ts and tests/fixtures/persistence.ts, and how was it resolved?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is RuntimeGameState a duplicate canonical node across src/core/GameState.ts and tests/fixtures/persistence.ts, and how was it resolved?, Source Nodes
-
-### Community 414 - "Q: How must a crafted valid v1 save be shaped so that actor and item resolution work in browser QA seeding for the Lexicon Dome flows"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How must a crafted valid v1 save be shaped so that actor and item resolution work in browser QA seeding for the Lexicon Dome flows, Source Nodes
-
-### Community 415 - "Q: Does the gated area-change lives reset apply on both legs through room-1-2-concourse in the return direction from room-archive-loft"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the gated area-change lives reset apply on both legs through room-1-2-concourse in the return direction from room-archive-loft, Source Nodes
-
-### Community 416 - "Q: fixture-tutorial-skip standing contract check for tests/fixtures/saves/tutorial-complete.json"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: fixture-tutorial-skip standing contract check for tests/fixtures/saves/tutorial-complete.json, Source Nodes
-
-### Community 417 - "helpers.ts"
-Cohesion: 0.09
-Nodes (28): authoredArea, authoredQuizQuestionIds(), authoredStartRoom, authoredWorld, AUTO_CURSOR_KEY, clickEnterButton(), commandInput(), commandReferenceCodes() (+20 more)
-
-### Community 418 - "QuestRenderActions.test.ts"
+### Community 48 - "QuestRenderActions.test.ts"
 Cohesion: 0.09
 Nodes (41): AUTHORED_USES, expectBlockOrder(), labelIndex(), render(), USE_BULLETS, renderR3(), PUZZLES_PATH, ROOMS_PATH (+33 more)
 
-### Community 420 - "Q: Where should the browser theme preference live without duplicating game save storage?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where should the browser theme preference live without duplicating game save storage?, Source Nodes
-
-### Community 421 - "Q: Dead code pass: which helpers made unreachable by dropping ask/tell, free text and keyword topic matching?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Dead code pass: which helpers made unreachable by dropping ask/tell, free text and keyword topic matching?, Source Nodes
-
-### Community 422 - "Q: How can the Game tabpanel own ARIA wiring while the native main landmark and its five transcript children stay intact for the frozen layout tests?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How can the Game tabpanel own ARIA wiring while the native main landmark and its five transcript children stay intact for the frozen layout tests?, Source Nodes
-
-### Community 423 - "QuestRenderPlayerFacingSceneSpeech.test.ts"
-Cohesion: 0.13
-Nodes (26): linesOf(), previousNonEmpty(), requireLine(), linesOf(), previousNonEmpty(), requireLine(), linesOf(), requireLine() (+18 more)
-
-### Community 424 - "Q: Which node owns the visual order of the Help, Game and Saves tabs while Game remains the default?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the visual order of the Help, Game and Saves tabs while Game remains the default?, Source Nodes
-
-### Community 425 - "Q: Which node owns the dark palette values and what values keep DOS styling and contrast after the background moves to #00004d?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the dark palette values and what values keep DOS styling and contrast after the background moves to #00004d?, Source Nodes
-
-### Community 426 - "Q: Can the pre-existing Vite dev server on port 5173 be used for terminal-theme browser exploration in this worktree?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the pre-existing Vite dev server on port 5173 be used for terminal-theme browser exploration in this worktree?, Source Nodes
-
-### Community 427 - "Q: W6-15/W6-16 duplication round: COLLECTION_KEYS is a canonical label defined twice (tools/content/schema.ts L146 13 members used by strayFindings; tools/content/generate.ts L122 8 members used in collectCard). Minimal no-behaviour-change resolution?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: W6-15/W6-16 duplication round: COLLECTION_KEYS is a canonical label defined twice (tools/content/schema.ts L146 13 members used by strayFindings; tools/content/generate.ts L122 8 members used in collectCard). Minimal no-behaviour-change resolution?, Source Nodes
-
-### Community 428 - "Q: Which canonical nodes own the terminal theme tab strip, help renderer, theme preference and save button seam for terminal-theme browser QA?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the terminal theme tab strip, help renderer, theme preference and save button seam for terminal-theme browser QA?, Source Nodes
-
-### Community 429 - "Q: Which CSS rule owns title overlay button colours and focus ring contrast in both themes?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which CSS rule owns title overlay button colours and focus ring contrast in both themes?, Source Nodes
-
-### Community 430 - "Q: After graphify update, are the retired nodes gone and are there duplicate hubs, bypasses or cross-layer imports?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: After graphify update, are the retired nodes gone and are there duplicate hubs, bypasses or cross-layer imports?, Source Nodes
-
-### Community 431 - "Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping and generated question emission (GEN-QOPT-01/02)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping and generated question emission (GEN-QOPT-01/02)?, Source Nodes
-
-### Community 432 - "Q: Is there a duplicate canonical node or a bypass for quiz option stringification after adding optionTextOf()?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Is there a duplicate canonical node or a bypass for quiz option stringification after adding optionTextOf()?, Source Nodes
-
-### Community 433 - "Q: Where are the canonical whole-game V4 trace and accepted Relay Tower NPC handoff topics after regeneration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical whole-game V4 trace and accepted Relay Tower NPC handoff topics after regeneration?, Source Nodes
-
-### Community 434 - "Q: Where are the canonical ContentBundle, QuizSystem, HintSystem and HintSequence owners for re-anchoring quiz/hint Vitest fixtures after the Relay Tower card regeneration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical ContentBundle, QuizSystem, HintSystem and HintSequence owners for re-anchoring quiz/hint Vitest fixtures after the Relay Tower card regeneration?, Source Nodes
-
-### Community 435 - "Q: What are the authored Assistance Ward orientation quiz answers and the exact Priya recovery commands?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: What are the authored Assistance Ward orientation quiz answers and the exact Priya recovery commands?, Source Nodes
-
-### Community 436 - "Q: Where are the SaveControls export and import seam and the v1 save envelope validated?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the SaveControls export and import seam and the v1 save envelope validated?, Source Nodes
-
-### Community 437 - "Q: W7 Relay Tower finding 5: do hints lagging the room and outliving the puzzle indicate a code defect in HintSystem?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: W7 Relay Tower finding 5: do hints lagging the room and outliving the puzzle indicate a code defect in HintSystem?, Source Nodes
-
-### Community 438 - "Q: Which canonical nodes own the stale re-anchored tests for w6-lexicon-dome W6-01 zone1CardSet accepted card set, W6-12/W6-13 room-1-2-concourse RoomEntryTranscript, W6-13/W6-14 AuthoredWinPath W7R-QUIZ-01 hub east/loft west dome hop?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the stale re-anchored tests for w6-lexicon-dome W6-01 zone1CardSet accepted card set, W6-12/W6-13 room-1-2-concourse RoomEntryTranscript, W6-13/W6-14 AuthoredWinPath W7R-QUIZ-01 hub east/loft west dome hop?, Source Nodes
-
-### Community 439 - "Q: Where is the themed title overlay button rule and overlay padding defined for the terminal theme recheck?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the themed title overlay button rule and overlay padding defined for the terminal theme recheck?, Source Nodes
-
-### Community 440 - "Q: Which canonical UI nodes own the Game/Help/Saves tabs, Saves panel controls, help text and themed title overlay buttons for terminal-theme E2E?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical UI nodes own the Game/Help/Saves tabs, Saves panel controls, help text and themed title overlay buttons for terminal-theme E2E?, Source Nodes
-
-### Community 441 - "Q: Which canonical nodes and E2E guards own stale content fixtures after the Relay Tower reauthor?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes and E2E guards own stale content fixtures after the Relay Tower reauthor?, Source Nodes
-
-### Community 442 - "Q: How to reanchor four stale E2E fixtures after the Relay Tower reauthor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How to reanchor four stale E2E fixtures after the Relay Tower reauthor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line, Source Nodes
-
-### Community 443 - "Q: Four failing e2e specs after reanchor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Four failing e2e specs after reanchor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line, Source Nodes
-
-### Community 444 - "Q: Where does the Topic completed line appear for the Assistance Ward orientation checkpoint, and what does the save quiz state hold after completion?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the Topic completed line appear for the Assistance Ward orientation checkpoint, and what does the save quiz state hold after completion?, Source Nodes
-
-### Community 445 - "Q: Where should restart clear the output-log transcript so both the typed alias and the Restart button cover it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where should restart clear the output-log transcript so both the typed alias and the Restart button cover it?, Source Nodes
-
-### Community 446 - "Q: Does GameWindow SaveActions restart clear the output log for both typed restart and the Restart button?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does GameWindow SaveActions restart clear the output log for both typed restart and the Restart button?, Source Nodes
-
-### Community 447 - "Q: Which seams and authored strings anchor the restart-clears-transcript E2E and the stale dial/saving prose pins?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which seams and authored strings anchor the restart-clears-transcript E2E and the stale dial/saving prose pins?, Source Nodes
-
-### Community 448 - "Q: Does a completed quiz legitimately persist the reset quiz shape (endQuiz calls resetQuiz, index 0, questionIds [], answers [], activeQuizId omitted)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does a completed quiz legitimately persist the reset quiz shape (endQuiz calls resetQuiz, index 0, questionIds [], answers [], activeQuizId omitted)?, Source Nodes
-
-### Community 449 - "Q: Where does the Topic completed line appear for a shared-topic quiz, and what does the dial turn show?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the Topic completed line appear for a shared-topic quiz, and what does the dial turn show?, Source Nodes
-
-### Community 450 - "Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?, Source Nodes
-
-### Community 451 - "Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?, Source Nodes
-
-### Community 452 - "Q: Does the rotating topic-ai-default reply deterministically after a prior default use in one session"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does the rotating topic-ai-default reply deterministically after a prior default use in one session, Source Nodes
-
-### Community 453 - "Q: Which nodes own the GitHub Pages deploy workflow steps and job dependencies?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own the GitHub Pages deploy workflow steps and job dependencies?, Source Nodes
-
-### Community 454 - "Q: Where is the four-sheet note chain copy and the dome greeting defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the four-sheet note chain copy and the dome greeting defined?, Source Nodes
-
-### Community 455 - "Q: formatEvent GameEvent TitleScreen SaveControls GameViewData QuizView real names for round-2 re-anchor assertions"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: formatEvent GameEvent TitleScreen SaveControls GameViewData QuizView real names for round-2 re-anchor assertions, Source Nodes
-
-### Community 456 - "Q: round-2 e2e repair: which hazard-free quiz anchor replaces quiz-relay-prologue and how is it reached"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: round-2 e2e repair: which hazard-free quiz anchor replaces quiz-relay-prologue and how is it reached, Source Nodes
-
-### Community 457 - "Q: Which engine channels carry task success and failure feedback to the player, and where is the success signalling contract documented?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which engine channels carry task success and failure feedback to the player, and where is the success signalling contract documented?, Source Nodes
-
-### Community 458 - "Q: How do the Lexicon Dome E2E tests start past the ward and what should they pin?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: How do the Lexicon Dome E2E tests start past the ward and what should they pin?
-
-### Community 459 - "Q: Which nodes own quizView(), the quiz bundle fixtures and the active-quiz view wiring for the conversation-session fixture fix?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own quizView(), the quiz bundle fixtures and the active-quiz view wiring for the conversation-session fixture fix?, Source Nodes
-
-### Community 460 - "Q: ExpANSION: ratchet plate 'section lights' 'hint ladder' seedStorage import putInteraction() useHandler() HintSystem explicitHint() SaveManager 'browser save seeding'"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ExpANSION: ratchet plate 'section lights' 'hint ladder' seedStorage import putInteraction() useHandler() HintSystem explicitHint() SaveManager 'browser save seeding', Source Nodes
-
-### Community 461 - "validateContent.ts"
-Cohesion: 0.12
-Nodes (35): aliasEntriesOf(), aliasEntryProblems(), aliasOwners(), aliasProblems(), aliasProblemsOf(), asRecord(), catalogueIds(), declaredDirectionsOf() (+27 more)
-
-### Community 462 - "Q: Conversation session refactor browser QA: where do session lifecycle, menu enumeration, view data and event formatting live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Conversation session refactor browser QA: where do session lifecycle, menu enumeration, view data and event formatting live?, Source Nodes
-
-### Community 463 - "prompts/code-lead.md"
-Cohesion: 0.18
-Nodes (10): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+2 more)
-
-### Community 464 - "Q: unlock-text-seam: where do unlockText, itemShape, bundleOf() and unlockHandler() live and who consumes the field?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: unlock-text-seam: where do unlockText, itemShape, bundleOf() and unlockHandler() live and who consumes the field?, Source Nodes
-
-### Community 465 - "Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?, Source Nodes
-
-### Community 466 - "Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?, Source Nodes
-
-### Community 467 - "Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?, Source Nodes
-
-### Community 468 - "Q: Why does the addressed-actor-already-talking regression fail and where is the single speaker handover gated?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does the addressed-actor-already-talking regression fail and where is the single speaker handover gated?, Source Nodes
-
-### Community 469 - "Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?, Source Nodes
-
-### Community 470 - "Q: Why is the conversation region hidden after talk ai in Intake and Demonstration rather than naming the AI?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why is the conversation region hidden after talk ai in Intake and Demonstration rather than naming the AI?, Source Nodes
-
-### Community 471 - "Q: Where is the authored set-actor-state effect applied and why does it clear the engine talking role for C-05?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the authored set-actor-state effect applied and why does it clear the engine talking role for C-05?, Source Nodes
-
-### Community 472 - "Q: Which e2e specs type retired ask/tell commands and where is reachRelayHall defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which e2e specs type retired ask/tell commands and where is reachRelayHall defined?, Source Nodes
-
-### Community 473 - "Q: Which tests and fixtures pin retired conversation behaviour and which kept files import the shared wardW7Fixes fixture before the conversation session refactor?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which tests and fixtures pin retired conversation behaviour and which kept files import the shared wardW7Fixes fixture before the conversation session refactor?, Source Nodes
-
-### Community 474 - "Q: Which canonical owners resolve typed hint targets, room ladder selection by stuck counter, and plate frame slot aliases for W7PM-09 and W7PM-10?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical owners resolve typed hint targets, room ladder selection by stuck counter, and plate frame slot aliases for W7PM-09 and W7PM-10?, Source Nodes
-
-### Community 475 - "Q: Where are the regenerated Pattern Mill deferral copy, reward joins and Bobbin Window exit sentence verified in the running app?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the regenerated Pattern Mill deferral copy, reward joins and Bobbin Window exit sentence verified in the running app?, Source Nodes
-
-### Community 476 - "Q: Pattern Mill W7 findings: ratchet ratchet use, plate put phrases, npc give show item loss, section lights, weft hint ladder, give word order, score grammar"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Pattern Mill W7 findings: ratchet ratchet use, plate put phrases, npc give show item loss, section lights, weft hint ladder, give word order, score grammar, Source Nodes
-
-### Community 477 - "Q: putInteraction() transferItem() useHandler() examineHandler() sceneryInRoom() HintSystem explicitHint() formatEvent() resolveGameCommand() ParseResult ScoreTracker GiveShowMatch"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: putInteraction() transferItem() useHandler() examineHandler() sceneryInRoom() HintSystem explicitHint() formatEvent() resolveGameCommand() ParseResult ScoreTracker GiveShowMatch, Source Nodes
-
-### Community 478 - "Q: Which E2E file and driver own the full authored win, and where is the suite declaration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which E2E file and driver own the full authored win, and where is the suite declaration?, Source Nodes
-
-### Community 479 - "Q: Which code seams and authored hint IDs decide Weft Counter ladder selection, else plate slot wording and Warp Walk section lights?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which code seams and authored hint IDs decide Weft Counter ladder selection, else plate slot wording and Warp Walk section lights?, Source Nodes
-
-### Community 480 - "Q: Which nodes own the put and take container display lines (GLO-S5 follow-up sites)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own the put and take container display lines (GLO-S5 follow-up sites)?, Source Nodes
-
-### Community 481 - "Q: Can a seeded else plate save leave the plate in both the player inventory and room-colour-court?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can a seeded else plate save leave the plate in both the player inventory and room-colour-court?, Source Nodes
-
-### Community 482 - "Q: Where are the conversation session lifecycle, activeTopicsFor menu selection, Game.getViewData conversation source, endQuiz session close and the npc content special keyword gate implemented?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the conversation session lifecycle, activeTopicsFor menu selection, Game.getViewData conversation source, endQuiz session close and the npc content special keyword gate implemented?, Source Nodes
-
-### Community 483 - "Q: Why does the TN-08 chrome test see an empty panel, and which canonical owner supplies the conversation view name?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does the TN-08 chrome test see an empty panel, and which canonical owner supplies the conversation view name?, Source Nodes
-
-### Community 484 - "Q: seedConversation conversationOf sessionState sessionGame"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: seedConversation conversationOf sessionState sessionGame, Source Nodes
-
-### Community 485 - "Q: Review finding 1: should quizView keep the empty prompt branch for a quiz with no current question?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Review finding 1: should quizView keep the empty prompt branch for a quiz with no current question?, Source Nodes
-
-### Community 486 - "Q: Cleanup: where are quizView, the bare integer comment and the catch-all comment owned?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Cleanup: where are quizView, the bare integer comment and the catch-all comment owned?, Source Nodes
-
-### Community 487 - "Q: Where is the content:verify npm script chain configured and what nodes own it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the content:verify npm script chain configured and what nodes own it?, Source Nodes
-
-### Community 488 - "Q: Where is the Direction union defined and which nodes own the content:verify Prettier gate?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the Direction union defined and which nodes own the content:verify Prettier gate?, Source Nodes
-
-### Community 489 - "Q: Where are the canonical nodes for authored conversation topic completion, flag-changed and topic-completed events, menu prompt labels and the E-02 Priya success-signalling pins?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical nodes for authored conversation topic completion, flag-changed and topic-completed events, menu prompt labels and the E-02 Priya success-signalling pins?, Source Nodes
-
-### Community 490 - "score-consistency.test.ts"
-Cohesion: 0.33
-Nodes (7): awardFixture(), observeFirstQuizPass(), observeFirstRoomEntry(), p03Bundle(), roomEntered(), scoreBundle(), scoreState()
-
-### Community 491 - "Q: Which canonical nodes own the ask/tell talk-to alias and actor-before-about resolution?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the ask/tell talk-to alias and actor-before-about resolution?, Source Nodes
-
-### Community 492 - "Q: Bypass audit: is there a second built-in give transfer or show display-line owner outside conversationTransfer()?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Bypass audit: is there a second built-in give transfer or show display-line owner outside conversationTransfer()?, Source Nodes
-
-### Community 493 - "QuizOptionNormalisation.test.ts"
-Cohesion: 0.36
-Nodes (5): ao2Question(), emittedQuestion(), emittedQuestions(), isRecord(), probeCards()
-
-### Community 494 - "Q: Where should the W7C-26 conversation note be added to grouped help?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where should the W7C-26 conversation note be added to grouped help?, Source Nodes
-
-### Community 495 - "Q: Dead-code cleanup verification after conversation refactor and ward special match migration: are AskTellMatch/isAskTellMatch, findDeclaredObjectPhrase, retiredKeywordFindings, the talking role or any zero-reference export genuinely unreachable?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Dead-code cleanup verification after conversation refactor and ward special match migration: are AskTellMatch/isAskTellMatch, findDeclaredObjectPhrase, retiredKeywordFindings, the talking role or any zero-reference export genuinely unreachable?, Source Nodes
-
-### Community 496 - "Q: linksForCondition Condition edges"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: linksForCondition Condition edges, Source Nodes
-
-### Community 497 - "Q: Which canonical seams and DTOs own the interaction-graph emitter: parseCardSet(), bundleOf(), generateContent(), emitCatalogue(), cleanEntry(), ContentBundle, Puzzle, Hazard, HintSequence, Quiz, Condition, Effect?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical seams and DTOs own the interaction-graph emitter: parseCardSet(), bundleOf(), generateContent(), emitCatalogue(), cleanEntry(), ContentBundle, Puzzle, Hazard, HintSequence, Quiz, Condition, Effect?, Source Nodes
-
-### Community 498 - "Q: Where do the w7-followups rows live: repeat-unlock guard, plain-use seam, leading-article use resolution?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the w7-followups rows live: repeat-unlock guard, plain-use seam, leading-article use resolution?, Source Nodes
-
-### Community 499 - "agents/pck-reviewer.md"
-Cohesion: 0.09
-Nodes (21): 10. Definition of done, 11. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks (+13 more)
-
-### Community 500 - "PuzzleItemProtection.test.ts"
-Cohesion: 0.16
-Nodes (23): CANDLE_FLAGS, CLOSURE_FLAG, flagUseItem(), NEVER_FLAG, plainItem(), protectionContext(), protectionExit(), protectionPuzzle() (+15 more)
-
-### Community 501 - "CalibrationReplyMarkdown.test.ts"
-Cohesion: 0.32
-Nodes (5): fakeNode(), loadRenderer(), renderedElements(), Renderer, tree()
-
-### Community 502 - "Q: Which canonical seams and DTOs own interaction graph construction?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical seams and DTOs own interaction graph construction?, Source Nodes
-
-### Community 503 - "Q: zone1 card set fixture declaration"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: zone1 card set fixture declaration, Source Nodes
-
-### Community 504 - "Q: Onboarding objective DEFAULT_TITLE_COPY transcript"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Onboarding objective DEFAULT_TITLE_COPY transcript, Source Nodes
-
-### Community 505 - "Q: Why did .title-objective show different copy at different times during title-copy-sync verification"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did .title-objective show different copy at different times during title-copy-sync verification, Source Nodes
-
-### Community 506 - "Q: Where is the Reading the room / help legend owned, and where to add exit-direction and lock-state conventions?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the Reading the room / help legend owned, and where to add exit-direction and lock-state conventions?, Source Nodes
-
-### Community 507 - "Q: hintCooldownMessage activeCooldown sequenceReply explicitHint HintSystem authoredBundle authoredState authoredGame messageTexts readSave"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: hintCooldownMessage activeCooldown sequenceReply explicitHint HintSystem authoredBundle authoredState authoredGame messageTexts readSave, Source Nodes
-
-### Community 508 - "Q: Where are dark transcript emphasis styles and the terminal theme E2E probe defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are dark transcript emphasis styles and the terminal theme E2E probe defined?, Source Nodes
-
-### Community 509 - "Q: Where are the dark transcript emphasis styles and the theme foreground tokens that UI-DARK-EMPHASIS-01 needs?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the dark transcript emphasis styles and the theme foreground tokens that UI-DARK-EMPHASIS-01 needs?, Source Nodes
-
-### Community 510 - "Devcontainer environment"
-Cohesion: 0.25
-Nodes (7): Checking a change, Container setup, Devcontainer environment, Environment and preinstalled tools, Formatting and Markdown linting, Graphify and OpenCode, TypeScript and the build
-
-### Community 511 - "Q: Does graphify path item-clock-key -> flag-master-set resolve against the generated interaction graph?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does graphify path item-clock-key -> flag-master-set resolve against the generated interaction graph?, Source Nodes
-
-### Community 512 - "Q: Where is the conversation option click submitted and how is the focus ring styled? ConversationPanel GameWindow handleCommand selectTopic menuLabel FocusRing"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the conversation option click submitted and how is the focus ring styled? ConversationPanel GameWindow handleCommand selectTopic menuLabel FocusRing, Source Nodes
-
-### Community 513 - "Q: Where do show and give share the built-in transfer and handover announcement?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do show and give share the built-in transfer and handover announcement?, Source Nodes
-
-### Community 514 - "catalogueOf"
-Cohesion: 0.04
-Nodes (64): duckFreeBundle(), loadDialogueSystemFactory(), loadTopicResolverFactory(), DOOR_ID, KEY_B, loadNameMatching(), loadTokenizer(), makeParserBundle() (+56 more)
-
-### Community 515 - "Q: Which node owns the give/show item announcement after NPC-SHOW-GIVE-01?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the give/show item announcement after NPC-SHOW-GIVE-01?, Source Nodes
-
-### Community 516 - "Q: W6-ASSISTANCE-WARD: which node owns the Priya reason turn's message/flag/exit-node events and the single tutorial-mechanics topic-completed, and where do the E-02 SuccessSignalling pins read authored copy?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: W6-ASSISTANCE-WARD: which node owns the Priya reason turn's message/flag/exit-node events and the single tutorial-mechanics topic-completed, and where do the E-02 SuccessSignalling pins read authored copy?, Source Nodes
-
-### Community 517 - "Q: Where is the canonical show/give transfer gate and how do the generated ward names feed the display line?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical show/give transfer gate and how do the generated ward names feed the display line?, Source Nodes
-
-### Community 518 - "Q: Where is the canonical give-only transfer gate and the item display line owned for show/give?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical give-only transfer gate and the item display line owned for show/give?, Source Nodes
-
-### Community 519 - "Q: Which node owns the title overlay overflow fix, and what keeps the top reachable at small viewports?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the title overlay overflow fix, and what keeps the top reachable at small viewports?, Source Nodes
-
-### Community 520 - "runCli"
-Cohesion: 0.09
-Nodes (31): render(), renderR2b(), render(), DUP_FIRST_POINTER, expectOk(), pointerTo(), render(), renderR2b() (+23 more)
-
-### Community 521 - "parsedCard"
-Cohesion: 0.04
-Nodes (72): ACCEPTED_ALIASES, actorCard(), itemCard(), MALFORMED_ALIASES, MALFORMED_CASES, MalformedCase, OwnerCase, OWNERS (+64 more)
-
-### Community 522 - "Q: Regression round 1: which canonical nodes own the interaction-graph flag provenance mismatch where metadata.namedBy disagrees with source_file/source_location (for example content_master_set at items.ts L8 with namedBy isActive)?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Regression round 1: which canonical nodes own the interaction-graph flag provenance mismatch where metadata.namedBy disagrees with source_file/source_location (for example content_master_set at items.ts L8 with namedBy isActive)?, Source Nodes
-
-### Community 523 - "prompts/pck-reviewer.md"
-Cohesion: 0.09
-Nodes (21): 10. Definition of done, 11. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks (+13 more)
-
-### Community 524 - "package.json"
+### Community 49 - "PlainUseSeam.test.ts"
+Cohesion: 0.10
+Nodes (41): authoredUseRow(), BELL_DESCRIPTION, BELL_ID, BELL_ROOM_ID, bellItem(), CRYSTAL_ID, CRYSTAL_SUCCESS, crystalItem() (+33 more)
+
+### Community 50 - "nameScoping.ts"
+Cohesion: 0.10
+Nodes (37): NameCandidate, ActorFixture, AreaFixture, areaScope(), BuildNameIndex, CandidatesInTier, catalogueBundle(), ItemFixture (+29 more)
+
+### Community 51 - "validateContent.ts"
+Cohesion: 0.10
+Nodes (36): Validation, aliasEntriesOf(), aliasEntryProblems(), aliasProblemsOf(), asRecord(), catalogueIds(), declaredDirectionsOf(), DEFERRED_GATES (+28 more)
+
+### Community 52 - "package.json"
 Cohesion: 0.07
 Nodes (39): description, devDependencies, eslint@^10.15.0, @eslint/js@^10.0.1, eslint-plugin-sonarjs@^4.2.2, eslint-plugin-unicorn@^80.0.0, globals@^17.14.0, husky@^9.1.7 (+31 more)
 
-### Community 525 - "Q: coverageOptions io seam, registry findings, topic duplicate check for coverage-removal slice"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: coverageOptions io seam, registry findings, topic duplicate check for coverage-removal slice, Source Nodes
+### Community 53 - "npcs.ts"
+Cohesion: 0.06
+Nodes (35): NpcStateDto, SessionState, ACTOR_ALIAS, ACTOR_ID, always, byeCommand, ConditionEvaluatorCondition, CountingRandom (+27 more)
 
-### Community 526 - "Q: Which files own ask/tell topic matching comments?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which files own ask/tell topic matching comments?, Source Nodes
+### Community 54 - "conversationSession.ts"
+Cohesion: 0.10
+Nodes (30): conversationOf(), ConversationSlot, FIRST_ACTOR_ID, INITIAL_STATE_ID, NODE_ID, NODE_PROMPT, NODE_REPLY, NODE_TOPIC_ID (+22 more)
 
-### Community 527 - "Q: Where is the canonical cooldown refusal copy produced and is there a duplicate owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the canonical cooldown refusal copy produced and is there a duplicate owner?, Source Nodes
+### Community 55 - "ImportTranscript.test.ts"
+Cohesion: 0.07
+Nodes (34): Constraints and escalation, Definition of done, Explore first, then codify, Graphify as the map, Inputs and outputs, Verified flows, 6.1 Event to view mapping, Constraints and escalation (+26 more)
 
-### Community 528 - "Q: issue-62 red tests: canonical nodes for area-completion lives restore (EffectApplier complete-topic/set-flag branches, move-player entry, formatEvent lives rendering)"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: issue-62 red tests: canonical nodes for area-completion lives restore (EffectApplier complete-topic/set-flag branches, move-player entry, formatEvent lives rendering), Source Nodes
+### Community 56 - "questPins.ts"
+Cohesion: 0.10
+Nodes (38): 8. NPC card format, defaultTopicId(), firstStepFindings(), firstWordToken(), glueFindings(), hasMenuChoiceWording(), hasMovementAccount(), hasShowHandling() (+30 more)
 
-### Community 529 - "Q: Can the pre-existing port 5173 dev server be used to verify a fix made in the current working tree?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Can the pre-existing port 5173 dev server be used to verify a fix made in the current working tree?, Source Nodes
+### Community 57 - "HintSystem.ts"
+Cohesion: 0.10
+Nodes (37): 1. Context, 2.1 Room targets are restrictive, 2.2 Scope of the content change, 2.3 Not-started local puzzle: the room ladder still answers (Option A), 2.4 Alternatives rejected, 2. Decisions, 3. Code design, 4. Content design (+29 more)
 
-### Community 530 - "Q: W7 conversation click: how does the option button submit its index and where do the labels and replies come from?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: W7 conversation click: how does the option button submit its index and where do the labels and replies come from?, Source Nodes
+### Community 58 - "steps"
+Cohesion: 0.06
+Nodes (38): runs-on, steps, concurrency, cancel-in-progress, group, environment, if, needs (+30 more)
 
-### Community 531 - "Q: feature-32 browser QA conditional text buildRoomSummary resolveItemText formatEvent COMMAND_TABLE"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: feature-32 browser QA conditional text buildRoomSummary resolveItemText formatEvent COMMAND_TABLE, Source Nodes
-
-### Community 532 - "Q: Why did flag node content_master_set cite items.ts while recording namedBy isActive, and what rule fixes provenance?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did flag node content_master_set cite items.ts while recording namedBy isActive, and what rule fixes provenance?, Source Nodes
-
-### Community 533 - "Q: How does the W7 conversation option click submit its index and which nodes own the DOM and transcript contract?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How does the W7 conversation option click submit its index and which nodes own the DOM and transcript contract?, Source Nodes
-
-### Community 534 - "Q: Which graphify MCP tool queries the codebase graph?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which graphify MCP tool queries the codebase graph?, Source Nodes
-
-### Community 535 - "Q: p-comments P-14 P-15 P-18 P-19 banned comment phrases canonical nodes"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: p-comments P-14 P-15 P-18 P-19 banned comment phrases canonical nodes, Source Nodes
-
-### Community 536 - "model.ts"
-Cohesion: 0.17
-Nodes (34): Finding, DocumentResult, checkBlankId(), checkBlankTitle(), checkSpecTopics(), completesWithOf(), Context, hasAnyProofReference() (+26 more)
-
-### Community 537 - "questRenderPlayerFacingStripData.ts"
-Cohesion: 0.13
-Nodes (27): AREA_DEFINITION_ID, MALFORMED_ACTOR_CLERK, MALFORMED_ACTOR_NAMELESS, MALFORMED_CLERK_NAME, MALFORMED_FORM_TEXT, MALFORMED_ITEM_NAMED, MALFORMED_ITEM_NAMELESS, MALFORMED_ITEM_TEXT (+19 more)
-
-### Community 538 - "Q: FS7 revision 1: Terminal submit focus return and terminal-enter disabled style owner"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: FS7 revision 1: Terminal submit focus return and terminal-enter disabled style owner, Source Nodes
-
-### Community 539 - "zone1.ts"
+### Community 59 - "zone1.ts"
 Cohesion: 0.10
 Nodes (30): Finding, generatedRoomIds(), zone1Cards(), zone1Cards(), zone1Generation(), Data, isRecord(), itemOf() (+22 more)
 
-### Community 540 - "Q: feature-32 CT-E2E authoring helpers submit transcript buildRoomSummary resolveItemText"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: feature-32 CT-E2E authoring helpers submit transcript buildRoomSummary resolveItemText, Source Nodes
+### Community 60 - "mechanics.ts"
+Cohesion: 0.12
+Nodes (28): puzzleDefinition(), ComposedReaction, ComposedReactionDependencies, ComposedReactionFactory, ConditionEvaluatorFactory, eventTypes(), FIXED_TURN, hazard() (+20 more)
 
-### Community 541 - "Q: UL unified locking: which nodes own the flag namespace, condition validation and engine lock prefixes?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: UL unified locking: which nodes own the flag namespace, condition validation and engine lock prefixes?, Source Nodes
+### Community 61 - "submit"
+Cohesion: 0.12
+Nodes (29): act(), expectReply(), LiveState, muffleBell(), replySince(), SIGIL_IDS, startInPantry(), startInServantsHall() (+21 more)
 
-### Community 542 - "Puzzle writing"
-Cohesion: 0.33
-Nodes (6): Checklist, Definition of done, Graph check, Mandatory reading, Passes, Puzzle writing
+### Community 62 - "QuestRenderPlayerFacingSceneSpeech.test.ts"
+Cohesion: 0.12
+Nodes (32): linesOf(), previousNonEmpty(), renderPlayerFacing(), requireLine(), linesOf(), previousNonEmpty(), renderPlayerFacing(), requireLine() (+24 more)
 
-### Community 543 - "questPins.ts"
-Cohesion: 0.10
-Nodes (38): defaultTopicId(), firstStepFindings(), firstWordToken(), glueFindings(), hasMenuChoiceWording(), hasMovementAccount(), hasShowHandling(), isMenuStep() (+30 more)
+### Community 63 - "First-steps guidance and command reference"
+Cohesion: 0.05
+Nodes (36): Accessibility, Arrival, Content: room guidance blocks, Content: tutorial interaction map, Coverage of the command surface, Decided: saves are not taught, Demonstration Ward, Designed: the Priya poster beat for `use <item> on <target>` (+28 more)
 
-### Community 544 - "Q: UL unified locking: which nodes own the flag namespace, unlock keys, fixture gates and condition kinds?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: UL unified locking: which nodes own the flag namespace, unlock keys, fixture gates and condition kinds?, Source Nodes
-
-### Community 545 - "Q: where are authoring-block key names enforced"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: where are authoring-block key names enforced, Source Nodes
-
-### Community 546 - "Q: Which canonical node owns the kind value emitted by scaffoldArea() and parsed by parseCardSet() for per-area YAML scaffolds?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns the kind value emitted by scaffoldArea() and parsed by parseCardSet() for per-area YAML scaffolds?, Source Nodes
-
-### Community 547 - "Q: Which canonical nodes own player-facing punctuation literals and how should the W7C-25 scanner detect them?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own player-facing punctuation literals and how should the W7C-25 scanner detect them?, Source Nodes
-
-### Community 548 - "agents/writer.md"
-Cohesion: 0.40
-Nodes (4): Constraints and escalation, Finish, Invariants, Passes
-
-### Community 549 - "Q: Why does 'unlock practice cabinet with practice key' not reach unlockHandler's success path in the browser?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does 'unlock practice cabinet with practice key' not reach unlockHandler's success path in the browser?, Source Nodes
-
-### Community 550 - "Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?, Source Nodes
-
-### Community 551 - "Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?, Source Nodes
-
-### Community 552 - "prompts/writer.md"
-Cohesion: 0.40
-Nodes (4): Constraints and escalation, Finish, Invariants, Passes
-
-### Community 553 - "Q: Where do the item lock-field findings and the bare unlock nudge checks live after splitting the 649-line common.ts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the item lock-field findings and the bare unlock nudge checks live after splitting the 649-line common.ts?, Source Nodes
-
-### Community 554 - "Q: Which code enforces the authoring-only key set for stray non-authoring keys?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which code enforces the authoring-only key set for stray non-authoring keys?, Source Nodes
-
-### Community 555 - "Q: Where is the conversation topic note emitted in grouped help?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the conversation topic note emitted in grouped help?, Source Nodes
-
-### Community 556 - "Q: Where are the title copy and boot transcript pre-seed asserted, and how does the overlay dismiss?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the title copy and boot transcript pre-seed asserted, and how does the overlay dismiss?, Source Nodes
-
-### Community 557 - "Q: unlock-text-seam: where do unlockText seam and card-to-bundle plumb live"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: unlock-text-seam: where do unlockText seam and card-to-bundle plumb live, Source Nodes
-
-### Community 558 - "Q: Which canonical nodes own the ask/tell talk-to aliases, the read examine alias and engine player-facing punctuation?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own the ask/tell talk-to aliases, the read examine alias and engine player-facing punctuation?, Source Nodes
-
-### Community 559 - "Q: Where are the win-set topics and quiz gating computed, and is there a duplicate owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the win-set topics and quiz gating computed, and is there a duplicate owner?, Source Nodes
-
-### Community 560 - "Q: W6 gate after prose-only card edits (one AI compliment sentence in topic-ai-ward-calibration, state-aware east-pointing sentences in hint-assistance-intake levels 2-3): does rebuilding graphify-out/interactions/graph.json change anything?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: W6 gate after prose-only card edits (one AI compliment sentence in topic-ai-ward-calibration, state-aware east-pointing sentences in hint-assistance-intake levels 2-3): does rebuilding graphify-out/interactions/graph.json change anything?
-
-### Community 561 - "Q: Which canonical node owns the scaffold kind: header and the plural file-group to schema-kind mapping?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical node owns the scaffold kind: header and the plural file-group to schema-kind mapping?, Source Nodes
-
-### Community 562 - "Q: Where is the READING_THE_ROOM legend defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is the READING_THE_ROOM legend defined?, Source Nodes
-
-### Community 563 - "QuestRenderEntryState.test.ts"
+### Community 64 - "QuestRenderEntryState.test.ts"
 Cohesion: 0.10
 Nodes (32): cabinetQuest(), expectOk(), quest(), renderEntry(), renderR2(), step(), STATE_RECRUITED, ENTRY_DIAL_FLAG (+24 more)
 
-### Community 564 - "Q: Where do the unlockHandler repeat guard, the plain-use useText fallback in useInteraction, and the use-verb leading-article stripping land?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the unlockHandler repeat guard, the plain-use useText fallback in useInteraction, and the use-verb leading-article stripping land?, Source Nodes
+### Community 65 - "prompts/content-editor.md"
+Cohesion: 0.06
+Nodes (35): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+27 more)
 
-### Community 565 - "Q: which handler owns unlock success and the already-unlocked no-op"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: which handler owns unlock success and the already-unlocked no-op, Source Nodes
-
-### Community 566 - "Q: FS7 recheck disabled styling and focus return after Enter button activation"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: FS7 recheck disabled styling and focus return after Enter button activation, Source Nodes
-
-### Community 567 - "Q: Where does the press quiz gate live and how is quiz-passed seeded in tests?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the press quiz gate live and how is quiz-passed seeded in tests?, Source Nodes
-
-### Community 568 - "Q: Did the engine-issue-* test-file renames (13 files) propagate to the code graph, with no tests/ engine-issue nodes left?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Did the engine-issue-* test-file renames (13 files) propagate to the code graph, with no tests/ engine-issue nodes left?
-
-### Community 569 - "Q: FS8 commandReferenceView GameViewData Terminal setText builder seam tokens expansion"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: FS8 commandReferenceView GameViewData Terminal setText builder seam tokens expansion, Source Nodes
-
-### Community 570 - "Q: Which e2e specs pin the stale conversation replies and the dark-emphasis The AI locator, and where are their helpers defined?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which e2e specs pin the stale conversation replies and the dark-emphasis The AI locator, and where are their helpers defined?, Source Nodes
-
-### Community 571 - "Q: room description npc item render markdown style text"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: room description npc item render markdown style text, Source Nodes
-
-### Community 572 - "Q: Which canonical nodes own room-description entity marker resolution, DOM-only rendering and content-ids validation?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical nodes own room-description entity marker resolution, DOM-only rendering and content-ids validation?, Source Nodes
-
-### Community 573 - "Q: theme-toggle className aria-pressed pressed style owner"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: theme-toggle className aria-pressed pressed style owner, Source Nodes
-
-### Community 574 - "Q: OutputLog scroll region deliberate tab stop"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: OutputLog scroll region deliberate tab stop, Source Nodes
-
-### Community 575 - "Q: Where do the bell useText ring prose and the ConditionalUseSeam W6S-03/W6S-04 expectations live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the bell useText ring prose and the ConditionalUseSeam W6S-03/W6S-04 expectations live?, Source Nodes
-
-### Community 576 - "markdown.spec.ts"
-Cohesion: 0.28
-Nodes (6): contrastRatio(), Layout, luminance(), NARROW_VIEWPORT, parseColour(), WIDE_VIEWPORT
-
-### Community 577 - "Q: Where are the canonical owners for entity-marker resolution, DOM rendering and content validation?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the canonical owners for entity-marker resolution, DOM rendering and content validation?, Source Nodes
-
-### Community 578 - "Q: p-storage-restore SaveManager hasValidReferences hasValidSchedule continueGame restore"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: p-storage-restore SaveManager hasValidReferences hasValidSchedule continueGame restore
-
-### Community 579 - "Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence, Source Nodes
-
-### Community 580 - "Q: Where do targetedPuts validator findings and interaction graph producers live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do targetedPuts validator findings and interaction graph producers live?, Source Nodes
-
-### Community 581 - "NameSurfaceResolution.test.ts"
-Cohesion: 0.13
-Nodes (21): createNameResolver(), resolveScopedName(), createTopicResolver(), TopicResolver, ResolvedTopic, collectMatches(), DeclaredObjectPhrase, findDeclaredObjectPhrase() (+13 more)
-
-### Community 582 - "Q: EM-11: which canonical nodes own look room-description re-read, the message discriminator and marker resolution, and is any node duplicated or bypassed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: EM-11: which canonical nodes own look room-description re-read, the message discriminator and marker resolution, and is any node duplicated or bypassed?, Source Nodes
-
-### Community 583 - "Q: Where do the retired Relay Hall route-clue prose fragments live after the direction-sentence retirement?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the retired Relay Hall route-clue prose fragments live after the direction-sentence retirement?, Source Nodes
-
-### Community 584 - "Q: Where do Relay Hall and Switch Gallery sit relative to the Relay Dock, and how is the location line built?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do Relay Hall and Switch Gallery sit relative to the Relay Dock, and how is the location line built?, Source Nodes
-
-### Community 585 - "Q: Where do entity affordance markers resolve and render?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do entity affordance markers resolve and render?, Source Nodes
-
-### Community 586 - "Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() RoomSummary roomSummary() applyEntityEffect() renderEntityText() message() loadFormatEvent() markerBundle"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() RoomSummary roomSummary() applyEntityEffect() renderEntityText() message() loadFormatEvent() markerBundle(), Source Nodes
-
-### Community 587 - "Q: Where should room exit stateText/italic-direction validation live (roomExitProblems) and which seams must report it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where should room exit stateText/italic-direction validation live (roomExitProblems) and which seams must report it?, Source Nodes
-
-### Community 588 - "Q: Where do entity affordance markers resolve and render, and did the EM-03 W7 playtest confirm the converted room descriptions?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Where do entity affordance markers resolve and render, and did the EM-03 W7 playtest confirm the converted room descriptions?
-
-### Community 589 - "Q: EM-03 re-run: after code-lead added the roomDescription discriminator, does look in converted rooms resolve entity markers to names with spans and capitalisation, and are tone wedges/register/mark still plain bold?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: EM-03 re-run: after code-lead added the roomDescription discriminator, does look in converted rooms resolve entity markers to names with spans and capitalisation, and are tone wedges/register/mark still plain bold?, Source Nodes
-
-### Community 590 - "Q: EM-02: where do entity marker resolution, fixed classes, transcript style probes and the generated-description E2E helper live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: EM-02: where do entity marker resolution, fixed classes, transcript style probes and the generated-description E2E helper live?, Source Nodes
-
-### Community 591 - "Q: Why did the first EM-02-01 computed-style probe fail with 'missing .entity-npc span' after navigating to Intake Bay?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why did the first EM-02-01 computed-style probe fail with 'missing .entity-npc span' after navigating to Intake Bay?, Source Nodes
-
-### Community 592 - "Q: Which node owns the inventory reply's item naming and which helper owns the display article rule?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the inventory reply's item naming and which helper owns the display article rule?, Source Nodes
-
-### Community 593 - "Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() ENTITY_CLASSES renderMarkdown.ts entityMarkerFindings() checkContentIds() renderEntityText"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() ENTITY_CLASSES renderMarkdown.ts entityMarkerFindings() checkContentIds() renderEntityText()
-
-### Community 594 - "Q: Which node owns the paragraph rendering of DEFAULT_TITLE_COPY.objective in the title overlay?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the paragraph rendering of DEFAULT_TITLE_COPY.objective in the title overlay?, Source Nodes
-
-### Community 595 - "Q: Where does the prompt press require quiz-passed:quiz-testimony in AUTHORED_USES?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the prompt press require quiz-passed:quiz-testimony in AUTHORED_USES?, Source Nodes
-
-### Community 596 - "Q: Which nodes own the chute put rows the RubbishChutePut tests read?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own the chute put rows the RubbishChutePut tests read?, Source Nodes
-
-### Community 597 - "wardW7Infrastructure.ts"
+### Community 66 - "AskTellAliases.test.ts"
 Cohesion: 0.08
-Nodes (58): resolveGameCommand(), loadVerbTable(), VerbTableLike, Condition, messageTexts(), stateSnapshot(), W7_AREA_ID, W7_AUTHORS_BLOCKED_TEXT (+50 more)
+Nodes (28): aliasSuffix(), COMMAND_TABLE, commandLine(), CommandSpec, detailSuffix(), DIRECTIONS, DirectionSpec, GROUP_ORDER (+20 more)
 
-### Community 598 - "Q: Does any code bypass the AUTHORING_KEYS hub when naming authoring-only keys?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does any code bypass the AUTHORING_KEYS hub when naming authoring-only keys?, Source Nodes
+### Community 67 - "helpers.ts"
+Cohesion: 0.09
+Nodes (25): authoredArea, authoredQuizQuestionIds(), authoredStartRoom, authoredWorld, AUTO_CURSOR_KEY, clickEnterButton(), commandInput(), commandReferenceCodes() (+17 more)
 
-### Community 599 - "Q: Which node owns the arrival scenery text and alias resolution pinned by tests/turn/ArrivalScenery.test.ts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the arrival scenery text and alias resolution pinned by tests/turn/ArrivalScenery.test.ts?, Source Nodes
+### Community 68 - "NameScoping.ts"
+Cohesion: 0.10
+Nodes (32): 3.2 Shared location tiers, NameScope, areaPairForRoom(), NameKind, AliasEntry, aliasEntryOf(), AliasOwner, AREA_SCOPE (+24 more)
 
-### Community 600 - "Q: Where is AUTHORING_KEYS defined and how does strayFindings use it?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is AUTHORING_KEYS defined and how does strayFindings use it?, Source Nodes
+### Community 69 - "FakeRandom"
+Cohesion: 0.13
+Nodes (24): createEffectApplier(), applierFor(), applierFor(), hazardSystemFor(), loadConditionEvaluatorFactory(), loadHazardSystemFactory(), mechanicsBundle(), ReactionSystemContract (+16 more)
 
-### Community 601 - "Q: Where do use whole-phrase resolution and open-on-non-openable target live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do use whole-phrase resolution and open-on-non-openable target live?, Source Nodes
+### Community 70 - "model.ts"
+Cohesion: 0.19
+Nodes (30): ReferenceSlot, checkBlankId(), checkBlankTitle(), checkSpecTopics(), completesWithOf(), Context, hasAnyProofReference(), hasProofReference() (+22 more)
 
-### Community 602 - "Q: Where are room summary/room-entry rendering owners (RoomSummary, roomEntryLines, formatEvent, initialBatch, describeRoom, EffectApplier roomSummary, TurnContext, World/createWorld) for generated location options?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are room summary/room-entry rendering owners (RoomSummary, roomEntryLines, formatEvent, initialBatch, describeRoom, EffectApplier roomSummary, TurnContext, World/createWorld) for generated location options?, Source Nodes
+### Community 71 - "terminal-theme.spec.ts"
+Cohesion: 0.08
+Nodes (21): EntityMarkerStyle, entityMarkerStyles(), HelpStyles, helpStyles(), ReadingStyles, readingStyles(), seedTheme(), THEME_KEY (+13 more)
 
-### Community 603 - "Q: Where do use whole-phrase resolution and open/close target gating live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do use whole-phrase resolution and open/close target gating live?, Source Nodes
+### Community 72 - "W7TopicCompletionPublish.test.ts"
+Cohesion: 0.12
+Nodes (21): CompletionEvent, gameFor(), ScoreEvent, DOOR_FLAG, loadPuzzleSystemFactory(), mechanicsState(), SECOND_PUZZLE_ID, turnContext() (+13 more)
 
-### Community 604 - "ContentBundle"
-Cohesion: 0.04
-Nodes (94): 5.1 Door and container verbs, 8. Behavioural signatures, Bare unlock nudge, Compound-half refusal, Fixture visibility and contents, Protected items, Targeted use rows, Unlock keys and replies (+86 more)
+### Community 73 - "questRenderPlayerFacingStripGuard.ts"
+Cohesion: 0.08
+Nodes (30): ACTOR_KEEPER, FLAG_ROSTER_READ, GUARD_ACTOR_NAME, GUARD_HINT_LATER_TEXT, GUARD_HINT_TEXT, GUARD_PUZZLE_MESSAGE, GUARD_TOPIC_MESSAGE, GUARD_TRACE_TEXT (+22 more)
 
-### Community 606 - "Q: How is the modal title overlay made inert and dismissed?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How is the modal title overlay made inert and dismissed?, Source Nodes
+### Community 74 - "SourceHygiene.test.ts"
+Cohesion: 0.07
+Nodes (26): BARE_SECTION_11, BARE_SECTION_13, COLLECTION_TALLY_SOURCE, CONTENT_SOURCES, DUCK_OLD_ANCHOR, EFFECT_APPLIER_SOURCE, HAZARD_SECTION_8, HAZARD_STEP_5 (+18 more)
 
-### Community 607 - "QuestRenderPlayerFacingStrip.test.ts"
+### Community 75 - "questRenderPlayerFacingStripData.ts"
+Cohesion: 0.13
+Nodes (27): AREA_DEFINITION_ID, MALFORMED_ACTOR_CLERK, MALFORMED_ACTOR_NAMELESS, MALFORMED_CLERK_NAME, MALFORMED_FORM_TEXT, MALFORMED_ITEM_NAMED, MALFORMED_ITEM_NAMELESS, MALFORMED_ITEM_TEXT (+19 more)
+
+### Community 76 - "unlockedBy.ts"
+Cohesion: 0.14
+Nodes (26): FixtureFields, fixtureItem(), flagEffectsOf(), handleCommand(), itemsBundle(), makeUnlockCommand(), messageTextsOf(), SceneOptions (+18 more)
+
+### Community 77 - "compilerOptions"
+Cohesion: 0.07
+Nodes (28): compilerOptions, allowImportingTsExtensions, allowUnreachableCode, allowUnusedLabels, erasableSyntaxOnly, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules (+20 more)
+
+### Community 78 - "Checkpoint results"
+Cohesion: 0.07
+Nodes (28): 1. Ring is not an accepted verb for the hand bell, 2. Bell still described as muffled with the tea towel after the towel is lashed to the chute, 3. Static fixture lines still claim taken items are in place, 4. Both-burners-lit LOOK keeps the exactly-one wording, 5. OR's examine text says the kettle is cold while burners are lit, 6. Several nouns named in room prose are not recognised, 7. Safe description unchanged after the safe opens, 8. “Name its maker with the black seal” does not work on the sheet itself (+20 more)
+
+### Community 79 - "read-aloud.spec.ts"
+Cohesion: 0.11
+Nodes (15): AUTO_READ_KEY, autoReadToggle(), emitBoundary(), endUtterance(), highlightedText(), installSpeechStub(), installUnsupportedSpeech(), playButton() (+7 more)
+
+### Community 80 - "WardItemShowGive.test.ts"
+Cohesion: 0.11
+Nodes (23): menuLabel(), ConversationEndedEvent, staleDto(), staleSaveManager(), viewBundle(), seedConversation(), sessionGame(), sessionState() (+15 more)
+
+### Community 81 - "QuestRenderPlayerFacingStrip.test.ts"
 Cohesion: 0.07
 Nodes (26): GUARD_TOKENS, renderPlayerFacing(), GUARD_CARD_IDS, GUARD_EXIT_BLOCKED, GUARD_EXIT_STATE, GUARD_HAZARD_REASON, GUARD_ITEM_NAME, GUARD_ITEM_TEXT (+18 more)
 
-### Community 608 - "Q: Where are the .entity-npc/.entity-item CSS rules?"
+### Community 82 - "shapes.ts"
+Cohesion: 0.07
+Nodes (26): actorShape, actorsShape, aliasEntryShape, aliasesShape, aliasScopeShape, cardShape, conversationTopicShape, entriesShape (+18 more)
+
+### Community 83 - "7. Checks"
+Cohesion: 0.08
+Nodes (25): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+17 more)
+
+### Community 84 - "7. Checks"
+Cohesion: 0.08
+Nodes (25): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+17 more)
+
+### Community 85 - "opencode.json"
+Cohesion: 0.08
+Nodes (25): agents, compaction, model, command, cwd, type, default_agent, experimental (+17 more)
+
+### Community 86 - "agents/content-editor.md"
+Cohesion: 0.08
+Nodes (24): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+16 more)
+
+### Community 87 - "playwright"
+Cohesion: 0.11
+Nodes (13): SAVED_AT, START_ROOM_TITLE, watchConsole(), contrastRatio(), Layout, luminance(), NARROW_VIEWPORT, parseColour() (+5 more)
+
+### Community 88 - "renderMarkdown.ts"
+Cohesion: 0.25
+Nodes (23): isAllowedLink(), ALIGNMENTS, boldItalicMarker(), childTokens(), collapseNewlines(), elementOfNodes(), ENTITY_CLASSES, inlineElement() (+15 more)
+
+### Community 89 - "VariantTextValidation.ts"
+Cohesion: 0.16
+Nodes (22): asRecord(), collectSelfVisit(), selfVisitProblems(), asRecord(), blankTextProblems(), collectField(), collectNestedOwners(), collectOne() (+14 more)
+
+### Community 90 - "PuzzleItemProtection.test.ts"
+Cohesion: 0.16
+Nodes (23): CANDLE_FLAGS, CLOSURE_FLAG, flagUseItem(), NEVER_FLAG, plainItem(), protectionContext(), protectionExit(), protectionPuzzle() (+15 more)
+
+### Community 91 - "agents/code-lead.md"
+Cohesion: 0.09
+Nodes (20): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+12 more)
+
+### Community 92 - "tables.ts"
+Cohesion: 0.15
+Nodes (21): AuthoredUseInteraction, AuthoredUseRow, AuthoredUseRule, FlagInteraction, FlagInteractionFields, PUT_INTERACTIONS, TakeInteraction, emitCatalogueNodes() (+13 more)
+
+### Community 93 - "questRenderR2Output.ts"
+Cohesion: 0.15
+Nodes (21): pointerTo(), entryOf(), LABELS, pointerTo(), anchorOfHeading(), artefactSectionEnd(), BLOCK_OR_SLOT_LABELS, blockUnder() (+13 more)
+
+### Community 94 - "questRenderPlayerFacingStripNotice.ts"
+Cohesion: 0.12
+Nodes (21): ioOf(), PUZZLES_PATH, QUESTS_PATH, questsCard(), serialise(), specTopicsCard(), STRIP_AREA_ID, STRIP_FORM_TEXT (+13 more)
+
+### Community 95 - "agents/pck-reviewer.md"
+Cohesion: 0.09
+Nodes (21): 10. Definition of done, 11. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks (+13 more)
+
+### Community 96 - "prompts/pck-reviewer.md"
+Cohesion: 0.09
+Nodes (21): 10. Definition of done, 11. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks (+13 more)
+
+### Community 97 - "scripts"
+Cohesion: 0.09
+Nodes (22): scripts, build, content:generate, content:graph, content:render, content:scaffold, content:validate, content:verify (+14 more)
+
+### Community 98 - "topicOverlap.ts"
+Cohesion: 0.16
+Nodes (21): ALWAYS_TRUE, ASK_TELL_KINDS, checkTopicOverlap(), conditionOf(), DataRecord, declarationRank(), earlierOf(), GIVE_SHOW_KINDS (+13 more)
+
+### Community 100 - "ResponseVariantSelection.test.ts"
+Cohesion: 0.18
+Nodes (17): DEFAULT_TOPIC_ID, FIRST_ALIAS, spokenOf(), flagVariant(), responseBlock(), topicWithMalformedResponses(), topicWithResponses(), defaultTopic() (+9 more)
+
+### Community 101 - "loadSeam"
+Cohesion: 0.11
+Nodes (14): loadCreateInitial(), loadDialogueSystemFactory(), loadTopicResolverFactory(), loadNameMatching(), loadTokenizer(), NameCandidate, loadSeam(), loadEventBus() (+6 more)
+
+### Community 102 - "Activation.test.ts"
+Cohesion: 0.10
+Nodes (17): loadFormatEvent(), ACTIVATED_PUZZLE_IDS, INTERNAL_STATE_EVENTS, NO_GAIN_SCORES, PLAYER_FACING_EVENTS, PUZZLE_SOLVED_EVENTS, EVENTS, INTERNAL_STATE_TYPES (+9 more)
+
+### Community 103 - "actions.ts"
+Cohesion: 0.22
+Nodes (20): isPutDestructive(), actionEntries(), ActionEntry, DeclaredRow, declaredRows(), effectSummary(), entryOf(), putCommand() (+12 more)
+
+### Community 104 - "Quests"
+Cohesion: 0.10
+Nodes (20): 10. Authoring workflow, 1. Purpose and limits, 2. Model, 3. Card envelope, 4. Root narrative fields, 5. Group, chain and step fields, 6. References, 7. Worked example (+12 more)
+
+### Community 105 - "ScopedAliasShadows.test.ts"
+Cohesion: 0.15
+Nodes (15): bootItem(), gateFindings(), isErrorMentioning(), isErrorProblemMentioning(), isWarning(), isWarningProblem(), itemCard(), levelOf() (+7 more)
+
+### Community 106 - "SuccessSignalling.test.ts"
+Cohesion: 0.15
+Nodes (16): AFTER_PROMPT, AFTER_REPLY, AFTER_TOPIC_ID, COMPLETE_FLAG, COMPLETING_TOPIC_ID, DEFAULT_PROMPT, defaultTopic(), topic() (+8 more)
+
+### Community 107 - "types.ts"
+Cohesion: 0.13
+Nodes (18): BuiltCatalogues, CatalogueEmission, CatalogueEmit, emitCatalogue(), emitCatalogueIndexed(), indentJson(), LineIndex, LineIndexEntry (+10 more)
+
+### Community 108 - "sync-vibe.ts"
+Cohesion: 0.13
+Nodes (17): CANONICAL_DIRECTORY, checkSharedSkills(), checkSkill(), GENERATED_AGENTS_DIRECTORY, OPENCODE_CONFIG_PATH, OpencodeConfig, OpencodeServer, renderVibeConfig() (+9 more)
+
+### Community 109 - "AuthoringKeyCoverage.test.ts"
+Cohesion: 0.18
+Nodes (18): AuthoringPair, CardRecord, collectAuthoringNames(), deriveAuthoringPairs(), DerivedAuthoring, enforcementFailure(), expectOneStrayKeyFinding(), Finding (+10 more)
+
+### Community 110 - "NameMatching.ts"
+Cohesion: 0.20
+Nodes (17): 3.3 One candidate index, one tiered resolver, isEquivalentName(), isPluralEquivalent(), MatchStrength, NameResolution, normalise(), phaseOf(), PHASES (+9 more)
+
+### Community 111 - "markdownRendering.test.ts"
+Cohesion: 0.15
+Nodes (15): dependencies, marked@^18, marked, allNodes(), assertClean(), declaredClasses(), elementTags(), fakeNode() (+7 more)
+
+### Community 112 - "ScoreTracker.ts"
+Cohesion: 0.22
+Nodes (17): ensureProgressRow(), maxScoreOf(), Announce, AreaPair, award(), createScoreTracker(), hasScoreFor(), hasTopicCompletion() (+9 more)
+
+### Community 113 - "Documentation style guide"
+Cohesion: 0.12
+Nodes (17): Audience and writing style, Choose where a doc lives, Decisions, Documentation style guide, Don't duplicate the code, Formatting, Keep changes proportional, Naming (+9 more)
+
+### Community 114 - "doesEntail"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the .entity-npc/.entity-item CSS rules?, Source Nodes
+Nodes (16): 10.1 Free-text topic-overlap proof, groupExclusivityProblems(), areLiteralsExclusive(), asRecord(), childrenOf(), doesEntail(), isAlwaysFalse(), isAlwaysTrue() (+8 more)
 
-### Community 609 - "Q: Which nodes own TitleScreen copy slots, the GameWindow boot transcript pre-seed and overlay dismissal, and is there a duplicate or bypass?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which nodes own TitleScreen copy slots, the GameWindow boot transcript pre-seed and overlay dismissal, and is there a duplicate or bypass?, Source Nodes
+### Community 115 - "life-gate.spec.ts"
+Cohesion: 0.14
+Nodes (13): chooseQuizLesson(), command(), continueFrom(), Craft, finalQuiz, liveSave(), relayArea, relayGatingQuizzes (+5 more)
 
-### Community 610 - "main.ts"
-Cohesion: 0.04
-Nodes (43): 2. Boot, title screen and session start, Module layout, Persistence, createEventBus(), bootstrap(), BootstrapDependencies, browserDownload(), browserOpenSaveFile() (+35 more)
+### Community 116 - "The House of Wisdom and the Pattern Mill"
+Cohesion: 0.12
+Nodes (15): 4. The mill's repairs are hard to discover and the prose names unregistered nouns, 5. The Pattern Mill needs knowledge and reasoning well beyond a typical 12-year-old, 6. `put condition plate in exit frame` reports success but the frame stays empty, 7. All four section lights stay dark after several completed repairs, 8. Hints sometimes describe another room's puzzle, 9. Internal identifiers are visible in the Saves panel, Blind playtest report - 2026-12-07, Entry and tutorial (The Arrival Bay -> Assistance Ward) (+7 more)
 
-### Community 611 - "Q: Who owns the arrival register scenery text, and where do stale copies of the verdict sentence remain?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Who owns the arrival register scenery text, and where do stale copies of the verdict sentence remain?, Source Nodes
+### Community 117 - "Areas, rooms and items"
+Cohesion: 0.12
+Nodes (16): 2. Ownership and worlds, 3. Exits and items, 4. Reading and scoring, 5. Integration points, 6. Gates, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done (+8 more)
 
-### Community 612 - "Q: Does an existing helper own openable-container detection or whole-phrase item use?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does an existing helper own openable-container detection or whole-phrase item use?, Source Nodes
+### Community 118 - "logscroll.spec.ts"
+Cohesion: 0.24
+Nodes (13): scorePanel(), expectLogSemantics(), expectOverflowing(), expectPinnedToLatest(), expectTurnStartAtTop(), LogGeometry, logGeometry(), NARROW (+5 more)
 
-### Community 613 - "PuzzleGraph.ts"
+### Community 119 - "ContentIdsScenery.test.ts"
+Cohesion: 0.16
+Nodes (7): cardsWith(), Data, oneCardWith(), room(), roomsCard(), secondRoom(), validate()
+
+### Community 120 - "ShowDisplayContract.test.ts"
+Cohesion: 0.16
+Nodes (12): messagesOf(), handLines(), catchAllTopic(), handLines(), LAMP, objectTopic(), protectedBundle(), roomScopedTopic() (+4 more)
+
+### Community 121 - "Unified locking for doors and containers"
+Cohesion: 0.14
+Nodes (13): 2.1 One flag namespace per item, 2.2 Explicit card fields replace the name heuristic, 2.3 Scenery stays out of the lock system, 2.4 Exits can follow a fixture, 2.5 Alternatives rejected, 2. Decisions, 4. Content design, 5. Documentation (+5 more)
+
+### Community 122 - "agents/play-tester.md"
+Cohesion: 0.15
+Nodes (12): Content playability and effectiveness review, Definition of done, Focus, Functional verification, Getting the browser, Golden rule, How to play, Purpose marker (+4 more)
+
+### Community 123 - "SpecTopicCatalogue"
+Cohesion: 0.18
+Nodes (9): 11. Verification, 1. Context, 3. Architecture A: one scoping model, 7. Content migration, 8. Slice sequence, 9. Test matrix rows, Scoped names, YAML scenery and dialogue variants, ConditionTargets (+1 more)
+
+### Community 124 - "prompts/play-tester.md"
+Cohesion: 0.15
+Nodes (12): Content playability and effectiveness review, Definition of done, Focus, Functional verification, Getting the browser, Golden rule, How to play, Purpose marker (+4 more)
+
+### Community 125 - "ConditionValidation.ts"
+Cohesion: 0.41
+Nodes (12): asRecord(), checkComposite(), checkCondition(), checkCounterAtLeast(), checkInArea(), checkNot(), checkTopicComplete(), conditionProblems() (+4 more)
+
+### Community 126 - "The content pipeline (W3–W7)"
+Cohesion: 0.18
+Nodes (11): Full review, Handoff, Pass 1 — area structure, Pass 2 — thin cards, Pass 3 — design review, Pass 4 — playable, Pass 5 — full review, trace and handoff (W4–W7), Pass 6 — enrichment (+3 more)
+
+### Community 127 - "Documentation agent instructions"
+Cohesion: 0.18
+Nodes (10): 0. Mandatory first step, 1. Primary responsibilities, 2. Documentation decision rules, 3. AGENTS and component-doc update rules, 4. Validation workflow, 5. Reporting back, 6. Guardrails, 7. Documentation Landscape (+2 more)
+
+### Community 128 - "Quiz combat"
+Cohesion: 0.18
+Nodes (11): 1. Scope, 4. Commands and events, 5. Hints, 6. Card format, 7. Reviewer and playtest checks, 8.1 Definition of done, 8.2 Hard constraints and escalation, 8. Agent acceptance (+3 more)
+
+### Community 129 - "Content toolchain"
+Cohesion: 0.18
+Nodes (11): 1. Purpose, 2. Authoring format, 3. Scaffolds, 4. Validation, 6. Ownership, 7. Coverage-graph extraction, 9. Quest render, Authoring rules (+3 more)
+
+### Community 130 - "Hazards"
+Cohesion: 0.18
+Nodes (11): 10. Gates, 4. Failure consequences, 5. Content, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation, 9. Agent acceptance (+3 more)
+
+### Community 131 - "Puzzles"
+Cohesion: 0.18
+Nodes (11): 10. Gates, 4. Puzzle Dependency Graph, 5. Hints, 6. Integration points, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation (+3 more)
+
+### Community 132 - "prompts/code-lead.md"
+Cohesion: 0.18
+Nodes (10): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+2 more)
+
+### Community 133 - "Documentation agent instructions"
+Cohesion: 0.18
+Nodes (10): 0. Mandatory first step, 1. Primary responsibilities, 2. Documentation decision rules, 3. AGENTS and component-doc update rules, 4. Validation workflow, 5. Reporting back, 6. Guardrails, 7. Documentation Landscape (+2 more)
+
+### Community 134 - "PlayerFacingPunctuation.test.ts"
+Cohesion: 0.29
+Nodes (10): charsIn(), describeChar(), FORBIDDEN, isLiteralNode(), lineAt(), LiteralHit, offenders(), scanLiteralText() (+2 more)
+
+### Community 135 - "Hints"
+Cohesion: 0.20
+Nodes (10): 1. Scope, 4. Adaptive behaviour, 6. Card format, 7. Reviewer and playtest checks, 8.1 Definition of done, 8.2 Hard constraints and escalation, 8. Agent acceptance, 9. Gates (+2 more)
+
+### Community 136 - "npcRetiredKeywords.ts"
+Cohesion: 0.31
+Nodes (7): Data, definition(), GENERATION_OPTIONS, roomData(), SPECIAL_KEYWORDS, specialKeywordCards(), withOverlappingAskTell()
+
+### Community 137 - "Favicon.test.ts"
+Cohesion: 0.28
+Nodes (5): attributes(), FAVICON_PATH, iconLinks(), INDEX_PATH, linkElements()
+
+### Community 139 - "Devcontainer environment"
+Cohesion: 0.25
+Nodes (7): Checking a change, Container setup, Devcontainer environment, Environment and preinstalled tools, Formatting and Markdown linting, Graphify and OpenCode, TypeScript and the build
+
+### Community 140 - "Writer skill and contract document pattern"
+Cohesion: 0.25
+Nodes (8): Contract document template, Ideation briefs, Keep one owner per rule, Mandatory reading, The three layers, The three passes, Writer skill and contract document pattern, Writer skill template
+
+### Community 141 - "GiveShowTopics.test.ts"
+Cohesion: 0.29
+Nodes (6): DEFAULT_REPLY, catchAllTopic(), LAMP, objectTopic(), protectedBundle(), roomScopedTopic()
+
+### Community 142 - "CalibrationReplyMarkdown.test.ts"
+Cohesion: 0.32
+Nodes (5): fakeNode(), loadRenderer(), renderedElements(), Renderer, tree()
+
+### Community 143 - "PuzzleGraph.ts"
 Cohesion: 0.48
 Nodes (6): cycleIds(), firstReady(), puzzleGraphFindings(), repeatedIds(), solveOrder(), unreachableIds()
 
-### Community 614 - "Q: w7-hint-room-ranking: where does room hint ladder ranking live and who owns turns-since counters?"
+### Community 144 - "TalkToPresence.test.ts"
+Cohesion: 0.29
+Nodes (5): eventTypesOf(), defaultScopedTo(), LAMP, NON_MESSAGE_CHANGE_TYPES, outOfRoomBundle()
+
+### Community 145 - "agents/code-reviewer.md"
+Cohesion: 0.33
+Nodes (5): Constraints and escalation, Definition of done, Graph audit (mandatory), Key documentation references, Vacuous tests (mandatory)
+
+### Community 146 - "Area writing"
+Cohesion: 0.33
+Nodes (6): Area writing, Checklist, Definition of done, Graph check, Mandatory reading, Passes
+
+### Community 147 - "Hazard writing"
+Cohesion: 0.33
+Nodes (6): Checklist, Definition of done, Graph check, Hazard writing, Mandatory reading, Passes
+
+### Community 148 - "Hint writing"
+Cohesion: 0.33
+Nodes (6): Checklist, Definition of done, Graph check, Hint writing, Mandatory reading, Passes
+
+### Community 149 - "NPC writing"
+Cohesion: 0.33
+Nodes (6): Checklist, Definition of done, Graph check, Mandatory reading, NPC writing, Passes
+
+### Community 150 - "Puzzle writing"
+Cohesion: 0.33
+Nodes (6): Checklist, Definition of done, Graph check, Mandatory reading, Passes, Puzzle writing
+
+### Community 151 - "Quiz writing"
+Cohesion: 0.33
+Nodes (6): Checklist, Definition of done, Graph check, Mandatory reading, Passes, Quiz writing
+
+### Community 152 - "Agent and config sync between OpenCode and Vibe"
+Cohesion: 0.33
+Nodes (5): Agent and config sync between OpenCode and Vibe, Boundaries, How a change flows, Layout, What each CLI reads
+
+### Community 153 - "prompts/code-reviewer.md"
+Cohesion: 0.33
+Nodes (5): Constraints and escalation, Definition of done, Graph audit (mandatory), Key documentation references, Vacuous tests (mandatory)
+
+### Community 154 - "ScoreCoverageValidation.ts"
+Cohesion: 0.60
+Nodes (5): budgetProblems(), coverageProblems(), scoreAndCoverageProblems(), scoreValidityProblems(), specTopicsOf()
+
+### Community 155 - "agents/test-planner.md"
+Cohesion: 0.40
+Nodes (4): Authority and scope, Constraints and escalation, Definition of done, Your only output
+
+### Community 156 - "agents/writer.md"
+Cohesion: 0.40
+Nodes (4): Constraints and escalation, Finish, Invariants, Passes
+
+### Community 157 - "Coverage rules"
+Cohesion: 0.40
+Nodes (5): Authority and evidence, Coverage rules, Evidence before covered, P1: topic registration, P2: three beats
+
+### Community 158 - "Q: Where are the ESLint flat config, NPM scripts, strict compilerOptions and Vite base configured?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the ESLint flat config, NPM scripts, strict compilerOptions and Vite base configured?, Source Nodes
+
+### Community 159 - "Q: Did adding typescript-eslint introduce duplicate canonical configs or cross-layer edges?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Did adding typescript-eslint introduce duplicate canonical configs or cross-layer edges?, Source Nodes
+
+### Community 160 - "Q: Where are the persistence contracts canonical: SaveManager, StorageAdapter, GameStateDto, LoadResult and LoadFailureReason, Save quarantine, ScoreTracker?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the persistence contracts canonical: SaveManager, StorageAdapter, GameStateDto, LoadResult and LoadFailureReason, Save quarantine, ScoreTracker?, Source Nodes
+
+### Community 161 - "Q: Where are the runtime seams SaveManager Game createInitial EffectApplier Session BrowserStorage defined and how do they connect?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the runtime seams SaveManager Game createInitial EffectApplier Session BrowserStorage defined and how do they connect?, Source Nodes
+
+### Community 162 - "Q: Bypass check: do compsciquest:save:v1, door-open: or earnedScore have code paths outside the canonical hubs?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Bypass check: do compsciquest:save:v1, door-open: or earnedScore have code paths outside the canonical hubs?, Source Nodes
+
+### Community 163 - "Q: Revision 1: did removing the root-level lives mirror and stub default restore canonical GameStateDto and initial turn 0?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision 1: did removing the root-level lives mirror and stub default restore canonical GameStateDto and initial turn 0?, Source Nodes
+
+### Community 164 - "Q: Which graph nodes are canonical for content bundle loading, declaration-order catalogues and structural validation gates?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which graph nodes are canonical for content bundle loading, declaration-order catalogues and structural validation gates?, Source Nodes
+
+### Community 165 - "Q: Which canonical nodes own ContentBundle, validateContent, structural validation gates and score budgets?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own ContentBundle, validateContent, structural validation gates and score budgets?, Source Nodes
+
+### Community 166 - "Q: Does the new validator create a hub, cross-layer edge or cycle?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the new validator create a hub, cross-layer edge or cycle?, Source Nodes
+
+### Community 167 - "Q: Is there an existing owner for content validation or effect-scanning that should be reused?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is there an existing owner for content validation or effect-scanning that should be reused?, Source Nodes
+
+### Community 168 - "Q: Which graph nodes are canonical for the parser and one-command turn pipeline seams used by slice parser-turn?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which graph nodes are canonical for the parser and one-command turn pipeline seams used by slice parser-turn?, Source Nodes
+
+### Community 169 - "Q: Which canonical nodes own parser, turn pipeline and event formatting responsibilities?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own parser, turn pipeline and event formatting responsibilities?, Source Nodes
+
+### Community 170 - "Q: Do any bypasses reimplement earnedScore, door-open flags, event bus, unknown message or exits formatting outside their canonical hubs?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do any bypasses reimplement earnedScore, door-open flags, event bus, unknown message or exits formatting outside their canonical hubs?, Source Nodes
+
+### Community 171 - "Q: Which canonical node owns content validation for the YAML-first toolchain red tests?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns content validation for the YAML-first toolchain red tests?, Source Nodes
+
+### Community 172 - "Q: Which canonical nodes own content validation, content loading, stub bundle and NPC conversation types before adding toolchain modules?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own content validation, content loading, stub bundle and NPC conversation types before adding toolchain modules?, Source Nodes
+
+### Community 173 - "Q: Revision 1: which canonical nodes own façade Command resolution for put noun in target, and the already-open door/container precondition message?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision 1: which canonical nodes own façade Command resolution for put noun in target, and the already-open door/container precondition message?, Source Nodes
+
+### Community 174 - "Q: Revision 1: which canonical nodes own put-command resolution, short-name alias resolution and the already-open precondition?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision 1: which canonical nodes own put-command resolution, short-name alias resolution and the already-open precondition?, Source Nodes
+
+### Community 175 - "Q: Revision 1 graph audit: any new bypasses, cross-layer edges or unexpected hub?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision 1 graph audit: any new bypasses, cross-layer edges or unexpected hub?, Source Nodes
+
+### Community 176 - "Q: Do the new content toolchain nodes bypass the canonical runtime validator or catalogue factory?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do the new content toolchain nodes bypass the canonical runtime validator or catalogue factory?, Source Nodes
+
+### Community 177 - "Q: Did the toolchain slice introduce a new catch-all hub, cross-layer import or import cycle?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Did the toolchain slice introduce a new catch-all hub, cross-layer import or import cycle?, Source Nodes
+
+### Community 178 - "Q: ConversationNode ConversationTopic generateContent generateNodes npcData generatedFile topicActorFindings nodeTopicFindings NpcGates.test.ts"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ConversationNode ConversationTopic generateContent generateNodes npcData generatedFile topicActorFindings nodeTopicFindings NpcGates.test.ts, Source Nodes
+
+### Community 179 - "Q: Which canonical nodes own area-like declarations, exit normalisation and todo detection for the content toolchain?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own area-like declarations, exit normalisation and todo detection for the content toolchain?, Source Nodes
+
+### Community 180 - "Q: Do the revision-1 helpers bypass validateContent(), finding() or collection()?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do the revision-1 helpers bypass validateContent(), finding() or collection()?, Source Nodes
+
+### Community 181 - "Q: Where do boot, title overlay, GameViewData, validation and save quarantine live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do boot, title overlay, GameViewData, validation and save quarantine live?, Source Nodes
+
+### Community 182 - "Q: Which canonical node audits covered-topic completion sources?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node audits covered-topic completion sources?, Source Nodes
+
+### Community 183 - "Q: Which production nodes own GameWindow, Terminal, OutputLog, ScorePanel, SaveControls and TitleScreen responsibilities?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which production nodes own GameWindow, Terminal, OutputLog, ScorePanel, SaveControls and TitleScreen responsibilities?, Source Nodes
+
+### Community 184 - "Q: Does boot have an existing validation owner other than validateContent(), and where do LoadFailureReason copy and quarantine live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does boot have an existing validation owner other than validateContent(), and where do LoadFailureReason copy and quarantine live?, Source Nodes
+
+### Community 185 - "Q: Which owner builds the audited area set and drives covered-topic completion in the world-graph gate?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which owner builds the audited area set and drives covered-topic completion in the world-graph gate?, Source Nodes
+
+### Community 186 - "Q: CT-GATE-08: which node owns the hint-content unlock-key namespace check and why is hints-shown:<hintId> rejected?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: CT-GATE-08: which node owns the hint-content unlock-key namespace check and why is hints-shown:<hintId> rejected?, Source Nodes
+
+### Community 187 - "Q: Which gate validates hint unlock counter-key prefixes and which prefixes are agreed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which gate validates hint unlock counter-key prefixes and which prefixes are agreed?, Source Nodes
+
+### Community 188 - "Q: C3 generator and handoff contracts: generateContent(), indentJson(), emitCatalogue(), stripAuthoring(), loadContent(), createInitial(), stubBundle, validateContent(), GeneratedFile, specTopics, parsedSet(), topicHeadings"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: C3 generator and handoff contracts: generateContent(), indentJson(), emitCatalogue(), stripAuthoring(), loadContent(), createInitial(), stubBundle, validateContent(), GeneratedFile, specTopics, parsedSet(), topicHeadings(), Source Nodes
+
+### Community 189 - "Q: C3 generated handoff: which canonical nodes own compact emission, YAML-to-DTO adaptation and the initial-state default bundle?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: C3 generated handoff: which canonical nodes own compact emission, YAML-to-DTO adaptation and the initial-state default bundle?, Source Nodes
+
+### Community 190 - "Q: Why do C-CONTENT-12/17 fail after C3 generation when validate(loadContent(), COVERAGE_TOPIC_IDS) is called?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why do C-CONTENT-12/17 fail after C3 generation when validate(loadContent(), COVERAGE_TOPIC_IDS) is called?, Source Nodes
+
+### Community 191 - "Q: Who owns directory-path declaration ordering for generated catalogues, and how should a slash-less root card path be grouped?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Who owns directory-path declaration ordering for generated catalogues, and how should a slash-less root card path be grouped?, Source Nodes
+
+### Community 192 - "Q: Which UI nodes own the boot title overlay geometry, 360px workspace reflow and transcript live region?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which UI nodes own the boot title overlay geometry, 360px workspace reflow and transcript live region?, Source Nodes
+
+### Community 193 - "Q: Where do the generated zone-1 catalogues, title screen, save controls and view fields come from?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the generated zone-1 catalogues, title screen, save controls and view fields come from?, Source Nodes
+
+### Community 194 - "Q: Where is Vitest test collection configured and how do I exclude e2e specs?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is Vitest test collection configured and how do I exclude e2e specs?, Source Nodes
+
+### Community 195 - "Q: Query formatEvent, GameEvent, TitleScreen, SaveControls and GameViewData so assertions use the real event names and view fields rather than remembered ones"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Query formatEvent, GameEvent, TitleScreen, SaveControls and GameViewData so assertions use the real event names and view fields rather than remembered ones, Source Nodes
+
+### Community 196 - "Q: Does the ES2022-safe copy-then-sort change preserve generator output and satisfy the Array#toSorted lint rule without suppressions?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the ES2022-safe copy-then-sort change preserve generator output and satisfy the Array#toSorted lint rule without suppressions?, Source Nodes
+
+### Community 197 - "Q: Where are the named Playwright boot tests and GameWindow echo path?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the named Playwright boot tests and GameWindow echo path?, Source Nodes
+
+### Community 198 - "Q: Do hazard and puzzle doc concept nodes expose runtime source_location?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do hazard and puzzle doc concept nodes expose runtime source_location?, Source Nodes
+
+### Community 199 - "Q: Which nodes are canonical for hazards, puzzles, scheduler, effects and phase-4 ordering in the hazards-puzzles slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes are canonical for hazards, puzzles, scheduler, effects and phase-4 ordering in the hazards-puzzles slice?, Source Nodes
+
+### Community 200 - "Q: Where is the canonical production Game factory used by main.ts for UI-BOOT-18 wiring?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical production Game factory used by main.ts for UI-BOOT-18 wiring?, Source Nodes
+
+### Community 201 - "Q: Where are the canonical owners for hazard/puzzle/scheduler/effect/score behaviour in the hazards-puzzles slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical owners for hazard/puzzle/scheduler/effect/score behaviour in the hazards-puzzles slice?, Source Nodes
+
+### Community 202 - "Q: Why did H-SCHED-04 fail on fixture wiring after the scheduler was implemented?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did H-SCHED-04 fail on fixture wiring after the scheduler was implemented?, Source Nodes
+
+### Community 203 - "Q: Which collaborators canonically own game-over, score awards and hazard events so test seams should delegate to them?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which collaborators canonically own game-over, score awards and hazard events so test seams should delegate to them?, Source Nodes
+
+### Community 204 - "Q: validateContent() hazardContentFindings() puzzleGraphFindings() content:validate content:scaffold content:generate verbatimModuleSyntax allowImportingTsExtensions loadValidation() loadScaffolder() loadGenerator() ValidationModule"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: validateContent() hazardContentFindings() puzzleGraphFindings() content:validate content:scaffold content:generate verbatimModuleSyntax allowImportingTsExtensions loadValidation() loadScaffolder() loadGenerator() ValidationModule, Source Nodes
+
+### Community 205 - "Q: Which canonical module owns validation and what value imports must carry the .ts extension for plain Node ESM resolution?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical module owns validation and what value imports must carry the .ts extension for plain Node ESM resolution?, Source Nodes
+
+### Community 206 - "Q: room-scoping: which ConditionEvaluator node is canonical for in-room/in-area, visited-room and topic-complete?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: room-scoping: which ConditionEvaluator node is canonical for in-room/in-area, visited-room and topic-complete?, Source Nodes
+
+### Community 207 - "Q: Which canonical nodes own condition scoping (in-room/in-area and progress-wide visited-room/topic-complete), and are there duplicate owners or bypasses after the room-scoping change?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own condition scoping (in-room/in-area and progress-wide visited-room/topic-complete), and are there duplicate owners or bypasses after the room-scoping change?, Source Nodes
+
+### Community 208 - "Q: Where are the canonical owners for the amended event-returning phase-4 composition, hazard triggers, puzzle counters and per-puzzle scoring?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical owners for the amended event-returning phase-4 composition, hazard triggers, puzzle counters and per-puzzle scoring?, Source Nodes
+
+### Community 209 - "Q: How are commands parsed and what event names/view fields exist for assertions?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How are commands parsed and what event names/view fields exist for assertions?, Source Nodes
+
+### Community 210 - "Q: DialogueSystem TopicResolver ConversationTopic ConversationNode ActorState NpcStateDto ResolvedTopic TopicMatch ResponseStrategy ConversationPanel ConditionEvaluator EffectApplier"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: DialogueSystem TopicResolver ConversationTopic ConversationNode ActorState NpcStateDto ResolvedTopic TopicMatch ResponseStrategy ConversationPanel ConditionEvaluator EffectApplier, Source Nodes
+
+### Community 211 - "Q: P-TAKE-01: where is takeHandler() and which canonical nodes gate take/drop and define ItemDefinition?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: P-TAKE-01: where is takeHandler() and which canonical nodes gate take/drop and define ItemDefinition?, Source Nodes
+
+### Community 212 - "Q: P-TAKE-01: where is the canonical take/drop handler and which item fields drive its refusal?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: P-TAKE-01: where is the canonical take/drop handler and which item fields drive its refusal?, Source Nodes
+
+### Community 213 - "Q: F1: does an authored refusalText of '' on a non-portable item use the fallback in takeHandler()?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: F1: does an authored refusalText of '' on a non-portable item use the fallback in takeHandler()?, Source Nodes
+
+### Community 214 - "Q: Where are the NPC runtime seams: TopicResolver, DialogueSystem, ConversationTopic/Node, ActorState, NpcStateDto, EffectApplier and the Game facade?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the NPC runtime seams: TopicResolver, DialogueSystem, ConversationTopic/Node, ActorState, NpcStateDto, EffectApplier and the Game facade?, Source Nodes
+
+### Community 215 - "Q: F1: which handler selects refusalText for a non-portable take, and where is the fallback literal produced?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: F1: which handler selects refusalText for a non-portable take, and where is the fallback literal produced?, Source Nodes
+
+### Community 216 - "Q: Where is room-entered built and formatted, and which nodes carry the catalogue room summary?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is room-entered built and formatted, and which nodes carry the catalogue room summary?, Source Nodes
+
+### Community 217 - "Q: How are use, put and show commands produced and which handlers map them today?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How are use, put and show commands produced and which handlers map them today?, Source Nodes
+
+### Community 218 - "Q: Where are QuizSystem, HintSystem and the composed reaction wired?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are QuizSystem, HintSystem and the composed reaction wired?, Source Nodes
+
+### Community 219 - "Q: npcs slice: NPC runtime behaviour seam locations (DialogueSystem, TopicResolver, ConversationFlow, ConversationTopic/Node, ActorState, NpcStateDto, TopicMatch, ResolvedTopic, ResponseStrategy)"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: npcs slice: NPC runtime behaviour seam locations (DialogueSystem, TopicResolver, ConversationFlow, ConversationTopic/Node, ActorState, NpcStateDto, TopicMatch, ResolvedTopic, ResponseStrategy), Source Nodes
+
+### Community 220 - "Q: Where is the authoring-only refusalText check implemented and what are the other gate owners in tools/content/schema.ts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the authoring-only refusalText check implemented and what are the other gate owners in tools/content/schema.ts?, Source Nodes
+
+### Community 221 - "Q: NPC slice: where is the node-default catch and node expiry implemented and why do NODE-02 and GAP-05 share the same shape"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: NPC slice: where is the node-default catch and node expiry implemented and why do NODE-02 and GAP-05 share the same shape, Source Nodes
+
+### Community 222 - "Q: NPC slice: locate DialogueSystem, TopicResolver, ConversationTopic, ConversationNode, ActorState, NpcStateDto, ResolvedTopic, TopicMatch, ResponseStrategy, ConversationPanel, ConditionEvaluator, EffectApplier"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: NPC slice: locate DialogueSystem, TopicResolver, ConversationTopic, ConversationNode, ActorState, NpcStateDto, ResolvedTopic, TopicMatch, ResponseStrategy, ConversationPanel, ConditionEvaluator, EffectApplier, Source Nodes
+
+### Community 223 - "Q: Where are the canonical connected authored-effects seams for room entry, USE/PUT/SHOW, quiz and hint delivery?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical connected authored-effects seams for room entry, USE/PUT/SHOW, quiz and hint delivery?, Source Nodes
+
+### Community 224 - "Q: Which canonical nodes own the quizzes-hints slice seam, quiz-passed condition, panel rendering and score guard?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the quizzes-hints slice seam, quiz-passed condition, panel rendering and score guard?, Source Nodes
+
+### Community 225 - "Q: Which nodes own quiz and hint delivery in the quiz-hints slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own quiz and hint delivery in the quiz-hints slice?, Source Nodes
+
+### Community 226 - "Q: Which canonical nodes own W7 room/event rendering and the observed non-quiz runtime failures?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own W7 room/event rendering and the observed non-quiz runtime failures?, Source Nodes
+
+### Community 227 - "Q: Quiz and hint revision contracts: seeded Random persistence, set-flag no-op, answer aliases, automatic hint cadence"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Quiz and hint revision contracts: seeded Random persistence, set-flag no-op, answer aliases, automatic hint cadence, Source Nodes
+
+### Community 228 - "Q: Why did the QUIZ-HINT-07 room-context hint resolve to the Binary Hall instead of the switch floor?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did the QUIZ-HINT-07 room-context hint resolve to the Binary Hall instead of the switch floor?, Source Nodes
+
+### Community 229 - "Q: How should a quiz retry re-set emit while ScoreTracker awards once, and which object owns the injected initial state?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How should a quiz retry re-set emit while ScoreTracker awards once, and which object owns the injected initial state?, Source Nodes
+
+### Community 230 - "Q: C7 npc topic overlap gate: where do checkNpc, validateCards, ValidationOptions and Condition exclusivity live and is there an existing overlap owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: C7 npc topic overlap gate: where do checkNpc, validateCards, ValidationOptions and Condition exclusivity live and is there an existing overlap owner?, Source Nodes
+
+### Community 231 - "Q: Where are canonical card sets, coverage topic IDs and quiz/hint wiring defined and consumed by tests?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are canonical card sets, coverage topic IDs and quiz/hint wiring defined and consumed by tests?, Source Nodes
+
+### Community 232 - "Q: How does the generator aggregate card collections and validate coverage headings, and which fixture helpers mirror that order?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How does the generator aggregate card collections and validate coverage headings, and which fixture helpers mirror that order?, Source Nodes
+
+### Community 233 - "Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?, Source Nodes
+
+### Community 234 - "Q: Where are the area-change life reset and the ten Zone A InteractionRules rows owned?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the area-change life reset and the ten Zone A InteractionRules rows owned?, Source Nodes
+
+### Community 235 - "Q: Where are the W7 walkthrough harness, authored win path, area progress and life reset defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the W7 walkthrough harness, authored win path, area progress and life reset defined?, Source Nodes
+
+### Community 236 - "Q: Why did 'ask loomwright about welcome' answer with the pseudo-code text in the Bureau?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did 'ask loomwright about welcome' answer with the pseudo-code text in the Bureau?, Source Nodes
+
+### Community 237 - "Q: Where does the progress panel render the spec topic title, specReference and status that the citation removal must change?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the progress panel render the spec topic title, specReference and status that the citation removal must change?, Source Nodes
+
+### Community 238 - "Q: Where is the sidebar progress-panel spec topic line rendered, and who owns it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the sidebar progress-panel spec topic line rendered, and who owns it?, Source Nodes
+
+### Community 239 - "Q: Which canonical nodes own TitleScreen copy slots, GameWindow first-batch transcript seeding and overlay dismissal for onboarding?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own TitleScreen copy slots, GameWindow first-batch transcript seeding and overlay dismissal for onboarding?, Source Nodes
+
+### Community 240 - "Q: Where is the area-entry life reset implemented and which node owns the issue 15 quiz and puzzle gate?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the area-entry life reset implemented and which node owns the issue 15 quiz and puzzle gate?, Source Nodes
+
+### Community 241 - "Q: Which canonical nodes own the TitleScreen copy slots and the boot transcript seed, and is there a duplicate owner or bypass?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the TitleScreen copy slots and the boot transcript seed, and is there a duplicate owner or bypass?, Source Nodes
+
+### Community 242 - "Q: Where does the area-entry life reset live, and how are quizzes/puzzles mapped to the departed area for the issue-15 gate?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the area-entry life reset live, and how are quizzes/puzzles mapped to the departed area for the issue-15 gate?, Source Nodes
+
+### Community 243 - "Q: How can authored spec topics be made visible in the sidebar for browser verification without playing the whole quiz?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How can authored spec topics be made visible in the sidebar for browser verification without playing the whole quiz?, Source Nodes
+
+### Community 244 - "Q: Where does the progress panel render spec topic lines and how are citations removed for ENG25-CITATION-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the progress panel render spec topic lines and how are citations removed for ENG25-CITATION-01?, Source Nodes
+
+### Community 245 - "Q: Do ordinary browser commands autosave the game state?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do ordinary browser commands autosave the game state?, Source Nodes
+
+### Community 246 - "Q: Where does the area-entry life reset gate live and how can it be exercised in a browser?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the area-entry life reset gate live and how can it be exercised in a browser?, Source Nodes
+
+### Community 247 - "Q: How to override the Playwright baseURL in a scratchpad config?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How to override the Playwright baseURL in a scratchpad config?, Source Nodes
+
+### Community 248 - "Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?, Source Nodes
+
+### Community 249 - "Q: Which canonical nodes own the title-screen copy slots and the first transcript lines?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the title-screen copy slots and the first transcript lines?, Source Nodes
+
+### Community 250 - "Q: Which production node owns the sidebar progress panel and how does it render area cards from GameViewData?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which production node owns the sidebar progress panel and how does it render area cards from GameViewData?, Source Nodes
+
+### Community 251 - "Q: Bypass check: does any source outside ScorePanel reimplement the per-area Score / Rooms visited sidebar lines?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Bypass check: does any source outside ScorePanel reimplement the per-area Score / Rooms visited sidebar lines?, Source Nodes
+
+### Community 252 - "Q: Which production node owns sidebar area-card rendering and how should it select the current area from GameViewData?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which production node owns sidebar area-card rendering and how should it select the current area from GameViewData?, Source Nodes
+
+### Community 253 - "Q: ENG2-HELP-01: which nodes are canonical for the command table, help output and parser alias resolution?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG2-HELP-01: which nodes are canonical for the command table, help output and parser alias resolution?, Source Nodes
+
+### Community 254 - "Q: ENG2-HELP-01: which nodes are canonical for the command table, parser aliases and help reply?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG2-HELP-01: which nodes are canonical for the command table, parser aliases and help reply?, Source Nodes
+
+### Community 255 - "Q: ENG11 browser QA: how should the W7 expectAreaConsistency helper assert sidebar state after the current-area-only change, and where does the headline score come from in a saved v1 DTO?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG11 browser QA: how should the W7 expectAreaConsistency helper assert sidebar state after the current-area-only change, and where does the headline score come from in a saved v1 DTO?, Source Nodes
+
+### Community 256 - "Q: Which production nodes own the sidebar progress panel and how does ScorePanel.renderArea/refresh render area cards from GameViewData for ENG11?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which production nodes own the sidebar progress panel and how does ScorePanel.renderArea/refresh render area cards from GameViewData for ENG11?, Source Nodes
+
+### Community 257 - "Q: Revision 1: how to make the documented talk-to syntax resolvable and remove the literal ? alias from Parser.ts without inventing aliases?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision 1: how to make the documented talk-to syntax resolvable and remove the literal ? alias from Parser.ts without inventing aliases?, Source Nodes
+
+### Community 258 - "Q: Why does generated help text with newlines display as one dense paragraph in the transcript?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does generated help text with newlines display as one dense paragraph in the transcript?, Source Nodes
+
+### Community 259 - "Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent?, Source Nodes
+
+### Community 260 - "Q: ENG2-HELP-01 — which nodes are canonical for the command table, help text, parser aliases and transcript log?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG2-HELP-01 — which nodes are canonical for the command table, help text, parser aliases and transcript log?, Source Nodes
+
+### Community 261 - "Q: ENG2-HELP-01 revision 2: which node owns go <direction> alias resolution when help advertises direction shortcuts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG2-HELP-01 revision 2: which node owns go <direction> alias resolution when help advertises direction shortcuts?, Source Nodes
+
+### Community 262 - "Q: Revision 2: which node owns go <shortcut> resolution and how to bind shortcuts to canonical Directions without a second direction list?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision 2: which node owns go <shortcut> resolution and how to bind shortcuts to canonical Directions without a second direction list?, Source Nodes
+
+### Community 263 - "Q: Which node canonically owns formatEvent transcript rendering for ENG8-LOGID-01 and which events must be suppressed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node canonically owns formatEvent transcript rendering for ENG8-LOGID-01 and which events must be suppressed?, Source Nodes
+
+### Community 264 - "Q: Which node canonically owns transcript formatting and suppression of internal-state GameEvent lines for ENG8-LOGID-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node canonically owns transcript formatting and suppression of internal-state GameEvent lines for ENG8-LOGID-01?, Source Nodes
+
+### Community 265 - "Q: Which node canonically owns transcript rendering for ENG8-LOGID-01 and which events are suppressed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node canonically owns transcript rendering for ENG8-LOGID-01 and which events are suppressed?, Source Nodes
+
+### Community 266 - "Q: Does the W7 trace step's entry title precede the hazard message?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the W7 trace step's entry title precede the hazard message?, Source Nodes
+
+### Community 267 - "Q: Where are the canonical seams for bare quiz answers and ask about <topic> NPC inference?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical seams for bare quiz answers and ask about <topic> NPC inference?, Source Nodes
+
+### Community 268 - "Q: ENG9: which canonical nodes own bare-number quiz answers and ask-about actor inference, and is there an existing presence owner to reuse?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG9: which canonical nodes own bare-number quiz answers and ask-about actor inference, and is there an existing presence owner to reuse?, Source Nodes
+
+### Community 269 - "Q: inventoryHandler() takeHandler() ItemDefinition ContentBundle .getById() formatEvent() verbs/index.ts transferItem() topicLabel"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: inventoryHandler() takeHandler() ItemDefinition ContentBundle .getById() formatEvent() verbs/index.ts transferItem() topicLabel(), Source Nodes
+
+### Community 270 - "Q: ENG13-INVENTORY-01: which nodes own the inventory reply and the raw-ID fallback convention?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG13-INVENTORY-01: which nodes own the inventory reply and the raw-ID fallback convention?, Source Nodes
+
+### Community 271 - "Q: Can the Playwright MCP browser drive the app in this session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser drive the app in this session?, Source Nodes
+
+### Community 272 - "Q: ENG13-INVENTORY-01 — which nodes own inventory rendering, catalogue name resolution and item-moved suppression?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG13-INVENTORY-01 — which nodes own inventory rendering, catalogue name resolution and item-moved suppression?, Source Nodes
+
+### Community 273 - "Q: Why did the first focused e2e run see a moved-from debug line when browser exploration did not?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did the first focused e2e run see a moved-from debug line when browser exploration did not?, Source Nodes
+
+### Community 274 - "Q: Does the exact option text alias work as a bare phrase during a quiz, or only as answer <option text>?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the exact option text alias work as a bare phrase during a quiz, or only as answer <option text>?, Source Nodes
+
+### Community 275 - "Q: ENG9 browser QA: where are the bare quiz answer and inferred ask command seams, and which view/event names should e2e assert?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG9 browser QA: where are the bare quiz answer and inferred ask command seams, and which view/event names should e2e assert?, Source Nodes
+
+### Community 276 - "Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent when Chrome channel is missing?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the session's configured Playwright MCP browser tools be used for browser exploration in this subagent when Chrome channel is missing?, Source Nodes
+
+### Community 277 - "Q: ENG22-SUCCESSIDS-01: which canonical node formats puzzle-solved and topic-completed transcript lines, and where is topicLabel() defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG22-SUCCESSIDS-01: which canonical node formats puzzle-solved and topic-completed transcript lines, and where is topicLabel() defined?, Source Nodes
+
+### Community 278 - "Q: Which canonical node formats GameEvents into transcript lines for ENG22-SUCCESSIDS-01, and is there a duplicate owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node formats GameEvents into transcript lines for ENG22-SUCCESSIDS-01, and is there a duplicate owner?, Source Nodes
+
+### Community 279 - "Q: Where is help text generated and which canonical node owns COMMAND_TABLE / helpText() for the ask and answer syntax?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is help text generated and which canonical node owns COMMAND_TABLE / helpText() for the ask and answer syntax?, Source Nodes
+
+### Community 280 - "Q: Is there an existing owner for detail-suffix help rendering that detailSuffix() duplicates?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is there an existing owner for detail-suffix help rendering that detailSuffix() duplicates?, Source Nodes
+
+### Community 281 - "Q: Where is the canonical help copy generated and which node owns COMMAND_TABLE / helpText() for ask and answer syntax?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical help copy generated and which node owns COMMAND_TABLE / helpText() for ask and answer syntax?, Source Nodes
+
+### Community 282 - "Q: Can the Playwright MCP browser drive the app in this session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser drive the app in this session?, Source Nodes
+
+### Community 283 - "Q: Which canonical nodes own formatEvent transcript rendering and suppression of puzzle-solved for ENG22-SUCCESSIDS-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own formatEvent transcript rendering and suppression of puzzle-solved for ENG22-SUCCESSIDS-01?, Source Nodes
+
+### Community 284 - "Q: Where is the browser-rendered help copy generated and which nodes own the issue-9 ask/bare-answer forms?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the browser-rendered help copy generated and which nodes own the issue-9 ask/bare-answer forms?, Source Nodes
+
+### Community 285 - "Q: ENG22-SUCCESSIDS-01 scope extension: which node emits the derived complete-topic effect on a puzzle solve, causing duplicate topic-completed events when onSolve already declares it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG22-SUCCESSIDS-01 scope extension: which node emits the derived complete-topic effect on a puzzle solve, causing duplicate topic-completed events when onSolve already declares it?, Source Nodes
+
+### Community 286 - "Q: Which canonical node derives a puzzle's completion effect, and is there a duplicate derivation bypassing it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node derives a puzzle's completion effect, and is there a duplicate derivation bypassing it?, Source Nodes
+
+### Community 287 - "Q: E2E-22-01: does a single puzzle solve still print the friendly completion line twice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: E2E-22-01: does a single puzzle solve still print the friendly completion line twice?, Source Nodes
+
+### Community 288 - "Q: ENG28-ACTIVATION-01: which node canonically owns formatEvent transcript rendering and suppression of puzzle-activated, and is the effect/event pipeline unchanged?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG28-ACTIVATION-01: which node canonically owns formatEvent transcript rendering and suppression of puzzle-activated, and is the effect/event pipeline unchanged?, Source Nodes
+
+### Community 289 - "Q: ENG28-ACTIVATION-01: which canonical node owns formatEvent transcript rendering for puzzle-activated, and is render-time suppression the only compliant change?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG28-ACTIVATION-01: which canonical node owns formatEvent transcript rendering for puzzle-activated, and is render-time suppression the only compliant change?, Source Nodes
+
+### Community 290 - "Q: Can the Playwright MCP browser tools drive the app in this engine-issue-28 session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools drive the app in this engine-issue-28 session?, Source Nodes
+
+### Community 291 - "Q: ENG28-ACTIVATION-01 which nodes own puzzle-activated suppression and the effect pipeline?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG28-ACTIVATION-01 which nodes own puzzle-activated suppression and the effect pipeline?, Source Nodes
+
+### Community 292 - "Q: Which canonical node owns formatEvent transcript rendering for ENG10-FEEDBACK-01 answer-evaluated prefixes, and is there a duplicate owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns formatEvent transcript rendering for ENG10-FEEDBACK-01 answer-evaluated prefixes, and is there a duplicate owner?, Source Nodes
+
+### Community 293 - "Q: Which authored question prompt should enterSwitchFloorQuiz() wait for in the merged app (q-dr-01 or another)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which authored question prompt should enterSwitchFloorQuiz() wait for in the merged app (q-dr-01 or another)?, Source Nodes
+
+### Community 294 - "Q: Can the Playwright MCP browser tools drive the app in this browser-tester session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools drive the app in this browser-tester session?, Source Nodes
+
+### Community 295 - "Q: Where are the canonical Save/Download confirmation routing nodes and the bus-publish seam for engine-issue-16?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical Save/Download confirmation routing nodes and the bus-publish seam for engine-issue-16?, Source Nodes
+
+### Community 296 - "Q: Which canonical node owns answer-evaluated transcript feedback in ENG10-FEEDBACK-01, and is the fixed Correct./Incorrect. prefix duplicated anywhere else in src?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns answer-evaluated transcript feedback in ENG10-FEEDBACK-01, and is the fixed Correct./Incorrect. prefix duplicated anywhere else in src?, Source Nodes
+
+### Community 297 - "Q: ENG16-SAVECONFIRM-01: which canonical node owns the Save/Download confirmation path and should GameWindow.makeActions() route through it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG16-SAVECONFIRM-01: which canonical node owns the Save/Download confirmation path and should GameWindow.makeActions() route through it?, Source Nodes
+
+### Community 298 - "Q: ENG10 e2e: why did the quiz panel stay hidden when the ask command was submitted immediately after the second east?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG10 e2e: why did the quiz panel stay hidden when the ask command was submitted immediately after the second east?, Source Nodes
+
+### Community 299 - "Q: ENG10 browser QA: which seam reliably enters the switchyard quiz and which event names/fields own answer feedback?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG10 browser QA: which seam reliably enters the switchyard quiz and which event names/fields own answer feedback?, Source Nodes
+
+### Community 300 - "Q: Can the Playwright MCP browser drive the app in this engine-issue-16 session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser drive the app in this engine-issue-16 session?, Source Nodes
+
+### Community 301 - "Q: Why do two engine-issue-9 quick-answer browser tests fail on the engine-issue-16 branch?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why do two engine-issue-9 quick-answer browser tests fail on the engine-issue-16 branch?, Source Nodes
+
+### Community 302 - "Q: ENG16-SAVECONFIRM-01: where do the canonical Save/Download confirmation lines come from and how do sidebar buttons reach them?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG16-SAVECONFIRM-01: where do the canonical Save/Download confirmation lines come from and how do sidebar buttons reach them?, Source Nodes
+
+### Community 303 - "Q: How should browser-tester run e2e on a different port without touching playwright.config.ts for engine-issue-16?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How should browser-tester run e2e on a different port without touching playwright.config.ts for engine-issue-16?, Source Nodes
+
+### Community 304 - "Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived for the view and rendered in the panel?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived for the view and rendered in the panel?, Source Nodes
+
+### Community 305 - "Q: Where are the quiz pass-mark requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the quiz pass-mark requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?, Source Nodes
+
+### Community 306 - "Q: Where is the canonical QuizView shape that the engine-issue-30 pass-mark presentation drift affects?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical QuizView shape that the engine-issue-30 pass-mark presentation drift affects?, Source Nodes
+
+### Community 307 - "Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the Playwright MCP browser tools be called directly from a browser-tester subagent session?, Source Nodes
+
+### Community 308 - "Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the quiz pass requirement and remaining wrong-answer allowance derived and rendered for ENG30-PASSMARK-01?, Source Nodes
+
+### Community 309 - "Q: Where does autosave hook into Game.submit and where is the quarantine download button defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does autosave hook into Game.submit and where is the quarantine download button defined?, Source Nodes
+
+### Community 310 - "Q: Where do autosave after submit and the quarantined-save download button live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do autosave after submit and the quarantined-save download button live?, Source Nodes
+
+### Community 311 - "Q: ENG24 autosave: why does the post-observer trace assertion fail even though the saved DTO has final state?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG24 autosave: why does the post-observer trace assertion fail even though the saved DTO has final state?, Source Nodes
+
+### Community 312 - "Q: Which canonical nodes own autosave on Game.submit and the five SaveControls buttons for ENG24-AUTOSAVE-01 and ENG31-REMOVEQUARANTINE-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own autosave on Game.submit and the five SaveControls buttons for ENG24-AUTOSAVE-01 and ENG31-REMOVEQUARANTINE-01?, Source Nodes
+
+### Community 313 - "Q: Why do 11 unrelated e2e tests fail on the port-5224 run?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why do 11 unrelated e2e tests fail on the port-5224 run?, Source Nodes
+
+### Community 314 - "Q: Where are QuizView.remainingWrong and the fresh-start save writes defined, and which doc sections own them?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are QuizView.remainingWrong and the fresh-start save writes defined, and which doc sections own them?, Source Nodes
+
+### Community 315 - "Q: ENG24-FRESHSTART-01/DEDUP-01: which nodes own fresh-start state construction and the live save write?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG24-FRESHSTART-01/DEDUP-01: which nodes own fresh-start state construction and the live save write?, Source Nodes
+
+### Community 316 - "Q: ENG30-REMAINING-02: where is remainingWrong derived and which QuizView node is canonical for the red tests?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG30-REMAINING-02: where is remainingWrong derived and which QuizView node is canonical for the red tests?, Source Nodes
+
+### Community 317 - "Q: Where are QuizView.remainingWrong, createFreshState and the fresh-start save writes defined, and which seam owns them?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are QuizView.remainingWrong, createFreshState and the fresh-start save writes defined, and which seam owns them?, Source Nodes
+
+### Community 318 - "Q: Does any second node implement a conditional use effect or authored useText mapping outside the canonical producer?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does any second node implement a conditional use effect or authored useText mapping outside the canonical producer?, Source Nodes
+
+### Community 319 - "Q: Where is the conditional use producer, authored useText mapping and condition gate owned for W6S-01..04?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the conditional use producer, authored useText mapping and condition gate owned for W6S-01..04?, Source Nodes
+
+### Community 320 - "Q: ENG24-REANCHOR-UNIT-02: which node owns typed restart and its fresh-state save, and where is the inherited no-write loop?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG24-REANCHOR-UNIT-02: which node owns typed restart and its fresh-state save, and where is the inherited no-write loop?, Source Nodes
+
+### Community 321 - "Q: Where are the pass-line requirementLine helper, the unused QUARANTINE_DOWNLOAD_NAME export, the restart fresh-start writes, and the quiz view fields defined for ENG30 re-anchoring and fresh-start QA?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the pass-line requirementLine helper, the unused QUARANTINE_DOWNLOAD_NAME export, the restart fresh-start writes, and the quiz view fields defined for ENG30 re-anchoring and fresh-start QA?, Source Nodes
+
+### Community 322 - "Q: Revision round 1: where are the two stale e2e expectations that New Game leaves storage empty and typed load restores a seeded score-7 save, now that .newGame() writes a fresh save?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Revision round 1: where are the two stale e2e expectations that New Game leaves storage empty and typed load restores a seeded score-7 save, now that .newGame() writes a fresh save?, Source Nodes
+
+### Community 323 - "Q: ward-w7-fixes: canonical owners for parser aliases, unlock denial, quiz starts, hint targets"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ward-w7-fixes: canonical owners for parser aliases, unlock denial, quiz starts, hint targets, Source Nodes
+
+### Community 324 - "Q: Which seams own load confirmation, transient hint clearing on quiz retry, and the quiz requirement aria-live region?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which seams own load confirmation, transient hint clearing on quiz retry, and the quiz requirement aria-live region?, Source Nodes
+
+### Community 325 - "Q: Why does typing hint after a switchyard quiz retry say there is nothing more to suggest, and how should the browser e2e reach a fresh hint?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does typing hint after a switchyard quiz retry say there is nothing more to suggest, and how should the browser e2e reach a fresh hint?, Source Nodes
+
+### Community 326 - "Q: W7F-01..14: which canonical owners implement parser aliases, unlock splitting, gate denial, blockedText shape/adapt, quiz idempotence, transfer announcement, title copy and room hint targets?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: W7F-01..14: which canonical owners implement parser aliases, unlock splitting, gate denial, blockedText shape/adapt, quiz idempotence, transfer announcement, title copy and room hint targets?, Source Nodes
+
+### Community 327 - "Q: Which canonical nodes supply the approved title copy, help aliases and gate fallback that the four stale e2e assertions must re-anchor?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes supply the approved title copy, help aliases and gate fallback that the four stale e2e assertions must re-anchor?, Source Nodes
+
+### Community 328 - "Q: Why do four W7 browser tests still fail after the string re-anchor, and is it caused by this slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why do four W7 browser tests still fail after the string re-anchor, and is it caused by this slice?, Source Nodes
+
+### Community 329 - "Q: Which canonical nodes own browser save seeding and continuation for gated later-area e2e traces?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own browser save seeding and continuation for gated later-area e2e traces?, Source Nodes
+
+### Community 330 - "Q: Which accepted sources own the hub escape reply and interface room prose re-anchored in W7 Beat C, and the 23-room bundle count?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which accepted sources own the hub escape reply and interface room prose re-anchored in W7 Beat C, and the 23-room bundle count?, Source Nodes
+
+### Community 331 - "Q: After the W6 handoff regeneration, which accepted sources own the revised hub and interface room prose asserted by W7 Beat C?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: After the W6 handoff regeneration, which accepted sources own the revised hub and interface room prose asserted by W7 Beat C?, Source Nodes
+
+### Community 332 - "Q: Which code paths own wrong-order unlock refusal and arrival scenery examine"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which code paths own wrong-order unlock refusal and arrival scenery examine, Source Nodes
+
+### Community 333 - "Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical authored win path command sequence and whole-game V4 trace that owns quiz handoffs, hazard lives, teaching ladders and game-won?, Source Nodes
+
+### Community 334 - "Q: Which canonical nodes own the WR2-B1 wrong-order unlock refusal, WR2-B2 item-first unlock preservation and WR2-E1 arrival scenery examine contracts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the WR2-B1 wrong-order unlock refusal, WR2-B2 item-first unlock preservation and WR2-E1 arrival scenery examine contracts?, Source Nodes
+
+### Community 335 - "Q: Who owns arrival register/record/mark scenery prose for WR2-E1?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Who owns arrival register/record/mark scenery prose for WR2-E1?, Source Nodes
+
+### Community 336 - "Q: Who owns wrong-order unlock refusal for a non-portable item offered as the key-like item (WR2-B1)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Who owns wrong-order unlock refusal for a non-portable item offered as the key-like item (WR2-B1)?, Source Nodes
+
+### Community 337 - "Q: Bypass check on WR2-B1 refusal literal and WR2-E1 arrival scenery prose: any reimplementation outside the canonical hub?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Bypass check on WR2-B1 refusal literal and WR2-E1 arrival scenery prose: any reimplementation outside the canonical hub?, Source Nodes
+
+### Community 338 - "Q: Where is the approved dial blocked string pinned in tests, and which authority superseded it in round 2?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the approved dial blocked string pinned in tests, and which authority superseded it in round 2?, Source Nodes
+
+### Community 339 - "Q: Why cannot the ten turns-since hint ladders unlock through ordinary browser commands on the clean win?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why cannot the ten turns-since hint ladders unlock through ordinary browser commands on the clean win?, Source Nodes
+
+### Community 340 - "Q: Do the record and mark aliases in the room-arrival SCENERY entry make resolveScenery ambiguous?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do the record and mark aliases in the room-arrival SCENERY entry make resolveScenery ambiguous?, Source Nodes
+
+### Community 341 - "Q: Why is Continue disabled after reloading a full authored win save?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why is Continue disabled after reloading a full authored win save?, Source Nodes
+
+### Community 342 - "Q: Is the zone-1 turns-since hint dead end a content-authoring issue rather than an engine bug, and what content options exist?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is the zone-1 turns-since hint dead end a content-authoring issue rather than an engine bug, and what content options exist?, Source Nodes
+
+### Community 343 - "Q: Why did eleven e2e tests fail after the round-2 ward card regeneration, and how were stale expectations re-anchored?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did eleven e2e tests fail after the round-2 ward card regeneration, and how were stale expectations re-anchored?, Source Nodes
+
+### Community 344 - "Q: Why does a crafted v1 save with empty room inventories make 'unlock practice cabinet with practice key' return 'I don't understand that.'?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does a crafted v1 save with empty room inventories make 'unlock practice cabinet with practice key' return 'I don't understand that.'?, Source Nodes
+
+### Community 345 - "Q: Can the coverage graph supply the round-2 dial blocked string, the saving keyword and the state-true hub/Interface prose?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the coverage graph supply the round-2 dial blocked string, the saving keyword and the state-true hub/Interface prose?, Source Nodes
+
+### Community 346 - "Q: Where does putHandler() choose toOwnerId for an authored item fixture and how is putInteraction() reused?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does putHandler() choose toOwnerId for an authored item fixture and how is putInteraction() reused?, Source Nodes
+
+### Community 347 - "Q: Does mapping every item PUT target to the current room break existing parser verb contracts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does mapping every item PUT target to the current room break existing parser verb contracts?, Source Nodes
+
+### Community 348 - "Q: Why does a clean authored win save fail hasValidReferences and disable Continue after reload?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does a clean authored win save fail hasValidReferences and disable Continue after reload?, Source Nodes
+
+### Community 349 - "Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, the existing answer paths and the outside-quiz unknown path?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, the existing answer paths and the outside-quiz unknown path?, Source Nodes
+
+### Community 350 - "Q: Which canonical node owns exact displayed quiz option text as an answer, and where should the WR3-A1 fix and shared option-text normalisation live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns exact displayed quiz option text as an answer, and where should the WR3-A1 fix and shared option-text normalisation live?, Source Nodes
+
+### Community 351 - "Q: Which node owns grant-item inventory mutation and how does it keep one owner per item?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns grant-item inventory mutation and how does it keep one owner per item?, Source Nodes
+
+### Community 352 - "Q: Does grant-item need a new helper to remove authored initialRoom copies?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does grant-item need a new helper to remove authored initialRoom copies?, Source Nodes
+
+### Community 353 - "Q: Can a Playwright e2e test retry quiz starts until a target option is not the final question?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can a Playwright e2e test retry quiz starts until a target option is not the final question?, Source Nodes
+
+### Community 354 - "Q: Does a wrong free-text quiz answer receive the quiz's out-of-range string?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does a wrong free-text quiz answer receive the quiz's out-of-range string?, Source Nodes
+
+### Community 355 - "Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, answer N/bare N and the outside-quiz unknown path?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ward-round3-fixes: which canonical nodes own exact quiz option text resolution, answer N/bare N and the outside-quiz unknown path?, Source Nodes
+
+### Community 356 - "Q: Why did the full-win e2e fail after the F3 ownership fix, and which failures were e2e fixture mistakes rather than product gaps?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did the full-win e2e fail after the F3 ownership fix, and which failures were e2e fixture mistakes rather than product gaps?, Source Nodes
+
+### Community 357 - "Q: WR4-B1/B2/C1: which canonical nodes own put/take placement feedback, transfer-item ownership and out-of-room give feedback?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: WR4-B1/B2/C1: which canonical nodes own put/take placement feedback, transfer-item ownership and out-of-room give feedback?, Source Nodes
+
+### Community 358 - "Q: Where are item ownership and current-room visibility owned, and can a block placed in a visible fixture stay nameable?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are item ownership and current-room visibility owned, and can a block placed in a visible fixture stay nameable?, Source Nodes
+
+### Community 359 - "Q: Can out-of-room give/show with an unresolvable item emit the canonical absence line without a new Command variant or content card?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can out-of-room give/show with an unresolvable item emit the canonical absence line without a new Command variant or content card?, Source Nodes
+
+### Community 360 - "Q: Who owns the fallback source owner for a take when no visible open container branch applies (WR4-B1 closed-cabinet retrieval)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Who owns the fallback source owner for a take when no visible open container branch applies (WR4-B1 closed-cabinet retrieval)?, Source Nodes
+
+### Community 361 - "Q: Where do putHandler(), takeHandler(), describeTarget(), ItemVisibility, formatEvent(), GameEvent, TitleScreen, SaveControls and GameViewData live, and what real event names and view fields should browser assertions use?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do putHandler(), takeHandler(), describeTarget(), ItemVisibility, formatEvent(), GameEvent, TitleScreen, SaveControls and GameViewData live, and what real event names and view fields should browser assertions use?, Source Nodes
+
+### Community 362 - "Q: Does the assistance orientation quiz always present questions in the authored questionIds order?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the assistance orientation quiz always present questions in the authored questionIds order?, Source Nodes
+
+### Community 363 - "Q: Why does a save written immediately after 'place practice block in practice cabinet' get quarantined as invalid-content on reload?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does a save written immediately after 'place practice block in practice cabinet' get quarantined as invalid-content on reload?, Source Nodes
+
+### Community 364 - "Q: WR4 persistence blocker: which canonical SaveManager nodes reject a state.rooms key that is a fixture item ID holding a placed item?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: WR4 persistence blocker: which canonical SaveManager nodes reject a state.rooms key that is a fixture item ID holding a placed item?, Source Nodes
+
+### Community 365 - "Q: Which SaveManager reference validation quarantines a fixture-owned item inventory key, and what is the smallest canonical fix?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which SaveManager reference validation quarantines a fixture-owned item inventory key, and what is the smallest canonical fix?, Source Nodes
+
+### Community 366 - "Q: After the SaveManager fix, does a save written with the practice block placed in the fixture cabinet reload with Continue enabled, and is the invalid-json quarantine path still intact?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: After the SaveManager fix, does a save written with the practice block placed in the fixture cabinet reload with Continue enabled, and is the invalid-json quarantine path still intact?, Source Nodes
+
+### Community 367 - "Q: Where is the out-of-room give/show absence feedback handled and is a new Command variant required?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the out-of-room give/show absence feedback handled and is a new Command variant required?, Source Nodes
+
+### Community 368 - "Q: WR4-C1-FIX browser QA: which canonical nodes own out-of-room give/show feedback and the real transcript/state fields?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: WR4-C1-FIX browser QA: which canonical nodes own out-of-room give/show feedback and the real transcript/state fields?, Source Nodes
+
+### Community 369 - "Q: MD-RENDER-01: which canonical UI node owns the marked DOM-only renderer boundary for transcript and panel Markdown?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01: which canonical UI node owns the marked DOM-only renderer boundary for transcript and panel Markdown?, Source Nodes
+
+### Community 370 - "Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?, Source Nodes
+
+### Community 371 - "Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical UI node owns the Markdown-to-DOM renderer boundary and is there an existing owner to reuse?, Source Nodes
+
+### Community 372 - "Q: MD-RENDER-01: which canonical UI node owns the Markdown to DOM boundary?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01: which canonical UI node owns the Markdown to DOM boundary?, Source Nodes
+
+### Community 373 - "Q: MD-RENDER-01: is there an existing link allowlist or text-node helper to reuse?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01: is there an existing link allowlist or text-node helper to reuse?, Source Nodes
+
+### Community 374 - "Q: MD-RENDER-01: why do seven tests fail after the renderer is implemented?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01: why do seven tests fail after the renderer is implemented?, Source Nodes
+
+### Community 375 - "Q: FakeElement FakeDocument .createTextNode() installFakeDocument() OutputLog appendLine() — which node owns the fake text-node tagName casing that caused markdown renderer test failures?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: FakeElement FakeDocument .createTextNode() installFakeDocument() OutputLog appendLine() — which node owns the fake text-node tagName casing that caused markdown renderer test failures?, Source Nodes
+
+### Community 376 - "Q: MD-RENDER-02/11/15: which canonical nodes own the ___person___ bold-italic shape, raw HTML newline preservation and rejected-link label text?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-02/11/15: which canonical nodes own the ___person___ bold-italic shape, raw HTML newline preservation and rejected-link label text?, Source Nodes
+
+### Community 377 - "Q: MD-RENDER-01 round 1: which canonical nodes own bold-italic emphasis, raw-HTML leaf text and rejected-link labels in the markdown renderer?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01 round 1: which canonical nodes own bold-italic emphasis, raw-HTML leaf text and rejected-link labels in the markdown renderer?, Source Nodes
+
+### Community 378 - "Q: MD-RENDER-01 round 1: after adding plainText() and boldItalicMarker(), are there duplicate canonical nodes, bypasses or new cross-layer edges?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01 round 1: after adding plainText() and boldItalicMarker(), are there duplicate canonical nodes, bypasses or new cross-layer edges?, Source Nodes
+
+### Community 379 - "Q: MD-RENDER-01 round 1: is there an existing plain-token-text extractor or triple-marker detector to reuse before adding plainText() and boldItalicMarker()?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-RENDER-01 round 1: is there an existing plain-token-text extractor or triple-marker detector to reuse before adding plainText() and boldItalicMarker()?, Source Nodes
+
+### Community 380 - "Q: Which UI nodes own transcript echo, panel channels and the fake DOM for MD-UI-01 to MD-UI-10?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which UI nodes own transcript echo, panel channels and the fake DOM for MD-UI-01 to MD-UI-10?, Source Nodes
+
+### Community 381 - "Q: QuizPanel .refresh() requirementLine() FakeElement createTextNode() OutputLog — how is the quiz requirement rendered and how does the fake text node expose tagName for UI-PASSMARK-A11Y-03?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: QuizPanel .refresh() requirementLine() FakeElement createTextNode() OutputLog — how is the quiz requirement rendered and how does the fake text node expose tagName for UI-PASSMARK-A11Y-03?, Source Nodes
+
+### Community 382 - "Q: MD-UI-01: which canonical UI nodes own the plain/Markdown transcript channels and how do appendPlain, appendMarkdownBlock and appendMarkdownInline reuse them?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-UI-01: which canonical UI nodes own the plain/Markdown transcript channels and how do appendPlain, appendMarkdownBlock and appendMarkdownInline reuse them?, Source Nodes
+
+### Community 383 - "Q: MD-UI-01 reviewer-FAIL round: which graph nodes own block/inline markdown channels, quiz requirement order and GameWindow event routing?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-UI-01 reviewer-FAIL round: which graph nodes own block/inline markdown channels, quiz requirement order and GameWindow event routing?, Source Nodes
+
+### Community 384 - "Q: MD-UI-01 round 1: which canonical UI node owns block vs inline transcript channels after removing the NUMBERED_OPTION heuristic, and can the first MD-UI-09 test stay green?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-UI-01 round 1: which canonical UI node owns block vs inline transcript channels after removing the NUMBERED_OPTION heuristic, and can the first MD-UI-09 test stay green?, Source Nodes
+
+### Community 385 - "Q: MD-UI-01 round 2: which canonical UI node owns ordered-list numbering (OL start) and the transcript block channel for formatted event lines?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-UI-01 round 2: which canonical UI node owns ordered-list numbering (OL start) and the transcript block channel for formatted event lines?, Source Nodes
+
+### Community 386 - "Q: MD-HELP and MD-STATUS: which canonical nodes own generated help, room entry lines and status copy?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-HELP and MD-STATUS: which canonical nodes own generated help, room entry lines and status copy?, Source Nodes
+
+### Community 387 - "Q: COMMAND_TABLE helpText() CommandSpec DIRECTIONS describeRoom() scoreHandler() formatEvent() topicLabel() RoomSummary — which canonical nodes own grouped help and room-entry text?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: COMMAND_TABLE helpText() CommandSpec DIRECTIONS describeRoom() scoreHandler() formatEvent() topicLabel() RoomSummary — which canonical nodes own grouped help and room-entry text?, Source Nodes
+
+### Community 388 - "Q: MD-HELP-01/MD-STATUS-01 round 1: which canonical nodes own the 21-verb COMMAND_TABLE group split, the Saves help section, and the four-entry room heading?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-HELP-01/MD-STATUS-01 round 1: which canonical nodes own the 21-verb COMMAND_TABLE group split, the Saves help section, and the four-entry room heading?, Source Nodes
+
+### Community 389 - "Q: Which canonical nodes own generated help text, transcript rendering and the four-part room heading for the MD-HELP-01/MD-STATUS-01 e2e updates?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own generated help text, transcript rendering and the four-part room heading for the MD-HELP-01/MD-STATUS-01 e2e updates?, Source Nodes
+
+### Community 390 - "Q: MD-CSS-01–07: which canonical node owns transcript styling, and are there competing stylesheets or inline style writers to bypass?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-CSS-01–07: which canonical node owns transcript styling, and are there competing stylesheets or inline style writers to bypass?, Source Nodes
+
+### Community 391 - "Q: MD-CSS-01–07 browser QA: which canonical nodes own transcript CSS, table/fence DOM shape and the Pages footer link?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-CSS-01–07 browser QA: which canonical nodes own transcript CSS, table/fence DOM shape and the Pages footer link?, Source Nodes
+
+### Community 392 - "Q: CommandSpec CommandTableModule ParserLike PutFixture npcState resolveNpcRaw import owners for tests/parser/CommandTable.test.ts"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: CommandSpec CommandTableModule ParserLike PutFixture npcState resolveNpcRaw import owners for tests/parser/CommandTable.test.ts, Source Nodes
+
+### Community 393 - "Q: MD-STATUS-02 roomEntryLines room description paragraph break look message; W6H-COUNTS-01 accepted card item count"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MD-STATUS-02 roomEntryLines room description paragraph break look message; W6H-COUNTS-01 accepted card item count, Source Nodes
+
+### Community 394 - "Q: acceptedCards() expectedZone1Counts() zone1CardSet() AcceptedContentHandoff.test.ts ContentBundle conversationTopics ConversationTopic ConversationNode validateCards() parseCardSet() CardSet ParsedCardSet"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: acceptedCards() expectedZone1Counts() zone1CardSet() AcceptedContentHandoff.test.ts ContentBundle conversationTopics ConversationTopic ConversationNode validateCards() parseCardSet() CardSet ParsedCardSet, Source Nodes
+
+### Community 395 - "Q: Which canonical UI node owns the output-log transcript, its append channels and command echo, and where are the turn-completion points for scroll-to-latest?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical UI node owns the output-log transcript, its append channels and command echo, and where are the turn-completion points for scroll-to-latest?, Source Nodes
+
+### Community 396 - "Q: Is there a second owner of scroll-to-latest behaviour or a cross-layer edge after adding OutputLog.scrollToLatest()?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is there a second owner of scroll-to-latest behaviour or a cross-layer edge after adding OutputLog.scrollToLatest()?, Source Nodes
+
+### Community 397 - "Q: Which UI node owns resize/reflow re-pinning of the overflowing transcript, and can an existing owner of scroll positioning be reused?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which UI node owns resize/reflow re-pinning of the overflowing transcript, and can an existing owner of scroll positioning be reused?, Source Nodes
+
+### Community 398 - "Q: Which node owns the authoring-key placement rule in the YAML content schema, and where is the authoring-only key set?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the authoring-key placement rule in the YAML content schema, and where is the authoring-only key set?, Source Nodes
+
+### Community 399 - "Q: Where is the authoring-only key set and the stray-authoring-key placement check owned, and which collections does the walk visit?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the authoring-only key set and the stray-authoring-key placement check owned, and which collections does the walk visit?, Source Nodes
+
+### Community 400 - "Q: Query formatEvent, GameEvent, GameWindow, OutputLog, scrollToLatest, pinnedToLatest for UI-LOGSCROLL scroll geometry E2E"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Query formatEvent, GameEvent, GameWindow, OutputLog, scrollToLatest, pinnedToLatest for UI-LOGSCROLL scroll geometry E2E, Source Nodes
+
+### Community 401 - "Q: pinnedToLatest node in graphify-out/graph.json"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: pinnedToLatest node in graphify-out/graph.json, Source Nodes
+
+### Community 402 - "Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?, Source Nodes
+
+### Community 403 - "Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the YAML schema enforce authoring-only keys, and which artefacts does the stray-key walk reach?, Source Nodes
+
+### Community 404 - "Q: describeTarget() examineHandler() ActorState DialogueSystem describeScenery() message() SINGLE_ALIASES Command ParsedCommand EffectApplier .react() inferAskActor() — where is examine-on-NPC wording owned?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: describeTarget() examineHandler() ActorState DialogueSystem describeScenery() message() SINGLE_ALIASES Command ParsedCommand EffectApplier .react() inferAskActor() — where is examine-on-NPC wording owned?, Source Nodes
+
+### Community 405 - "Q: Which surface duplicates the authored conversation prompt in slice2-convprompt (UI-CONVPROMPT-01)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which surface duplicates the authored conversation prompt in slice2-convprompt (UI-CONVPROMPT-01)?, Source Nodes
+
+### Community 406 - "Q: Is there a second owner of the panel prompt render after removing the duplicate?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is there a second owner of the panel prompt render after removing the duplicate?, Source Nodes
+
+### Community 407 - "Q: DialogueSystem .react() endConversation() ConversationFlow.ts ActorState byeCommand npcHandler() message() formatEvent CommandTable.ts — silent bye acknowledgement"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: DialogueSystem .react() endConversation() ConversationFlow.ts ActorState byeCommand npcHandler() message() formatEvent CommandTable.ts — silent bye acknowledgement, Source Nodes
+
+### Community 408 - "Q: slice3-examine-npc: where is the current NPC stateDesc read for examine, and is there a canonical lookup helper to reuse?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: slice3-examine-npc: where is the current NPC stateDesc read for examine, and is there a canonical lookup helper to reuse?, Source Nodes
+
+### Community 409 - "Q: ConversationPanel .refresh() ConversationView formatEvent() OutputLog appendMarkdownBlock() GameViewData GameEvent — which canonical node owns the suggested prompt after the duplicate panel render was removed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ConversationPanel .refresh() ConversationView formatEvent() OutputLog appendMarkdownBlock() GameViewData GameEvent — which canonical node owns the suggested prompt after the duplicate panel render was removed?, Source Nodes
+
+### Community 410 - "Q: Is the Goodbye. acknowledgement reimplemented outside DialogueSystem?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is the Goodbye. acknowledgement reimplemented outside DialogueSystem?, Source Nodes
+
+### Community 411 - "Q: Which existing owner applies a message effect into buffered events in core?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which existing owner applies a message effect into buffered events in core?, Source Nodes
+
+### Community 412 - "Q: Where is the in-conversation bye acknowledgement and conversation-exit seam owned?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the in-conversation bye acknowledgement and conversation-exit seam owned?, Source Nodes
+
+### Community 413 - "Q: Which surface owns the authored conversation prompt after slice2-convprompt, and what do ConversationPanel.refresh and formatEvent render?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which surface owns the authored conversation prompt after slice2-convprompt, and what do ConversationPanel.refresh and formatEvent render?, Source Nodes
+
+### Community 414 - "Q: Which real authored content IDs drive the arrival AI yes/no suggested prompt?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which real authored content IDs drive the arrival AI yes/no suggested prompt?, Source Nodes
+
+### Community 415 - "Q: Where are the canonical SaveManager slot API, validation reasons and in-memory persistence fixtures for the slots-core red tests?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical SaveManager slot API, validation reasons and in-memory persistence fixtures for the slots-core red tests?, Source Nodes
+
+### Community 416 - "Q: Which hand built SaveManager fakes in tests need the new slot methods so typecheck stays green?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which hand built SaveManager fakes in tests need the new slot methods so typecheck stays green?, Source Nodes
+
+### Community 417 - "Q: Do any production files bypass slotKey, cursor advancement or validate outside SaveManager?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do any production files bypass slotKey, cursor advancement or validate outside SaveManager?, Source Nodes
+
+### Community 418 - "Q: Where do the canonical save slot API, envelope, cursor key and validation contracts live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the canonical save slot API, envelope, cursor key and validation contracts live?, Source Nodes
+
+### Community 419 - "Q: What canonical cursor and rngSeed contracts should the four slots-core fixture mistakes assert?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: What canonical cursor and rngSeed contracts should the four slots-core fixture mistakes assert?, Source Nodes
+
+### Community 420 - "Q: Where are the canonical SlotBank, SlotStatus and SlotSummary definitions and what should the fixture do?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical SlotBank, SlotStatus and SlotSummary definitions and what should the fixture do?, Source Nodes
+
+### Community 421 - "Q: Game MetaAction SaveManager .saveSlot() .loadSlot() .slotSummaries() .dispatch() .getViewData() GameViewData Random .seed() GameState"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Game MetaAction SaveManager .saveSlot() .loadSlot() .slotSummaries() .dispatch() .getViewData() GameViewData Random .seed() GameState, Source Nodes
+
+### Community 422 - "Q: Where do the meta classifier, Game facade, slot SaveManager and view builders live, and can they be shared without duplication?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the meta classifier, Game facade, slot SaveManager and view builders live, and can they be shared without duplication?, Source Nodes
+
+### Community 423 - "Q: Do C-05, E-02 and E-04 slot tests conflict with canonical validation and save semantics?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do C-05, E-02 and E-04 slot tests conflict with canonical validation and save semantics?, Source Nodes
+
+### Community 424 - "Q: Game MetaAction .saveSlot() .loadSlot() .slotSummaries() GameViewData makeStateDto() makeBundle() .validate() Position 4.1 Meta actions 7.2 View data"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Game MetaAction .saveSlot() .loadSlot() .slotSummaries() GameViewData makeStateDto() makeBundle() .validate() Position 4.1 Meta actions 7.2 View data, Source Nodes
+
+### Community 425 - "Q: Which canonical nodes own GameWindow, ScorePanel, SaveControls, SaveActions, GameViewData.slots, SlotSummary and the save-slot and load-slot meta actions for the slots UI slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own GameWindow, ScorePanel, SaveControls, SaveActions, GameViewData.slots, SlotSummary and the save-slot and load-slot meta actions for the slots UI slice?, Source Nodes
+
+### Community 426 - "Q: Does any existing production node render slot summaries as sidebar rows before SlotsPanel is added?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does any existing production node render slot summaries as sidebar rows before SlotsPanel is added?, Source Nodes
+
+### Community 427 - "Q: Which nodes own SlotsPanel, slot summaries and the aside mount order for slots-ui QA?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own SlotsPanel, slot summaries and the aside mount order for slots-ui QA?, Source Nodes
+
+### Community 428 - "Q: Which nodes own slot keys, slot summaries and the accessibility keyboard order constant for the slots e2e pass?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own slot keys, slot summaries and the accessibility keyboard order constant for the slots e2e pass?, Source Nodes
+
+### Community 429 - "Q: Do the accepted arrival AI card and generated bundle contain the phrase Failure is deletion for topic-ai-failure?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Do the accepted arrival AI card and generated bundle contain the phrase Failure is deletion for topic-ai-failure?, Source Nodes
+
+### Community 430 - "Q: Which canonical anchors re anchor the twelve stale E2E expectations?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical anchors re anchor the twelve stale E2E expectations?, Source Nodes
+
+### Community 431 - "Q: Where is the stray authoring-key guard defined and is AUTHORING_KEYS the sole owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the stray authoring-key guard defined and is AUTHORING_KEYS the sole owner?, Source Nodes
+
+### Community 432 - "Q: Which canonical UI node owns block Markdown ordered-list rendering and which authored catalogue supplies the ward calibration topic response?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical UI node owns block Markdown ordered-list rendering and which authored catalogue supplies the ward calibration topic response?, Source Nodes
+
+### Community 433 - "Q: Does the running Assistance Ward load the regenerated intake prose, tally token description and Nia default dialogue?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the running Assistance Ward load the regenerated intake prose, tally token description and Nia default dialogue?, Source Nodes
+
+### Community 434 - "Q: Where do the shared unknown-command response, the hint cooldown refusal, the out-of-quiz answer message and the sidebar topic label live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the shared unknown-command response, the hint cooldown refusal, the out-of-quiz answer message and the sidebar topic label live?, Source Nodes
+
+### Community 435 - "Q: Where are the canonical owners for shared unknown command feedback, hint cooldown refusal, out-of-quiz answer, ward completion label and published topic-completion notices?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical owners for shared unknown command feedback, hint cooldown refusal, out-of-quiz answer, ward completion label and published topic-completion notices?, Source Nodes
+
+### Community 436 - "Q: Where are the canonical owners for shared unknown feedback, hint cooldown refusal, out-of-quiz answer, sidebar ward label and published topic-completion filtering?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical owners for shared unknown feedback, hint cooldown refusal, out-of-quiz answer, sidebar ward label and published topic-completion filtering?, Source Nodes
+
+### Community 437 - "Q: Bypass audit: do the new shared strings or the publish filter reappear outside their canonical hubs?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Bypass audit: do the new shared strings or the publish filter reappear outside their canonical hubs?, Source Nodes
+
+### Community 438 - "Q: After the application viewData split, are areaViews, quizView and hintViews duplicated or bypassed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: After the application viewData split, are areaViews, quizView and hintViews duplicated or bypassed?, Source Nodes
+
+### Community 439 - "Q: Which canonical nodes own the calibration checklist reply rendering and its test, and how should the W6-REGEN assertion survive response reordering?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the calibration checklist reply rendering and its test, and how should the W6-REGEN assertion survive response reordering?, Source Nodes
+
+### Community 440 - "Q: Where are authored USE interactions, set-flag effects, content validation and the ItemDefinition seam implemented?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are authored USE interactions, set-flag effects, content validation and the ItemDefinition seam implemented?, Source Nodes
+
+### Community 441 - "Q: Where is item schema, effect validation and generation owned in toolchain?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is item schema, effect validation and generation owned in toolchain?, Source Nodes
+
+### Community 442 - "Q: Where are use interaction effects, ItemDefinition and useHandler owned?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are use interaction effects, ItemDefinition and useHandler owned?, Source Nodes
+
+### Community 443 - "Q: After adding the targeted-use seam, are there duplicate canonical nodes or bypasses of the targetedUses hubs?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: After adding the targeted-use seam, are there duplicate canonical nodes or bypasses of the targetedUses hubs?, Source Nodes
+
+### Community 444 - "Q: Which canonical node owns the hint-content unlock-key check for nested any/all counter-at-least Conditions?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns the hint-content unlock-key check for nested any/all counter-at-least Conditions?, Source Nodes
+
+### Community 445 - "Q: Which node owns the hint-content unlock counter-key validation and is there an existing collector for nested any/all counter-at-least keys?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the hint-content unlock counter-key validation and is there an existing collector for nested any/all counter-at-least keys?, Source Nodes
+
+### Community 446 - "Q: Is COLLECTION_KEYS a duplicate canonical node across tools/content/schema.ts and tools/content/generate.ts, and is there a bypass of the AUTHORING_KEYS stray-key hub?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is COLLECTION_KEYS a duplicate canonical node across tools/content/schema.ts and tools/content/generate.ts, and is there a bypass of the AUTHORING_KEYS stray-key hub?, Source Nodes
+
+### Community 447 - "Q: Where are AUTHORING_KEYS, COLLECTION_KEYS, strayFindings(), shapeFinding() and parseCardSet() defined, and how does AKP-06 probe authoring-block keys?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are AUTHORING_KEYS, COLLECTION_KEYS, strayFindings(), shapeFinding() and parseCardSet() defined, and how does AKP-06 probe authoring-block keys?, Source Nodes
+
+### Community 448 - "Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping for generator and bundle?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping for generator and bundle?, Source Nodes
+
+### Community 449 - "Q: Which canonical nodes own the three item use producer test files and authored use set-flag effects?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the three item use producer test files and authored use set-flag effects?, Source Nodes
+
+### Community 450 - "Q: Which canonical nodes own the authored room, quiz and count fixtures that pin stale Switchyard IDs after the Relay Tower card regeneration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the authored room, quiz and count fixtures that pin stale Switchyard IDs after the Relay Tower card regeneration?, Source Nodes
+
+### Community 451 - "Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping and generated question emission (GEN-QOPT-01/02)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own YAML quiz option shorthand to DTO mapping and generated question emission (GEN-QOPT-01/02)?, Source Nodes
+
+### Community 452 - "Q: Is there a duplicate canonical node or a bypass for quiz option stringification after adding optionTextOf()?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is there a duplicate canonical node or a bypass for quiz option stringification after adding optionTextOf()?, Source Nodes
+
+### Community 453 - "Q: Where are the canonical whole-game V4 trace and accepted Relay Tower NPC handoff topics after regeneration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical whole-game V4 trace and accepted Relay Tower NPC handoff topics after regeneration?, Source Nodes
+
+### Community 454 - "Q: Where are the canonical ContentBundle, QuizSystem, HintSystem and HintSequence owners for re-anchoring quiz/hint Vitest fixtures after the Relay Tower card regeneration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical ContentBundle, QuizSystem, HintSystem and HintSequence owners for re-anchoring quiz/hint Vitest fixtures after the Relay Tower card regeneration?, Source Nodes
+
+### Community 455 - "Q: What are the authored Assistance Ward orientation quiz answers and the exact Priya recovery commands?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: What are the authored Assistance Ward orientation quiz answers and the exact Priya recovery commands?, Source Nodes
+
+### Community 456 - "Q: Where are the SaveControls export and import seam and the v1 save envelope validated?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the SaveControls export and import seam and the v1 save envelope validated?, Source Nodes
+
+### Community 457 - "Q: Which canonical nodes own the UI DOM layout, help copy, Markdown renderer and save/slot panels for the terminal-theme slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the UI DOM layout, help copy, Markdown renderer and save/slot panels for the terminal-theme slice?, Source Nodes
+
+### Community 458 - "Q: Where should the browser theme preference live without duplicating game save storage?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where should the browser theme preference live without duplicating game save storage?, Source Nodes
+
+### Community 459 - "Q: How can the Game tabpanel own ARIA wiring while the native main landmark and its five transcript children stay intact for the frozen layout tests?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How can the Game tabpanel own ARIA wiring while the native main landmark and its five transcript children stay intact for the frozen layout tests?, Source Nodes
+
+### Community 460 - "Q: W7 Relay Tower finding 5: do hints lagging the room and outliving the puzzle indicate a code defect in HintSystem?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: W7 Relay Tower finding 5: do hints lagging the room and outliving the puzzle indicate a code defect in HintSystem?, Source Nodes
+
+### Community 461 - "Q: Which node owns the visual order of the Help, Game and Saves tabs while Game remains the default?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the visual order of the Help, Game and Saves tabs while Game remains the default?, Source Nodes
+
+### Community 462 - "Q: Which node owns the dark palette values and what values keep DOS styling and contrast after the background moves to #00004d?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the dark palette values and what values keep DOS styling and contrast after the background moves to #00004d?, Source Nodes
+
+### Community 463 - "Q: Can the pre-existing Vite dev server on port 5173 be used for terminal-theme browser exploration in this worktree?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the pre-existing Vite dev server on port 5173 be used for terminal-theme browser exploration in this worktree?, Source Nodes
+
+### Community 464 - "Q: Which canonical nodes own the terminal theme tab strip, help renderer, theme preference and save button seam for terminal-theme browser QA?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the terminal theme tab strip, help renderer, theme preference and save button seam for terminal-theme browser QA?, Source Nodes
+
+### Community 465 - "Q: Which CSS rule owns title overlay button colours and focus ring contrast in both themes?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which CSS rule owns title overlay button colours and focus ring contrast in both themes?, Source Nodes
+
+### Community 466 - "Q: Where is the themed title overlay button rule and overlay padding defined for the terminal theme recheck?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the themed title overlay button rule and overlay padding defined for the terminal theme recheck?, Source Nodes
+
+### Community 467 - "Q: Which canonical UI nodes own the Game/Help/Saves tabs, Saves panel controls, help text and themed title overlay buttons for terminal-theme E2E?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical UI nodes own the Game/Help/Saves tabs, Saves panel controls, help text and themed title overlay buttons for terminal-theme E2E?, Source Nodes
+
+### Community 468 - "Q: Which canonical nodes and E2E guards own stale content fixtures after the Relay Tower reauthor?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes and E2E guards own stale content fixtures after the Relay Tower reauthor?, Source Nodes
+
+### Community 469 - "Q: How to reanchor four stale E2E fixtures after the Relay Tower reauthor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How to reanchor four stale E2E fixtures after the Relay Tower reauthor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line, Source Nodes
+
+### Community 470 - "Q: Four failing e2e specs after reanchor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Four failing e2e specs after reanchor: quick-answers quiz seam, w7-full-win interface detour step, w7-opening-walkthrough signal vault route, ward-give-feedback orientation completion line, Source Nodes
+
+### Community 471 - "Q: Where does the Topic completed line appear for the Assistance Ward orientation checkpoint, and what does the save quiz state hold after completion?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the Topic completed line appear for the Assistance Ward orientation checkpoint, and what does the save quiz state hold after completion?, Source Nodes
+
+### Community 472 - "Q: Where should restart clear the output-log transcript so both the typed alias and the Restart button cover it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where should restart clear the output-log transcript so both the typed alias and the Restart button cover it?, Source Nodes
+
+### Community 473 - "Q: Does GameWindow SaveActions restart clear the output log for both typed restart and the Restart button?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does GameWindow SaveActions restart clear the output log for both typed restart and the Restart button?, Source Nodes
+
+### Community 474 - "Q: Which canonical nodes own the stale re-anchored tests for w6-lexicon-dome W6-01 zone1CardSet accepted card set, W6-12/W6-13 room-1-2-concourse RoomEntryTranscript, W6-13/W6-14 AuthoredWinPath W7R-QUIZ-01 hub east/loft west dome hop?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the stale re-anchored tests for w6-lexicon-dome W6-01 zone1CardSet accepted card set, W6-12/W6-13 room-1-2-concourse RoomEntryTranscript, W6-13/W6-14 AuthoredWinPath W7R-QUIZ-01 hub east/loft west dome hop?, Source Nodes
+
+### Community 475 - "Q: Which seams and authored strings anchor the restart-clears-transcript E2E and the stale dial/saving prose pins?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which seams and authored strings anchor the restart-clears-transcript E2E and the stale dial/saving prose pins?, Source Nodes
+
+### Community 476 - "Q: Where is AUTHORING_KEYS defined, what is its membership, and how does strayFindings use it for the stray-authoring-key walk per content-toolchain.md §2 D4 and §5 authoring-block handling?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is AUTHORING_KEYS defined, what is its membership, and how does strayFindings use it for the stray-authoring-key walk per content-toolchain.md §2 D4 and §5 authoring-block handling?, Source Nodes
+
+### Community 477 - "Q: Does a completed quiz legitimately persist the reset quiz shape (endQuiz calls resetQuiz, index 0, questionIds [], answers [], activeQuizId omitted)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does a completed quiz legitimately persist the reset quiz shape (endQuiz calls resetQuiz, index 0, questionIds [], answers [], activeQuizId omitted)?, Source Nodes
+
+### Community 478 - "Q: W6-15/W6-16 duplication round: COLLECTION_KEYS is a canonical label defined twice (tools/content/schema.ts L146 13 members used by strayFindings; tools/content/generate.ts L122 8 members used in collectCard). Minimal no-behaviour-change resolution?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: W6-15/W6-16 duplication round: COLLECTION_KEYS is a canonical label defined twice (tools/content/schema.ts L146 13 members used by strayFindings; tools/content/generate.ts L122 8 members used in collectCard). Minimal no-behaviour-change resolution?, Source Nodes
+
+### Community 479 - "Q: Where is RuntimeGameState canonically declared, which fixture redeclared it, and what repair leaves the canonical owner as the only declaration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is RuntimeGameState canonically declared, which fixture redeclared it, and what repair leaves the canonical owner as the only declaration?, Source Nodes
+
+### Community 480 - "Q: Is RuntimeGameState a duplicate canonical node across src/core/GameState.ts and tests/fixtures/persistence.ts, and how was it resolved?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Is RuntimeGameState a duplicate canonical node across src/core/GameState.ts and tests/fixtures/persistence.ts, and how was it resolved?, Source Nodes
+
+### Community 481 - "Q: Where does the Topic completed line appear for a shared-topic quiz, and what does the dial turn show?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the Topic completed line appear for a shared-topic quiz, and what does the dial turn show?, Source Nodes
+
+### Community 482 - "Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?, Source Nodes
+
+### Community 483 - "Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does a second explicit hint inside the cooldown print the refusal twice in the mill threading-order context?, Source Nodes
+
+### Community 484 - "Q: Does the rotating topic-ai-default reply deterministically after a prior default use in one session"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the rotating topic-ai-default reply deterministically after a prior default use in one session, Source Nodes
+
+### Community 485 - "Q: How must a crafted valid v1 save be shaped so that actor and item resolution work in browser QA seeding for the Lexicon Dome flows"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How must a crafted valid v1 save be shaped so that actor and item resolution work in browser QA seeding for the Lexicon Dome flows, Source Nodes
+
+### Community 486 - "Q: Does the gated area-change lives reset apply on both legs through room-1-2-concourse in the return direction from room-archive-loft"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does the gated area-change lives reset apply on both legs through room-1-2-concourse in the return direction from room-archive-loft, Source Nodes
+
+### Community 487 - "Q: Which nodes own the GitHub Pages deploy workflow steps and job dependencies?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own the GitHub Pages deploy workflow steps and job dependencies?, Source Nodes
+
+### Community 488 - "Q: fixture-tutorial-skip standing contract check for tests/fixtures/saves/tutorial-complete.json"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: fixture-tutorial-skip standing contract check for tests/fixtures/saves/tutorial-complete.json, Source Nodes
+
+### Community 489 - "Q: Which helpers own isActive evaluation, once exhaustion and runtime node membership for the topic menu enumeration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which helpers own isActive evaluation, once exhaustion and runtime node membership for the topic menu enumeration?, Source Nodes
+
+### Community 490 - "Q: Does an existing owner already enumerate active conversation topics for a menu?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does an existing owner already enumerate active conversation topics for a menu?, Source Nodes
+
+### Community 491 - "Q: Where is the four-sheet note chain copy and the dome greeting defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the four-sheet note chain copy and the dome greeting defined?, Source Nodes
+
+### Community 492 - "Q: formatEvent GameEvent TitleScreen SaveControls GameViewData QuizView real names for round-2 re-anchor assertions"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: formatEvent GameEvent TitleScreen SaveControls GameViewData QuizView real names for round-2 re-anchor assertions, Source Nodes
+
+### Community 493 - "Q: round-2 e2e repair: which hazard-free quiz anchor replaces quiz-relay-prologue and how is it reached"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: round-2 e2e repair: which hazard-free quiz anchor replaces quiz-relay-prologue and how is it reached, Source Nodes
+
+### Community 494 - "Q: zone1 card set fixture declaration"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: zone1 card set fixture declaration, Source Nodes
+
+### Community 495 - "Q: Onboarding objective DEFAULT_TITLE_COPY transcript"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Onboarding objective DEFAULT_TITLE_COPY transcript, Source Nodes
+
+### Community 496 - "Q: Why did .title-objective show different copy at different times during title-copy-sync verification"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did .title-objective show different copy at different times during title-copy-sync verification, Source Nodes
+
+### Community 497 - "Q: Which canonical nodes derive the tutorial-complete save fixture envelope after the Pattern Mill regeneration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes derive the tutorial-complete save fixture envelope after the Pattern Mill regeneration?, Source Nodes
+
+### Community 498 - "Q: Where do the Pattern Mill quiz counts and pass marks, the Dierdre gate, the Weft Tally prompt and the browser save seeding seam live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the Pattern Mill quiz counts and pass marks, the Dierdre gate, the Weft Tally prompt and the browser save seeding seam live?, Source Nodes
+
+### Community 499 - "Q: Where are the regenerated Pattern Mill deferral copy, reward joins and Bobbin Window exit sentence verified in the running app?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the regenerated Pattern Mill deferral copy, reward joins and Bobbin Window exit sentence verified in the running app?, Source Nodes
+
+### Community 500 - "Q: Pattern Mill W7 findings: ratchet ratchet use, plate put phrases, npc give show item loss, section lights, weft hint ladder, give word order, score grammar"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Pattern Mill W7 findings: ratchet ratchet use, plate put phrases, npc give show item loss, section lights, weft hint ladder, give word order, score grammar, Source Nodes
+
+### Community 501 - "Q: putInteraction() transferItem() useHandler() examineHandler() sceneryInRoom() HintSystem explicitHint() formatEvent() resolveGameCommand() ParseResult ScoreTracker GiveShowMatch"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: putInteraction() transferItem() useHandler() examineHandler() sceneryInRoom() HintSystem explicitHint() formatEvent() resolveGameCommand() ParseResult ScoreTracker GiveShowMatch, Source Nodes
+
+### Community 502 - "Q: Which E2E file and driver own the full authored win, and where is the suite declaration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which E2E file and driver own the full authored win, and where is the suite declaration?, Source Nodes
+
+### Community 503 - "Q: Which canonical nodes own use/put interactions, scenery description, hint delivery and score formatting before the W7 Pattern Mill fixes?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own use/put interactions, scenery description, hint delivery and score formatting before the W7 Pattern Mill fixes?, Source Nodes
+
+### Community 504 - "Q: Where is an existing owner of section lights text and puzzle item protection before adding new helpers?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is an existing owner of section lights text and puzzle item protection before adding new helpers?, Source Nodes
+
+### Community 505 - "Q: Why did the W7PM-06 hint ladder report exhaustion at turns-since 3?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did the W7PM-06 hint ladder report exhaustion at turns-since 3?, Source Nodes
+
+### Community 506 - "Q: EXPANSION: 'Weft Tally' 'hint ladder' 'stuck counter' authoredHintText() 'hints-shown' weftCounter cooldown refusal"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: EXPANSION: 'Weft Tally' 'hint ladder' 'stuck counter' authoredHintText() 'hints-shown' weftCounter cooldown refusal, Source Nodes
+
+### Community 507 - "Q: ExpANSION: ratchet plate 'section lights' 'hint ladder' seedStorage import putInteraction() useHandler() HintSystem explicitHint() SaveManager 'browser save seeding'"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ExpANSION: ratchet plate 'section lights' 'hint ladder' seedStorage import putInteraction() useHandler() HintSystem explicitHint() SaveManager 'browser save seeding', Source Nodes
+
+### Community 508 - "Q: Which graph node is canonical for Weft Counter hint ladder selection and else plate put seating in the Pattern Mill retest?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which graph node is canonical for Weft Counter hint ladder selection and else plate put seating in the Pattern Mill retest?, Source Nodes
+
+### Community 509 - "Q: Which canonical owners resolve typed hint targets, room ladder selection by stuck counter, and plate frame slot aliases for W7PM-09 and W7PM-10?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical owners resolve typed hint targets, room ladder selection by stuck counter, and plate frame slot aliases for W7PM-09 and W7PM-10?, Source Nodes
+
+### Community 510 - "Q: Which code seams and authored hint IDs decide Weft Counter ladder selection, else plate slot wording and Warp Walk section lights?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which code seams and authored hint IDs decide Weft Counter ladder selection, else plate slot wording and Warp Walk section lights?, Source Nodes
+
+### Community 511 - "Q: Can a seeded else plate save leave the plate in both the player inventory and room-colour-court?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can a seeded else plate save leave the plate in both the player inventory and room-colour-court?, Source Nodes
+
+### Community 512 - "Q: Where is the Husky pre-commit PLAYTEST cleanup and staged lint helper owned?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the Husky pre-commit PLAYTEST cleanup and staged lint helper owned?, Source Nodes
+
+### Community 513 - "Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?, Source Nodes
+
+### Community 514 - "Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?, Source Nodes
+
+### Community 515 - "Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the second-talk single-speaker handover belong and why does the C-02 talk ai fixture fail?, Source Nodes
+
+### Community 516 - "Q: Why does the addressed-actor-already-talking regression fail and where is the single speaker handover gated?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does the addressed-actor-already-talking regression fail and where is the single speaker handover gated?, Source Nodes
+
+### Community 517 - "Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the canonical single speaker handover, conversation view enumeration, bare integer topic selection and conversation end ordering live for slice-menu-speaker?, Source Nodes
+
+### Community 518 - "Q: Why is the conversation region hidden after talk ai in Intake and Demonstration rather than naming the AI?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why is the conversation region hidden after talk ai in Intake and Demonstration rather than naming the AI?, Source Nodes
+
+### Community 519 - "Q: Where is the authored set-actor-state effect applied and why does it clear the engine talking role for C-05?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the authored set-actor-state effect applied and why does it clear the engine talking role for C-05?, Source Nodes
+
+### Community 520 - "Q: Which e2e specs type retired ask/tell commands and where is reachRelayHall defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which e2e specs type retired ask/tell commands and where is reachRelayHall defined?, Source Nodes
+
+### Community 521 - "Q: Which tests and fixtures pin retired conversation behaviour and which kept files import the shared wardW7Fixes fixture before the conversation session refactor?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which tests and fixtures pin retired conversation behaviour and which kept files import the shared wardW7Fixes fixture before the conversation session refactor?, Source Nodes
+
+### Community 522 - "Q: Where are the conversation session lifecycle, activeTopicsFor menu selection, Game.getViewData conversation source, endQuiz session close and the npc content special keyword gate implemented?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the conversation session lifecycle, activeTopicsFor menu selection, Game.getViewData conversation source, endQuiz session close and the npc content special keyword gate implemented?, Source Nodes
+
+### Community 523 - "Q: Why does the TN-08 chrome test see an empty panel, and which canonical owner supplies the conversation view name?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does the TN-08 chrome test see an empty panel, and which canonical owner supplies the conversation view name?, Source Nodes
+
+### Community 524 - "Q: seedConversation conversationOf sessionState sessionGame"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: seedConversation conversationOf sessionState sessionGame, Source Nodes
+
+### Community 525 - "Q: Dead code pass: which helpers made unreachable by dropping ask/tell, free text and keyword topic matching?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Dead code pass: which helpers made unreachable by dropping ask/tell, free text and keyword topic matching?, Source Nodes
+
+### Community 526 - "Q: After graphify update, are the retired nodes gone and are there duplicate hubs, bypasses or cross-layer imports?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: After graphify update, are the retired nodes gone and are there duplicate hubs, bypasses or cross-layer imports?, Source Nodes
+
+### Community 527 - "Q: Which engine channels carry task success and failure feedback to the player, and where is the success signalling contract documented?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which engine channels carry task success and failure feedback to the player, and where is the success signalling contract documented?, Source Nodes
+
+### Community 528 - "Q: Which nodes own quizView(), the quiz bundle fixtures and the active-quiz view wiring for the conversation-session fixture fix?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own quizView(), the quiz bundle fixtures and the active-quiz view wiring for the conversation-session fixture fix?, Source Nodes
+
+### Community 529 - "Q: Conversation session refactor browser QA: where do session lifecycle, menu enumeration, view data and event formatting live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Conversation session refactor browser QA: where do session lifecycle, menu enumeration, view data and event formatting live?, Source Nodes
+
+### Community 530 - "Q: Review finding 1: should quizView keep the empty prompt branch for a quiz with no current question?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Review finding 1: should quizView keep the empty prompt branch for a quiz with no current question?, Source Nodes
+
+### Community 531 - "Q: Cleanup: where are quizView, the bare integer comment and the catch-all comment owned?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Cleanup: where are quizView, the bare integer comment and the catch-all comment owned?, Source Nodes
+
+### Community 532 - "Q: Where is the content:verify npm script chain configured and what nodes own it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the content:verify npm script chain configured and what nodes own it?, Source Nodes
+
+### Community 533 - "Q: Where is the Direction union defined and which nodes own the content:verify Prettier gate?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the Direction union defined and which nodes own the content:verify Prettier gate?, Source Nodes
+
+### Community 534 - "Q: Where are the canonical nodes for authored conversation topic completion, flag-changed and topic-completed events, menu prompt labels and the E-02 Priya success-signalling pins?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical nodes for authored conversation topic completion, flag-changed and topic-completed events, menu prompt labels and the E-02 Priya success-signalling pins?, Source Nodes
+
+### Community 535 - "Q: Dead-code cleanup verification after conversation refactor and ward special match migration: are AskTellMatch/isAskTellMatch, findDeclaredObjectPhrase, retiredKeywordFindings, the talking role or any zero-reference export genuinely unreachable?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Dead-code cleanup verification after conversation refactor and ward special match migration: are AskTellMatch/isAskTellMatch, findDeclaredObjectPhrase, retiredKeywordFindings, the talking role or any zero-reference export genuinely unreachable?, Source Nodes
+
+### Community 536 - "Q: Where are dark transcript emphasis styles and the terminal theme E2E probe defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are dark transcript emphasis styles and the terminal theme E2E probe defined?, Source Nodes
+
+### Community 537 - "Q: Where are the dark transcript emphasis styles and the theme foreground tokens that UI-DARK-EMPHASIS-01 needs?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the dark transcript emphasis styles and the theme foreground tokens that UI-DARK-EMPHASIS-01 needs?, Source Nodes
+
+### Community 538 - "Q: Where do show and give share the built-in transfer and handover announcement?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do show and give share the built-in transfer and handover announcement?, Source Nodes
+
+### Community 539 - "Q: Which node owns the give/show item announcement after NPC-SHOW-GIVE-01?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the give/show item announcement after NPC-SHOW-GIVE-01?, Source Nodes
+
+### Community 540 - "Q: W6-ASSISTANCE-WARD: which node owns the Priya reason turn's message/flag/exit-node events and the single tutorial-mechanics topic-completed, and where do the E-02 SuccessSignalling pins read authored copy?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: W6-ASSISTANCE-WARD: which node owns the Priya reason turn's message/flag/exit-node events and the single tutorial-mechanics topic-completed, and where do the E-02 SuccessSignalling pins read authored copy?, Source Nodes
+
+### Community 541 - "Q: Which canonical seams and DTOs own the interaction-graph emitter: parseCardSet(), bundleOf(), generateContent(), emitCatalogue(), cleanEntry(), ContentBundle, Puzzle, Hazard, HintSequence, Quiz, Condition, Effect?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical seams and DTOs own the interaction-graph emitter: parseCardSet(), bundleOf(), generateContent(), emitCatalogue(), cleanEntry(), ContentBundle, Puzzle, Hazard, HintSequence, Quiz, Condition, Effect?, Source Nodes
+
+### Community 542 - "Q: Where is the canonical show/give transfer gate and how do the generated ward names feed the display line?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical show/give transfer gate and how do the generated ward names feed the display line?, Source Nodes
+
+### Community 543 - "Q: Where is the canonical give-only transfer gate and the item display line owned for show/give?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical give-only transfer gate and the item display line owned for show/give?, Source Nodes
+
+### Community 544 - "Q: Bypass audit: is there a second built-in give transfer or show display-line owner outside conversationTransfer()?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Bypass audit: is there a second built-in give transfer or show display-line owner outside conversationTransfer()?, Source Nodes
+
+### Community 545 - "Q: hintCooldownMessage activeCooldown sequenceReply explicitHint HintSystem authoredBundle authoredState authoredGame messageTexts readSave"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: hintCooldownMessage activeCooldown sequenceReply explicitHint HintSystem authoredBundle authoredState authoredGame messageTexts readSave, Source Nodes
+
+### Community 546 - "Q: Which canonical seams and DTOs own interaction graph construction?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical seams and DTOs own interaction graph construction?, Source Nodes
+
+### Community 547 - "Q: Does graphify path item-clock-key -> flag-master-set resolve against the generated interaction graph?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does graphify path item-clock-key -> flag-master-set resolve against the generated interaction graph?, Source Nodes
+
+### Community 548 - "Q: Where is the canonical cooldown refusal copy produced and is there a duplicate owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the canonical cooldown refusal copy produced and is there a duplicate owner?, Source Nodes
+
+### Community 549 - "Q: Where is the conversation option click submitted and how is the focus ring styled? ConversationPanel GameWindow handleCommand selectTopic menuLabel FocusRing"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the conversation option click submitted and how is the focus ring styled? ConversationPanel GameWindow handleCommand selectTopic menuLabel FocusRing, Source Nodes
+
+### Community 550 - "Q: Regression round 1: which canonical nodes own the interaction-graph flag provenance mismatch where metadata.namedBy disagrees with source_file/source_location (for example content_master_set at items.ts L8 with namedBy isActive)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Regression round 1: which canonical nodes own the interaction-graph flag provenance mismatch where metadata.namedBy disagrees with source_file/source_location (for example content_master_set at items.ts L8 with namedBy isActive)?, Source Nodes
+
+### Community 551 - "Q: Can the pre-existing port 5173 dev server be used to verify a fix made in the current working tree?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Can the pre-existing port 5173 dev server be used to verify a fix made in the current working tree?, Source Nodes
+
+### Community 552 - "Q: W7 conversation click: how does the option button submit its index and where do the labels and replies come from?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: W7 conversation click: how does the option button submit its index and where do the labels and replies come from?, Source Nodes
+
+### Community 553 - "Q: Why did flag node content_master_set cite items.ts while recording namedBy isActive, and what rule fixes provenance?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did flag node content_master_set cite items.ts while recording namedBy isActive, and what rule fixes provenance?, Source Nodes
+
+### Community 554 - "Q: How does the W7 conversation option click submit its index and which nodes own the DOM and transcript contract?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How does the W7 conversation option click submit its index and which nodes own the DOM and transcript contract?, Source Nodes
+
+### Community 555 - "Q: Which graphify MCP tool queries the codebase graph?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which graphify MCP tool queries the codebase graph?, Source Nodes
+
+### Community 556 - "Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?, Source Nodes
+
+### Community 557 - "Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do coverageOptions, the content-ids topic findings and the zone1 coverage-heading fixture live for the COVERAGE.md removal slice?, Source Nodes
+
+### Community 558 - "Q: coverageOptions io seam, registry findings, topic duplicate check for coverage-removal slice"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: coverageOptions io seam, registry findings, topic duplicate check for coverage-removal slice, Source Nodes
+
+### Community 559 - "Q: where are authoring-block key names enforced"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: where are authoring-block key names enforced, Source Nodes
+
+### Community 560 - "Q: linksForCondition Condition edges"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: linksForCondition Condition edges, Source Nodes
+
+### Community 561 - "Q: unlock-text-seam: where do unlockText seam and card-to-bundle plumb live"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: unlock-text-seam: where do unlockText seam and card-to-bundle plumb live, Source Nodes
+
+### Community 562 - "Q: unlock-text-seam: where do unlockText, itemShape, bundleOf() and unlockHandler() live and who consumes the field?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: unlock-text-seam: where do unlockText, itemShape, bundleOf() and unlockHandler() live and who consumes the field?, Source Nodes
+
+### Community 563 - "Q: Where do the turn-event test files (ScorePanelState, LogIds, ScoreGain, Activation, SuccessIds, AnswerFeedback, formatEvent, SharedRules, AreaChangeLifeGate, CommandTable, HelpOutput) and e2e specs (save-import, meta-and-endstates, autosave, onboarding, sidebar-state, content-generated) live in the code graph, for a comment-only provenance cleanup?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the turn-event test files (ScorePanelState, LogIds, ScoreGain, Activation, SuccessIds, AnswerFeedback, formatEvent, SharedRules, AreaChangeLifeGate, CommandTable, HelpOutput) and e2e specs (save-import, meta-and-endstates, autosave, onboarding, sidebar-state, content-generated) live in the code graph, for a comment-only provenance cleanup?, Source Nodes
+
+### Community 564 - "Q: Where do the w7-followups rows live: repeat-unlock guard, plain-use seam, leading-article use resolution?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the w7-followups rows live: repeat-unlock guard, plain-use seam, leading-article use resolution?, Source Nodes
+
+### Community 565 - "Q: Where do the unlockHandler repeat guard, the plain-use useText fallback in useInteraction, and the use-verb leading-article stripping land?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the unlockHandler repeat guard, the plain-use useText fallback in useInteraction, and the use-verb leading-article stripping land?, Source Nodes
+
+### Community 566 - "Q: which handler owns unlock success and the already-unlocked no-op"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: which handler owns unlock success and the already-unlocked no-op, Source Nodes
+
+### Community 567 - "Q: Why does 'unlock practice cabinet with practice key' not reach unlockHandler's success path in the browser?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why does 'unlock practice cabinet with practice key' not reach unlockHandler's success path in the browser?, Source Nodes
+
+### Community 568 - "Q: theme-toggle className aria-pressed pressed style owner"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: theme-toggle className aria-pressed pressed style owner, Source Nodes
+
+### Community 569 - "Q: OutputLog scroll region deliberate tab stop"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: OutputLog scroll region deliberate tab stop, Source Nodes
+
+### Community 570 - "Q: Where do the bell useText ring prose and the ConditionalUseSeam W6S-03/W6S-04 expectations live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the bell useText ring prose and the ConditionalUseSeam W6S-03/W6S-04 expectations live?, Source Nodes
+
+### Community 571 - "Q: Which code enforces the authoring-only key set for stray non-authoring keys?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which code enforces the authoring-only key set for stray non-authoring keys?, Source Nodes
+
+### Community 572 - "Q: Which canonical nodes own the ask/tell talk-to aliases, the read examine alias and engine player-facing punctuation?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the ask/tell talk-to aliases, the read examine alias and engine player-facing punctuation?, Source Nodes
+
+### Community 573 - "Q: Which canonical nodes own the ask/tell talk-to alias and actor-before-about resolution?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own the ask/tell talk-to alias and actor-before-about resolution?, Source Nodes
+
+### Community 574 - "Q: Which files own ask/tell topic matching comments?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which files own ask/tell topic matching comments?, Source Nodes
+
+### Community 575 - "Q: Which canonical nodes own player-facing punctuation literals and how should the W7C-25 scanner detect them?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own player-facing punctuation literals and how should the W7C-25 scanner detect them?, Source Nodes
+
+### Community 576 - "Q: Where is the conversation topic note emitted in grouped help?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the conversation topic note emitted in grouped help?, Source Nodes
+
+### Community 577 - "Q: Where should the W7C-26 conversation note be added to grouped help?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where should the W7C-26 conversation note be added to grouped help?, Source Nodes
+
+### Community 578 - "Q: Which e2e specs pin the stale conversation replies and the dark-emphasis The AI locator, and where are their helpers defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which e2e specs pin the stale conversation replies and the dark-emphasis The AI locator, and where are their helpers defined?, Source Nodes
+
+### Community 579 - "Q: room description npc item render markdown style text"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: room description npc item render markdown style text, Source Nodes
+
+### Community 580 - "Q: Which canonical nodes own room-description entity marker resolution, DOM-only rendering and content-ids validation?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical nodes own room-description entity marker resolution, DOM-only rendering and content-ids validation?, Source Nodes
+
+### Community 581 - "Q: Where are the canonical owners for entity-marker resolution, DOM rendering and content validation?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the canonical owners for entity-marker resolution, DOM rendering and content validation?, Source Nodes
+
+### Community 582 - "Q: Where do entity affordance markers resolve and render?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do entity affordance markers resolve and render?, Source Nodes
+
+### Community 583 - "Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() RoomSummary roomSummary() applyEntityEffect() renderEntityText() message() loadFormatEvent() markerBundle"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() RoomSummary roomSummary() applyEntityEffect() renderEntityText() message() loadFormatEvent() markerBundle(), Source Nodes
+
+### Community 584 - "Q: EM-11: which canonical nodes own look room-description re-read, the message discriminator and marker resolution, and is any node duplicated or bypassed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: EM-11: which canonical nodes own look room-description re-read, the message discriminator and marker resolution, and is any node duplicated or bypassed?, Source Nodes
+
+### Community 585 - "Q: EM-03 re-run: after code-lead added the roomDescription discriminator, does look in converted rooms resolve entity markers to names with spans and capitalisation, and are tone wedges/register/mark still plain bold?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: EM-03 re-run: after code-lead added the roomDescription discriminator, does look in converted rooms resolve entity markers to names with spans and capitalisation, and are tone wedges/register/mark still plain bold?, Source Nodes
+
+### Community 586 - "Q: EM-02: where do entity marker resolution, fixed classes, transcript style probes and the generated-description E2E helper live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: EM-02: where do entity marker resolution, fixed classes, transcript style probes and the generated-description E2E helper live?, Source Nodes
+
+### Community 587 - "Q: Why did the first EM-02-01 computed-style probe fail with 'missing .entity-npc span' after navigating to Intake Bay?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Why did the first EM-02-01 computed-style probe fail with 'missing .entity-npc span' after navigating to Intake Bay?, Source Nodes
+
+### Community 588 - "Q: Where is the item-slip-tooth use row on item-counting-ratchet owned and what prose does it return?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the item-slip-tooth use row on item-counting-ratchet owned and what prose does it return?, Source Nodes
+
+### Community 589 - "Q: Which canonical node gates the quiz win set for game-won and restore?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node gates the quiz win set for game-won and restore?, Source Nodes
+
+### Community 590 - "Q: Where are the win-set topics and quiz gating computed, and is there a duplicate owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the win-set topics and quiz gating computed, and is there a duplicate owner?, Source Nodes
+
+### Community 591 - "Q: Where are room summary/room-entry rendering owners (RoomSummary, roomEntryLines, formatEvent, initialBatch, describeRoom, EffectApplier roomSummary, TurnContext, World/createWorld) for generated location options?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are room summary/room-entry rendering owners (RoomSummary, roomEntryLines, formatEvent, initialBatch, describeRoom, EffectApplier roomSummary, TurnContext, World/createWorld) for generated location options?, Source Nodes
+
+### Community 592 - "Q: Where should room exit stateText/italic-direction validation live (roomExitProblems) and which seams must report it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where should room exit stateText/italic-direction validation live (roomExitProblems) and which seams must report it?, Source Nodes
+
+### Community 593 - "Q: Where is the Reading the room / help legend owned, and where to add exit-direction and lock-state conventions?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the Reading the room / help legend owned, and where to add exit-direction and lock-state conventions?, Source Nodes
+
+### Community 594 - "Q: Where is the READING_THE_ROOM legend defined?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is the READING_THE_ROOM legend defined?, Source Nodes
+
+### Community 595 - "Q: Where do the retired Relay Hall route-clue prose fragments live after the direction-sentence retirement?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the retired Relay Hall route-clue prose fragments live after the direction-sentence retirement?, Source Nodes
+
+### Community 596 - "Q: Where do Relay Hall and Switch Gallery sit relative to the Relay Dock, and how is the location line built?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do Relay Hall and Switch Gallery sit relative to the Relay Dock, and how is the location line built?, Source Nodes
+
+### Community 597 - "Q: Which node owns the inventory reply's item naming and which helper owns the display article rule?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the inventory reply's item naming and which helper owns the display article rule?, Source Nodes
+
+### Community 598 - "Q: Where does the inventory reply name items and which helper owns the display article?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the inventory reply name items and which helper owns the display article?, Source Nodes
+
+### Community 599 - "Q: ENG13 inventory pins after the withArticle fix: what does the inventory reply print for resolved and unresolved items?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENG13 inventory pins after the withArticle fix: what does the inventory reply print for resolved and unresolved items?, Source Nodes
+
+### Community 600 - "Q: GLO-S5 article bypasses: which nodes own the three name-bearing verb templates and the withArticle rule?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: GLO-S5 article bypasses: which nodes own the three name-bearing verb templates and the withArticle rule?, Source Nodes
+
+### Community 601 - "Q: Which nodes own the put and take container display lines (GLO-S5 follow-up sites)?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own the put and take container display lines (GLO-S5 follow-up sites)?, Source Nodes
+
+### Community 602 - "Q: Which canonical node owns the kind value emitted by scaffoldArea() and parsed by parseCardSet() for per-area YAML scaffolds?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns the kind value emitted by scaffoldArea() and parsed by parseCardSet() for per-area YAML scaffolds?, Source Nodes
+
+### Community 603 - "Q: Which canonical node owns the scaffold kind: header and the plural file-group to schema-kind mapping?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical node owns the scaffold kind: header and the plural file-group to schema-kind mapping?, Source Nodes
+
+### Community 604 - "Q: Where does the press quiz gate live and how is quiz-passed seeded in tests?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the press quiz gate live and how is quiz-passed seeded in tests?, Source Nodes
+
+### Community 605 - "Q: Where does the prompt press require quiz-passed:quiz-testimony in AUTHORED_USES?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the prompt press require quiz-passed:quiz-testimony in AUTHORED_USES?, Source Nodes
+
+### Community 606 - "Q: Does any code bypass the AUTHORING_KEYS hub when naming authoring-only keys?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does any code bypass the AUTHORING_KEYS hub when naming authoring-only keys?, Source Nodes
+
+### Community 607 - "Q: Where is AUTHORING_KEYS defined and how does strayFindings use it?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is AUTHORING_KEYS defined and how does strayFindings use it?, Source Nodes
+
+### Community 608 - "Q: Where do use whole-phrase resolution and open-on-non-openable target live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do use whole-phrase resolution and open-on-non-openable target live?, Source Nodes
+
+### Community 609 - "Q: Where do use whole-phrase resolution and open/close target gating live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do use whole-phrase resolution and open/close target gating live?, Source Nodes
+
+### Community 610 - "Q: Does an existing helper own openable-container detection or whole-phrase item use?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does an existing helper own openable-container detection or whole-phrase item use?, Source Nodes
+
+### Community 611 - "Q: Where are the .entity-npc/.entity-item CSS rules?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the .entity-npc/.entity-item CSS rules?, Source Nodes
+
+### Community 612 - "Q: w7-hint-room-ranking: where does room hint ladder ranking live and who owns turns-since counters?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: w7-hint-room-ranking: where does room hint ladder ranking live and who owns turns-since counters?, Source Nodes
 
-### Community 615 - "Q: How is the tutorial-complete save fixture regenerated when generated content gains a non-portable fixture?"
+### Community 613 - "Q: How is the tutorial-complete save fixture regenerated when generated content gains a non-portable fixture?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How is the tutorial-complete save fixture regenerated when generated content gains a non-portable fixture?, Source Nodes
 
-### Community 616 - "Q: w7-boole-rerun-code-fixes: where do room hint ranking and bare put resolution live?"
+### Community 614 - "Q: w7-boole-rerun-code-fixes: where do room hint ranking and bare put resolution live?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: w7-boole-rerun-code-fixes: where do room hint ranking and bare put resolution live?, Source Nodes
 
-### Community 617 - "Q: Which node owns the arrival scenery text and aliases for room-arrival?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns the arrival scenery text and aliases for room-arrival?, Source Nodes
-
-### Community 618 - "Q: which nodes own the arrival scenery text and the AI default topic reply"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: which nodes own the arrival scenery text and the AI default topic reply, Source Nodes
-
-### Community 619 - "Q: Where do the title overlay modality, chrome inertness and theme toggle live for E2E-3 to E2E-7?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the title overlay modality, chrome inertness and theme toggle live for E2E-3 to E2E-7?, Source Nodes
-
-### Community 620 - "Q: Which existing nodes own room hint ranking and bare put resolution?"
+### Community 615 - "Q: Which existing nodes own room hint ranking and bare put resolution?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which existing nodes own room hint ranking and bare put resolution?, Source Nodes
 
-### Community 621 - "Q: Room hint ranking: which ladder wins when a room-targeted ladder and a topic-only ladder are both active in one room?"
+### Community 616 - "Q: Room hint ranking: which ladder wins when a room-targeted ladder and a topic-only ladder are both active in one room?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Room hint ranking: which ladder wins when a room-targeted ladder and a topic-only ladder are both active in one room?, Source Nodes
 
-### Community 622 - "Q: Room hint ranking: which ladder wins when a room-targeted and a topic-only active puzzle both compete?"
+### Community 617 - "Q: Room hint ranking: which ladder wins when a room-targeted and a topic-only active puzzle both compete?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Room hint ranking: which ladder wins when a room-targeted and a topic-only active puzzle both compete?, Source Nodes
 
-### Community 623 - "Q: How does the Boole room-tier hint ranking and shown-level advance behave on the Servants' Hall and Back Stairs?"
+### Community 618 - "Q: How does the Boole room-tier hint ranking and shown-level advance behave on the Servants' Hall and Back Stairs?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How does the Boole room-tier hint ranking and shown-level advance behave on the Servants' Hall and Back Stairs?, Source Nodes
 
-### Community 624 - "Q: Where do the rubbish-chute look-in mapping, put seam and on-item-used hazard live?"
+### Community 619 - "Q: Where do the rubbish-chute look-in mapping, put seam and on-item-used hazard live?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do the rubbish-chute look-in mapping, put seam and on-item-used hazard live?, Source Nodes
 
-### Community 625 - "Q: Where is a matched put interaction's reply text resolved under the amended speaksTargetText/speaksItemText contract?"
+### Community 620 - "Q: Where is a matched put interaction's reply text resolved under the amended speaksTargetText/speaksItemText contract?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where is a matched put interaction's reply text resolved under the amended speaksTargetText/speaksItemText contract?, Source Nodes
 
-### Community 626 - "Q: Where do the put seam extension and the look-in mapping live and what do they reuse?"
+### Community 621 - "Q: Where do the put seam extension and the look-in mapping live and what do they reuse?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do the put seam extension and the look-in mapping live and what do they reuse?, Source Nodes
 
-### Community 627 - "Q: Which test helpers and shared constants should the rubbish-chute tests use after review RC-REV-01/04/05/07/08?"
+### Community 622 - "Q: Which test helpers and shared constants should the rubbish-chute tests use after review RC-REV-01/04/05/07/08?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which test helpers and shared constants should the rubbish-chute tests use after review RC-REV-01/04/05/07/08?, Source Nodes
 
-### Community 628 - "Q: Why do table-derived flag citations fall back to L1 when a put row omits itemId?"
+### Community 623 - "Q: Why do table-derived flag citations fall back to L1 when a put row omits itemId?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Why do table-derived flag citations fall back to L1 when a put row omits itemId?, Source Nodes
 
-### Community 629 - "Q: How should the interaction graph pair itemId lines with table rows that have no itemId, and how should PutInteraction relate to FlagInteraction?"
+### Community 624 - "Q: How should the interaction graph pair itemId lines with table rows that have no itemId, and how should PutInteraction relate to FlagInteraction?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How should the interaction graph pair itemId lines with table rows that have no itemId, and how should PutInteraction relate to FlagInteraction?, Source Nodes
 
-### Community 630 - "Q: Which symbols own the chute destructive-put puzzle item protection?"
+### Community 625 - "Q: Which symbols own the chute destructive-put puzzle item protection?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which symbols own the chute destructive-put puzzle item protection?, Source Nodes
 
-### Community 631 - "Q: Which test derives the committed tutorial save fixture through persistence code?"
+### Community 626 - "Q: Which test derives the committed tutorial save fixture through persistence code?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which test derives the committed tutorial save fixture through persistence code?, Source Nodes
 
-### Community 632 - "Q: Where is the indirect chute protection closure tested and which node owns it?"
+### Community 627 - "Q: Where is the indirect chute protection closure tested and which node owns it?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where is the indirect chute protection closure tested and which node owns it?, Source Nodes
 
-### Community 633 - "Q: Where do the indirect chute protection closure and topic flag attribution belong?"
+### Community 628 - "Q: Where do the indirect chute protection closure and topic flag attribution belong?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do the indirect chute protection closure and topic flag attribution belong?, Source Nodes
 
-### Community 634 - "Q: Which nodes own flag production for indirect chute protection?"
+### Community 629 - "Q: Which nodes own flag production for indirect chute protection?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which nodes own flag production for indirect chute protection?, Source Nodes
 
-### Community 635 - "Q: How does puzzle item protection reach a quiz-passed requirement and an authored give transfer?"
+### Community 630 - "Q: How does puzzle item protection reach a quiz-passed requirement and an authored give transfer?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How does puzzle item protection reach a quiz-passed requirement and an authored give transfer?, Source Nodes
 
-### Community 636 - "Q: requiredFlags() quiz-passed has-item conversationTransfer() protected item authored transfer"
+### Community 631 - "Q: requiredFlags() quiz-passed has-item conversationTransfer() protected item authored transfer"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: requiredFlags() quiz-passed has-item conversationTransfer() protected item authored transfer, Source Nodes
 
-### Community 637 - "Q: Where do exit preconditions into unvisited rooms seed puzzle item protection?"
+### Community 632 - "Q: Where do exit preconditions into unvisited rooms seed puzzle item protection?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do exit preconditions into unvisited rooms seed puzzle item protection?, Source Nodes
 
-### Community 638 - "Q: EXIT-PROTECT: where should exit preconditions seed puzzle item protection, and does an existing owner compute visited rooms?"
+### Community 633 - "Q: EXIT-PROTECT: where should exit preconditions seed puzzle item protection, and does an existing owner compute visited rooms?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: EXIT-PROTECT: where should exit preconditions seed puzzle item protection, and does an existing owner compute visited rooms?, Source Nodes
 
-### Community 639 - "Q: Where should the shared put-seam test helpers live after splitting RubbishChutePut.test.ts?"
+### Community 634 - "Q: Where should the shared put-seam test helpers live after splitting RubbishChutePut.test.ts?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where should the shared put-seam test helpers live after splitting RubbishChutePut.test.ts?, Source Nodes
 
-### Community 640 - "Q: Where do win-gating quiz requirements and re-entry gate producers enter puzzle item protection?"
+### Community 635 - "Q: Where do win-gating quiz requirements and re-entry gate producers enter puzzle item protection?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do win-gating quiz requirements and re-entry gate producers enter puzzle item protection?, Source Nodes
 
-### Community 641 - "Q: Where do win-gating quiz requirements and re-entry protection live after the win-and-reentry slice?"
+### Community 636 - "Q: Where do win-gating quiz requirements and re-entry protection live after the win-and-reentry slice?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do win-gating quiz requirements and re-entry protection live after the win-and-reentry slice?, Source Nodes
 
-### Community 642 - "Q: verbs-split: where do the verb handler helpers live after splitting src/core/commands/verbs/index.ts by domain?"
+### Community 637 - "Q: verbs-split: where do the verb handler helpers live after splitting src/core/commands/verbs/index.ts by domain?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: verbs-split: where do the verb handler helpers live after splitting src/core/commands/verbs/index.ts by domain?, Source Nodes
 
-### Community 643 - "Q: Where do putResultText, the unknown verb handler and unlockHandler live after the verbs split?"
+### Community 638 - "Q: Where do putResultText, the unknown verb handler and unlockHandler live after the verbs split?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do putResultText, the unknown verb handler and unlockHandler live after the verbs split?, Source Nodes
 
-### Community 644 - "Q: quiz-numeric-option: where is a purely numeric token intercepted before the numeric answer seam?"
+### Community 639 - "Q: quiz-numeric-option: where is a purely numeric token intercepted before the numeric answer seam?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: quiz-numeric-option: where is a purely numeric token intercepted before the numeric answer seam?, Source Nodes
+
+### Community 640 - "Q: Where are the title copy and boot transcript pre-seed asserted, and how does the overlay dismiss?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the title copy and boot transcript pre-seed asserted, and how does the overlay dismiss?, Source Nodes
+
+### Community 641 - "Q: Which nodes own TitleScreen copy slots, the GameWindow boot transcript pre-seed and overlay dismissal, and is there a duplicate or bypass?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own TitleScreen copy slots, the GameWindow boot transcript pre-seed and overlay dismissal, and is there a duplicate or bypass?, Source Nodes
+
+### Community 642 - "Q: Who owns the arrival register scenery text, and where do stale copies of the verdict sentence remain?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Who owns the arrival register scenery text, and where do stale copies of the verdict sentence remain?, Source Nodes
+
+### Community 643 - "Q: Which node owns the title overlay overflow fix, and what keeps the top reachable at small viewports?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the title overlay overflow fix, and what keeps the top reachable at small viewports?, Source Nodes
+
+### Community 644 - "Q: Which node owns the paragraph rendering of DEFAULT_TITLE_COPY.objective in the title overlay?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the paragraph rendering of DEFAULT_TITLE_COPY.objective in the title overlay?, Source Nodes
 
 ### Community 645 - "Q: Where is the transient hint view cleared on state replacement, and which node rebuilds it from persisted hints?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where is the transient hint view cleared on state replacement, and which node rebuilds it from persisted hints?, Source Nodes
 
-### Community 646 - "Q: Why did the seeded hint view vanish after Continue, and how does a live explicit hint restore it?"
+### Community 646 - "Q: Which node owns the arrival scenery text and alias resolution pinned by tests/turn/ArrivalScenery.test.ts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the arrival scenery text and alias resolution pinned by tests/turn/ArrivalScenery.test.ts?, Source Nodes
+
+### Community 647 - "Q: How is the modal title overlay made inert and dismissed?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How is the modal title overlay made inert and dismissed?, Source Nodes
+
+### Community 648 - "Q: Which node owns the arrival scenery text and aliases for room-arrival?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the arrival scenery text and aliases for room-arrival?, Source Nodes
+
+### Community 649 - "Q: which nodes own the arrival scenery text and the AI default topic reply"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: which nodes own the arrival scenery text and the AI default topic reply, Source Nodes
+
+### Community 650 - "Q: Why did the seeded hint view vanish after Continue, and how does a live explicit hint restore it?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Why did the seeded hint view vanish after Continue, and how does a live explicit hint restore it?, Source Nodes
 
-### Community 647 - "Q: Does the code graph model the :has() scoping selector or CSS rule ownership?"
+### Community 651 - "Q: Where do the title overlay modality, chrome inertness and theme toggle live for E2E-3 to E2E-7?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the title overlay modality, chrome inertness and theme toggle live for E2E-3 to E2E-7?, Source Nodes
+
+### Community 652 - "Q: Which node owns the title overlay layout and the app window height?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns the title overlay layout and the app window height?, Source Nodes
+
+### Community 653 - "Q: Does the code graph model the :has() scoping selector or CSS rule ownership?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Does the code graph model the :has() scoping selector or CSS rule ownership?, Source Nodes
 
-### Community 648 - "Q: title-overlay layout at 1280x800 and 390x844 after :has scoping"
+### Community 654 - "Q: title-overlay layout at 1280x800 and 390x844 after :has scoping"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: title-overlay layout at 1280x800 and 390x844 after :has scoping, Source Nodes
-
-### Community 649 - "Parser.ts"
-Cohesion: 0.13
-Nodes (16): ParsedCommand, DIRECTION_NAMES, DIRECTION_SHORTCUTS, DIRECTION_TOKENS, HYPHENATED_VERBS, hyphenatedVerb(), isDirection(), isPunctuationAlias() (+8 more)
-
-### Community 650 - "Q: Where should the room-scoped scenery catalogue live when InteractionRules.ts is split by responsibility for the 600-line cap?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where should the room-scoped scenery catalogue live when InteractionRules.ts is split by responsibility for the 600-line cap?, Source Nodes
-
-### Community 651 - "NpcGates.test.ts"
-Cohesion: 0.21
-Nodes (9): actor(), Data, EmittedNode, EmittedTopic, node(), NOT_KNOWN, npcData(), npcFindings() (+1 more)
-
-### Community 652 - "ScoreTracker"
-Cohesion: 0.03
-Nodes (72): Acceptance, Authority, Constraints, Done, Graphify, Constraints and escalation, Definition of done, Findings (+64 more)
-
-### Community 653 - "Q: Where do targetedPuts validator findings and interaction graph producers live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do targetedPuts validator findings and interaction graph producers live?, Source Nodes
-
-### Community 654 - "Q: PUT_INTERACTIONS putInteraction() TargetedPut cartridgeChuteRow() wildcardChuteRow() chuteRows() RubbishChutePut.test.ts putHandler() interactionTables.ts"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: PUT_INTERACTIONS putInteraction() TargetedPut cartridgeChuteRow() wildcardChuteRow() chuteRows() RubbishChutePut.test.ts putHandler() interactionTables.ts, Source Nodes
 
 ### Community 655 - "Q: TP-S1: which canonical nodes own targetedPuts schema, adaptation into ContentBundle ItemDefinition and shape findings?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: TP-S1: which canonical nodes own targetedPuts schema, adaptation into ContentBundle ItemDefinition and shape findings?, Source Nodes
 
-### Community 656 - "Q: Which put resolution test pins table-specific over card-wildcard after the chute migration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which put resolution test pins table-specific over card-wildcard after the chute migration?, Source Nodes
-
-### Community 657 - "Q: Which put-resolution tests still have live table competitors after the rubbish-chute migration?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which put-resolution tests still have live table competitors after the rubbish-chute migration?, Source Nodes
-
-### Community 658 - "Q: HintSystem autoCandidates sequenceForRoom hintTargetId checkHint authoredBundle"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem autoCandidates sequenceForRoom hintTargetId checkHint authoredBundle, Source Nodes
-
-### Community 659 - "Q: targetedPuts types, schema and adapter: where do itemShape, targetedUseShape, bundleOf() and ItemDefinition live?"
+### Community 656 - "Q: targetedPuts types, schema and adapter: where do itemShape, targetedUseShape, bundleOf() and ItemDefinition live?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: targetedPuts types, schema and adapter: where do itemShape, targetedUseShape, bundleOf() and ItemDefinition live?, Source Nodes
 
-### Community 660 - "Q: TP-S2: where do card-authored targetedPuts rows resolve, guard affected items and attribute produced flags?"
+### Community 657 - "Q: TP-S2: where do card-authored targetedPuts rows resolve, guard affected items and attribute produced flags?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: TP-S2: where do card-authored targetedPuts rows resolve, guard affected items and attribute produced flags?, Source Nodes
 
-### Community 661 - "GameEvent.ts"
-Cohesion: 0.04
-Nodes (77): 2. Model, HintLevel, HintSequence, unreachableAttempt(), activeQuiz(), answerCorrectly(), quizDispatch(), quizState() (+69 more)
+### Community 658 - "Q: Where should the room-scoped scenery catalogue live when InteractionRules.ts is split by responsibility for the 600-line cap?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where should the room-scoped scenery catalogue live when InteractionRules.ts is split by responsibility for the 600-line cap?, Source Nodes
 
-### Community 662 - "Q: HintSystem autoCandidates sequenceForRoom isReachableFromRoom hint auto room scope"
+### Community 659 - "Q: Where do targetedPuts validator findings and interaction graph producers live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do targetedPuts validator findings and interaction graph producers live?, Source Nodes
+
+### Community 660 - "Q: Where do targetedPuts validator findings and interaction graph producers live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do targetedPuts validator findings and interaction graph producers live?, Source Nodes
+
+### Community 661 - "Q: Where do targetedPuts validator findings and interaction graph producers live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do targetedPuts validator findings and interaction graph producers live?, Source Nodes
+
+### Community 662 - "Q: Which nodes own the chute put rows the RubbishChutePut tests read?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which nodes own the chute put rows the RubbishChutePut tests read?, Source Nodes
+
+### Community 663 - "Q: PUT_INTERACTIONS putInteraction() TargetedPut cartridgeChuteRow() wildcardChuteRow() chuteRows() RubbishChutePut.test.ts putHandler() interactionTables.ts"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: PUT_INTERACTIONS putInteraction() TargetedPut cartridgeChuteRow() wildcardChuteRow() chuteRows() RubbishChutePut.test.ts putHandler() interactionTables.ts, Source Nodes
+
+### Community 664 - "Q: Which put resolution test pins table-specific over card-wildcard after the chute migration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which put resolution test pins table-specific over card-wildcard after the chute migration?, Source Nodes
+
+### Community 665 - "Q: Which put-resolution tests still have live table competitors after the rubbish-chute migration?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which put-resolution tests still have live table competitors after the rubbish-chute migration?, Source Nodes
+
+### Community 666 - "Q: HintSystem autoCandidates sequenceForRoom hintTargetId checkHint authoredBundle"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: HintSystem autoCandidates sequenceForRoom hintTargetId checkHint authoredBundle, Source Nodes
+
+### Community 667 - "Q: HintSystem autoCandidates sequenceForRoom isReachableFromRoom hint auto room scope"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: HintSystem autoCandidates sequenceForRoom isReachableFromRoom hint auto room scope, Source Nodes
 
-### Community 663 - "ComposedReaction.ts"
-Cohesion: 0.07
-Nodes (33): 3. Execution, 1. Scope, 3. Commands and delivery, 4. Adaptive behaviour, 5. Score interaction, 6. Card format, 7. Reviewer and playtest checks, 8.1 Definition of done (+25 more)
-
-### Community 664 - "Q: Which node owns item-effect relation naming in the interaction graph?"
+### Community 668 - "Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns item-effect relation naming in the interaction graph?, Source Nodes
+Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById, Source Nodes
 
-### Community 665 - "Q: feature-32 S2b variant condition interaction graph registration"
+### Community 669 - "Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: feature-32 S2b variant condition interaction graph registration, Source Nodes
+Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById, Source Nodes
 
-### Community 667 - "Q: feature-32 S3 room description resolution buildRoomSummary move-player extraction World.getRoom deletion canonical nodes"
+### Community 670 - "Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: feature-32 S3 room description resolution buildRoomSummary move-player extraction World.getRoom deletion canonical nodes, Source Nodes
+Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence, Source Nodes
 
-### Community 668 - "Q: commandReferenceView cappedReferenceView isOpenable"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: commandReferenceView cappedReferenceView isOpenable
-
-### Community 669 - "Q: Which node owns item-effect relation naming in the interaction graph?"
+### Community 671 - "Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which node owns item-effect relation naming in the interaction graph?, Source Nodes
-
-### Community 670 - "Q: Where are the unlock handler, ItemDefinition and interaction-graph FIELD_PRIORITY seams for the unlock-key gate slice?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where are the unlock handler, ItemDefinition and interaction-graph FIELD_PRIORITY seams for the unlock-key gate slice?, Source Nodes
+Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence, Source Nodes
 
 ### Community 672 - "Q: feature-32 S1 canonical ConditionEvaluator TurnContext menuContext for TextSelection tests"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S1 canonical ConditionEvaluator TurnContext menuContext for TextSelection tests, Source Nodes
 
-### Community 673 - "Q: ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId, Source Nodes
-
-### Community 674 - "Q: Where do targetedPuts validator findings and interaction graph producers live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do targetedPuts validator findings and interaction graph producers live?, Source Nodes
-
-### Community 675 - "Q: unlock-key gate: where do unlockHandler, ItemDefinition, unlockKeyFindings, collectUnlockKeyFlags and emitUnlockKeyEdges live and do they duplicate or bypass an existing owner?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: unlock-key gate: where do unlockHandler, ItemDefinition, unlockKeyFindings, collectUnlockKeyFlags and emitUnlockKeyEdges live and do they duplicate or bypass an existing owner?, Source Nodes
-
-### Community 676 - "Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings, Source Nodes
-
-### Community 677 - "Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById, Source Nodes
-
-### Community 678 - "Q: Does an idle talk-to on an out-of-room actor with an elsewhere-scoped default still have a blank-turn gap?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Does an idle talk-to on an out-of-room actor with an elsewhere-scoped default still have a blank-turn gap?, Source Nodes
-
-### Community 679 - "Q: Where is autoOfferAfter declared in HintRoomTargets.test.ts?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where is autoOfferAfter declared in HintRoomTargets.test.ts?, Source Nodes
-
-### Community 680 - "Q: feature-32 S1 selectText variantsOf neutralContext ConditionEvaluator TurnContext TopicMenu menuContext ContentBundle GameState isConditionMet"
+### Community 673 - "Q: feature-32 S1 selectText variantsOf neutralContext ConditionEvaluator TurnContext TopicMenu menuContext ContentBundle GameState isConditionMet"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S1 selectText variantsOf neutralContext ConditionEvaluator TurnContext TopicMenu menuContext ContentBundle GameState isConditionMet, Source Nodes
 
-### Community 681 - "Q: feature-32 S2a variant text validation canonical seams: validateContent checkContentIds sharedFindings bundleOf parseCardSet refusalTextFindings useTextOf roomExitProblems literalKey doesEntail isExclusive topicOverlap"
+### Community 674 - "Q: feature-32 S2a variant text validation canonical seams: validateContent checkContentIds sharedFindings bundleOf parseCardSet refusalTextFindings useTextOf roomExitProblems literalKey doesEntail isExclusive topicOverlap"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S2a variant text validation canonical seams: validateContent checkContentIds sharedFindings bundleOf parseCardSet refusalTextFindings useTextOf roomExitProblems literalKey doesEntail isExclusive topicOverlap, Source Nodes
 
-### Community 682 - "Q: ENGINE_PRODUCED_PREFIXES unlocked: flagGraph tables emitEngineVerbEdges isEngineProduced"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: ENGINE_PRODUCED_PREFIXES unlocked: flagGraph tables emitEngineVerbEdges isEngineProduced, Source Nodes
-
-### Community 683 - "Q: Where should the no-op SaveManager slot stubs live so tests/fixtures has no import cycle?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where should the no-op SaveManager slot stubs live so tests/fixtures has no import cycle?, Source Nodes
-
-### Community 684 - "Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates HintSequence ContentBundle rooms getById, Source Nodes
-
-### Community 685 - "Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom sequenceForTarget HintSequence, Source Nodes
-
-### Community 686 - "Q: How do the SuccessSignalling and ConditionalUseSeam tests exercise the Priya poster targeted use and the confirmation topic?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: How do the SuccessSignalling and ConditionalUseSeam tests exercise the Priya poster targeted use and the confirmation topic?, Source Nodes
-
-### Community 687 - "Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates
-
-### Community 688 - "GameWindow.ts"
-Cohesion: 0.03
-Nodes (63): 3.3 Loading and validation, 4.1 Meta actions, 4. Game façade and meta actions, 7.1 DOM layout, 7.2 View data, 7. UI structure and view-model, Persistence and UI, 7. State, events and UI (+55 more)
-
-### Community 689 - "Q: formatEvent topic-suggested ConversationPanel getViewData ConversationView activeTopicsFor FS5 suppression canonical owner"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: formatEvent topic-suggested ConversationPanel getViewData ConversationView activeTopicsFor FS5 suppression canonical owner, Source Nodes
-
-### Community 690 - "Q: Where does the bare unlock nudge choose the spoken text and how does a card field reach the runtime item?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the bare unlock nudge choose the spoken text and how does a card field reach the runtime item?, Source Nodes
-
-### Community 691 - "Q: buildRoomSummary buildLocationOptions applyEntityEffect areaChangeEvents EffectApplier World getRoom Room RoomDefinition neutralContext selectText canTraverse"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: buildRoomSummary buildLocationOptions applyEntityEffect areaChangeEvents EffectApplier World getRoom Room RoomDefinition neutralContext selectText canTraverse, Source Nodes
-
-### Community 692 - "cli.ts"
-Cohesion: 0.04
-Nodes (98): 10. Open points for the implementing slices, 11. Documentation, 12. Verification, 1. Context, 2. Ratified decisions, 3. Architecture, 4. Prerequisite slice R0: `quest` kind registration, 5.10 Modes, slices, dedupe and headings (+90 more)
-
-### Community 693 - "Q: feature-32 S4 CT-ITEM item text resolution: where are ItemDefinition text fields read (describeTarget, useInteraction, takeInteraction, takeGate, unlockHandler, putReplyText) and what is the fixture pattern for block fields before the type flip?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: feature-32 S4 CT-ITEM item text resolution: where are ItemDefinition text fields read (describeTarget, useInteraction, takeInteraction, takeGate, unlockHandler, putReplyText) and what is the fixture pattern for block fields before the type flip?, Source Nodes
-
-### Community 694 - "Q: feature-32 S2a variant text validation canonical owners ConditionValidation ConditionEntailment VariantTextValidation SelfVisit validateContent checkContentIds sharedFindings"
+### Community 675 - "Q: feature-32 S2a variant text validation canonical owners ConditionValidation ConditionEntailment VariantTextValidation SelfVisit validateContent checkContentIds sharedFindings"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S2a variant text validation canonical owners ConditionValidation ConditionEntailment VariantTextValidation SelfVisit validateContent checkContentIds sharedFindings, Source Nodes
 
-### Community 695 - "Q: isUnlocked isFlagSet hasPendingRowFlag unlockHandler"
+### Community 676 - "Q: feature-32 S2a review fixes nested null subtree suppression missing kind ownership room label unification unknown-room"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: isUnlocked isFlagSet hasPendingRowFlag unlockHandler, Source Nodes
+Nodes (4): Answer, Outcome, Q: feature-32 S2a review fixes nested null subtree suppression missing kind ownership room label unification unknown-room, Source Nodes
 
-### Community 696 - "Q: feature-32 S2a round2 hasNullRecordValue suppression predicate record-value nulls only bare array-element nulls schema finding"
+### Community 677 - "Q: feature-32 S2a round2 hasNullRecordValue suppression predicate record-value nulls only bare array-element nulls schema finding"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S2a round2 hasNullRecordValue suppression predicate record-value nulls only bare array-element nulls schema finding, Source Nodes
 
-### Community 697 - "Q: feature-32 S2b interaction graph variant condition registration canonical seams"
+### Community 678 - "Q: feature-32 S2b interaction graph variant condition registration canonical seams"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S2b interaction graph variant condition registration canonical seams, Source Nodes
 
-### Community 699 - "Q: feature-32 S4 CT-ITEM item text resolution resolveItemText ItemDefinition describeTarget useInteraction authoredUseEffects authoredUseRuleEffects takeInteraction takeGate unlockHandler putReplyText"
+### Community 679 - "Q: feature-32 S2b variant condition interaction graph registration"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: feature-32 S2b variant condition interaction graph registration, Source Nodes
+
+### Community 680 - "Q: feature-32 S3 room description resolution buildRoomSummary move-player extraction World.getRoom deletion canonical nodes"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: feature-32 S3 room description resolution buildRoomSummary move-player extraction World.getRoom deletion canonical nodes, Source Nodes
+
+### Community 681 - "Q: buildRoomSummary buildLocationOptions applyEntityEffect areaChangeEvents EffectApplier World getRoom Room RoomDefinition neutralContext selectText canTraverse"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: buildRoomSummary buildLocationOptions applyEntityEffect areaChangeEvents EffectApplier World getRoom Room RoomDefinition neutralContext selectText canTraverse, Source Nodes
+
+### Community 682 - "Q: feature-32 S4 CT-ITEM item text resolution: where are ItemDefinition text fields read (describeTarget, useInteraction, takeInteraction, takeGate, unlockHandler, putReplyText) and what is the fixture pattern for block fields before the type flip?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: feature-32 S4 CT-ITEM item text resolution: where are ItemDefinition text fields read (describeTarget, useInteraction, takeInteraction, takeGate, unlockHandler, putReplyText) and what is the fixture pattern for block fields before the type flip?, Source Nodes
+
+### Community 683 - "Q: feature-32 S4 CT-ITEM item text resolution resolveItemText ItemDefinition describeTarget useInteraction authoredUseEffects authoredUseRuleEffects takeInteraction takeGate unlockHandler putReplyText"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S4 CT-ITEM item text resolution resolveItemText ItemDefinition describeTarget useInteraction authoredUseEffects authoredUseRuleEffects takeInteraction takeGate unlockHandler putReplyText, Source Nodes
 
-### Community 700 - "Q: feature-32 S5a persistence SaveManager GameState toDto selectText buildRoomSummary resolveItemText TurnContext canonical nodes for conditional text save restore"
+### Community 684 - "Q: feature-32 S5a persistence SaveManager GameState toDto selectText buildRoomSummary resolveItemText TurnContext canonical nodes for conditional text save restore"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: feature-32 S5a persistence SaveManager GameState toDto selectText buildRoomSummary resolveItemText TurnContext canonical nodes for conditional text save restore, Source Nodes
 
-### Community 701 - "Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?"
+### Community 685 - "Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?, Source Nodes
 
-### Community 702 - "Q: FS8 commandReferenceView GameViewData itemVisibility putInteraction takeInteraction isOpenable isActorOutOfRoom displayNameOf Terminal setText"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: FS8 commandReferenceView GameViewData itemVisibility putInteraction takeInteraction isOpenable isActorOutOfRoom displayNameOf Terminal setText
-
-### Community 703 - "Content: tutorial interaction map"
-Cohesion: 0.11
-Nodes (18): Arrival, Content: tutorial interaction map, Coverage of the command surface, Decided: saves are not taught, Demonstration Ward, Designed: the Priya poster beat for `use <item> on <target>`, Designed: the pupil task refresh, Hints (+10 more)
-
-### Community 704 - "Q: flagsSetBy hasPendingRowFlag targetedPuts isItemRequiredByUnsolvedPuzzle"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: flagsSetBy hasPendingRowFlag targetedPuts isItemRequiredByUnsolvedPuzzle, Source Nodes
-
-### Community 705 - "Writer skill and contract document pattern"
-Cohesion: 0.13
-Nodes (14): Area writing, Checklist, Definition of done, Graph check, Mandatory reading, Passes, Contract document template, Ideation briefs (+6 more)
-
-### Community 706 - "questRenderPlayerFacingStripNotice.ts"
-Cohesion: 0.12
-Nodes (21): ioOf(), PUZZLES_PATH, QUESTS_PATH, questsCard(), serialise(), specTopicsCard(), STRIP_AREA_ID, STRIP_FORM_TEXT (+13 more)
-
-### Community 707 - "agents/code-lead.md"
-Cohesion: 0.18
-Nodes (10): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+2 more)
-
-### Community 710 - "Q: RA-2: where do the read-aloud toolbar, turn wrappers, speech lifecycle and composition-root ports belong?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: RA-2: where do the read-aloud toolbar, turn wrappers, speech lifecycle and composition-root ports belong?, Source Nodes
-
-### Community 712 - "ContentBundle.ts"
-Cohesion: 0.04
-Nodes (83): 3.1 Catalogue shape, 3.2 World, area, room and item definitions, 3. Content bundle and registration, Content definitions, 1. Scope, 2. Model, 2. Authoring format, Authoring rules (+75 more)
-
-### Community 713 - "Q: FS5 browser QA: does conversation show bracketed topic-suggested line above menu?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: FS5 browser QA: does conversation show bracketed topic-suggested line above menu?, Source Nodes
-
-### Community 714 - "commandResolution.ts"
-Cohesion: 0.12
-Nodes (27): actorAndRemainder(), answerCommand(), bareAnswerCommand(), barePanelCommand(), conversationCommand(), DIRECTION_BY_TOKEN, directionCommand(), exactOptionAnswerCommand() (+19 more)
-
-### Community 715 - "Q: Terminal submit GameWindow handleCommand FS7 enter button seam"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Terminal submit GameWindow handleCommand FS7 enter button seam, Source Nodes
-
-### Community 717 - "Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?"
+### Community 686 - "Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: F1 ring as use alias: which canonical node owns COMMAND_TABLE aliases and parser single aliases?, Source Nodes
 
-### Community 718 - "Q: F1 test-comment fix: which canonical node owns COMMAND_TABLE SINGLE_ALIASES ring alias?"
+### Community 687 - "Q: F1 test-comment fix: which canonical node owns COMMAND_TABLE SINGLE_ALIASES ring alias?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: F1 test-comment fix: which canonical node owns COMMAND_TABLE SINGLE_ALIASES ring alias?, Source Nodes
 
-### Community 720 - "questRenderR2Output.ts"
-Cohesion: 0.18
-Nodes (18): entryOf(), LABELS, artefactSectionEnd(), BLOCK_OR_SLOT_LABELS, blockUnder(), boldArtefactIdOf(), boldInner(), FIELD_LABELS (+10 more)
-
-### Community 721 - "Q: Where does the bare unlock nudge choose the spoken text from an item card?"
+### Community 688 - "Q: feature-32 browser QA conditional text buildRoomSummary resolveItemText formatEvent COMMAND_TABLE"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does the bare unlock nudge choose the spoken text from an item card?, Source Nodes
+Nodes (4): Answer, Outcome, Q: feature-32 browser QA conditional text buildRoomSummary resolveItemText formatEvent COMMAND_TABLE, Source Nodes
 
-### Community 724 - "formatEvent"
-Cohesion: 0.07
-Nodes (29): Constraints and escalation, Definition of done, Explore first, then codify, Graphify as the map, Inputs and outputs, Verified flows, 10. Gates, 4. Failure consequences (+21 more)
-
-### Community 725 - "Q: p-comments P-14 P-15 P-18 comment sweep ResponseStrategy CollectionTally EffectApplier SpecTopicCatalogue GameViewData"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: p-comments P-14 P-15 P-18 comment sweep ResponseStrategy CollectionTally EffectApplier SpecTopicCatalogue GameViewData
-
-### Community 726 - "Documentation agent instructions"
-Cohesion: 0.18
-Nodes (10): 0. Mandatory first step, 1. Primary responsibilities, 2. Documentation decision rules, 3. AGENTS and component-doc update rules, 4. Validation workflow, 5. Reporting back, 6. Guardrails, 7. Documentation Landscape (+2 more)
-
-### Community 727 - "Q: p-sched-hazards: Scheduler ScheduledEvent repeatEveryTurns HazardSystem isInitialRoom on-schedule ComposedReaction EffectApplier daemon materialisation and fire-time scheduled delivery owners"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: p-sched-hazards: Scheduler ScheduledEvent repeatEveryTurns HazardSystem isInitialRoom on-schedule ComposedReaction EffectApplier daemon materialisation and fire-time scheduled delivery owners, Source Nodes
-
-### Community 728 - "Q: Terminal submit GameWindow handleCommand FS7 enter button owner and seam"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Terminal submit GameWindow handleCommand FS7 enter button owner and seam, Source Nodes
-
-### Community 729 - "Q: Terminal submit terminal-enter Enter button FS7 browser QA seam"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Terminal submit terminal-enter Enter button FS7 browser QA seam, Source Nodes
-
-### Community 730 - "Q: FS6 menu chrome hint paragraph canonical owner ConversationPanel GameViewData refresh"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: FS6 menu chrome hint paragraph canonical owner ConversationPanel GameViewData refresh, Source Nodes
-
-### Community 731 - "Q: fs8-playtest-fixes revision 2 priority v3: which canonical node owns CommandReferenceView cap priority for open/close above carried"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: fs8-playtest-fixes revision 2 priority v3: which canonical node owns CommandReferenceView cap priority for open/close above carried, Source Nodes
-
-### Community 732 - "Q: formatEvent topic-suggested ConversationPanel getViewData"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: formatEvent topic-suggested ConversationPanel getViewData, Source Nodes
-
-### Community 733 - "Q: Which node owns the stray authoring-key walk and does AUTHORING_KEYS enforce 'arc' after AKP-06?"
+### Community 689 - "Q: Which node owns the stray authoring-key walk and does AUTHORING_KEYS enforce 'arc' after AKP-06?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which node owns the stray authoring-key walk and does AUTHORING_KEYS enforce 'arc' after AKP-06?, Source Nodes
 
-### Community 734 - "Q: Where is the idle talk-to absence message emitted?"
+### Community 690 - "Q: feature-32 CT-E2E authoring helpers submit transcript buildRoomSummary resolveItemText"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: feature-32 CT-E2E authoring helpers submit transcript buildRoomSummary resolveItemText, Source Nodes
+
+### Community 691 - "Q: Where is the idle talk-to absence message emitted?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where is the idle talk-to absence message emitted?, Source Nodes
 
-### Community 735 - "Q: Where does the idle talk-to absence branch belong when no default topic answers, and which helpers own it?"
+### Community 692 - "Q: Where does the idle talk-to absence branch belong when no default topic answers, and which helpers own it?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where does the idle talk-to absence branch belong when no default topic answers, and which helpers own it?, Source Nodes
 
-### Community 736 - "Q: hint-fallback-solved: where are the bare hint fallbacks and is there an existing solved-puzzle binding helper?"
+### Community 693 - "Q: hint-fallback-solved: where are the bare hint fallbacks and is there an existing solved-puzzle binding helper?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: hint-fallback-solved: where are the bare hint fallbacks and is there an existing solved-puzzle binding helper?, Source Nodes
 
-### Community 737 - "Q: How do the bare hint fallbacks skip a ladder bound to a solved puzzle, and how are the OR binding arms isolated in tests?"
+### Community 694 - "Q: How do the bare hint fallbacks skip a ladder bound to a solved puzzle, and how are the OR binding arms isolated in tests?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How do the bare hint fallbacks skip a ladder bound to a solved puzzle, and how are the OR binding arms isolated in tests?, Source Nodes
 
-### Community 738 - "Q: Which node owns the repeated targeted-use reply and its capitalised item name?"
+### Community 695 - "Q: Which node owns item-effect relation naming in the interaction graph?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns item-effect relation naming in the interaction graph?, Source Nodes
+
+### Community 696 - "Q: Which node owns item-effect relation naming in the interaction graph?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which node owns item-effect relation naming in the interaction graph?, Source Nodes
+
+### Community 697 - "Q: Which node owns the repeated targeted-use reply and its capitalised item name?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which node owns the repeated targeted-use reply and its capitalised item name?, Source Nodes
 
-### Community 739 - "Q: Where do the scoped-name seams live: resolveName/PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId/getByAreaId, isEquivalentName, stripLeadingArticle?"
+### Community 698 - "Q: Where do the scoped-name seams live: resolveName/PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId/getByAreaId, isEquivalentName, stripLeadingArticle?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do the scoped-name seams live: resolveName/PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId/getByAreaId, isEquivalentName, stripLeadingArticle?, Source Nodes
 
-### Community 740 - "Q: Why did the possession-only ITEM-USE-05 fixture pre-satisfy puzzle-frame-the-mosaic after puzzle-file-the-marks began requiring three flags?"
+### Community 699 - "Q: Where are the unlock handler, ItemDefinition and interaction-graph FIELD_PRIORITY seams for the unlock-key gate slice?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where are the unlock handler, ItemDefinition and interaction-graph FIELD_PRIORITY seams for the unlock-key gate slice?, Source Nodes
+
+### Community 700 - "Q: Why did the possession-only ITEM-USE-05 fixture pre-satisfy puzzle-frame-the-mosaic after puzzle-file-the-marks began requiring three flags?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Why did the possession-only ITEM-USE-05 fixture pre-satisfy puzzle-frame-the-mosaic after puzzle-file-the-marks began requiring three flags?, Source Nodes
 
-### Community 741 - "Q: Where are the variant text enumerator, topic response selection and their canonical owners?"
+### Community 701 - "Q: unlock-key gate: where do unlockHandler, ItemDefinition, unlockKeyFindings, collectUnlockKeyFlags and emitUnlockKeyEdges live and do they duplicate or bypass an existing owner?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: unlock-key gate: where do unlockHandler, ItemDefinition, unlockKeyFindings, collectUnlockKeyFlags and emitUnlockKeyEdges live and do they duplicate or bypass an existing owner?, Source Nodes
+
+### Community 702 - "Q: Where are the variant text enumerator, topic response selection and their canonical owners?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where are the variant text enumerator, topic response selection and their canonical owners?, Source Nodes
 
-### Community 742 - "Q: Where are the variant text enumerator, topic response selection and their call sites?"
+### Community 703 - "Q: Where are the variant text enumerator, topic response selection and their call sites?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where are the variant text enumerator, topic response selection and their call sites?, Source Nodes
 
-### Community 743 - "Q: S3 scenery-dto: where do SceneryDefinition, textVariantsOf, sceneryOwnersIn, describeScenery and isExclusive live and what reads them?"
+### Community 704 - "Q: Where is autoOfferAfter declared in HintRoomTargets.test.ts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where is autoOfferAfter declared in HintRoomTargets.test.ts?, Source Nodes
+
+### Community 705 - "Q: How do the SuccessSignalling and ConditionalUseSeam tests exercise the Priya poster targeted use and the confirmation topic?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How do the SuccessSignalling and ConditionalUseSeam tests exercise the Priya poster targeted use and the confirmation topic?, Source Nodes
+
+### Community 706 - "Q: S3 scenery-dto: where do SceneryDefinition, textVariantsOf, sceneryOwnersIn, describeScenery and isExclusive live and what reads them?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: S3 scenery-dto: where do SceneryDefinition, textVariantsOf, sceneryOwnersIn, describeScenery and isExclusive live and what reads them?, Source Nodes
 
-### Community 744 - "Q: S3 revision 1: after adapting the transitional name-only scenery identity, do the variant enumerator and graph entity emitters still have one owner for the scenery field list?"
+### Community 707 - "Q: S3 revision 1: after adapting the transitional name-only scenery identity, do the variant enumerator and graph entity emitters still have one owner for the scenery field list?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: S3 revision 1: after adapting the transitional name-only scenery identity, do the variant enumerator and graph entity emitters still have one owner for the scenery field list?, Source Nodes
 
-### Community 745 - "Q: S3 revision 2: should the scenery pairwise exclusivity skip an earlier-entails-later pair because one direction entails?"
+### Community 708 - "Q: S3 revision 2: should the scenery pairwise exclusivity skip an earlier-entails-later pair because one direction entails?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: S3 revision 2: should the scenery pairwise exclusivity skip an earlier-entails-later pair because one direction entails?, Source Nodes
 
-### Community 746 - "Q: Where are levelled findings owned for scoped alias shadow warnings across the content gate, CLI and boot?"
+### Community 709 - "Q: Where are levelled findings owned for scoped alias shadow warnings across the content gate, CLI and boot?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where are levelled findings owned for scoped alias shadow warnings across the content gate, CLI and boot?, Source Nodes
 
-### Community 747 - "Q: S4a levelled findings: where do the alias shadow warning and undeclared room error live, and how do gate, CLI and boot read the level?"
+### Community 710 - "Q: S4a levelled findings: where do the alias shadow warning and undeclared room error live, and how do gate, CLI and boot read the level?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: S4a levelled findings: where do the alias shadow warning and undeclared room error live, and how do gate, CLI and boot read the level?, Source Nodes
 
-### Community 748 - "Q: S4a revision 1: should boot accept legacy string problems and should sharedFindings subtract alias-gate messages?"
+### Community 711 - "Q: S4a revision 1: should boot accept legacy string problems and should sharedFindings subtract alias-gate messages?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: S4a revision 1: should boot accept legacy string problems and should sharedFindings subtract alias-gate messages?, Source Nodes
 
-### Community 749 - "Q: Where do runtime scenery reads live and which code-owned scenery modules are being deleted (RS-07)?"
+### Community 712 - "Q: Where do runtime scenery reads live and which code-owned scenery modules are being deleted (RS-07)?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do runtime scenery reads live and which code-owned scenery modules are being deleted (RS-07)?, Source Nodes
 
-### Community 750 - "Q: RS-07: where do runtime scenery reads live and which code-owned scenery remains?"
+### Community 713 - "Q: RS-07: where do runtime scenery reads live and which code-owned scenery remains?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: RS-07: where do runtime scenery reads live and which code-owned scenery remains?, Source Nodes
 
-### Community 751 - "Q: Where do the scenery reference checks live for the content-ids gate and the interaction graph?"
+### Community 714 - "Q: UL unified locking: which nodes own the flag namespace, condition validation and engine lock prefixes?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: UL unified locking: which nodes own the flag namespace, condition validation and engine lock prefixes?, Source Nodes
+
+### Community 715 - "Q: UL unified locking: which nodes own the flag namespace, unlock keys, fixture gates and condition kinds?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: UL unified locking: which nodes own the flag namespace, unlock keys, fixture gates and condition kinds?, Source Nodes
+
+### Community 716 - "Q: Where do the scenery reference checks live for the content-ids gate and the interaction graph?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do the scenery reference checks live for the content-ids gate and the interaction graph?, Source Nodes
 
-### Community 752 - "Q: where do the scenery reference checks live for the S4b scenery-gates slice?"
+### Community 717 - "Q: where do the scenery reference checks live for the S4b scenery-gates slice?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: where do the scenery reference checks live for the S4b scenery-gates slice?, Source Nodes
 
-### Community 753 - "Q: where does the interaction graph resolve a code-owned table row targeting card scenery?"
+### Community 718 - "Q: where does the interaction graph resolve a code-owned table row targeting card scenery?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: where does the interaction graph resolve a code-owned table row targeting card scenery?, Source Nodes
 
-### Community 754 - "Q: how is alias identity kept at parity between content-ids and boot for scenery owners?"
+### Community 719 - "Q: how is alias identity kept at parity between content-ids and boot for scenery owners?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: how is alias identity kept at parity between content-ids and boot for scenery owners?, Source Nodes
 
-### Community 755 - "Q: does aliasFindings build its own owner list?"
+### Community 720 - "Q: does aliasFindings build its own owner list?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: does aliasFindings build its own owner list?, Source Nodes
 
-### Community 756 - "Q: Where do the shared alias entry shape, room-shape retired-key findings, FIELD_PRIORITY and the variant flag/edge collectors live?"
+### Community 721 - "Q: Where do the shared alias entry shape, room-shape retired-key findings, FIELD_PRIORITY and the variant flag/edge collectors live?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do the shared alias entry shape, room-shape retired-key findings, FIELD_PRIORITY and the variant flag/edge collectors live?, Source Nodes
 
-### Community 757 - "Q: aliasEntryShape itemShape actorShape roomShape blockedTextFindings FIELD_PRIORITY responses"
+### Community 722 - "Q: aliasEntryShape itemShape actorShape roomShape blockedTextFindings FIELD_PRIORITY responses"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: aliasEntryShape itemShape actorShape roomShape blockedTextFindings FIELD_PRIORITY responses, Source Nodes
 
-### Community 758 - "Q: buildNameIndex locationTiers isScopeInTier IndexedOwner areaId roomId ScopedNameAreaTier"
+### Community 723 - "Q: buildNameIndex locationTiers isScopeInTier IndexedOwner areaId roomId ScopedNameAreaTier"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: buildNameIndex locationTiers isScopeInTier IndexedOwner areaId roomId ScopedNameAreaTier, Source Nodes
 
-### Community 760 - "Q: Where do the scoped name seams live: resolveName, PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId, getByAreaId, isEquivalentName, stripLeadingArticle?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Where do the scoped name seams live: resolveName, PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId, getByAreaId, isEquivalentName, stripLeadingArticle?
+### Community 724 - "Q: ENGINE_PRODUCED_PREFIXES unlocked: flagGraph tables emitEngineVerbEdges isEngineProduced"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ENGINE_PRODUCED_PREFIXES unlocked: flagGraph tables emitEngineVerbEdges isEngineProduced, Source Nodes
 
-### Community 761 - "Q: How are scoped aliases, areaId and the legacy SCENERY table indexed after revision 1?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: How are scoped aliases, areaId and the legacy SCENERY table indexed after revision 1?
+### Community 725 - "Q: Where should the no-op SaveManager slot stubs live so tests/fixtures has no import cycle?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where should the no-op SaveManager slot stubs live so tests/fixtures has no import cycle?, Source Nodes
 
-### Community 762 - "Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?
+### Community 726 - "Q: Where does the bare unlock nudge choose the spoken text and how does a card field reach the runtime item?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the bare unlock nudge choose the spoken text and how does a card field reach the runtime item?, Source Nodes
 
-### Community 763 - "Q: Where is the one scenery candidate source and how does the runtime resolver get its tiers?"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Where is the one scenery candidate source and how does the runtime resolver get its tiers?
+### Community 727 - "Q: Where does the bare unlock nudge choose the spoken text from an item card?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does the bare unlock nudge choose the spoken text from an item card?, Source Nodes
 
-### Community 764 - "Q: topicBodyLines() nodeLines() wrapProse() topicPrompt() conversationTopicShape responseFor() ResponseStrategy — topic attribution"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: topicBodyLines() nodeLines() wrapProse() topicPrompt() conversationTopicShape responseFor() ResponseStrategy — topic attribution
+### Community 728 - "Q: Where do the item lock-field findings and the bare unlock nudge checks live after splitting the 649-line common.ts?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the item lock-field findings and the bare unlock nudge checks live after splitting the 649-line common.ts?, Source Nodes
 
-### Community 768 - "Q: ConversationPanel refresh GameViewData FS6 menu chrome hint"
+### Community 729 - "Q: Does an idle talk-to on an out-of-room actor with an elsewhere-scoped default still have a blank-turn gap?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Does an idle talk-to on an out-of-room actor with an elsewhere-scoped default still have a blank-turn gap?, Source Nodes
+
+### Community 730 - "Q: formatEvent topic-suggested ConversationPanel getViewData ConversationView activeTopicsFor FS5 suppression canonical owner"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: formatEvent topic-suggested ConversationPanel getViewData ConversationView activeTopicsFor FS5 suppression canonical owner, Source Nodes
+
+### Community 731 - "Q: formatEvent topic-suggested ConversationPanel getViewData"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: formatEvent topic-suggested ConversationPanel getViewData, Source Nodes
+
+### Community 732 - "Q: FS5 browser QA: does conversation show bracketed topic-suggested line above menu?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: FS5 browser QA: does conversation show bracketed topic-suggested line above menu?, Source Nodes
+
+### Community 733 - "Q: Terminal submit GameWindow handleCommand FS7 enter button seam"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Terminal submit GameWindow handleCommand FS7 enter button seam, Source Nodes
+
+### Community 734 - "Q: Terminal submit GameWindow handleCommand FS7 enter button owner and seam"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Terminal submit GameWindow handleCommand FS7 enter button owner and seam, Source Nodes
+
+### Community 735 - "Q: Terminal submit terminal-enter Enter button FS7 browser QA seam"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Terminal submit terminal-enter Enter button FS7 browser QA seam, Source Nodes
+
+### Community 736 - "Q: FS7 revision 1: Terminal submit focus return and terminal-enter disabled style owner"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: FS7 revision 1: Terminal submit focus return and terminal-enter disabled style owner, Source Nodes
+
+### Community 737 - "Q: FS7 recheck disabled styling and focus return after Enter button activation"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: FS7 recheck disabled styling and focus return after Enter button activation, Source Nodes
+
+### Community 738 - "Q: FS8 commandReferenceView GameViewData Terminal setText builder seam tokens expansion"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: FS8 commandReferenceView GameViewData Terminal setText builder seam tokens expansion, Source Nodes
+
+### Community 739 - "Q: FS6 menu chrome hint paragraph canonical owner ConversationPanel GameViewData refresh"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: FS6 menu chrome hint paragraph canonical owner ConversationPanel GameViewData refresh, Source Nodes
+
+### Community 740 - "Q: ConversationPanel refresh GameViewData FS6 menu chrome hint"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: ConversationPanel refresh GameViewData FS6 menu chrome hint, Source Nodes
 
-### Community 769 - "Q: fs8-playtest-fixes red tests: commandReferenceView ConversationPanel Terminal fixtureOf visibleContainerName canonical seams for priority revision, targeted-put container gate, menu focus return"
+### Community 741 - "Q: fs8-playtest-fixes red tests: commandReferenceView ConversationPanel Terminal fixtureOf visibleContainerName canonical seams for priority revision, targeted-put container gate, menu focus return"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: fs8-playtest-fixes red tests: commandReferenceView ConversationPanel Terminal fixtureOf visibleContainerName canonical seams for priority revision, targeted-put container gate, menu focus return, Source Nodes
 
-### Community 770 - "Q: p-sched-hazards revision routed-back alignments H-GAP-01 E-PHASE-02 E-CASC-01 Z-STATE-01 canonical HazardSystem isInitialRoom Scheduler"
+### Community 742 - "Q: fs8-playtest-fixes revision 2 priority v3: which canonical node owns CommandReferenceView cap priority for open/close above carried"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: p-sched-hazards revision routed-back alignments H-GAP-01 E-PHASE-02 E-CASC-01 Z-STATE-01 canonical HazardSystem isInitialRoom Scheduler, Source Nodes
+Nodes (4): Answer, Outcome, Q: fs8-playtest-fixes revision 2 priority v3: which canonical node owns CommandReferenceView cap priority for open/close above carried, Source Nodes
 
-### Community 771 - "Q: Where do the read-aloud foundation ports, speech, text index, highlight and shared stored-value helper live?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do the read-aloud foundation ports, speech, text index, highlight and shared stored-value helper live?, Source Nodes
-
-### Community 772 - "Q: P-03 ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId canonical gate owner"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: P-03 ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId canonical gate owner, Source Nodes
-
-### Community 773 - "Q: targetedUseEffects unlockHandler resolveItemText"
+### Community 743 - "Q: targetedUseEffects unlockHandler resolveItemText"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: targetedUseEffects unlockHandler resolveItemText, Source Nodes
 
-### Community 774 - "Q: Review revision finding 1, 2, 3 and 7: where do messageTexts, setStateEffects, stateIdsOf, topicChanges and stepFinalAtoms belong, and which printing-topic predicate gates setStateIds?"
+### Community 744 - "Q: flagsSetBy hasPendingRowFlag targetedPuts isItemRequiredByUnsolvedPuzzle"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Review revision finding 1, 2, 3 and 7: where do messageTexts, setStateEffects, stateIdsOf, topicChanges and stepFinalAtoms belong, and which printing-topic predicate gates setStateIds?, Source Nodes
+Nodes (4): Answer, Outcome, Q: flagsSetBy hasPendingRowFlag targetedPuts isItemRequiredByUnsolvedPuzzle, Source Nodes
 
-### Community 775 - "Q: commandReferenceView Terminal GameWindow fixtureOf visibleContainerName ConversationPanel"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: commandReferenceView Terminal GameWindow fixtureOf visibleContainerName ConversationPanel
-
-### Community 776 - "Q: RA-2b: is the quiz question-asked turn collected before ReadAloud.setTurn, and is the toolbar button height owned by one selector?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: RA-2b: is the quiz question-asked turn collected before ReadAloud.setTurn, and is the toolbar button height owned by one selector?, Source Nodes
-
-### Community 777 - "Q: p-sched-hazards red tests P-01 P-02 P-16 P-17 P-19 canonical owners Scheduler ScheduledEvent HazardSystem isInitialRoom ComposedReaction EffectApplier"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: p-sched-hazards red tests P-01 P-02 P-16 P-17 P-19 canonical owners Scheduler ScheduledEvent HazardSystem isInitialRoom ComposedReaction EffectApplier, Source Nodes
-
-### Community 778 - "Q: Vibe reload sync-vibe owner arc exemption"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: Vibe reload sync-vibe owner arc exemption
-
-### Community 779 - "renderIo"
-Cohesion: 0.21
-Nodes (12): renderPlayerFacing(), renderPlayerFacing(), renderPlayerFacing(), roomsCard(), baseCardFiles(), renderIo(), serialise(), stdoutOf() (+4 more)
-
-### Community 780 - "Quests"
-Cohesion: 0.11
-Nodes (19): 10. Authoring workflow, 1. Purpose and limits, 2. Model, 3. Card envelope, 4. Root narrative fields, 5. Group, chain and step fields, 7. Worked example, 8. Renderer (+11 more)
-
-### Community 781 - "Q: Which canonical renderer nodes own the player-facing scene, speech, command and text contract?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical renderer nodes own the player-facing scene, speech, command and text contract?, Source Nodes
-
-### Community 783 - "shapes.ts"
-Cohesion: 0.07
-Nodes (26): actorShape, actorsShape, aliasEntryShape, aliasesShape, aliasScopeShape, cardShape, conversationTopicShape, entriesShape (+18 more)
-
-### Community 784 - "Q: Where do state-resolved room description entry, action and step change blocks belong in the quest renderer?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where do state-resolved room description entry, action and step change blocks belong in the quest renderer?, Source Nodes
-
-### Community 785 - "Q: Which renderer owner prints a repeated room's credited row change block, and where is its step-block suppression?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which renderer owner prints a repeated room's credited row change block, and where is its step-block suppression?, Source Nodes
-
-### Community 786 - "Q: Where does a repeated room body lose the blank line before a following refs.rooms room lead-in?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Where does a repeated room body lose the blank line before a following refs.rooms room lead-in?, Source Nodes
-
-### Community 788 - "CommandTable.ts"
-Cohesion: 0.19
-Nodes (12): aliasSuffix(), COMMAND_TABLE, commandLine(), CommandSpec, detailSuffix(), DIRECTIONS, DirectionSpec, GROUP_ORDER (+4 more)
-
-### Community 790 - "Q: Which nodes carry the quest schema kind, stray-key walk, scaffold registration and generation ignore?"
+### Community 745 - "Q: Which nodes carry the quest schema kind, stray-key walk, scaffold registration and generation ignore?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which nodes carry the quest schema kind, stray-key walk, scaffold registration and generation ignore?, Source Nodes
 
-### Community 791 - "Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings, Source Nodes
-
-### Community 792 - "Q: SaveManager restore validate hasValidReferences hasValidSchedule nextAutoSlot continueGame createFromDto refreshMaxima"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: SaveManager restore validate hasValidReferences hasValidSchedule nextAutoSlot continueGame createFromDto refreshMaxima, Source Nodes
-
-### Community 793 - "Q: R0 quest schema kind and scaffold: where are KINDS, cardShape, FILES, RULES, SCAFFOLD_KINDS and bodyFor registered?"
+### Community 746 - "Q: R0 quest schema kind and scaffold: where are KINDS, cardShape, FILES, RULES, SCAFFOLD_KINDS and bodyFor registered?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: R0 quest schema kind and scaffold: where are KINDS, cardShape, FILES, RULES, SCAFFOLD_KINDS and bodyFor registered?, Source Nodes
 
-### Community 794 - "Q: Revision 1 QR-R0-01: does a negative quests card discriminate the quests entriesShape registration?"
+### Community 747 - "Q: isUnlocked isFlagSet hasPendingRowFlag unlockHandler"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: isUnlocked isFlagSet hasPendingRowFlag unlockHandler, Source Nodes
+
+### Community 748 - "Q: Revision 1 QR-R0-01: does a negative quests card discriminate the quests entriesShape registration?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Revision 1 QR-R0-01: does a negative quests card discriminate the quests entriesShape registration?, Source Nodes
 
-### Community 795 - "Q: Where do renderCommand, finding, SLOT_LABELS, REF_SLOTS, RenderOutcome and CliRun live in the content toolchain and who owns each contract?"
+### Community 749 - "Q: Where do the read-aloud foundation ports, speech, text index, highlight and shared stored-value helper live?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do the read-aloud foundation ports, speech, text index, highlight and shared stored-value helper live?, Source Nodes
+
+### Community 750 - "Q: RA-2: where do the read-aloud toolbar, turn wrappers, speech lifecycle and composition-root ports belong?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: RA-2: where do the read-aloud toolbar, turn wrappers, speech lifecycle and composition-root ports belong?, Source Nodes
+
+### Community 751 - "Q: Where do renderCommand, finding, SLOT_LABELS, REF_SLOTS, RenderOutcome and CliRun live in the content toolchain and who owns each contract?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do renderCommand, finding, SLOT_LABELS, REF_SLOTS, RenderOutcome and CliRun live in the content toolchain and who owns each contract?, Source Nodes
 
-### Community 796 - "Q: entryStateLines exitStateLines artefactLines conditionText variantLines buildFactsWalk annotationFacts DedupeRegistry VARIANT_TEXT_FIELDS"
+### Community 752 - "Q: RA-2b: is the quiz question-asked turn collected before ReadAloud.setTurn, and is the toolbar button height owned by one selector?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: RA-2b: is the quiz question-asked turn collected before ReadAloud.setTurn, and is the toolbar button height owned by one selector?, Source Nodes
+
+### Community 753 - "Q: entryStateLines exitStateLines artefactLines conditionText variantLines buildFactsWalk annotationFacts DedupeRegistry VARIANT_TEXT_FIELDS"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: entryStateLines exitStateLines artefactLines conditionText variantLines buildFactsWalk annotationFacts DedupeRegistry VARIANT_TEXT_FIELDS, Source Nodes
 
-### Community 797 - "Q: traced facts retraction remove-item destructive put; registry-driven room scenery printers; refed actor state owning actor; producer table extraction; producing artefact attribution; targeted row atoms refed targets scenery; empty fact set entailment; duplicate variant owner kind fieldValue; effect list wrappers; render step ID list; slot dedupe policy"
+### Community 754 - "Q: traced facts retraction remove-item destructive put; registry-driven room scenery printers; refed actor state owning actor; producer table extraction; producing artefact attribution; targeted row atoms refed targets scenery; empty fact set entailment; duplicate variant owner kind fieldValue; effect list wrappers; render step ID list; slot dedupe policy"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: traced facts retraction remove-item destructive put; registry-driven room scenery printers; refed actor state owning actor; producer table extraction; producing artefact attribution; targeted row atoms refed targets scenery; empty fact set entailment; duplicate variant owner kind fieldValue; effect list wrappers; render step ID list; slot dedupe policy, Source Nodes
 
-### Community 798 - "Q: R2b remaining artefact printers: where do actors, topics, nodes, puzzles, quizzes, hazards, hints and level-charged hazards render?"
+### Community 755 - "Q: R2b remaining artefact printers: where do actors, topics, nodes, puzzles, quizzes, hazards, hints and level-charged hazards render?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: R2b remaining artefact printers: where do actors, topics, nodes, puzzles, quizzes, hazards, hints and level-charged hazards render?, Source Nodes
 
-### Community 799 - "Q: R2b revision: reconcile QR-DUP-03 actor dedupe assertion and QR-ROOT-01 spec-topic pin"
+### Community 756 - "Q: R2b revision: reconcile QR-DUP-03 actor dedupe assertion and QR-ROOT-01 spec-topic pin"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: R2b revision: reconcile QR-DUP-03 actor dedupe assertion and QR-ROOT-01 spec-topic pin, Source Nodes
 
-### Community 800 - "Q: Where do nested node topics and quiz questions get their heading level, and which markdown primitive builds it?"
+### Community 757 - "Q: Where do nested node topics and quiz questions get their heading level, and which markdown primitive builds it?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do nested node topics and quiz questions get their heading level, and which markdown primitive builds it?, Source Nodes
 
-### Community 801 - "Q: Where do nested node topics and quiz questions get printed, and how deep may a heading go?"
+### Community 758 - "Q: Where do nested node topics and quiz questions get printed, and how deep may a heading go?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where do nested node topics and quiz questions get printed, and how deep may a heading go?, Source Nodes
 
-### Community 802 - "Q: Where does the R3 Actions block derive from targeted uses, puts and topics, and where does it print?"
+### Community 759 - "Q: Where does the R3 Actions block derive from targeted uses, puts and topics, and where does it print?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where does the R3 Actions block derive from targeted uses, puts and topics, and where does it print?, Source Nodes
 
-### Community 803 - "Q: Where does the quest renderer print the Actions block for targeted uses, targeted puts and topic menu choices, and which test asserts its absence?"
+### Community 760 - "Q: Where does the quest renderer print the Actions block for targeted uses, targeted puts and topic menu choices, and which test asserts its absence?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where does the quest renderer print the Actions block for targeted uses, targeted puts and topic menu choices, and which test asserts its absence?, Source Nodes
 
-### Community 804 - "Q: Actions block derivation from targetedUses and targetedPuts rows and refed topics in the quest render document step block"
+### Community 761 - "Q: Actions block derivation from targetedUses and targetedPuts rows and refed topics in the quest render document step block"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Actions block derivation from targetedUses and targetedPuts rows and refed topics in the quest render document step block, Source Nodes
 
-### Community 805 - "Q: Which canonical nodes own the R3 Actions message summary, scenery target label and the duplicated lineWith test helper?"
+### Community 762 - "Q: Which canonical nodes own the R3 Actions message summary, scenery target label and the duplicated lineWith test helper?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which canonical nodes own the R3 Actions message summary, scenery target label and the duplicated lineWith test helper?, Source Nodes
 
-### Community 806 - "Q: How does putLine label a scenery target and summarise a message effect in the Actions block?"
+### Community 763 - "Q: How does putLine label a scenery target and summarise a message effect in the Actions block?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How does putLine label a scenery target and summarise a message effect in the Actions block?, Source Nodes
 
-### Community 807 - "Q: Which canonical nodes own the scenery target label for targetedUses rows in the quest render artefact and Actions printers?"
+### Community 764 - "Q: Which canonical nodes own the scenery target label for targetedUses rows in the quest render artefact and Actions printers?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which canonical nodes own the scenery target label for targetedUses rows in the quest render artefact and Actions printers?, Source Nodes
 
-### Community 808 - "Q: which canonical nodes own the scenery target label for targetedUses rows in targetedUseLines and useLine"
+### Community 765 - "Q: which canonical nodes own the scenery target label for targetedUses rows in targetedUseLines and useLine"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: which canonical nodes own the scenery target label for targetedUses rows in targetedUseLines and useLine, Source Nodes
 
-### Community 809 - "Q: zone1CardSet AcceptedContentHandoff expectedZone1Counts zone1 card file count removal quests collection AKP-06"
+### Community 766 - "Q: zone1CardSet AcceptedContentHandoff expectedZone1Counts zone1 card file count removal quests collection AKP-06"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: zone1CardSet AcceptedContentHandoff expectedZone1Counts zone1 card file count removal quests collection AKP-06, Source Nodes
 
-### Community 810 - "Q: COLLECTION_KEYS AUTHORING_KEYS strayFindings() findings.ts KINDS AuthoringKeyCoverage.test.ts"
+### Community 767 - "Q: COLLECTION_KEYS AUTHORING_KEYS strayFindings() findings.ts KINDS AuthoringKeyCoverage.test.ts"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: COLLECTION_KEYS AUTHORING_KEYS strayFindings() findings.ts KINDS AuthoringKeyCoverage.test.ts, Source Nodes
 
-### Community 811 - "Q: quest-render-format slice: canonical renderer nodes for variant display, headings, dedupe pointer and artefact lead-ins"
+### Community 768 - "Q: quest-render-format slice: canonical renderer nodes for variant display, headings, dedupe pointer and artefact lead-ins"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: quest-render-format slice: canonical renderer nodes for variant display, headings, dedupe pointer and artefact lead-ins, Source Nodes
 
-### Community 812 - "Q: quest-render-format Revision 2: canonical nodes for slot-independent embedded-topic dedupe and helper forms"
+### Community 769 - "Q: quest-render-format Revision 2: canonical nodes for slot-independent embedded-topic dedupe and helper forms"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: quest-render-format Revision 2: canonical nodes for slot-independent embedded-topic dedupe and helper forms, Source Nodes
 
-### Community 813 - "Q: ActorState specialDesc stateDesc actorStateLines"
+### Community 770 - "Q: ActorState specialDesc stateDesc actorStateLines"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: ActorState specialDesc stateDesc actorStateLines, Source Nodes
 
-### Community 814 - "terminal-theme.spec.ts"
-Cohesion: 0.08
-Nodes (22): EntityMarkerStyle, entityMarkerStyles(), HelpStyles, helpStyles(), ReadingStyles, readingStyles(), seedTheme(), THEME_KEY (+14 more)
-
-### Community 817 - "Q: quest renderer targeted row credit attribution F1 F2 actorOfState exitEffects"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: quest renderer targeted row credit attribution F1 F2 actorOfState exitEffects
-
-### Community 818 - "Q: variantLines coveredTextLines heading artefactLines renderDocument (quest-render-format owners)"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: variantLines coveredTextLines heading artefactLines renderDocument (quest-render-format owners)
-
-### Community 819 - "Q: variantTextOf descriptionOf useTextOf (quest-render-format Revision 1 defaultless preservation)"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: variantTextOf descriptionOf useTextOf (quest-render-format Revision 1 defaultless preservation)
-
-### Community 820 - "Q: artefactLines topicBodyLines nodeLines DedupeRegistry seenEarlierLine (quest-render-format Revision 2 embedded-topic dedupe)"
-Cohesion: 0.50
-Nodes (3): Answer, Outcome, Q: artefactLines topicBodyLines nodeLines DedupeRegistry seenEarlierLine (quest-render-format Revision 2 embedded-topic dedupe)
-
-### Community 822 - "WardItemShowGive.test.ts"
-Cohesion: 0.17
-Nodes (14): sessionGame(), FIXTURE_GIVE_ORDERS, FIXTURE_LAMP, FIXTURE_SHOW_ORDERS, fixtureBundle(), fixtureGame(), GIVE_ORDERS, held() (+6 more)
-
-### Community 824 - "GameStateDto"
-Cohesion: 0.04
-Nodes (37): 6.4 Save, load, download and import, 10. API contracts, 11. Flow, 12. Out of scope, 1. Scope and authority, 2. Envelope, keys and file format, 4. Counters and stuckness, 5. Quiz attempts (+29 more)
-
-### Community 825 - "ResponseVariantSelection.test.ts"
-Cohesion: 0.18
-Nodes (17): DEFAULT_TOPIC_ID, FIRST_ALIAS, spokenOf(), flagVariant(), responseBlock(), topicWithMalformedResponses(), topicWithResponses(), defaultTopic() (+9 more)
-
-### Community 827 - "Favicon.test.ts"
-Cohesion: 0.28
-Nodes (5): attributes(), FAVICON_PATH, iconLinks(), INDEX_PATH, linkElements()
-
-### Community 828 - "Q: Which canonical player-facing renderer nodes own a node-topic room change and a non-printing topic state, and where does the CLI reject a conflicting --out?"
+### Community 771 - "Q: p-sched-hazards red tests P-01 P-02 P-16 P-17 P-19 canonical owners Scheduler ScheduledEvent HazardSystem isInitialRoom ComposedReaction EffectApplier"
 Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Which canonical player-facing renderer nodes own a node-topic room change and a non-printing topic state, and where does the CLI reject a conflicting --out?, Source Nodes
+Nodes (4): Answer, Outcome, Q: p-sched-hazards red tests P-01 P-02 P-16 P-17 P-19 canonical owners Scheduler ScheduledEvent HazardSystem isInitialRoom ComposedReaction EffectApplier, Source Nodes
 
-### Community 831 - "Q: Where does a repeated room print its credited row change block beside its resolved prose?"
+### Community 772 - "Q: p-sched-hazards: Scheduler ScheduledEvent repeatEveryTurns HazardSystem isInitialRoom on-schedule ComposedReaction EffectApplier daemon materialisation and fire-time scheduled delivery owners"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: p-sched-hazards: Scheduler ScheduledEvent repeatEveryTurns HazardSystem isInitialRoom on-schedule ComposedReaction EffectApplier daemon materialisation and fire-time scheduled delivery owners, Source Nodes
+
+### Community 773 - "Q: p-sched-hazards revision routed-back alignments H-GAP-01 E-PHASE-02 E-CASC-01 Z-STATE-01 canonical HazardSystem isInitialRoom Scheduler"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: p-sched-hazards revision routed-back alignments H-GAP-01 E-PHASE-02 E-CASC-01 Z-STATE-01 canonical HazardSystem isInitialRoom Scheduler, Source Nodes
+
+### Community 774 - "Q: P-03 ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId canonical gate owner"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: P-03 ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId canonical gate owner, Source Nodes
+
+### Community 775 - "Q: ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: ScoreTracker quizEnded roomEntered puzzleSolved covered evidence SpecTopicCatalogue getByRoomId, Source Nodes
+
+### Community 776 - "Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings, Source Nodes
+
+### Community 777 - "Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: HintSystem hintCooldownMessage activeCooldown scorePenalty HintLevel checkHint penaltyFindings, Source Nodes
+
+### Community 778 - "Q: SaveManager restore validate hasValidReferences hasValidSchedule nextAutoSlot continueGame createFromDto refreshMaxima"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: SaveManager restore validate hasValidReferences hasValidSchedule nextAutoSlot continueGame createFromDto refreshMaxima, Source Nodes
+
+### Community 779 - "Q: p-comments P-14 P-15 P-18 P-19 banned comment phrases canonical nodes"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: p-comments P-14 P-15 P-18 P-19 banned comment phrases canonical nodes, Source Nodes
+
+### Community 780 - "Q: Where do state-resolved room description entry, action and step change blocks belong in the quest renderer?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where do state-resolved room description entry, action and step change blocks belong in the quest renderer?, Source Nodes
+
+### Community 781 - "Q: Which renderer owner prints a repeated room's credited row change block, and where is its step-block suppression?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which renderer owner prints a repeated room's credited row change block, and where is its step-block suppression?, Source Nodes
+
+### Community 782 - "Q: Where does a repeated room print its credited row change block beside its resolved prose?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where does a repeated room print its credited row change block beside its resolved prose?, Source Nodes
 
-### Community 832 - "PuzzleItemProtection.ts"
-Cohesion: 0.11
-Nodes (29): 2. Model, authoredRowFlags(), interactionFlagsForItem(), AuthoredUseRow, AuthoredUseRule, FlagInteractionFields, PUT_INTERACTIONS, TAKE_INTERACTIONS (+21 more)
+### Community 783 - "Q: Where does a repeated room body lose the blank line before a following refs.rooms room lead-in?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Where does a repeated room body lose the blank line before a following refs.rooms room lead-in?, Source Nodes
 
-### Community 835 - "npcRetiredKeywords.ts"
-Cohesion: 0.32
-Nodes (7): Data, definition(), GENERATION_OPTIONS, roomData(), SPECIAL_KEYWORDS, specialKeywordCards(), withOverlappingAskTell()
-
-### Community 838 - "Q: Where does a repeated room body lose the blank line before a later refs.rooms room?"
+### Community 784 - "Q: Where does a repeated room body lose the blank line before a later refs.rooms room?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where does a repeated room body lose the blank line before a later refs.rooms room?, Source Nodes
 
-### Community 839 - "Q: Where does the quest renderer CLI parse the player-facing flag and dispatch the render?"
+### Community 785 - "Q: Where does the quest renderer CLI parse the player-facing flag and dispatch the render?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Where does the quest renderer CLI parse the player-facing flag and dispatch the render?, Source Nodes
 
-### Community 840 - "Q: How do the player-facing guard, strip and harness tests locate the quest renderer output contract?"
+### Community 786 - "Q: How do the player-facing guard, strip and harness tests locate the quest renderer output contract?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How do the player-facing guard, strip and harness tests locate the quest renderer output contract?, Source Nodes
 
-### Community 841 - "Q: Which canonical renderer nodes own the player-facing scene contract for PF-05 to PF-15?"
+### Community 787 - "Q: Which canonical renderer nodes own the player-facing scene contract for PF-05 to PF-15?"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Which canonical renderer nodes own the player-facing scene contract for PF-05 to PF-15?, Source Nodes
 
-### Community 843 - "areaDefinition"
+### Community 788 - "Q: Which canonical renderer nodes own the player-facing scene, speech, command and text contract?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical renderer nodes own the player-facing scene, speech, command and text contract?, Source Nodes
+
+### Community 789 - "Q: Which canonical player-facing renderer nodes own a node-topic room change and a non-printing topic state, and where does the CLI reject a conflicting --out?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Which canonical player-facing renderer nodes own a node-topic room change and a non-printing topic state, and where does the CLI reject a conflicting --out?, Source Nodes
+
+### Community 790 - "Q: Review revision finding 1, 2, 3 and 7: where do messageTexts, setStateEffects, stateIdsOf, topicChanges and stepFinalAtoms belong, and which printing-topic predicate gates setStateIds?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Review revision finding 1, 2, 3 and 7: where do messageTexts, setStateEffects, stateIdsOf, topicChanges and stepFinalAtoms belong, and which printing-topic predicate gates setStateIds?, Source Nodes
+
+### Community 791 - "Q: issue-63 Slice 1 red tests: which canonical nodes own runtime scenery marker resolution and open/close scenery refusal?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-63 Slice 1 red tests: which canonical nodes own runtime scenery marker resolution and open/close scenery refusal?, Source Nodes
+
+### Community 792 - "Q: issue-63 slice1 scenery markers ENTITY_CLASSES visibleName openOrClose isSceneryVisible"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-63 slice1 scenery markers ENTITY_CLASSES visibleName openOrClose isSceneryVisible, Source Nodes
+
+### Community 793 - "Q: issue-62 red tests: canonical nodes for area-completion lives restore (EffectApplier complete-topic/set-flag branches, move-player entry, formatEvent lives rendering)"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-62 red tests: canonical nodes for area-completion lives restore (EffectApplier complete-topic/set-flag branches, move-player entry, formatEvent lives rendering), Source Nodes
+
+### Community 794 - "Q: issue-63 slice1 browser QA: openOrClose formatEvent ENTITY_CLASSES scenery markers"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-63 slice1 browser QA: openOrClose formatEvent ENTITY_CLASSES scenery markers, Source Nodes
+
+### Community 795 - "Q: WinSet winSetTopics winGatingQuizzes EffectApplier areaChangeEvents applyStateEffect GameEvent formatEvent AreaDefinition lives-changed for issue-62 area-completion lives restore"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: WinSet winSetTopics winGatingQuizzes EffectApplier areaChangeEvents applyStateEffect GameEvent formatEvent AreaDefinition lives-changed for issue-62 area-completion lives restore, Source Nodes
+
+### Community 796 - "Q: issue-63 Slice 2 red tests: which canonical nodes own the content-ids entity marker gate, both quest render marker substitutions, and interaction graph scenery nodes?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-63 Slice 2 red tests: which canonical nodes own the content-ids entity marker gate, both quest render marker substitutions, and interaction graph scenery nodes?, Source Nodes
+
+### Community 797 - "Q: issue-62 browser QA E2E-62-01 E2E-62-02 area-completion lives restore sentence"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-62 browser QA E2E-62-01 E2E-62-02 area-completion lives restore sentence, Source Nodes
+
+### Community 798 - "Q: Issue 63 Slice 2: contentIds scenery marker gate and variants markerName scenery first-alias render — existing owners declaredSceneryIds and aliasNames?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: Issue 63 Slice 2: contentIds scenery marker gate and variants markerName scenery first-alias render — existing owners declaredSceneryIds and aliasNames?, Source Nodes
+
+### Community 799 - "Q: SM-GT-04 F1: which node owns the content-ids marker placement walk for scenery descriptions?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: SM-GT-04 F1: which node owns the content-ids marker placement walk for scenery descriptions?, Source Nodes
+
+### Community 800 - "Q: markerTextFindings MarkerScope disallowedMarkerFindings description room scenery contentIds marker placement scope"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: markerTextFindings MarkerScope disallowedMarkerFindings description room scenery contentIds marker placement scope, Source Nodes
+
+### Community 801 - "Q: MIG-01 test fix: ImportTranscript hasRoom() expected description prefix after scenery marker migration to room-arrival description; which canonical node resolves entity markers to the rendered transcript text?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: MIG-01 test fix: ImportTranscript hasRoom() expected description prefix after scenery marker migration to room-arrival description; which canonical node resolves entity markers to the rendered transcript text?, Source Nodes
+
+### Community 802 - "Q: formatEvent() resolveEntityMarkers() roomEntryLines() renderedDescription() GameEvent GameViewData TitleScreen SaveControls — why did e2e renderedDescription capitalise The AI?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: formatEvent() resolveEntityMarkers() roomEntryLines() renderedDescription() GameEvent GameViewData TitleScreen SaveControls — why did e2e renderedDescription capitalise The AI?, Source Nodes
+
+### Community 803 - "prompts/test-planner.md"
+Cohesion: 0.40
+Nodes (4): Authority and scope, Constraints and escalation, Definition of done, Your only output
+
+### Community 804 - "prompts/writer.md"
+Cohesion: 0.40
+Nodes (4): Constraints and escalation, Finish, Invariants, Passes
+
+### Community 805 - ".prettierrc.json"
+Cohesion: 0.40
+Nodes (4): printWidth, proseWrap, singleQuote, trailingComma
+
+### Community 806 - "areaDefinition"
 Cohesion: 0.60
 Nodes (5): areaDefinition(), worldsCard(), guardRoomsCard(), malformedRoomsCard(), stripRoomsCard()
 
-### Community 845 - "life-gate.spec.ts"
-Cohesion: 0.09
-Nodes (15): command(), continueFrom(), firstId(), GATE_IDS, gateIds(), GateOverrides, liveSave(), savedState() (+7 more)
+### Community 807 - "Q: Where is P-TAKE-01 takeHandler and what governs portable items?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Where is P-TAKE-01 takeHandler and what governs portable items?
 
-### Community 848 - "SuccessSignalling.test.ts"
-Cohesion: 0.15
-Nodes (14): AFTER_PROMPT, AFTER_REPLY, AFTER_TOPIC_ID, COMPLETE_FLAG, COMPLETING_TOPIC_ID, DEFAULT_PROMPT, afterTopic(), completingGame() (+6 more)
+### Community 808 - "Q: Find a document heading node named Room entry text"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Find a document heading node named Room entry text
 
-### Community 858 - "ScoreCoverageValidation.ts"
-Cohesion: 0.60
-Nodes (5): budgetProblems(), coverageProblems(), scoreAndCoverageProblems(), scoreValidityProblems(), specTopicsOf()
+### Community 809 - "Q: graphify section '6.1' — which document owns the event to view mapping?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: graphify section '6.1' — which document owns the event to view mapping?
+
+### Community 810 - "Q: Which coverage-graph nodes document the tutorial-complete gate for hub east/north?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Which coverage-graph nodes document the tutorial-complete gate for hub east/north?
+
+### Community 811 - "Q: Do style.css, .output-log and .table-scroll exist as labels in graphify-out/graph.json for MD-CSS browser QA?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Do style.css, .output-log and .table-scroll exist as labels in graphify-out/graph.json for MD-CSS browser QA?
+
+### Community 812 - "Q: Does the coverage graph (docs/graphify-out/graph.json) describe the Markdown transcript CSS requirements in spec sections 8 and 10.12?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Does the coverage graph (docs/graphify-out/graph.json) describe the Markdown transcript CSS requirements in spec sections 8 and 10.12?
+
+### Community 813 - "Q: How do the Lexicon Dome E2E tests start past the ward and what should they pin?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: How do the Lexicon Dome E2E tests start past the ward and what should they pin?
+
+### Community 814 - "Q: W6 gate after prose-only card edits (one AI compliment sentence in topic-ai-ward-calibration, state-aware east-pointing sentences in hint-assistance-intake levels 2-3): does rebuilding graphify-out/interactions/graph.json change anything?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: W6 gate after prose-only card edits (one AI compliment sentence in topic-ai-ward-calibration, state-aware east-pointing sentences in hint-assistance-intake levels 2-3): does rebuilding graphify-out/interactions/graph.json change anything?
+
+### Community 815 - "Q: Did the engine-issue-* test-file renames (13 files) propagate to the code graph, with no tests/ engine-issue nodes left?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Did the engine-issue-* test-file renames (13 files) propagate to the code graph, with no tests/ engine-issue nodes left?
+
+### Community 816 - "Q: Where do entity affordance markers resolve and render, and did the EM-03 W7 playtest confirm the converted room descriptions?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Where do entity affordance markers resolve and render, and did the EM-03 W7 playtest confirm the converted room descriptions?
+
+### Community 817 - "Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() ENTITY_CLASSES renderMarkdown.ts entityMarkerFindings() checkContentIds() renderEntityText"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: formatEvent() resolveEntityMarkers() describeRoom() lookHandler() roomEntryLines() ENTITY_CLASSES renderMarkdown.ts entityMarkerFindings() checkContentIds() renderEntityText()
+
+### Community 818 - "Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: HintSystem isReachableFromRoom sequenceForRoom autoCandidates
+
+### Community 819 - "Q: Where do the scoped name seams live: resolveName, PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId, getByAreaId, isEquivalentName, stripLeadingArticle?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Where do the scoped name seams live: resolveName, PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId, getByAreaId, isEquivalentName, stripLeadingArticle?
+
+### Community 820 - "Q: How are scoped aliases, areaId and the legacy SCENERY table indexed after revision 1?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: How are scoped aliases, areaId and the legacy SCENERY table indexed after revision 1?
+
+### Community 821 - "Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?
+
+### Community 822 - "Q: Where is the one scenery candidate source and how does the runtime resolver get its tiers?"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Where is the one scenery candidate source and how does the runtime resolver get its tiers?
+
+### Community 823 - "Q: FS8 commandReferenceView GameViewData itemVisibility putInteraction takeInteraction isOpenable isActorOutOfRoom displayNameOf Terminal setText"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: FS8 commandReferenceView GameViewData itemVisibility putInteraction takeInteraction isOpenable isActorOutOfRoom displayNameOf Terminal setText
+
+### Community 824 - "Q: commandReferenceView Terminal GameWindow fixtureOf visibleContainerName ConversationPanel"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: commandReferenceView Terminal GameWindow fixtureOf visibleContainerName ConversationPanel
+
+### Community 825 - "Q: commandReferenceView cappedReferenceView isOpenable"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: commandReferenceView cappedReferenceView isOpenable
+
+### Community 826 - "Q: quest renderer targeted row credit attribution F1 F2 actorOfState exitEffects"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: quest renderer targeted row credit attribution F1 F2 actorOfState exitEffects
+
+### Community 827 - "Q: variantLines coveredTextLines heading artefactLines renderDocument (quest-render-format owners)"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: variantLines coveredTextLines heading artefactLines renderDocument (quest-render-format owners)
+
+### Community 828 - "Q: variantTextOf descriptionOf useTextOf (quest-render-format Revision 1 defaultless preservation)"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: variantTextOf descriptionOf useTextOf (quest-render-format Revision 1 defaultless preservation)
+
+### Community 829 - "Q: artefactLines topicBodyLines nodeLines DedupeRegistry seenEarlierLine (quest-render-format Revision 2 embedded-topic dedupe)"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: artefactLines topicBodyLines nodeLines DedupeRegistry seenEarlierLine (quest-render-format Revision 2 embedded-topic dedupe)
+
+### Community 830 - "Q: Vibe reload sync-vibe owner arc exemption"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: Vibe reload sync-vibe owner arc exemption
+
+### Community 831 - "Q: p-storage-restore SaveManager hasValidReferences hasValidSchedule continueGame restore"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: p-storage-restore SaveManager hasValidReferences hasValidSchedule continueGame restore
+
+### Community 832 - "Q: p-comments P-14 P-15 P-18 comment sweep ResponseStrategy CollectionTally EffectApplier SpecTopicCatalogue GameViewData"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: p-comments P-14 P-15 P-18 comment sweep ResponseStrategy CollectionTally EffectApplier SpecTopicCatalogue GameViewData
+
+### Community 833 - "Q: topicBodyLines() nodeLines() wrapProse() topicPrompt() conversationTopicShape responseFor() ResponseStrategy — topic attribution"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: topicBodyLines() nodeLines() wrapProse() topicPrompt() conversationTopicShape responseFor() ResponseStrategy — topic attribution
+
+### Community 834 - "Q: issue-63 step 3a visibleName consolidation entityMarkerName displayNames labels slotLabel"
+Cohesion: 0.50
+Nodes (3): Answer, Outcome, Q: issue-63 step 3a visibleName consolidation entityMarkerName displayNames labels slotLabel
+
+### Community 835 - "TabBar.ts"
+Cohesion: 0.50
+Nodes (3): SelectHandler, TabEntry, TabSpec
 
 ## Knowledge Gaps
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
-
-**Preferred sources** — corroborated by past sessions; start here.
-- `EffectApplier` (15× useful, score=11.176527176) _(code changed — re-verify)_
-- `ContentBundle` (14× useful, score=10.265202801)
-- `AUTHORING_KEYS` (11× useful, score=8.625625888)
-- `resolveGameCommand()` (11× useful, score=7.881705108)
-- `transferItem()` (11× useful, score=7.826210327) _(code changed — re-verify)_
-- `COMMAND_TABLE` (10× useful, score=7.309388939)
-- `describeScenery()` (9× useful, score=7.454416515)
-- `ConversationTopic` (9× useful, score=7.061131545)
-- `COLLECTION_KEYS` (9× useful, score=6.967356203)
-- `SCENERY` (8× useful, score=6.838895663)
 
 **Known dead ends** — questions that led nowhere; don't re-derive.
 - "Find a document heading node named Room entry text"
@@ -4151,17 +4250,17 @@ Nodes (5): budgetProblems(), coverageProblems(), scoreAndCoverageProblems(), sco
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `PlainUseSeam.test.ts`, `catalogueOf`, `variantText.ts`, `questRenderRoomProseQuests.ts`, `variantsOf`, `questContentGate.ts`, `rubbishChute.ts`, `runCli`, `parsedCard`, `GameState.ts`, `NpcGates.test.ts`, `package.json`, `ScopedAliasShadows.test.ts`, `AuthoringKeyCoverage.test.ts`, `commandReference.ts`, `HintFallbackSolved.test.ts`, `scopedAliases`, `QuestRenderTopicAttribution.test.ts`, `topic`, `CommandTable.ts`, `GameEvent.ts`, `Inventory.test.ts`, `npcs.ts`, `transportNames.ts`, `InteractionRules.ts`, `zone1.ts`, `content.ts`, `QuestRenderActions.test.ts`, `conditionalItems.ts`, `TutorialSkipFixture.test.ts`, `FakeRandom`, `QuestRenderPlayerFacingSceneSpeech.test.ts`, `booleProducers.ts`, `persistence.ts`, `PlayerFacingPunctuation.test.ts`, `readStorage`, `SourceHygiene.test.ts`, `unlockedBy.ts`, `QuestRenderPlayerFacingCli.test.ts`, `GameWindow.ts`, `QuestRenderEntryState.test.ts`, `questRenderR2Cards.ts`, `WardItemShowGive.test.ts`, `unifiedLocking.ts`, `GameStateDto`, `ResponseVariantSelection.test.ts`, `Favicon.test.ts`, `questRender.ts`, `BooleTrials.test.ts`, `conversationSession.ts`, `interactionGraph.ts`, `ui.ts`, `NameSurfaceResolution.test.ts`, `QuestRenderArtefacts.test.ts`, `ContentBundle.ts`, `HintRoomRanking.test.ts`, `ConversationView.test.ts`, `nameScoping.ts`, `questRenderR2Output.ts`, `SuccessSignalling.test.ts`, `formatEvent`, `wardW7Infrastructure.ts`, `conditionalRooms.ts`, `ConversationMenuSelection.test.ts`, `ContentBundle`, `ToolchainEsmImport.test.ts`, `QuestRenderPlayerFacingStrip.test.ts`, `score-consistency.test.ts`, `QuizOptionNormalisation.test.ts`, `PuzzleItemProtection.test.ts`, `CalibrationReplyMarkdown.test.ts`, `markdownRendering.test.ts`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `ContentBundle`, `ui.ts`, `InteractionRules.ts`, `GameEvent.ts`, `PlayerFacingPunctuation.test.ts`, `questContentGate.ts`, `npcRetiredKeywords.ts`, `makeBundle`, `ContentBundle.ts`, `interactionGraph.ts`, `parser.ts`, `content.ts`, `persistence.ts`, `questRenderR2Cards.ts`, `GiveShowTopics.test.ts`, `TalkToPresence.test.ts`, `commandResolution.ts`, `parsedCard`, `booleProducers.ts`, `variantText.ts`, `CalibrationReplyMarkdown.test.ts`, `questRenderRoomProseQuests.ts`, `QuestRenderArtefacts.test.ts`, `Game.ts`, `targetedPuts.ts`, `commandReference.ts`, `asRecord`, `QuestRenderPlayerFacingCli.test.ts`, `GameViewData.ts`, `SaveManager.ts`, `questRender.ts`, `conditionalItems.ts`, `scopedAliases`, `transportNames.ts`, `ducks.ts`, `QuestRenderTopicAttribution.test.ts`, `readStorage`, `QuestRenderActions.test.ts`, `PlainUseSeam.test.ts`, `nameScoping.ts`, `validateContent.ts`, `package.json`, `npcs.ts`, `conversationSession.ts`, `ImportTranscript.test.ts`, `Favicon.test.ts`, `zone1.ts`, `mechanics.ts`, `QuestRenderPlayerFacingSceneSpeech.test.ts`, `QuestRenderEntryState.test.ts`, `AskTellAliases.test.ts`, `FakeRandom`, `W7TopicCompletionPublish.test.ts`, `SourceHygiene.test.ts`, `unlockedBy.ts`, `WardItemShowGive.test.ts`, `QuestRenderPlayerFacingStrip.test.ts`, `PuzzleItemProtection.test.ts`, `questRenderR2Output.ts`, `ResponseVariantSelection.test.ts`, `loadSeam`, `Activation.test.ts`, `ScopedAliasShadows.test.ts`, `SuccessSignalling.test.ts`, `AuthoringKeyCoverage.test.ts`, `markdownRendering.test.ts`, `ContentIdsScenery.test.ts`, `ShowDisplayContract.test.ts`?**
+  _High betweenness centrality (0.129) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `ContentBundle` (e.g. with `11. Win check owner` and `3.1 Catalogue shape`) actually correct?**
   _`ContentBundle` has 9 INFERRED edges - model-reasoned connections that need verification._
-- **Should `PlainUseSeam.test.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09302325581395349 - nodes in this community are weakly interconnected._
-- **Why does `ContentBundle` connect `ContentBundle` to `PlainUseSeam.test.ts`, `catalogueOf`, `rubbishChute.ts`, `vitest`, `unlockedBy.ts`, `GameState.ts`, `HintFallbackSolved.test.ts`, `ScoreTracker`, `Game.ts`, `ScopedAliasShadows.test.ts`, `commandReference.ts`, `scopedAliases`, `transportNames.ts`, `topic`, `SaveManager.ts`, `GameEvent.ts`, `Inventory.test.ts`, `npcs.ts`, `asRecord`, `InteractionRules.ts`, `content.ts`, `VariantTextValidation.ts`, `conditionalItems.ts`, `TutorialSkipFixture.test.ts`, `FakeRandom`, `booleProducers.ts`, `persistence.ts`, `GameWindow.ts`, `HintSystem.ts`, `TopicResponse.ts`, `cli.ts`, `unifiedLocking.ts`, `PuzzleItemProtection.ts`, `conversationSession.ts`, `ui.ts`, `Content toolchain`, `NameScoping.ts`, `NameSurfaceResolution.test.ts`, `EffectApplier.ts`, `ContentBundle.ts`, `HintRoomRanking.test.ts`, `commandResolution.ts`, `validateContent.ts`, `ConversationView.test.ts`, `nameScoping.ts`, `formatEvent`, `wardW7Infrastructure.ts`, `conditionalRooms.ts`, `ScoreCoverageValidation.ts`, `main.ts`, `PuzzleGraph.ts`, `score-consistency.test.ts`, `QuizOptionNormalisation.test.ts`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Should `ContentBundle` be split into smaller, more focused modules?**
+  _Cohesion score 0.023272017837235228 - nodes in this community are weakly interconnected._
+- **Why does `ContentBundle` connect `ContentBundle` to `Content toolchain`, `InteractionRules.ts`, `vitest`, `GameEvent.ts`, `ui.ts`, `ContentBundle.ts`, `parser.ts`, `makeBundle`, `GameWindow.ts`, `persistence.ts`, `content.ts`, `booleProducers.ts`, `PuzzleGraph.ts`, `GiveShowTopics.test.ts`, `TopicResponse.ts`, `commandResolution.ts`, `parsedCard`, `GameStateDto`, `ScoreCoverageValidation.ts`, `GameWindow`, `quest.ts`, `Game.ts`, `targetedPuts.ts`, `commandReference.ts`, `asRecord`, `SaveManager.ts`, `conditionalItems.ts`, `scopedAliases`, `content/index.ts`, `GameState.ts`, `transportNames.ts`, `ducks.ts`, `PlainUseSeam.test.ts`, `nameScoping.ts`, `validateContent.ts`, `npcs.ts`, `conversationSession.ts`, `ImportTranscript.test.ts`, `HintSystem.ts`, `mechanics.ts`, `NameScoping.ts`, `W7TopicCompletionPublish.test.ts`, `unlockedBy.ts`, `WardItemShowGive.test.ts`, `ScopedAliasShadows.test.ts`, `ScoreTracker.ts`, `ShowDisplayContract.test.ts`, `SpecTopicCatalogue`, `ConditionValidation.ts`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `GameState` (e.g. with `4.1 Meta actions` and `4. Game façade and meta actions`) actually correct?**
   _`GameState` has 9 INFERRED edges - model-reasoned connections that need verification._
-- **Should `asText` be split into smaller, more focused modules?**
-  _Cohesion score 0.05778943278943279 - nodes in this community are weakly interconnected._
-- **Why does `asText()` connect `asText` to `rooms-items.ts`, `model.ts`, `render/document.ts`, `TopicResponse.ts`, `cli.ts`, `asRecord`, `facts.ts`, `quest.ts`, `topicOverlap.ts`, `questPins.ts`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Should `ui.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.028237326423493456 - nodes in this community are weakly interconnected._
+- **Why does `GameEvent` connect `ContentBundle` to `ui.ts`, `InteractionRules.ts`, `GameEvent.ts`, `ContentBundle.ts`, `parser.ts`, `makeBundle`, `GameWindow.ts`, `persistence.ts`, `GiveShowTopics.test.ts`, `booleProducers.ts`, `content.ts`, `TopicResponse.ts`, `GameStateDto`, `GameWindow`, `Game.ts`, `GameViewData.ts`, `conditionalItems.ts`, `GameState.ts`, `transportNames.ts`, `ducks.ts`, `npcs.ts`, `conversationSession.ts`, `ImportTranscript.test.ts`, `HintSystem.ts`, `mechanics.ts`, `FakeRandom`, `W7TopicCompletionPublish.test.ts`, `WardItemShowGive.test.ts`, `ResponseVariantSelection.test.ts`, `Activation.test.ts`, `SuccessSignalling.test.ts`, `ScoreTracker.ts`, `ShowDisplayContract.test.ts`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._

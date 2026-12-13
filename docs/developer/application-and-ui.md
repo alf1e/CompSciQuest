@@ -299,6 +299,12 @@ Doors and containers have dedicated verbs in v1 rather than relying solely on
 | `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `unlocked:<targetId>` = `true`                                                                 |
 | `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` (room for a matched row or scenery, else target); `remove-item` if destructive |
 
+`open` or `close` on visible scenery (scenery of the current room) answers with
+the scenery's selected description, writes no `open:` flag and never the
+already-open or already-closed line. Scenery declared on another room is not
+visible to the command, so `open` or `close` on it keeps the
+`You cannot see that here.` reply.
+
 The `flags` convention and the one-owner-per-item rule are owned by
 [storage-schema.md §3.3](storage-schema.md#33-invariants). Handlers check their
 own preconditions; `RuleEngine` gates `go` through declared exit preconditions
@@ -656,6 +662,9 @@ and takes no `the`; every other name keeps `the`. Names are never derived from
 IDs and dashes are not replaced (`patch-bay legend` keeps its dash), so a
 take-from-container line reads `You take CLIVE from the practice cabinet.`
 
+For scenery the display name is the first alias. Sentence-start capitalisation
+of a resolved entity marker is stated in §6.1.
+
 ### 5.4 Fixed replies for the item verbs
 
 These engine-owned lines answer `use`, `take`, `drop` and `put` when no authored
@@ -721,22 +730,29 @@ key a room's own description or exit preconditions on that room's visit.
 `look` produces the same shape through the shared `roomEntryLines()` helper, so
 the two paths cannot drift.
 
-| Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers resolved to visible names; markers are authored only in `rooms[].description`                       | —                           |
-| `message` (ordinary), `npc-spoke`, `hint-shown`                                                                                          | Markdown block, text as given                                                                                                            | —                           |
-| `topic-suggested`                                                                                                                        | suppressed — no transcript line; `Game` keeps its text as `ConversationView.prompt` metadata (§7.2)                                      | —                           |
-| `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                           |
-| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                     | ScorePanel via view data    |
-| `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                   |
-| `score-changed`                                                                                                                          | no line without a real gain; on a real gain, one friendly gain line with the bold value, no internal `reason` string and no room ID      | ScorePanel via view data    |
-| `topic-completed`                                                                                                                        | one friendly completion line with the bold title derived from `topicId` via the bundle                                                   | ScorePanel via view data    |
-| `lives-changed`                                                                                                                          | one friendly lives line, bold value; marked: `Completing this area restores your lives to **N**.`; unmarked: `Lives: **N**.`             | ScorePanel (lives)          |
-| `hazard-triggered`, `conversation-started`, `conversation-ended`, `quiz-started`, `quiz-ended`, `hint-penalty-applied`                   | suppressed — no transcript line, no internal ID or debug string                                                                          | —                           |
-| `puzzle-activated`                                                                                                                       | suppressed — no transcript line, no internal puzzle ID or repeated activation notice                                                     | ScorePanel via view data    |
-| `puzzle-solved`                                                                                                                          | suppressed — no transcript line, no internal ID or implementation string; the single `topic-completed` line shows the completion outcome | ScorePanel via view data    |
-| `game-over`, `game-won`                                                                                                                  | final message with score                                                                                                                 | SaveControls Restart button |
-| bookkeeping events (`flag-changed`, `item-moved`, `actor-state-changed`, `knowledge-gained`, `node-entered`, `node-exited`, `scheduled`) | suppressed — no transcript line                                                                                                          | —                           |
+| Event(s)                                                                                                                                 | Transcript                                                                                                                                    | Panel update                |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers (`npc`, `item`, `scenery`) resolved to visible names; markers are authored only in `rooms[].description` | —                           |
+| `message` (ordinary), `npc-spoke`, `hint-shown`                                                                                          | Markdown block, text as given                                                                                                                 | —                           |
+| `topic-suggested`                                                                                                                        | suppressed — no transcript line; `Game` keeps its text as `ConversationView.prompt` metadata (§7.2)                                           | —                           |
+| `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                               | —                           |
+| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                          | ScorePanel via view data    |
+| `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                            | QuizPanel                   |
+| `score-changed`                                                                                                                          | no line without a real gain; on a real gain, one friendly gain line with the bold value, no internal `reason` string and no room ID           | ScorePanel via view data    |
+| `topic-completed`                                                                                                                        | one friendly completion line with the bold title derived from `topicId` via the bundle                                                        | ScorePanel via view data    |
+| `lives-changed`                                                                                                                          | one friendly lives line, bold value; marked: `Completing this area restores your lives to **N**.`; unmarked: `Lives: **N**.`                  | ScorePanel (lives)          |
+| `hazard-triggered`, `conversation-started`, `conversation-ended`, `quiz-started`, `quiz-ended`, `hint-penalty-applied`                   | suppressed — no transcript line, no internal ID or debug string                                                                               | —                           |
+| `puzzle-activated`                                                                                                                       | suppressed — no transcript line, no internal puzzle ID or repeated activation notice                                                          | ScorePanel via view data    |
+| `puzzle-solved`                                                                                                                          | suppressed — no transcript line, no internal ID or implementation string; the single `topic-completed` line shows the completion outcome      | ScorePanel via view data    |
+| `game-over`, `game-won`                                                                                                                  | final message with score                                                                                                                      | SaveControls Restart button |
+| bookkeeping events (`flag-changed`, `item-moved`, `actor-state-changed`, `knowledge-gained`, `node-entered`, `node-exited`, `scheduled`) | suppressed — no transcript line                                                                                                               | —                           |
+
+Marker resolution looks up the declared ID across the bundle. Scenery resolves
+to its first alias by that ID across every room, with no current-room
+restriction as for commands (§5.2). A resolved marker at the start of a line,
+or after sentence-ending punctuation followed by whitespace, takes the
+capitalised form, first character only; other resolved markers stay verbatim.
+An unresolvable, malformed or unknown-kind marker stays literal.
 
 Only the interpolated value is bold: the number on the score, lives and topic
 lines, or each revealed item name on the fixture reveal line. A delta of 1 uses
@@ -764,13 +780,14 @@ Player-facing prose is constrained Markdown. Styling describes an affordance, no
 a taxonomy: it gives one precedence rule when a noun is also a door or a person,
 matches the parser's command families, and is taught in `help`.
 
-A room description marks a person with `${npc:<actor-id>}` and a thing with
-`${item:<item-id>}`. The marker replaces the noun alone, leaving its article and
-adjectives as ordinary prose. Scenery keeps `**bold**` and exits carry no
-styling, because wayfinding is the generated location line. No exit or scenery
-marker exists. Marker scope and resolution are owned by §6.1.
+A room description marks a person with `${npc:<actor-id>}`, a thing with
+`${item:<item-id>}` and scenery with `${scenery:<scenery-id>}`. The marker
+replaces the noun alone, leaving its article and adjectives as ordinary prose.
+Exits carry no styling, because wayfinding is the generated location line; no
+exit marker exists. Marker scope and resolution are owned by §6.1.
 
-Outside room descriptions, and for scenery inside them, the styles are:
+Outside room descriptions, and for bold scenery prose inside them, the styles
+are:
 
 | Style               | Meaning                           | Commands it advertises                               |
 | ------------------- | --------------------------------- | ---------------------------------------------------- |
@@ -778,6 +795,10 @@ Outside room descriptions, and for scenery inside them, the styles are:
 | `***bold italic***` | A person the player can address   | `talk-to`, numbered menu pick, `bye`, `give`, `show` |
 | `*italic*`          | A generated location-line note    | None                                                 |
 | Plain               | Scene, atmosphere, abstract nouns | None                                                 |
+
+A resolved scenery span carries bold weight only, with no colour or italics.
+It advertises `examine` and `use` or `put` with the scenery as target;
+`open` or `close` on it answers the scenery description (§5.1).
 
 The boot and authoring walk behind guardrail 1 covers
 every string a room description can render — a plain string, the block
@@ -798,11 +819,12 @@ cap.
 
 Guardrails:
 
-1. **Resolvable spans only.** A marker ID must name a declared actor or item. A
-   bold span must resolve through an item or actor name or alias, or a scenery
-   entry. Italic appears only as the note on a generated location line, never as
-   a direction span in a room description. Bold must never promise an `EXAMINE`
-   that fails. The generated location line is an index, not authored prose, so
+1. **Resolvable spans only.** A marker ID must name a declared actor, item or
+   scenery entry. A bold span must resolve through an item or actor name or
+   alias, or a scenery entry. Italic appears only as the note on a generated
+   location line, never as a direction span in a room description. Bold must
+   never promise an `EXAMINE` that fails. The generated location line is an
+   index, not authored prose, so
    this does not bind its direction labels.
 2. **First mention only.** Mark or style a noun on its first mention in a room
    entry or message; repeat mentions are plain.
@@ -825,10 +847,11 @@ Guardrails:
 Where each format belongs:
 
 - **Room description:** paragraphs by default; ID markers for interactables and
-  `**bold**` scenery; inline code sparingly; authored headings start at `###`. Keep the presumption against lists:
-  a flat list with one idea per item is allowed only where it genuinely improves
-  clarity, such as where the alternative would be a comma-separated run or a
-  series of very short sentences. The allowance applies to every room
+  scenery markers, with `**bold**` scenery as the unmigrated-prose form; inline
+  code sparingly; authored headings start at `###`. Keep the presumption against
+  lists: a flat list with one idea per item is allowed only where it genuinely
+  improves clarity, such as where the alternative would be a comma-separated
+  run or a series of very short sentences. The allowance applies to every room
   description. No tables, fences or links. The
   [N8](areas.md#write-the-room-first) length limit still applies.
 - **Generated location line:** no paragraphs; `**Direction:**` labels, a plain
@@ -941,10 +964,11 @@ Formatted events pass through a `marked`-based boundary. `renderBlock` uses
 with `createElement`, `createTextNode`, `append` and `setAttribute`. Neither
 builds an HTML string, touches `innerHTML` or emits a `style` attribute from
 content; unknown token types become text nodes. A resolved entity marker
-becomes a `span` whose only class is `entity-npc` or `entity-item`, taken from
-a fixed allowlist and never from authored text. Malformed, unknown and
-unresolved markers become literal text, and the plain command echo gains no
-markup. Tables are wrapped in `div.table-scroll` and use real `table`,
+becomes a `span` whose only class is `entity-npc`, `entity-item` or
+`entity-scenery`, taken from a fixed allowlist and never from authored text.
+Malformed, unknown-kind and unresolved markers become literal text, and the
+plain command echo gains no markup. Tables are wrapped in `div.table-scroll`
+and use real `table`,
 `thead`, `tbody` and `th scope="col"` elements. Lists use real `ol` and `ul`;
 code uses real `pre` and `code`. Alignment is a class rather than an inline
 style, and CSS owns layout, spacing and contrast.

@@ -5,11 +5,12 @@ import { readFile } from 'node:fs/promises';
 import { selectSavesTab } from './helpers';
 import { expect, test, type Page } from 'playwright/test';
 import type { ConditionalText } from '../src/content/ConditionalText';
-import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
 import { items } from '../src/content/authored/items';
 import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
+import { loadContent } from '../src/content/index';
+import { formatEvent } from '../src/ui/formatEvent';
 
 // Canonical storage keys from docs/developer/storage-schema.md §2 and §9.
 const SAVE_KEY = 'compsciquest:save:v1';
@@ -53,41 +54,7 @@ async function submitCommand(page: Page, raw: string): Promise<void> {
   await input.press('Enter');
 }
 
-const AUTHOR_MARKER = /\$\{(npc|item):([^}]*)\}/gu;
-const SENTENCE_END = /[.!?]\s+$/u;
-
-function capitaliseFirst(text: string): string {
-  const first = text[0];
-  return first === undefined ? text : `${first.toUpperCase()}${text.slice(1)}`;
-}
-
-// Mirror formatEvent()'s visibleName(): actor displayName then first alias,
-// item name. The catalogues are generated, so no visible name is invented here.
-function visibleName(kind: string, id: string): string | undefined {
-  if (kind === 'npc') {
-    const actor = actors.find((entry) => entry.id === id);
-    const name = actor?.displayName ?? actor?.aliases[0]?.name;
-    return name === undefined || name === '' ? undefined : name;
-  }
-  const name = items.find((entry) => entry.id === id)?.name;
-  return name === undefined || name === '' ? undefined : name;
-}
-
-// Entity markers resolve to canonical names before the Markdown lexer runs.
-// Capitalisation applies at offset zero or after sentence-ending punctuation
-// and whitespace, exactly as in formatEvent(). Unresolved markers stay literal.
-function resolveMarkers(description: string): string {
-  return description.replaceAll(
-    AUTHOR_MARKER,
-    (marker: string, kind: string, id: string, offset: number): string => {
-      const name = visibleName(kind, id);
-      if (name === undefined) return marker;
-      const isSentenceStart =
-        offset === 0 || SENTENCE_END.test(description.slice(0, offset));
-      return isSentenceStart ? capitaliseFirst(name) : name;
-    },
-  );
-}
+const bundle = loadContent();
 
 // The DOM-only renderer consumes emphasis markers and inline-code backticks,
 // turns list lines into list items and concatenates paragraph nodes without a
@@ -97,7 +64,22 @@ function resolveMarkers(description: string): string {
 function renderedDescription(description: ConditionalText): string {
   const text =
     typeof description === 'string' ? description : description.default;
-  return resolveMarkers(text)
+  // Pass the whole description as one structured line, as production does:
+  // roomEntryLines (src/core/RoomText.ts) puts the description in a single
+  // element, so formatEvent resolves markers within it and internal newlines
+  // never make a marker a sentence start. Without `lines`, formatEvent would
+  // split on every '\n' and capitalise a marker starting a physical line.
+  const resolved = formatEvent(
+    { type: 'message', text, lines: [text], roomDescription: true },
+    bundle,
+  )
+    .join('\n')
+    // The formatter leaves resolved names in render markup
+    // (${entity-<kind>:<name>}); the DOM renderer makes a span whose text
+    // is the name alone, so unwrap to that text. Unresolved markers have
+    // no entity prefix and stay literal.
+    .replaceAll(/\$\{entity-(?:npc|item|scenery):([^}]*)\}/gu, '$1');
+  return resolved
     .replaceAll(/\*{1,3}|`/gu, '')
     .split(/\n{2,}/u)
     .map((block) => {

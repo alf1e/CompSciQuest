@@ -189,11 +189,11 @@ Apply N9 and the prime directive's punctuation ban: no semicolons, dashes or em 
 
 In `rooms[].description`:
 
-- every NPC and interactable item is marked with `${npc:<actor-id>}` or `${item:<item-id>}` on first mention only;
-- each ID resolves to a declared actor or item;
+- every NPC, interactable item and scenery entry is marked with `${npc:<actor-id>}`, `${item:<item-id>}` or `${scenery:<scenery-id>}` respectively on first mention only;
+- each ID resolves to a declared actor, item or scenery entry;
 - no marker appears in another field;
 - exits carry no styling;
-- scenery keeps `**bold**` resolving to a parser noun or scenery entry.
+- scenery keeps `**bold**` only as the unmigrated-prose form, resolving to a parser noun or scenery entry.
 
 Outside room descriptions:
 

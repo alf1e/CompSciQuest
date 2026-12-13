@@ -37,10 +37,11 @@ rooms:
   - id: room-arrival
     title: The Arrival Bay
     description: |-
-      You land on a floor that hums. The **attendance record** lies open on a
-      lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
-      reads it aloud in a flat voice. It has read that mark many times before.
-      One paper finger taps the mark. It has a great deal to explain.
+      You land on a floor that hums. The ${scenery:scenery-arrival-register}
+      lies open on a lectern of coiled wire, a mark beside your name, and
+      ${npc:npc-the-ai} reads it aloud in a flat voice. It has read that mark
+      many times before. One paper finger taps the mark. It has a great deal
+      to explain.
 
       - Type `talk-to ai` and choose "Why am I here?".
       - Then type `south` to start the tutorial.
@@ -57,7 +58,7 @@ rooms:
     score: 0
     scenery:
       - id: scenery-arrival-register
-        aliases: [register, attendance record, record, mark]
+        aliases: [attendance record, register, record, mark]
         description: >-
           The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.
     authoring:

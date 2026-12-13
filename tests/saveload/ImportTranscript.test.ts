@@ -14,6 +14,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { GameEvent } from '../../src/core/events/GameEvent';
+import { formatEvent } from '../../src/ui/formatEvent';
 import { GameWindow } from '../../src/ui/GameWindow';
 import { loadFailureMessage } from '../../src/ui/loadFailureMessage';
 import {
@@ -116,12 +117,34 @@ function textOf(description: ConditionalText): string {
   return typeof description === 'string' ? description : description.default;
 }
 
+// Authored descriptions carry ${kind:id} entity markers (§6.1); the
+// transcript renders the resolved display name, so derive the expected
+// prefix through the real formatter (message roomDescription:true) against
+// the fixture bundle, then unwrap the ${entity-kind:name} marker to the
+// visible name the Markdown renderer puts in the transcript text.
+function resolvedDescriptionStart(room: {
+  readonly description: ConditionalText;
+}): string {
+  const formatted = formatEvent(
+    {
+      type: 'message',
+      text: textOf(room.description),
+      roomDescription: true,
+    },
+    authoredBundle,
+  );
+  const resolved = formatted
+    .join('\n')
+    .replaceAll(/\$\{entity-(?:npc|item|scenery):([^}]*)\}/gu, '$1');
+  return plain(resolved).slice(0, 48);
+}
+
 function hasRoom(
   lines: readonly string[],
   room: { readonly title: string; readonly description: ConditionalText },
 ): boolean {
   const rendered = lines.map((line) => plain(line));
-  const descriptionStart = plain(textOf(room.description)).slice(0, 48);
+  const descriptionStart = resolvedDescriptionStart(room);
   return (
     rendered.includes(room.title) &&
     rendered.some((line) => line.includes(descriptionStart))

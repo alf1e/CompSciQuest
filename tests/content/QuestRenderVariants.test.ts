@@ -178,6 +178,21 @@ describe('quest render variants (quests.md §6, §8, P §5.9)', () => {
     expect(out).toContain('*Plain emphasis* stays.');
   });
 
+  it('SM-RN-01: full render turns a declared scenery marker into first alias and id whole', () => {
+    const rendered = expectOk(render([artefactsQuest()]));
+    const out = collapse(rendered);
+
+    expect(out).toContain(`gallery card (${SCENERY_CARD})`);
+    expect(out).not.toContain(`\${scenery:${SCENERY_CARD}}`);
+  });
+
+  it('SM-RN-02: full render keeps an undeclared scenery marker raw verbatim', () => {
+    const rendered = expectOk(render([artefactsQuest()]));
+    const out = collapse(rendered);
+
+    expect(out).toContain('${scenery:scenery-missing}');
+  });
+
   it('QR-VAR-04: learn-topic produces npc-knows while a plain topic effect produces none', () => {
     const out = expectOk(render([knowledgeQuest()]));
 
