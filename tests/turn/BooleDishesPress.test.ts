@@ -333,7 +333,8 @@ describe('System-prompt press (BSP-27 to BSP-29)', () => {
       bundle,
     );
 
-    // BME-05 (lead resolution): state outcome only, no repeated-use wording.
+    // BME-05: state outcome only here. The exact repeated targeted-use
+    // reply is pinned once by W7C-21 in RepeatedFeedback.test.ts (§5.4).
     expect(second.changedFlags).toEqual([]);
     expect(second.flagEvents).toEqual([]);
     expect(second.afterSnapshot).toBe(second.beforeSnapshot);

@@ -24,7 +24,7 @@ import { parseCardSet } from './schema.ts';
 import { asObjectArray, asText, finding } from './gates/common.ts';
 import { buildCatalogues } from './generate.ts';
 import { buildLineIndex, emitCatalogueIndexed } from './emit.ts';
-import { emitInteractionGraph, type InteractionGraphSources } from './graph.ts';
+import { emitInteractionGraph } from './graph.ts';
 import { scaffoldArea } from './scaffold.ts';
 import { validateCommand } from './validate.ts';
 import {
@@ -37,13 +37,6 @@ const ROOT = process.cwd();
 const CONTENT_ROOT = nodePath.join(ROOT, 'docs', 'content');
 // io-relative: the ContentIo seam resolves it against the content root.
 const SPEC_TOPICS_PATH = 'spec-topics.yaml';
-const TABLES_SOURCE_PATH = nodePath.join(
-  ROOT,
-  'src',
-  'core',
-  'commands',
-  'interactionTables.ts',
-);
 const GRAPH_PATH = 'graphify-out/interactions/graph.json';
 const USAGE =
   'usage: content:validate | content:scaffold | content:generate | content:graph';
@@ -196,7 +189,6 @@ function graphCommand(
   io: ContentIo,
   command: string,
   options: ValidationOptions | undefined,
-  sources: InteractionGraphSources | undefined,
 ): CliRun {
   const stdout: string[] = [];
   const stderr: string[] = [];
@@ -236,7 +228,7 @@ function graphCommand(
       locations: emission.locations,
     })),
   );
-  const graph = emitInteractionGraph(build, index, sources);
+  const graph = emitInteractionGraph(build, index);
   io.writeFile(GRAPH_PATH, JSON.stringify(graph, undefined, 2));
   if (command === 'generate') {
     for (const emission of emissions) {
@@ -253,7 +245,6 @@ export function runCli(
   argv: readonly string[],
   io: ContentIo,
   options?: ValidationOptions,
-  sources?: InteractionGraphSources,
 ): CliRun {
   const [command, areaId, ...flags] = argv;
   const stdout: string[] = [];
@@ -290,7 +281,7 @@ export function runCli(
   }
 
   if (command === 'graph' || command === 'generate') {
-    return graphCommand(io, command, options, sources);
+    return graphCommand(io, command, options);
   }
 
   stderr.push(USAGE);
@@ -298,13 +289,8 @@ export function runCli(
 }
 
 function main(): void {
-  const interactionTablesText = existsSync(TABLES_SOURCE_PATH)
-    ? readFileSync(TABLES_SOURCE_PATH, 'utf8')
-    : undefined;
   const io = diskIo();
-  const result = runCli(process.argv.slice(2), io, coverageOptions(io), {
-    ...(interactionTablesText !== undefined && { interactionTablesText }),
-  });
+  const result = runCli(process.argv.slice(2), io, coverageOptions(io));
   for (const line of result.stdout) process.stdout.write(`${line}\n`);
   for (const line of result.stderr) process.stderr.write(`${line}\n`);
   process.exitCode = result.exitCode;

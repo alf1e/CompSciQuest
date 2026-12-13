@@ -10,9 +10,10 @@ authoring:
     Backfilled from the accepted cards. The bench practice chain is the
     canonical tour and no record, audit, dial or exit depends on it.
     Branch, catch-all and post-completion topics are refed from the step
-    whose phase activates them. The dial producer is the code owned use
-    action on the dial item, not a card targetedUses row, so no USE
-    action derives for it.
+    whose phase activates them. The dial producer is a bare card
+    targetedUses row on the calibration dial item (targetId absent,
+    gated on the four pupil records and the orientation pass, setting
+    assistance-dial-calibrated), so a USE action derives for its step.
 
 quests:
   - id: quest-assistance-ward

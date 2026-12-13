@@ -564,9 +564,11 @@ steps:
 `npm run content:render` renders one area's `quests.yaml` joined with the
 card set into Markdown. It is a reading view for writers and reviewers,
 not a record: rendered output is a working artefact and the cards remain
-the source. Expected actions derive from card `targetedUses` and
-`targetedPuts` rows. Code-owned interaction tables are never consulted,
-so a producer with no card row shows no action line.
+the source. Expected actions derive from card `targetedUses`,
+`targetedPuts` and `targetedTakes` rows only, and no other source is
+consulted, so a producer with no card row shows no action line. A
+`targetedTakes` row candidate-keys on its declaring taken item plus the
+step's effective room, as a `targetedUses` row does.
 
 ```sh
 npm run content:render -- <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]
@@ -627,10 +629,15 @@ lines where present. Each step section prints one trace line first
    only. For each referenced item, its `targetedUses` rows print as
    `USE <item> ON <target>` with room, `requires` and effects, and
    `targetedPuts` rows naming a refed put item or declared on a refed
-   target print as `PUT <item> INTO <target>` with room and effects. A
+   target print as `PUT <item> INTO <target>` with room and effects. A bare
+   `targetedUses` row, with no `targetId`, prints as `USE <item>` with room,
+   `requires` and effects and no `ON` target. A
    `targetedPuts` row with no `itemId` is a wildcard row declared on its
    target. It prints as `PUT <any item> INTO <target>` and is attributed
-   to the step refing that target in the row's room (§9). The block prints
+   to the step refing that target in the row's room (§9). A `targetedTakes`
+   row on a refed taken item prints as `TAKE <item>` at its credited
+   producing step, the step refing that item in the row's room. The block
+   prints
    only when the step has a credited targeted row: a refed topic never
    prints here, because each topic carries its own **Action** line under
    item 3. A step with no credited targeted row therefore prints no
@@ -680,7 +687,9 @@ still appears in the topic effects or `**Exit state**` lines.
 
 - **Credited targeted row:** after the room's entry prose in `**Rooms**` and
   before that room's `Exit` lines, labelled
-  `**Room description after USE <item> ON <target>: <room name>**` or
+  `**Room description after USE <item> ON <target>: <room name>**` for a
+  targeted row, `**Room description after USE <item>: <room name>**` for a
+  bare row, or
   `**Room description after PUT <item> INTO <target>: <room name>**`. The label
   names the command in bare display names with no ID suffixes; the
   `**Actions**` line above keeps its `name (id)` labels.
@@ -866,12 +875,15 @@ sequence of scenes, one per step. Each scene prints these blocks in order:
    prompt prints no block at all, including its action and responses, because
    the default render's topic ID fallback would print an ID.
 
-4. **Player commands.** Each targeted use or put row credited to the step
-   prints as a literal command in backticks, in lower case throughout, display
-   names included, such as `` `use gill sans font on poster` `` or
-   `` `put <item> into <target>` ``, with no effects, no `requires` and no flag
-   names. Commands print in the renderer's action order: uses before puts, each
-   in the order derived for the step. After a command, its `message` effects
+4. **Player commands.** Each targeted use, put or take row credited to the
+   step prints as a literal command in backticks, in lower case throughout,
+   display names included, such as `` `use gill sans font on poster` ``,
+   `` `put <item> into <target>` `` or `` `take <item>` ``, with no effects, no
+   `requires` and no flag names. A bare `targetedUses` row, with no
+   `targetId`, prints as `` `use <item>` `` and names no target. Commands print
+   in the renderer's action
+   order: uses before puts, then takes, each in the order derived for the
+   step. After a command, its `message` effects
    print in order, then any room description change as bare new prose, then any
    actor state description the row sets. A step-level room change prints after
    the commands and before puzzle messages and hints, as one block for the
@@ -966,9 +978,10 @@ rule below except the topic `strategy` shape:
   `puzzle-solved` condition, a `has-item` condition for an item granted by
   a puzzle, quiz or topic effect, an `npc-knows` condition, or an
   actor-state condition. A card targeted row is attributed to the step
-  referencing its carrying item (`targetedUses`) or its put item or target
-  (`targetedPuts`), matching the step's effective room where the row
-  carries a `roomId`. Producers inside the consuming step itself, and
+  referencing its carrying item (`targetedUses`), its declaring taken item
+  (`targetedTakes`), or its put item or target (`targetedPuts`), matching
+  the step's effective room where the row carries a `roomId`. Producers
+  inside the consuming step itself, and
   producers with no step ref (earlier areas, or producers outside this
   quest's cards), are exempt.
 

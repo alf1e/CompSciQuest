@@ -4,11 +4,11 @@ status: approved
 authoring:
   note: >-
     Refs are filled from the area cards for the reviewed pass. The bell
-    cords, the sign, the pantry levers, the check plate, the check dial and
-    the soup and pudding takes are code-owned producers with no card
-    targeted row, so their steps print no Actions line for them.
-    Topic-xor-no-dish is refed at the clue step for the same code-owned
-    take reason, before any dish is taken. The trial puzzles open the
+    cords, the sign, the pantry levers, the check plate and the check dial
+    now carry bare card targetedUses rows on their item cards, and soup and
+    pudding carry card targetedTakes rows, so their steps print Actions
+    lines for them. Topic-xor-no-dish is refed at the clue step for the
+    same take-group reason, before any dish is taken. The trial puzzles open the
     sigil cases on solve by setting the unlocked: and open: flags, so the
     cases are the sigils' producer locations. The
     burners, the portraits and the press handle have migrated card rows and

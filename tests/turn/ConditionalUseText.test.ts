@@ -1,11 +1,11 @@
-// Conditional item text through the use, take-group and put chains
-// (feature-32 S4; matrix rows CT-ITEM-04…11, 15, 16, 17 and 19).
+// Conditional item text through the use and put chains
+// (feature-32 S4; matrix rows CT-ITEM-04…09, 15, 16, 17 and 19. The
+// take-group cases CT-ITEM-10/11 live in ConditionalTakeText.test.ts.)
 // Authoritative contract: conditional-text.md §Runtime contract (fallback
 // chains keep precedence) and §Read sites; application-and-ui.md §5.2 as coded
-// today — bare use reads `useText` only, the fixed authored rows prefer
-// `interactionText` then `useText` then `description`, conditional rule rows
-// fall blocked back to `description`, and the take group reads
-// `useText.blocked ?? refusalText` before the generic refusal. Every
+// today — bare use with no matching row reads `useText` only, bare card
+// rows prefer `interactionText` then `useText` then `description`,
+// conditional rule rows fall blocked back to `description`. Every
 // collaborator is an injected in-memory fixture; fixture copy is declared in
 // this file and pinned once.
 import { describe, expect, it } from 'vitest';
@@ -31,9 +31,10 @@ import {
 } from '../fixtures/conditionalItems';
 import { FakeRandom } from '../fixtures/persistence';
 
-// Engine-constant AUTHORED_USES and TAKE_INTERACTIONS rows
-// (interactionTables.ts): the runtime matches these IDs and rooms, so the
-// fixtures must speak them.
+// Bare card rows declared on the dial, check-dial, check-plate and bell
+// fixture items below, mirroring the authored cards, and targetedTakes
+// rows on the soup fixtures: the runtime matches these IDs and rooms, so
+// the fixtures declare them.
 const DIAL_ID = 'item-assistance-calibration-dial';
 const DIAL_ROOM = 'room-assistance-records';
 const DIAL_FLAG = 'assistance-dial-calibrated';
@@ -50,9 +51,6 @@ const CHECK_DIAL_ID = 'item-check-dial';
 const CHECK_DIAL_ROOM = 'room-boole-study';
 const CHECK_PLATE_ID = 'item-check-plate';
 const CHECK_PLATE_ROOM = 'room-pantry';
-const GROUP_ROOM = 'room-back-stairs';
-const GROUP_FLAG = 'xor-one-dish';
-const SOUP_ID = 'item-soup';
 const FIXED_USE_REFUSAL = 'That does not fit the mechanism here.';
 
 function dialFlags(missing: readonly string[] = []): Record<string, boolean> {
@@ -73,6 +71,13 @@ function dialWith(
     aliases: ['assistance dial', 'calibration dial'],
     description: 'The calibration dial sits beside the ward plate.',
     initialRoom: DIAL_ROOM,
+    targetedUses: [
+      {
+        roomId: DIAL_ROOM,
+        requires: [...DIAL_REQUIRED],
+        effects: [{ kind: 'set-flag', flag: DIAL_FLAG, value: true }],
+      },
+    ],
     ...fields,
   });
 }
@@ -190,6 +195,22 @@ describe('conditional item text — bare use and authored-use chains (CT-ITEM-04
       aliases: ['check dial'],
       description: 'A chalked dial waits for the candle row.',
       initialRoom: CHECK_DIAL_ROOM,
+      targetedUses: [
+        {
+          roomId: CHECK_DIAL_ROOM,
+          condition: {
+            rows: [
+              { flag: 'candle-00-lit', label: '00', lit: true },
+              { flag: 'candle-01-lit', label: '01', lit: true },
+              { flag: 'candle-10-lit', label: '10', lit: false },
+              { flag: 'candle-11-lit', label: '11', lit: true },
+            ],
+          },
+          effects: [
+            { kind: 'set-flag', flag: 'compound-rows-lit', value: true },
+          ],
+        },
+      ],
       useText: {
         success: 'The dial agrees with the candles.',
         blocked: block('The dial stops at row {row}, unlit.', [
@@ -225,6 +246,17 @@ describe('conditional item text — bare use and authored-use chains (CT-ITEM-04
       aliases: ['check plate'],
       description: 'A slotted plate waits for the row.',
       initialRoom: CHECK_PLATE_ROOM,
+      targetedUses: [
+        {
+          roomId: CHECK_PLATE_ROOM,
+          condition: {
+            all: ['lever-a-set'],
+            none: ['lever-b-set'],
+            reset: ['lever-a-set', 'lever-b-set'],
+          },
+          effects: [{ kind: 'set-flag', flag: 'pantry-row-set', value: true }],
+        },
+      ],
       useText: {
         success: 'The plate accepts the row.',
         blocked: block('The plate rejects the row, plainly.', [
@@ -295,6 +327,7 @@ describe('conditional item text — bare use and authored-use chains (CT-ITEM-04
         litVariant('The lit practice bell waits, bright and ready.'),
       ]),
       initialRoom: BELL_ROOM,
+      targetedUses: [{ roomId: BELL_ROOM, effects: [] }],
     });
     const bellBundle = ctBundle([bell]);
     const bellState = ctState({
@@ -329,84 +362,6 @@ describe('conditional item text — bare use and authored-use chains (CT-ITEM-04
       { kind: 'message', text: FIXED_USE_REFUSAL },
     ]);
     expect(stateSnapshot(blockedState)).toBe(blockedBefore);
-  });
-});
-
-describe('conditional item text — take-group refusals (CT-ITEM-10…11)', () => {
-  it('CT-ITEM-10: a take-group refusal with a blocked variant present speaks the resolved blocked variant and transfers nothing', () => {
-    const soup = ctItem({
-      id: SOUP_ID,
-      name: 'Soup',
-      aliases: ['soup'],
-      description: 'A bowl of soup waits on the tray.',
-      initialRoom: GROUP_ROOM,
-      refusalText: block('The soup is promised elsewhere.', [
-        litVariant('The lit soup refusal is not spoken.'),
-      ]),
-      useText: {
-        success: 'The soup leaves the tray.',
-        blocked: block('XOR has served her one course.', [
-          litVariant(
-            'XOR has served her one course; the soup stays on the tray.',
-          ),
-        ]),
-      },
-    });
-    const bundle = ctBundle([soup]);
-    const state = ctState({
-      roomId: GROUP_ROOM,
-      flags: { [GROUP_FLAG]: true, [LIT_FLAG]: true },
-      roomInventory: { [GROUP_ROOM]: [SOUP_ID] },
-    });
-    const before = stateSnapshot(state);
-
-    const effects = handleWith(state, bundle, {
-      kind: 'take',
-      itemId: SOUP_ID,
-    });
-
-    expect(effects).toEqual([
-      {
-        kind: 'message',
-        text: 'XOR has served her one course; the soup stays on the tray.',
-      },
-    ]);
-    expect(state.flags[GROUP_FLAG]).toBe(true);
-    expect(stateSnapshot(state)).toBe(before);
-  });
-
-  it('CT-ITEM-11: a take-group refusal with blocked absent speaks the resolved refusalText variant next and transfers nothing', () => {
-    const soup = ctItem({
-      id: SOUP_ID,
-      name: 'Soup',
-      aliases: ['soup'],
-      description: 'A bowl of soup waits on the tray.',
-      initialRoom: GROUP_ROOM,
-      refusalText: block('The soup is promised to the first course.', [
-        litVariant('The lit soup is promised to the first course.'),
-      ]),
-      useText: { success: 'The soup leaves the tray.' },
-    });
-    const bundle = ctBundle([soup]);
-    const state = ctState({
-      roomId: GROUP_ROOM,
-      flags: { [GROUP_FLAG]: true, [LIT_FLAG]: true },
-      roomInventory: { [GROUP_ROOM]: [SOUP_ID] },
-    });
-    const before = stateSnapshot(state);
-
-    const effects = handleWith(state, bundle, {
-      kind: 'take',
-      itemId: SOUP_ID,
-    });
-
-    expect(effects).toEqual([
-      {
-        kind: 'message',
-        text: 'The lit soup is promised to the first course.',
-      },
-    ]);
-    expect(stateSnapshot(state)).toBe(before);
   });
 });
 

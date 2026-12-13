@@ -2,9 +2,9 @@
 // W7F-04, W7F-05, W7F-06 and W7F-10). The seam sits at the end of
 // useInteraction() (src/core/commands/InteractionRules.ts L310): a bare
 // `use <item>` whose item carries card `useText` and that matches no targeted
-// row, no AUTHORED_USES row and no USE_INTERACTIONS row speaks
+// row and no bare card row speaks
 // `useText.success`; every matched-but-declined row keeps the fixed refusal.
-// The engine-constant bell and dial rows are driven through the local fixtures
+// The bell and dial bare rows are driven through the local fixtures
 // in tests/fixtures/useSeamFixtures.ts. Every collaborator is injected: the
 // bundle, state, command and FakeRandom. No authored YAML, real storage, wall
 // clock, Math.random, network or production file is used.
@@ -251,13 +251,13 @@ describe('plain-use seam — a matched authored row owns the response (applicati
 
   it('W7F-06 (b): a declined authored-use row without blocked prose keeps the fixed refusal — the useText fallback must not fire', async () => {
     // W7F-06(b) guard for the W7F-04 seam: the plain-use fallback fires only
-    // when NO AUTHORED_USES row matched. A row that matched but was declined
-    // for unmet prerequisites contributes no authored effect
-    // (authoredUseEffects() returns undefined), that undefined must keep
-    // flowing to the fixed refusal, and the item's useText.success must stay
-    // silent. AUTHORED_USES is a const engine table, so the case drives the
-    // real dial row (engine-constant itemId and roomId) with a local dial
-    // item variant that carries useText.success but no blocked prose.
+    // when NO bare card row matched. A row that matched but was declined
+    // for unmet prerequisites contributes no effect (the bare resolution
+    // returns undefined), that undefined must keep flowing to the fixed
+    // refusal, and the item's useText.success must stay silent. The case
+    // drives the declared dial bare row (fixture itemId and roomId) with a
+    // local dial item variant that carries useText.success but no blocked
+    // prose.
     const table = await loadVerbTable();
     const state = useSeamState({
       roomId: DIAL_ROOM_ID,
@@ -282,14 +282,12 @@ describe('plain-use seam — a matched authored row owns the response (applicati
     expect(stateSnapshot(state)).toBe(before);
   });
 
-  it('W7F-10: bare use of the practice bell speaks its description through the engine-constant authored row and sets no flag', async () => {
-    // The AUTHORED_USES bell row (interactionTables.ts L88-91) matches the
-    // engine-constant itemId and roomId; the current card shape has no
-    // useText, so the row speaks the item's description. Once the card gains
-    // useText the same row emits useText.success through the existing success
-    // branch — that flip is content-side work. This pin holds the no-useText
-    // branch of the real row, and the plain-use fallback stays out of the
-    // path because the row matches (W7F-06).
+  it('W7F-10: bare use of the practice bell speaks its description through its bare card row and sets no flag', async () => {
+    // The bell fixture bare row (effects []) matches the declared itemId and
+    // roomId; the fixture carries no useText, so the plain bare branch
+    // speaks the item's description only and applies no effects. This pin
+    // holds the no-useText branch of the bare row, and the plain-use
+    // fallback stays out of the path because the row matches (W7F-06).
     const table = await loadVerbTable();
     const state = useSeamState({
       roomId: BELL_ROOM_ID,

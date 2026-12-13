@@ -224,4 +224,5 @@ The `puzzle-graph` authoring gate checks resolving `dependsOn` ids, acyclicity,
 action-set requirements, at least two `authoring.clues` and a declared `topicId`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)). The `flag-graph`
 gate in the same section proves every `flag-set` requirement names a flag that
-some card effect, interaction table row or engine verb actually sets.
+some card `set-flag` effect, including a bare `targetedUses` row or a
+`targetedTakes` row, or the engine lock verb actually sets.

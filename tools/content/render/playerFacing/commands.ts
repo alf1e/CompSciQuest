@@ -31,10 +31,17 @@ function playerCommand(
 ): string | undefined {
   if (entry.field === 'targetedUses') {
     const item = visibleName(index, 'items', entry.declaringId);
-    const target = nameOfId(index, asText(entry.row['targetId']));
-    return item === undefined || target === undefined
+    if (item === undefined) return undefined;
+    const targetId = asText(entry.row['targetId']);
+    if (targetId.length === 0) return `use ${item}`.toLowerCase();
+    const target = nameOfId(index, targetId);
+    return target === undefined
       ? undefined
       : `use ${item} on ${target}`.toLowerCase();
+  }
+  if (entry.field === 'targetedTakes') {
+    const item = visibleName(index, 'items', entry.declaringId);
+    return item === undefined ? undefined : `take ${item}`.toLowerCase();
   }
   const target = visibleName(index, entry.declaringSlot, entry.declaringId);
   const itemId = asText(entry.row['itemId']);

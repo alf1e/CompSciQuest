@@ -5,7 +5,7 @@ import type { Command } from '../Command';
 import {
   GENERIC_TAKE_REFUSAL,
   isSceneryVisible,
-  type PutInteractionOutcome,
+  type TargetedPutOutcome,
   putInteraction,
   takeInteraction,
   targetDisplayName,
@@ -46,7 +46,7 @@ export const CARRYING_PUT_REFUSAL =
 function putRefusal(
   command: Extract<Command, { kind: 'put' }>,
   context: TurnContext,
-  outcome: PutInteractionOutcome,
+  outcome: TargetedPutOutcome,
 ): readonly Effect[] | undefined {
   if (outcome.isDestructive && !hasItem(context, command.itemId)) {
     return [message(CARRYING_PUT_REFUSAL)];

@@ -135,9 +135,9 @@ describe('Boole trial producers (BSP-07 to BSP-11)', () => {
       bundle,
     );
 
-    // BME-05 (lead resolution): assert the state outcome only. The exact
-    // repeated-use refusal wording is pre-existing engine copy and is not
-    // pinned here.
+    // BME-05: state outcome only here. The exact repeated targeted-use
+    // reply is pinned once by W7C-21 in RepeatedFeedback.test.ts
+    // (application-and-ui.md §5.4).
     expect(second.changedFlags).toEqual([]);
     expect(second.flagEvents).toEqual([]);
     expect(second.afterSnapshot).toBe(second.beforeSnapshot);
@@ -158,8 +158,8 @@ describe('Boole trial producers (BSP-07 to BSP-11)', () => {
     const run = runBooleCommand(table, 'use left burner', state, bundle);
 
     // The bare fallback speaks useText.success only (application-and-ui.md
-    // §5.2). While the duplicate AUTHORED_USES burner row survives, it
-    // also sets or-burner-lit, which is exactly the red this row pins.
+    // §5.2). The burner fixture carries no bare row (its card row targets
+    // the kettle), so no flag is set.
     expect(run.messages).toEqual([OR_BURNER_SUCCESS]);
     expect(run.changedFlags).toEqual([]);
     expect(run.flagEvents).toEqual([]);
@@ -180,8 +180,8 @@ describe('Boole trial producers (BSP-07 to BSP-11)', () => {
 
     // Fixture simplification: the fixture useText is one unconditional
     // line, so the lit variant's card wording is not pinned here; the
-    // state contract (no flag set, no flag event) is. The surviving
-    // AUTHORED_USES row re-applies the flag today, pinning the red.
+    // state contract (no flag set, no flag event) is. No bare row matches
+    // a bare burner use, so nothing re-applies the flag.
     expect(run.messages).toEqual([OR_BURNER_SUCCESS]);
     expect(run.changedFlags).toEqual([]);
     expect(run.flagEvents).toEqual([]);
