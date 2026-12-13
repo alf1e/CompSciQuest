@@ -259,6 +259,11 @@ topics and scope are pinned in the two cards' `authoring.conventions`
 [assistance-ward/npcs.yaml](assistance-ward/npcs.yaml)), including the static
 arrival block above the cap of two guidance steps per surface.
 
+**Specification signposts.** The plain specification signpost lines required by
+[Standing topology](world-design.md#standing-topology) in concourses and first
+entry rooms are authorised room signposting, not character speech, and do not
+widen this section elsewhere.
+
 **Non-example:** "Nice try, the author never planned for that." Fun in a different
 game; forbidden here.
 

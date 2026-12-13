@@ -95,9 +95,12 @@ rooms:
         - The Metropolitan Museum of Art, "Geometric Design in Islamic Art".
         - 1001 Inventions, "Code Breaking a Thousand Years Ago" (al-Kindi).
       readability: >-
-        Two paragraphs of about 280 words for a 12 year old reader. The
-        madrassa, mihrab, astrolabe and treatise are glossed in apposition on
-        first use. British English. No assessable Unit 1 fact.
+        Two paragraphs of 247 words for a 12 year old reader. No signpost
+        line is carried until the 1.4 zone is built and reachable
+        (world-design.md Standing topology exception), with no built zone
+        and no coverage claimed. The madrassa, mihrab, astrolabe and
+        treatise are glossed in apposition on first use. British English.
+        No assessable Unit 1 fact.
 
 items:
   - id: item-1-4-treatise
