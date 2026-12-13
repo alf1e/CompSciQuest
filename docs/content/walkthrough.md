@@ -103,8 +103,9 @@ their counterplay are noted where they matter.
   (The Lexicon Dome), `north` to `room-1-4-concourse` (The House of Wisdom) and
   `in` to `room-1-6-concourse` (the Garden Gate). In the hub,
   `topic-ai-escape` "(Which route is open?)", scoped to this room, explains the
-  `south`, `east`, `north` and `west` routes; its response does not name the
-  `in` Garden Gate exit. `topic-ai-hub-centre`, `topic-ai-hub-history` and
+  `south`, `east` and `north` routes, names the `in` Garden Gate route to the
+  Boole Study, and gives the `west` return. `topic-ai-hub-centre`,
+  `topic-ai-hub-history` and
   `topic-ai-hub-spec` are once-only, no-effect, no-coverage picks.
   `npc-custodian` has five once-only topics plus a catch-all; they set no flag
   and gate nothing. `tutorial-complete` is set on ward solve but gates nothing.
@@ -498,9 +499,9 @@ win set.
 Step numbers are retained trace identifiers, and step 18 was a deleted summary beat.
 
 - **19 — Hub hand-off.** From `room-network-hub`, `in` → `room-1-6-concourse`
-  (area change; lives reset). `out` is the way back and `north` enters the
+  (area change). `out` is the way back and `north` enters the
   house. No cast, item, topic or score.
-- **20 — North → `room-entrance-hall`** (area change into Zone B; lives reset;
+- **20 — North → `room-entrance-hall`** (area change into Zone B;
   the area's `startRoomId`). Talk to `npc-boole` (his
   default topics). Four exits: south to the Garden Gate, north to the study, up
   to the back stairs, down to the servants' hall. No gate.
