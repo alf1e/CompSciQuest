@@ -77,6 +77,7 @@ quests:
                 refs:
                   items:
                     [item-bell-board, item-left-bell-cord, item-right-bell-cord]
+                  scenery: [scenery-servants-dumbwaiter]
                   actors: [npc-and-operator]
                   actorStates: [actorstate-and-before]
                   topics: [topic-and-trial-clue, topic-and-default]
