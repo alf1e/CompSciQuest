@@ -1021,6 +1021,14 @@ and use real `table`,
 code uses real `pre` and `code`. Alignment is a class rather than an inline
 style, and CSS owns layout, spacing and contrast.
 
+The `.quiz-panel` direct children are, in order: the question chrome,
+`Question N of M:` followed by a space, as a bare text node kept separate
+from the prompt so a table-first prompt still lexes as a table; the prompt's
+Markdown block nodes straight into the panel with no wrapper element (a
+prompt table keeps its `div.table-scroll` wrapper); one wrapper `div` per
+numbered option, in Markdown inline; and last, the pass-mark requirement
+paragraph with `aria-live="polite"`.
+
 Component files own their DOM, ARIA and styling:
 [`GameWindow.ts`](../../src/ui/GameWindow.ts),
 [`TitleScreen.ts`](../../src/ui/TitleScreen.ts),
@@ -1093,6 +1101,7 @@ This section states only builder-derivation rules.
   `QuizView.remainingWrong` is `questionCount - quiz.passMark` minus the wrong
   answers in the live attempt, clamped at zero, where `questionCount` is
   `QuizStateDto.questionIds.length`. Both are derived at view-build time.
+  `QuizPanel` renders the view in the direct-child order stated in §7.1.
 - `GameViewData.hints` lists hint levels shown in the persisted state. A new
   quiz attempt, a room change or a conversation starting empties that list in
   the view, and the next `hint-shown` restores it. Ending the conversation
