@@ -6,6 +6,7 @@
 // replies, the engine's own copy. No authored YAML, real storage, wall clock,
 // Math.random, network or file system is used.
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import type { Effect } from '../../src/core/effects/Effect';
 import { scopedAliases } from './aliases';
 import { PRESS_REQUIREMENTS } from './booleHarness';
 
@@ -129,6 +130,12 @@ export interface FixtureItemSpec {
   // the accepted cards own after the code tables retire their duplicates.
   readonly targetedUses?: ItemDefinition['targetedUses'];
   readonly targetedPuts?: ItemDefinition['targetedPuts'];
+  // Take-group rows mirroring the dish cards: a targetedTakes-family row
+  // carrying the shared one-course flag as a set-flag effect.
+  readonly targetedTakes?: readonly {
+    readonly roomId: string;
+    readonly effects: readonly Effect[];
+  }[];
 }
 
 function fixtureItem(spec: FixtureItemSpec): ItemDefinition {
@@ -149,6 +156,9 @@ function fixtureItem(spec: FixtureItemSpec): ItemDefinition {
     }),
     ...(spec.targetedPuts !== undefined && {
       targetedPuts: spec.targetedPuts,
+    }),
+    ...(spec.targetedTakes !== undefined && {
+      targetedTakes: spec.targetedTakes,
     }),
   };
 }
@@ -177,6 +187,25 @@ export const PRESS_HANDLE_ID = 'item-press-handle';
 export const PROMPT_PRESS_ID = 'item-prompt-press';
 export const PRESS_ANVIL_ID = 'item-press-anvil';
 
+// One bare targetedUses row setting a single flag, mirroring the Boole
+// cards. Shared by the cord, sign and lever fixtures below.
+function bareFlagRow(roomId: string, flag: string) {
+  return {
+    roomId,
+    effects: [{ kind: 'set-flag' as const, flag, value: true as const }],
+  };
+}
+
+// The shared one-course take row carried by every dish fixture variant.
+function takeFlagRow() {
+  return {
+    roomId: ROOM_BACK_STAIRS,
+    effects: [
+      { kind: 'set-flag' as const, flag: XOR_ONE_DISH, value: true as const },
+    ],
+  };
+}
+
 const SPECS = {
   leftBell: {
     id: LEFT_BELL_ID,
@@ -185,6 +214,7 @@ const SPECS = {
     roomId: ROOM_SERVANTS_HALL,
     description: 'A worn bell cord hangs beside the left rung.',
     useText: { success: LEFT_BELL_SUCCESS },
+    targetedUses: [bareFlagRow(ROOM_SERVANTS_HALL, AND_LEFT)],
   },
   rightBell: {
     id: RIGHT_BELL_ID,
@@ -193,6 +223,7 @@ const SPECS = {
     roomId: ROOM_SERVANTS_HALL,
     description: 'A worn bell cord hangs beside the right rung.',
     useText: { success: RIGHT_BELL_SUCCESS },
+    targetedUses: [bareFlagRow(ROOM_SERVANTS_HALL, AND_RIGHT)],
   },
   leftBurner: {
     id: LEFT_BURNER_ID,
@@ -249,6 +280,7 @@ const SPECS = {
     roomId: ROOM_BACK_STAIRS,
     description: SIGN_DESCRIPTION,
     useText: { success: SIGN_SUCCESS },
+    targetedUses: [bareFlagRow(ROOM_BACK_STAIRS, NOT_SIGN)],
   },
   signPlain: {
     id: SIGN_ID,
@@ -256,6 +288,7 @@ const SPECS = {
     aliases: ['sign'],
     roomId: ROOM_BACK_STAIRS,
     description: SIGN_DESCRIPTION,
+    targetedUses: [bareFlagRow(ROOM_BACK_STAIRS, NOT_SIGN)],
   },
   leverA: {
     id: LEVER_A_ID,
@@ -264,6 +297,7 @@ const SPECS = {
     roomId: ROOM_PANTRY,
     description: 'A brass lever labelled A.',
     useText: { success: LEVER_A_SUCCESS },
+    targetedUses: [bareFlagRow(ROOM_PANTRY, LEVER_A)],
   },
   leverB: {
     id: LEVER_B_ID,
@@ -272,6 +306,7 @@ const SPECS = {
     roomId: ROOM_PANTRY,
     description: 'A brass lever labelled B.',
     useText: { success: LEVER_B_SUCCESS },
+    targetedUses: [bareFlagRow(ROOM_PANTRY, LEVER_B)],
   },
   checkPlate: {
     id: CHECK_PLATE_ID,
@@ -280,6 +315,17 @@ const SPECS = {
     roomId: ROOM_PANTRY,
     description: 'A slotted plate waits for the row.',
     useText: { success: PLATE_SUCCESS, blocked: PLATE_BLOCKED },
+    targetedUses: [
+      {
+        roomId: ROOM_PANTRY,
+        condition: {
+          all: [LEVER_A],
+          none: [LEVER_B],
+          reset: [LEVER_A, LEVER_B],
+        },
+        effects: [{ kind: 'set-flag', flag: PANTRY_ROW, value: true }],
+      },
+    ],
   },
   checkDial: {
     id: CHECK_DIAL_ID,
@@ -288,6 +334,20 @@ const SPECS = {
     roomId: ROOM_BOOLE_STUDY,
     description: 'A chalked dial waits for the candle row.',
     useText: { success: DIAL_SUCCESS, blocked: DIAL_BLOCKED },
+    targetedUses: [
+      {
+        roomId: ROOM_BOOLE_STUDY,
+        condition: {
+          rows: [
+            { flag: CANDLE_00, label: '00', lit: true },
+            { flag: CANDLE_01, label: '01', lit: true },
+            { flag: CANDLE_10, label: '10', lit: false },
+            { flag: CANDLE_11, label: '11', lit: true },
+          ],
+        },
+        effects: [{ kind: 'set-flag', flag: COMPOUND_ROWS, value: true }],
+      },
+    ],
   },
   checkDialPlain: {
     id: CHECK_DIAL_ID,
@@ -296,6 +356,20 @@ const SPECS = {
     roomId: ROOM_BOOLE_STUDY,
     description: 'A chalked dial waits for the candle row.',
     useText: { success: DIAL_SUCCESS, blocked: DIAL_BLOCKED_PLAIN },
+    targetedUses: [
+      {
+        roomId: ROOM_BOOLE_STUDY,
+        condition: {
+          rows: [
+            { flag: CANDLE_00, label: '00', lit: true },
+            { flag: CANDLE_01, label: '01', lit: true },
+            { flag: CANDLE_10, label: '10', lit: false },
+            { flag: CANDLE_11, label: '11', lit: true },
+          ],
+        },
+        effects: [{ kind: 'set-flag', flag: COMPOUND_ROWS, value: true }],
+      },
+    ],
   },
   andPortrait: {
     id: AND_PORTRAIT_ID,
@@ -412,6 +486,7 @@ const SPECS = {
       success: 'The soup leaves the tray.',
       blocked: SOUP_BLOCKED,
     },
+    targetedTakes: [takeFlagRow()],
   },
   soupRefusal: {
     id: SOUP_ID,
@@ -420,6 +495,7 @@ const SPECS = {
     roomId: ROOM_BACK_STAIRS,
     description: 'A bowl of soup waits on the tray.',
     refusalText: SOUP_REFUSAL_TEXT,
+    targetedTakes: [takeFlagRow()],
   },
   soupPlain: {
     id: SOUP_ID,
@@ -427,6 +503,7 @@ const SPECS = {
     aliases: ['soup'],
     roomId: ROOM_BACK_STAIRS,
     description: 'A bowl of soup waits on the tray.',
+    targetedTakes: [takeFlagRow()],
   },
   pudding: {
     id: PUDDING_ID,
@@ -438,6 +515,7 @@ const SPECS = {
       success: 'The pudding leaves the tray.',
       blocked: PUDDING_BLOCKED,
     },
+    targetedTakes: [takeFlagRow()],
   },
   pressHandle: {
     id: PRESS_HANDLE_ID,
@@ -445,16 +523,26 @@ const SPECS = {
     aliases: ['press handle'],
     roomId: ROOM_PROMPT_PRESS,
     description: 'An iron handle beside the press.',
-    // BME-17/BME-21: targeted blocked reads useText.blocked and the bare
-    // fallback speaks useText.success (InteractionRules), so the fixture
-    // carries useText rather than the retired AUTHORED_USES prose slot.
-    // Fixture simplification: the card row also sets boole-unmasked, sets
-    // the npc-boole actor state and grants item-boole-system-prompt; the
-    // fixture row keeps only press-warmed and the success message.
+    // BME-17/BME-21/PRESS66-06: targeted blocked reads useText.blocked.
+    // The second row mirrors the authored bare row (same requires and
+    // effects incl. the printing message): bare unmet speaks PRESS_BLOCKED
+    // and bare met speaks PRESS_SUCCESS only, with PRESS_BARE_USE staying
+    // as useText.success to prove no derived line appends.
+    // Fixture simplification: the card rows also set boole-unmasked, set
+    // the npc-boole actor state and grant item-boole-system-prompt; the
+    // fixture rows keep only press-warmed and the success message.
     useText: { success: PRESS_BARE_USE, blocked: PRESS_BLOCKED },
     targetedUses: [
       {
         targetId: PROMPT_PRESS_ID,
+        roomId: ROOM_PROMPT_PRESS,
+        requires: PRESS_REQUIREMENTS,
+        effects: [
+          { kind: 'set-flag', flag: PRESS_WARMED, value: true },
+          { kind: 'message', text: PRESS_SUCCESS },
+        ],
+      },
+      {
         roomId: ROOM_PROMPT_PRESS,
         requires: PRESS_REQUIREMENTS,
         effects: [

@@ -405,6 +405,11 @@ describe('VA-GEN verb-alias generation and shape', () => {
       'item-sigil-plus': both({ verb: 'stamp', pattern: 'onTarget' }),
       'item-sigil-negation': both({ verb: 'stamp', pattern: 'onTarget' }),
       'item-sigil-xor': both({ verb: 'stamp', pattern: 'onTarget' }),
+      'item-press-handle': both({
+        verb: 'pull',
+        pattern: 'impliedTarget',
+        targetId: 'item-prompt-press',
+      }),
     };
     for (const nn of ['00', '01', '10', '11']) {
       expected[`item-candle-${nn}`] = [

@@ -103,8 +103,8 @@ puzzles:
         card and AND's own A . B table in topic-and-trial-clue. Nothing is
         carried and nothing is consumed.
       producedBy: >-
-        The bell cords' code-owned AUTHORED_USES rows in
-        src/core/commands/interactionTables.ts set the two flags: USE left bell
+        The bell cords' bare targetedUses rows on their own cards
+        set the two flags: USE left bell
         cord sets and-left-bell-rung (item-left-bell-cord useNotes) and USE
         right bell cord sets and-right-bell-rung (item-right-bell-cord
         useNotes). Neither is a conversation flag. This puzzle's onSolve sets
@@ -252,8 +252,8 @@ puzzles:
         The sign (USE it), the bolted door and NOT's one-input table in
         topic-not-trial-clue.
       producedBy: >-
-        USE sign sets not-sign-turned (code-owned AUTHORED_USES row, item-sign
-        useNotes). npc-not-operator's topic-not-door-closed sets not-door-asked
+        USE sign sets not-sign-turned (bare targetedUses row on the sign
+        card, item-sign useNotes). npc-not-operator's topic-not-door-closed sets not-door-asked
         (npcs card). This puzzle's onSolve sets
         unlocked:item-sigil-case-not and open:item-sigil-case-not, freeing
         item-sigil-negation in its case for the player to take, and sets
@@ -323,8 +323,9 @@ puzzles:
         The soup and the pudding on the tray, the menu card and XOR's A ⊕ B
         table in topic-xor-trial-clue.
       producedBy: >-
-        TAKE soup or TAKE pudding claims xor-one-dish through the code-owned
-        TAKE_INTERACTIONS group (item-soup and item-pudding useNotes).
+        TAKE soup or TAKE pudding claims xor-one-dish through the
+        targetedTakes rows on the dish cards (item-soup and item-pudding
+        useNotes).
         npc-xor-operator's topic-xor-one-course sets xor-choice-said (npcs
         card). This puzzle's onSolve sets unlocked:item-sigil-case-xor and
         open:item-sigil-case-xor, freeing item-sigil-xor in its case for the
@@ -516,8 +517,8 @@ puzzles:
         XOR's hand on the back stairs.
       producedBy: >-
         USE lever A sets lever-a-set and USE lever B sets lever-b-set
-        (code-owned AUTHORED_USES rows, item-lever-a and item-lever-b
-        useNotes). USE check plate succeeds only when lever-a-set holds and
+        (bare targetedUses rows on the lever cards, item-lever-a and
+        item-lever-b useNotes). USE check plate succeeds only when lever-a-set holds and
         lever-b-set does not, setting pantry-row-set and resetting both levers
         on failure (item-check-plate useNotes). This puzzle's onSolve sets
         pantry-open.
@@ -639,7 +640,8 @@ puzzles:
       producedBy: >-
         USE check dial reads the four candle flags against the pattern 00 lit,
         01 lit, 10 dark, 11 lit and sets compound-rows-lit on a match
-        (code-owned AUTHORED_USES row, item-check-dial useNotes). The candle
+        (bare targetedUses row on the check-dial card, item-check-dial
+        useNotes). The candle
         flags are the room card's targetedUses: USE spill on candle-<nn> sets
         candle-<nn>-lit true and USE snuffer on candle-<nn> sets it false.
         and-recruited, or-recruited and not-recruited are set by the matching

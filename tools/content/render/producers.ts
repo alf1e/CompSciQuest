@@ -125,18 +125,21 @@ function atomsOfEffects(
 // field that carries it and its index within that field. The key is the one
 // identity every attribution site shares, so facts, Actions and exit states
 // credit the same row to the same step.
+export type TargetedRowField =
+  'targetedUses' | 'targetedPuts' | 'targetedTakes';
+
 export interface TargetedRow {
   readonly key: string;
   readonly declaringId: string;
   readonly declaringSlot: 'items' | 'scenery';
-  readonly field: 'targetedUses' | 'targetedPuts';
+  readonly field: TargetedRowField;
   readonly row: Record<string, unknown>;
 }
 
 export function targetedRowKey(
   slot: 'items' | 'scenery',
   declaringId: string,
-  field: 'targetedUses' | 'targetedPuts',
+  field: TargetedRowField,
   rowIndex: number,
 ): string {
   return `${slot}:${declaringId}:${field}:${rowIndex}`;
@@ -149,7 +152,7 @@ export function targetedRows(index: RenderIndex): readonly TargetedRow[] {
   const collect = (
     slot: 'items' | 'scenery',
     entries: ReadonlyMap<string, IndexEntry>,
-    fields: readonly ('targetedUses' | 'targetedPuts')[],
+    fields: readonly TargetedRowField[],
   ): void => {
     for (const [declaringId, entry] of entries) {
       for (const field of fields) {
@@ -166,7 +169,11 @@ export function targetedRows(index: RenderIndex): readonly TargetedRow[] {
       }
     }
   };
-  collect('items', index.items, ['targetedUses', 'targetedPuts']);
+  collect('items', index.items, [
+    'targetedUses',
+    'targetedPuts',
+    'targetedTakes',
+  ]);
   collect('scenery', index.scenery, ['targetedPuts']);
   return rows;
 }
@@ -178,7 +185,7 @@ export function targetedRows(index: RenderIndex): readonly TargetedRow[] {
 // declaring target.
 export function isCandidateStep(row: TargetedRow, step: StepNode): boolean {
   if (asText(row.row['roomId']) !== step.effectiveRoom) return false;
-  if (row.field === 'targetedUses') {
+  if (row.field === 'targetedUses' || row.field === 'targetedTakes') {
     return step.refs.items.includes(row.declaringId);
   }
   const putItemId = asText(row.row['itemId']);

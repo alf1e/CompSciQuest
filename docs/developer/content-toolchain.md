@@ -62,13 +62,37 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   (`targetId` exactly for `impliedTarget`, `itemId` exactly for `impliedItem`,
   `command: put` only with `impliedTarget`), companion IDs naming declared
   items, and one tokenised verb per item. Its row warrants are exact:
-  `impliedTarget` needs a card `targetedUses` row on the declaring item to the
-  `targetId`, a card `targetedPuts` row on the `targetId` naming the declaring
-  item, or an exact `(itemId, targetId)` pair in `AUTHORED_USES` /
-  `PUT_INTERACTIONS`; `impliedItem` needs a card `targetedUses` row on the
-  `itemId` targeting the declaring item, and no code-table row warrants it.
+  `impliedTarget` needs an exact `(itemId, targetId)` pair on cards alone: a
+  card `targetedUses` row on the declaring item to the `targetId`, or a card
+  `targetedPuts` row on the `targetId` naming the declaring item;
+  `impliedItem` needs a card `targetedUses` row on the `itemId` targeting
+  the declaring item.
   Generation copies a supplied array verbatim, including an empty
   `verbAliases: []`, and omits the key when the card supplies none (§5).
+- **Interaction rows.** An item may carry `targetedUses` rows. A row with
+  `targetId` is targeted; a row with no `targetId` is the bare form and
+  applies in its `roomId`. A bare row carries either `requires` or a
+  `condition` object (`all`, `none`, `rows`, `reset`), never both, and may
+  carry a `message` effect. On success, a message-carrying bare row speaks
+  only its row messages and no derived line is appended; a message-less
+  row takes derived prose ([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
+  states the suppression rule). An item may carry `targetedTakes` rows on the taken
+  item, each `{ roomId, effects }` with exactly one `set-flag` effect whose
+  value is `true` and no other effect kinds. The schema shapes
+  (`targetedUseShape`, `targetedTakeShape` in
+  `tools/content/schema/shapes.ts`) own structure and types only. Meaning
+  belongs to `targetedUseFindings` and `targetedTakeFindings` in
+  `tools/content/gates/common.ts` (re-exported through the `content-ids`
+  gate, §4): a targeted row's target must name a declared item or scenery
+  entry, a bare row must not carry both `requires` and `condition`,
+  effect kinds must be in the `Effect` union, a
+  `targetedTakes` `roomId` must name a declared room, and a `targetedTakes`
+  row must carry exactly one `set-flag` effect with value `true`. Authoring
+  meaning is owned by [areas.md §7](areas.md#7-card-format); runtime
+  behaviour by
+  [application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)
+  and [§5.2](application-and-ui.md#52-verb-table-and-handler-signature).
+  Generation copies both fields verbatim (§5).
 - **Actor states.** A top-level `specialDesc` key on an `actorStates` entry
   is retired. `retiredSpecialDescFindings()` in
   `tools/content/schema/findings.ts` reports one `shape` finding per
@@ -273,12 +297,14 @@ executable definition.
   and a non-empty evidence note on every `spec-topics.yaml` entry; mapped
   scores total at most `maxScore`
   ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
-- `flag-graph` (`tools/content/gates/flagGraph.ts`): every `flag-set`
-  condition and `targetedUses` `requires` entry names a producer — a card
-  `set-flag` effect, a code-owned interaction table row or the engine unlock
-  verb. `item-open` and `item-unlocked` consume `open:` and `unlocked:`, so an
-  `open:` flag needs a card producer. A producer no card consumes is not a
-  finding.
+- `flag-graph` (`tools/content/gates/flagGraph.ts`): every consumed flag
+  names a producer — a `flag-set` condition, a `targetedUses` `requires`
+  entry and the `all`, `none`, `reset` and `rows[].flag` entries of a
+  bare-row `condition` are usages, and producers are card `set-flag`
+  effects (including `targetedTakes` claim effects) and the engine unlock
+  verb. No table producer exists. `item-open` and `item-unlocked` consume
+  `open:` and `unlocked:`, so an `open:` flag needs a card producer. A
+  producer no card consumes is not a finding.
 - `quest-content`: see [quests.md §9](quests.md#9-validation).
 
 ## 5. Generation
@@ -369,14 +395,17 @@ with `--graph graphify-out/interactions/graph.json` or the
 claims about authored content, and treat an edge as a lead to confirm in the
 cards.
 
-The graph carries the code-owned flag producers `flag-graph` consumes: it
-imports the same interaction tables from
-`src/core/commands/interactionTables.ts` and emits producer edges for the
-engine unlock verb (`unlocked:`). A table row anchors on its item (scenery
-included) or, for a wildcard row, on the room; a flag named only by a table
-row cites the table file. Quiz `onPass`/`onFail` effects become edges from the
-quiz, so `quiz-passed:*` flags resolve alongside card-produced flags. Flags
-produced only at runtime outside these seams are out of scope.
+The graph derives the flag producers `flag-graph` consumes from cards,
+through the card walks it runs for `targetedUses`, `targetedPuts` and
+`targetedTakes` rows: effect flags register from row effects, and bare-row
+`requires` and `condition` flags register as reads. No table emission
+exists: a flag named by a card row cites the owning card file and entry.
+The only producer outside card effects is the engine unlock verb
+(`unlocked:`), whose prefix list
+`tools/content/graph/tables.ts` shares with `flag-graph`. Quiz
+`onPass`/`onFail` effects become edges from the quiz, so `quiz-passed:*`
+flags resolve alongside card-produced flags. Flags produced only at
+runtime outside these seams are out of scope.
 
 Conditions enter through the condition hub `linksForCondition()`
 (`tools/content/graph/edges.ts`): a variant `when` (and an exit precondition)
@@ -384,11 +413,17 @@ with `flag-set` becomes a `requires-flag` edge. Effects enter through the
 effect hub `linksForEffect()`: `set-flag` becomes a `sets-flag` edge, so one
 hop answers what sets a flag. `targetedUses` effects anchor on the declaring
 item; `targetedPuts` effects anchor on a specific row's `itemId`, or on the
-target for a wildcard row. `acts-on` edges carry the acting item to its
-target: a `targetedUses` row emits `acts-on` to its `targetId` with `requires`
-as edge metadata (and a flag node), not a `requires-flag` edge; a specific
-`targetedPuts` row emits `acts-on` from its `itemId` to the target; each
-`unlockedBy` key emits `acts-on` from key to target. When several fields name
+target for a wildcard row; `targetedTakes` effects anchor on the taken item
+declaring the row. `acts-on` edges carry the acting item to its target: a
+targeted `targetedUses` row (`targetId` present) emits `acts-on` to its
+`targetId` with `requires` as edge metadata (and a flag node), not a
+`requires-flag` edge; a bare `targetedUses` row (no `targetId`) emits no
+`acts-on`, and its `requires` and `condition` reads become `requires-flag`
+edges from the declaring item; a specific `targetedPuts` row emits
+`acts-on` from its `itemId` to the target; a `targetedTakes` row emits no
+`acts-on`, and its sole `set-flag` effect emits a `sets-flag` edge from the
+taken item with `roomId` as edge metadata; each `unlockedBy` key emits
+`acts-on` from key to target. When several fields name
 one flag, the strongest wins (`FIELD_PRIORITY` in
 `tools/content/graph/types.ts` owns the ranking). A dangling target invents no
 node or edge. Each writer skill states its own graph check and query.

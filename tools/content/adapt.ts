@@ -356,6 +356,11 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             ...(Array.isArray(item['targetedPuts']) && {
               targetedPuts: item['targetedPuts'],
             }),
+            // Copy the authored take claim rows verbatim too; omit the field
+            // when the card has none so no value is invented.
+            ...(Array.isArray(item['targetedTakes']) && {
+              targetedTakes: item['targetedTakes'],
+            }),
             // Copy the authored verb aliases verbatim, including an empty
             // array; omit the field when the card supplies none so no value
             // is invented under exactOptionalPropertyTypes (§5.2).

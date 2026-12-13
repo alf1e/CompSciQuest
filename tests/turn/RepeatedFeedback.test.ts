@@ -300,3 +300,55 @@ describe('targeted-use repeatability (TUR-REPEAT)', () => {
     ).toBe(settled);
   });
 });
+
+// PRESS66-07: the live bare-fallback item is now the soup. It carries a
+// plain-string useText.success and no targetedUses row of any kind (its
+// targetedTakes row is take-only), so a bare use reaches the fallback in
+// room-back-stairs, where the authored state leaves it visible. The press
+// handle no longer qualifies: its bare card row now matches bare use.
+const SOUP_ROOM = 'room-back-stairs';
+const SOUP = 'item-soup';
+
+// Expected reply derived from the generated card, never a literal here. The
+// bare fallback reads only useText (§5.2 bareUseEffects); the soup
+// useText.success is a plain string, and a ConditionalText block would
+// need selectText() against live state, so this guard fails loudly instead.
+function authoredBareUseSuccess(itemId: string): string {
+  const item = authoredBundle.items.getById(itemId);
+  const success = item?.useText?.success;
+  if (typeof success !== 'string' || success.length === 0) {
+    throw new Error(
+      `Authored item '${itemId}' must carry a plain-string useText.success for REP66-04B derivation.`,
+    );
+  }
+  return success;
+}
+
+describe('bare-use fallback repeatability (REP66-04B)', () => {
+  it('REP66-04B: a bare use with no matching targeted or authored-use row repeats useText.success twice with no state change', () => {
+    const expected = authoredBareUseSuccess(SOUP);
+    const fixture = authoredGame({
+      state: authoredState({ roomId: SOUP_ROOM }),
+    });
+
+    // Fixture guard: the first bare use reaches the fallback (the soup is
+    // a visible room item carrying no bare use row) and speaks the derived
+    // line without changing state.
+    const first = fixture.game.submit('use soup');
+    expect(messageTexts(first)).toEqual([expected]);
+    expect(stateChangeTypes(first)).toEqual([]);
+    const settled = gameplaySnapshot(
+      readSave(fixture.game, fixture.storage).dto.state,
+    );
+
+    const second = fixture.game.submit('use soup');
+
+    // Live bareUseEffects path (§5.2): the fallback has no once-per-state
+    // guard, so the repeat speaks the same useText.success line again.
+    expect(messageTexts(second)).toEqual([expected]);
+    expect(stateChangeTypes(second)).toEqual([]);
+    expect(
+      gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
+    ).toBe(settled);
+  });
+});

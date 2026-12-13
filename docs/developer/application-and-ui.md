@@ -373,10 +373,9 @@ cycle keeps its flags and item transfers as described above.
 #### Targeted use rows
 
 A targeted `use <item> on <target>` may also be authored on the item card through
-`targetedUses` ([areas.md §7](areas.md#7-card-format)). The USE handler checks
-these authored rows before the fixed interaction tables. A row applies only
-when the player's room equals its `roomId`, the used item is the card carrying
-the field and the command target equals its `targetId`.
+`targetedUses` ([areas.md §7](areas.md#7-card-format)). A targeted row
+applies only when the player's room equals its `roomId`, the used item is the
+card carrying the field and the command target equals its `targetId`.
 
 With every flag in `requires` true, the handler returns the row's `effects` and
 the existing `EffectApplier` writer applies them. A `set-flag` effect writes an
@@ -390,10 +389,47 @@ A row that has run is remembered for the life of the live state, keyed by item,
 target and room; the record is not persisted. A repeat runs again only when at
 least one of the row's authored `set-flag` effects would change the current
 flag value, with an absent flag counting as false. Otherwise the repeated-use
-refusal answers and no effect is applied, so a repeat that would change nothing
-neither replays the success prose nor rewrites state. A message-only row
-therefore keeps the once-per-state refusal, while a reversible pair runs again
-once another action clears its flag.
+refusal in §5.4 answers and no effect is applied, so a repeat that would change
+nothing neither replays the success prose nor rewrites state. A message-only
+row therefore keeps the once-per-state refusal, while a reversible pair runs
+again once another action clears its flag.
+
+A `targetedUses` row with no `targetId` is the bare form. It matches only a
+command with no target, on the card of the used item, when the player's room
+equals its `roomId`; the first matching bare row in card order applies.
+Precedence is targeted card row, then bare card row, then the bare-use
+fallback (§5.2). A targeted command never matches a bare row. A bare row
+carries either `requires` (every listed flag must be set) or a `condition`
+object (`all` flags set, `none` clear, `rows` expected states matched,
+`reset` flags cleared on failure), never both. Its `effects` are the sole
+state writers on success, and a bare row may carry a `message` effect.
+When a `message` effect is present, the row's effects are the only messages
+on success and no derived success line is appended. A message-less row
+takes its success prose derived from the used item: `interactionText`, then
+`useText`, then `description`, appended after the row effects. The plain
+and rule flavours compose their success, blocked
+and decline outcomes as §5.2 states.
+
+Bare rows carry a spoken guard of their own, keyed by item and room in the
+live state and not persisted, marked only on a success path. A bare repeat
+that would change state (a `set-flag` effect would flip a flag) runs again
+and re-speaks success. A bare repeat that would change no state takes the
+§5.4 bare refusal and applies nothing. Failures never mark: blocked,
+decline and reset outcomes run exactly as §5.2 states on every attempt. A
+message-less no-text row refuses on the spoken mark alone, because its
+success path applies no effects.
+
+A targeted `put` row is remembered the same way, keyed by item, target and
+room in the live state and not persisted, marked only when the put
+executes. A put repeat is a no-op only when all three hold: the row has
+spoken, no `set-flag` effect in the matched row would change its flag (an
+absent flag counts as false), and the put item is currently placed (its
+owner is the target item or the current room, not carried by the player).
+A no-op put repeat takes the §5.4 put refusal, applies nothing and speaks
+no success prose. The guard runs in the put handler after the protection
+refusals, so their order and wording are unchanged. An unmatched put, a
+second instance of a destructive row, and a take-back-and-rehang are not
+no-ops: they run normally, the last because the item is carried again.
 
 #### Protected items
 
@@ -548,7 +584,9 @@ input still wins. A match rewrites the input to a canonical `use` or `put`
 refusals and effect rules then apply exactly as for the typed canonical form.
 An alias is therefore never more permissive than its canonical equivalent: an
 invisible implied companion speaks the canonical refusal, and an absent implied
-tool keeps the canonical unreachable-source refusal.
+tool keeps the canonical unreachable-source refusal. Form-independence
+includes the repeat guards: an alias-rewritten `use` or `put` takes the
+identical guard and §5.4 reply as the canonical typed form (§5.1).
 
 | Pattern         | Typed form                       | Canonical command                                     |
 | --------------- | -------------------------------- | ----------------------------------------------------- |
@@ -586,6 +624,17 @@ value. This is in-world feedback under
 denial. `drop` shares `takeHandler()` and is unaffected
 by `portable`: it transfers from the player to the room.
 
+Grouped take uses card `targetedTakes` rows on the taken item. A row carries
+`roomId` and `effects` with exactly one `set-flag` effect whose value is
+`true` and no other effect kinds (validator-enforced). The claimed group
+flag is derived from that sole effect; the row names no separate flag field.
+In that room, the first take of any item in the group claims the flag and
+transfers that item. A later take of any group item in that room refuses
+before any transfer and moves nothing, speaking the taken item's resolved
+`useText.blocked`, then `refusalText`, then the generic take refusal
+(§5.4). A row for another room neither claims nor refuses: the take is
+free.
+
 Neither `take` nor `drop` acts on room scenery. A visible scenery name answers
 the fixed scenery line (§5.4) with no transfer and no flag change.
 
@@ -598,73 +647,94 @@ refusal (§5.4). This is the runtime allowance for the authored
 trace, whose rows act on room items and scenery without an intervening `take`
 ([walkthrough.md](../content/walkthrough.md)).
 
-Bare `use <item>` with no target matches authored-use rows in
-[`interactionTables.ts`](../../src/core/commands/interactionTables.ts), the data
-owner for these rows. The table holds IDs, prerequisites and the flag to set;
-all player-facing text comes from the item (§3.2), preferring
-`interactionText` and falling back to `useText`. A producer with neither text
-field replies with its `description` when its prerequisites are met; a blocked
-producer without `blocked` prose emits no authored effect, and the handler's
-fallback answers instead: the nudge when the pair would work as a `put`,
-otherwise the fixed refusal (§5.4).
+Bare `use <item>` with no target matches a bare card row: a `targetedUses`
+entry with no `targetId` on the used item's own card whose `roomId` is the
+player's room (§5.1 owns matching, precedence and the repeat guard).
+The first matching bare row in card order applies. All derived
+player-facing text comes from the item (§3.2), preferring
+`interactionText` and falling back to `useText`. A bare row carries one gate
+flavour, plain or rule, never both.
 
-A conditional authored-use row may declare a pattern instead of a flat
-prerequisite list. `all` names flags that must be set, `none` flags that must be
-clear, `rows` the expected row states (each a flag, a label and its expected
-`lit` value) and `reset` flags cleared when the pattern fails. The engine runs
-the pattern generically; no content flag name appears in engine logic. Success
-sets the row's flag, when it declares one, and speaks the success line. Failure
-clears every `reset` flag and speaks the blocked line, with `{row}` replaced by
-the first mismatching row's label in declared order. A blocked line without the token, or
-one whose failure comes from `all` or `none` alone, is spoken unchanged.
+Plain flavour: `requires` lists flags that must all be set. With text
+present and every requirement met, the row's `effects` apply, then the
+derived `success` line is spoken, unless a row effect is a `message`
+effect, in which case the row effects are the only messages spoken. With
+no text at all and requirements met, a message-less row speaks only the
+item's `description` and applies no row effect, while a message-carrying
+row applies its effects and speaks only them. With no text at all and
+requirements unmet, the row declines. With requirements unmet and text
+present, the derived `blocked` line is spoken and no effect applies; with
+no `blocked` line the row declines and the handler's fixed refusal answers
+(§5.4). A row carrying both `requires` and
+`condition` is a validator finding; if both somehow reach runtime,
+`condition` governs and `requires` is ignored.
+
+Rule flavour: the row carries a `condition` object instead of a flat
+prerequisite list. `all` names flags that must be set, `none` flags that must
+be clear, `rows` the expected row states (each a flag, a label and its
+expected `lit` value) and `reset` flags cleared when the pattern fails. The
+engine runs the pattern generically; no content flag name appears in engine
+logic. Success applies the row's effects, then speaks the derived success
+line (`text.success`, falling back to `description`), unless a row effect
+is a `message` effect, in which case the row effects are the only messages
+spoken. Failure applies the
+`reset` clears, then speaks the derived blocked line (`text.blocked`,
+falling back to `description`), with `{row}` replaced by the first
+mismatching row's label in declared order when `rows` mismatch. A blocked
+line without the token, or one whose failure comes from `all` or `none`
+alone, is spoken unchanged. The rule flavour never declines.
 
 The bare form also has a general fallback: a `use <item>` with no target that
-matches no targeted row, no authored-use row and no fixed `USE_INTERACTIONS`
-row emits one `message` with the item's authored `useText.success` and changes
-no state. The fallback reads only `useText`, never `interactionText`. The
+matches no targeted row and no bare card row emits one `message` with the
+item's authored `useText.success` and changes no state. This fallback tier
+carries no spoken guard, so a repeat reaching it re-speaks the same line
+(§5.4), unlike a bare card row. The fallback reads only `useText`, never
+`interactionText`. The
 condition is which rows match the command as given, not the
 item's shape: an item whose `targetedUses` rows address other targets still
 reaches the fallback when none of them matches. An item with no `useText`
 keeps that fixed refusal instead. A matched row owns the response even when it
 declines, so the fallback fires only when nothing matches. A compound-action
-half must not carry `useText`: its bare form matches no targeted row and would
-speak success while the requirement is unmet (§5.1). Its authored prose belongs
-in `interactionText`.
+half must not carry `useText`: its bare form matches no bare card row and
+would speak success while the requirement is unmet (§5.1). Its authored
+prose belongs in `interactionText`.
 
 A `put` interaction row may omit `itemId` to match any item put into its
-target. Rows come from the code table and from `targetedPuts` on the target
-item's card, whose row shape is the `TargetedPut` definition in
+target. Rows come from `targetedPuts` on the target item's card, whose row
+shape is the `TargetedPut` definition in
 [`src/content/ItemDefinition.ts`](../../src/content/ItemDefinition.ts); a card
-row applies only when the player's room equals its `roomId`. The candidates rank in a fixed order: a card row specific to the put
-item, a table row specific to it, a card wildcard row, then a table wildcard
-row. A specific row therefore wins over a wildcard row regardless of source or
-declaration order, and a card row shadows a table row of equal specificity.
+row applies only when the player's room equals its `roomId`. The candidates
+rank in a fixed order: a card row specific to the put item, then a card
+wildcard row. A specific row therefore wins over a wildcard row regardless of
+declaration order.
 
 A matched row transfers the item first; a destructive row consumes it instead.
 A row is destructive when it sets `destroysItem`, removes the put item with an
 explicit `remove-item`, or transfers the put item from the player to another
-owner. The row's other effects emit in order: its `flags`, then its `effects` in
-declared order, then one expanded `remove-item` when the row is destructive and
+owner. The row's other effects emit in order: its `effects` in declared
+order, then one expanded `remove-item` when the row is destructive and
 no effect already takes the put item from the player, then its reply. So one
 destruction emits one `item-moved` event. A destructive row refuses an uncarried
 item (§5.4); the protected-item refusal is in
 [§5.1](#51-door-and-container-verbs).
 
-A row replies with its literal `text` first, or with card text when it is
-authored to speak it. The literal row text keeps precedence and is never
-resolved; only the spoken card line reads the resolved view
-(`resolveItemText()`), as `interactionText.success`, then `useText.success`,
-then `description`, from the target for a `speaksTargetText` row or the put
-item for a `speaksItemText` row. `targetedPuts[].text` is not part of that
-view. A wildcard card row
+A row replies with its literal `targetedPuts[].text` first, or with card text
+when it is authored to speak it. The literal `targetedPuts[].text` keeps
+precedence and is never resolved; only the spoken card line reads the resolved
+view (`resolveItemText()`), as `interactionText.success`, then
+`useText.success`, then `description`, from the target for a
+`speaksTargetText` row or the put item for a `speaksItemText` row.
+`targetedPuts[].text` is not part of that view. A wildcard card row
 may speak the item, and then speaks the actual item put. A row carries at most
 one reply source: one of `text`, `speaksItemText`, `speaksTargetText` or
 message effects, which count as one source however many there are.
 
-A put row repeats on every match; there is no spoken-row guard.
+A put repeat that would change no state takes the §5.4 put refusal and
+speaks no success prose; a repeat that would change state runs and speaks
+success again (§5.1 states the no-op test).
 
-The targeted `use <item> on <target>` seam is authored on the item card rather
-than in an engine table. The item card author supplies the `targetedUses` entries
+The targeted `use <item> on <target>` seam is authored on the item card. The
+item card author supplies the `targetedUses` entries
 and all prose shown to the player, and the schema fixes their explicit shape
 ([content-toolchain.md §2](content-toolchain.md#2-authoring-format)). Generation
 copies the field into `ItemDefinition` verbatim and invents no values
@@ -717,25 +787,41 @@ of a resolved entity marker is stated in §6.1.
 These engine-owned lines answer `use`, `take`, `drop` and `put` when no authored
 content speaks. Angle-bracketed parts are filled from resolved display names
 (§5.3), never printed literally: the nudge uses the bare name, and the take
-lines apply the article rule. `take` checks portability and an existing copy
-before visibility; `use` and `put` check the source before the target.
+lines and the repeated-use refusal apply the article rule, with the
+repeated item slots taking the sentence-article form (§5.3) and the
+targeted-use target slot the article form. `take` checks portability and an existing copy before
+visibility; `use` and `put` check the source before the target.
 
-| Situation                                                                                                   | Exact reply                                                               |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `use` or `put` names a source the player cannot reach                                                       | `You are not carrying that.`                                              |
-| `use` or `put` names an invisible target, or `take` a portable, uncarried invisible item                    | `You cannot see that here.`                                               |
-| `use` with a target matches no USE row, and the PUT path would accept the pair                              | `That does not fit as a use. Put <item> on <target> instead.`             |
-| `use` with a target matches no USE row, and the PUT path would not accept it                                | `That does not fit the mechanism here.`                                   |
-| `take` or `drop` of visible room scenery                                                                    | `That is part of the room. It stays where it is.`                         |
-| `take` of a non-portable item with no `refusalText`                                                         | `You cannot take that item with you.`                                     |
-| second `take` of a carried item                                                                             | `You already have <item> with you. Check your inventory or try using it.` |
-| destructive `put` of an uncarried item                                                                      | `You can only put in what you are carrying.`                              |
-| unmatched `put` of an item still needed by an unsolved puzzle, or a `put` row that removes or transfers one | `That is still needed for something unfinished here.`                     |
-| successful `take` from a fixture                                                                            | `You take <item> from <container>.`                                       |
-| successful `take` of a room item / `drop`                                                                   | `Taken.` / `Dropped.`                                                     |
+| Situation                                                                                                   | Exact reply                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `use` or `put` names a source the player cannot reach                                                       | `You are not carrying that.`                                                                    |
+| `use` or `put` names an invisible target, or `take` a portable, uncarried invisible item                    | `You cannot see that here.`                                                                     |
+| `use` with a target matches no USE row, and the PUT path would accept the pair                              | `That does not fit as a use. Put <item> on <target> instead.`                                   |
+| `use` with a target matches no USE row, and the PUT path would not accept it                                | `That does not fit the mechanism here.`                                                         |
+| repeated targeted `use` whose card row would change no flag (§5.1)                                          | `<Item> has already been used on <target>. Nothing changes. Try another action or look around.` |
+| repeated bare `use` whose card row would change no state (§5.1)                                             | `<Item> has already been used. Nothing changes. Try another action or look around.`             |
+| repeated targeted `put` that would change no state (§5.1)                                                   | `<Item> has already been placed. Nothing changes. Try another action or look around.`           |
+| `take` or `drop` of visible room scenery                                                                    | `That is part of the room. It stays where it is.`                                               |
+| `take` of a non-portable item with no `refusalText`                                                         | `You cannot take that item with you.`                                                           |
+| second `take` of a carried item                                                                             | `You already have <item> with you. Check your inventory or try using it.`                       |
+| destructive `put` of an uncarried item                                                                      | `You can only put in what you are carrying.`                                                    |
+| unmatched `put` of an item still needed by an unsolved puzzle, or a `put` row that removes or transfers one | `That is still needed for something unfinished here.`                                           |
+| successful `take` from a fixture                                                                            | `You take <item> from <container>.`                                                             |
+| successful `take` of a room item / `drop`                                                                   | `Taken.` / `Dropped.`                                                                           |
 
 The scenery line answers before any transfer or take-group claim, so a scenery
 name moves nothing and claims no group flag.
+
+Repeats are per family. A targeted-use, bare-use or targeted-put repeat
+that would change no state takes its fixed reply in the table and applies
+nothing; a repeat that would change state runs and speaks success again
+(the no-op tests are in §5.1). The bare-use fallback is a lower tier with
+no card row: it carries no spoken guard and re-speaks `useText.success` on
+a repeat. `take` is unchanged by this family rule: a second take of a
+carried item keeps its table line, and a grouped take keeps its authored
+blocked prose (§5.2). Targeted and bare use, targeted put and grouped take
+behaviour comes only from card rows (`targetedUses`, `targetedPuts` and
+`targetedTakes`). No code table supplies any of them.
 
 ## 6. Canonical event union and rendering
 
@@ -777,6 +863,11 @@ key a room's own description or exit preconditions on that room's visit.
 `look` produces the same shape through the shared `roomEntryLines()` helper, so
 the two paths cannot drift.
 
+Each exit name is the destination room title verbatim, including any leading
+article that title carries, so the exit list matches the heading on arrival.
+If the destination room is absent from the bundle catalogue, the exit name is
+the exit's `targetRoomId`.
+
 | Event(s)                                                                                                                                 | Transcript                                                                                                                                    | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers (`npc`, `item`, `scenery`) resolved to visible names; markers are authored only in `rooms[].description` | —                           |
@@ -784,7 +875,7 @@ the two paths cannot drift.
 | `hint-shown`                                                                                                                             | suppressed — no transcript line; `HintPanel` presents it via `GameViewData.hints` (§7.2)                                                      | HintPanel via view data     |
 | `topic-suggested`                                                                                                                        | suppressed — no transcript line; `Game` keeps its text as `ConversationView.prompt` metadata (§7.2)                                           | —                           |
 | `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                               | —                           |
-| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                          | ScorePanel via view data    |
+| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Destination room title - *note*`)             | ScorePanel via view data    |
 | `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                            | QuizPanel                   |
 | `score-changed`                                                                                                                          | no line without a real gain; on a real gain, one friendly gain line with the bold value, no internal `reason` string and no room ID           | ScorePanel via view data    |
 | `topic-completed`                                                                                                                        | one friendly completion line with the bold title derived from `topicId` via the bundle                                                        | ScorePanel via view data    |
@@ -1021,6 +1112,14 @@ and use real `table`,
 code uses real `pre` and `code`. Alignment is a class rather than an inline
 style, and CSS owns layout, spacing and contrast.
 
+The `.quiz-panel` direct children are, in order: the question chrome,
+`Question N of M:` followed by a space, as a bare text node kept separate
+from the prompt so a table-first prompt still lexes as a table; the prompt's
+Markdown block nodes straight into the panel with no wrapper element (a
+prompt table keeps its `div.table-scroll` wrapper); one wrapper `div` per
+numbered option, in Markdown inline; and last, the pass-mark requirement
+paragraph with `aria-live="polite"`.
+
 Component files own their DOM, ARIA and styling:
 [`GameWindow.ts`](../../src/ui/GameWindow.ts),
 [`TitleScreen.ts`](../../src/ui/TitleScreen.ts),
@@ -1093,6 +1192,7 @@ This section states only builder-derivation rules.
   `QuizView.remainingWrong` is `questionCount - quiz.passMark` minus the wrong
   answers in the live attempt, clamped at zero, where `questionCount` is
   `QuizStateDto.questionIds.length`. Both are derived at view-build time.
+  `QuizPanel` renders the view in the direct-child order stated in §7.1.
 - `GameViewData.hints` lists hint levels shown in the persisted state. A new
   quiz attempt, a room change or a conversation starting empties that list in
   the view, and the next `hint-shown` restores it. Ending the conversation

@@ -6,10 +6,6 @@
 // Deterministic only: in-memory authored bundle, FakeRandom/FixedClock via
 // authoredGame, no storage, wall clock, network or file system.
 import { describe, expect, it } from 'vitest';
-import {
-  AUTHORED_USES,
-  PUT_INTERACTIONS,
-} from '../../src/core/commands/interactionTables';
 import { createInitial } from '../../src/core/GameState';
 import type { RuntimeGameState } from '../../src/core/GameState';
 import type { GameEvent } from '../../src/core/events/GameEvent';
@@ -109,19 +105,27 @@ function expectFlag(
 }
 
 describe('VA-STEP0-08 migrated-baseline structure', () => {
-  it('VA-STEP0-08: migrated tree keeps cord and lever AUTHORED_USES rows, empty PUT_INTERACTIONS, frame targetedPuts and burner targetedUses', () => {
-    expect(PUT_INTERACTIONS).toEqual([]);
-    for (const [itemId, flag] of [
-      ['item-left-bell-cord', 'and-left-bell-rung'],
-      ['item-right-bell-cord', 'and-right-bell-rung'],
-      ['item-lever-a', 'lever-a-set'],
-      ['item-lever-b', 'lever-b-set'],
+  it('VA-STEP0-08: migrated tree keeps cord and lever bare card rows, frame targetedPuts and burner targetedUses', () => {
+    for (const [itemId, flag, roomId] of [
+      ['item-left-bell-cord', 'and-left-bell-rung', SERVANTS],
+      ['item-right-bell-cord', 'and-right-bell-rung', SERVANTS],
+      ['item-lever-a', 'lever-a-set', PANTRY],
+      ['item-lever-b', 'lever-b-set', PANTRY],
     ] as const) {
+      const item = authoredBundle.items.getById(itemId);
       expect(
-        AUTHORED_USES.some(
-          (row) => row.itemId === itemId && row.setsFlag === flag,
+        item?.targetedUses?.some(
+          (row) =>
+            row.targetId === undefined &&
+            row.roomId === roomId &&
+            row.effects.some(
+              (effect) =>
+                effect.kind === 'set-flag' &&
+                effect.flag === flag &&
+                effect.value === true,
+            ),
         ),
-        `${itemId} AUTHORED_USES row`,
+        `${itemId} bare card row`,
       ).toBe(true);
     }
     for (const [frameId, portraitId] of [

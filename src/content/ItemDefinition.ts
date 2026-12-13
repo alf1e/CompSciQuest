@@ -17,6 +17,15 @@ export interface TargetedPut {
   readonly destroysItem?: boolean;
 }
 
+// One take claim row on the taken item's card: taking the item in `roomId`
+// claims the flag of its sole `set-flag` effect. The validator requires
+// exactly one such effect and no other effect kinds, so the claimed flag is
+// derived from the row effects alone.
+export interface TargetedTake {
+  readonly roomId: string;
+  readonly effects: readonly Effect[];
+}
+
 // One item-scoped verb alias (application-and-ui.md §5.2, areas.md §7). The
 // declaring item is the item carrying the entry. `pattern` fixes the typed
 // form and the canonical `use`/`put` rewrite; `command` defaults to `use`
@@ -50,7 +59,7 @@ export interface ItemDefinition {
   // absent so each handler uses the canonical fallback (user decision, 2026-11-25).
   readonly refusalText?: ConditionalText;
   // Optional authored prose for a `use` producer; the plain-`use` fallback also
-  // speaks `success` when no targeted, authored-use or fixed row matches
+  // speaks `success` when no targeted or bare row matches
   // (application-and-ui.md §5.2). The accepted card field `useText` for
   // `item-assistance-calibration-dial` in
   // docs/content/assistance-ward/rooms.yaml is the authority. Omit when the
@@ -59,8 +68,9 @@ export interface ItemDefinition {
     readonly success: ConditionalText;
     readonly blocked?: ConditionalText;
   };
-  // Authored prose for AUTHORED_USES rows, so a compound-action half never
-  // carries `useText`; the plain-use fallback reads only `useText` (§5.2).
+  // Authored prose read ahead of `useText` by a bare targetedUses row, so a
+  // compound-action half never carries `useText`; the plain-use fallback
+  // reads only `useText` (§5.2).
   readonly interactionText?: {
     readonly success: ConditionalText;
     readonly blocked?: ConditionalText;
@@ -86,18 +96,33 @@ export interface ItemDefinition {
   // content gate reports a blank value and the runtime then speaks the static
   // fallback.
   readonly unlockNudge?: string;
-  // Optional targeted `use <item> on <target>` rows; omit when absent (§5.2,
-  // areas.md §7). The card author supplies every identifier and effect.
+  // Optional targeted `use <item> on <target>` rows and bare
+  // `use <item>` rows; omit when absent (§5.2, areas.md §7). A row with no
+  // `targetId` is the bare form. The card author supplies every identifier
+  // and effect.
   readonly targetedUses?: readonly {
-    readonly targetId: string;
+    readonly targetId?: string;
     readonly roomId: string;
     readonly requires?: readonly string[];
+    readonly condition?: {
+      readonly all?: readonly string[];
+      readonly none?: readonly string[];
+      readonly rows?: readonly {
+        readonly flag: string;
+        readonly label: string;
+        readonly lit: boolean;
+      }[];
+      readonly reset?: readonly string[];
+    };
     readonly effects: readonly Effect[];
   }[];
   // Optional targeted `put <item> into <target>` rows authored on the target
   // item; omit when absent (targeted-puts plan §2.1, §3). The card author
   // supplies every identifier, effect and prose flag.
   readonly targetedPuts?: readonly TargetedPut[];
+  // Optional take claim rows for a grouped take; omit when absent. The
+  // declaring item is the taken item.
+  readonly targetedTakes?: readonly TargetedTake[];
   // Optional item-scoped verb aliases; omit when absent (§5.2). An empty
   // array is copied verbatim by the generator and declares no aliases.
   readonly verbAliases?: readonly VerbAlias[];

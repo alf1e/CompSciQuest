@@ -185,7 +185,7 @@ rooms:
       default: |-
         You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. Beside the board, the ${item:item-sigil-case-and} stands screwed fast to the wall, a glass front in its brass frame. Beside the range, the ${item:item-sigil-case-or} stands screwed fast to the iron, a glass front in its brass frame. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
+        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. A ${scenery:scenery-servants-dumbwaiter} sits shut at the foot of its shaft in the same wall. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
       variants:
         - when:
             kind: all
@@ -195,18 +195,28 @@ rooms:
           text: |-
             You come down into the servants' hall, a low room of scrubbed tables and a range. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. Beside the board, the ${item:item-sigil-case-and} stands screwed fast to the wall, a glass front in its brass frame. Beside the range, the ${item:item-sigil-case-or} stands screwed fast to the iron, a glass front in its brass frame. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} now hang in the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, their output columns lined up with the frames' brass labels. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of iron and baking that has not happened yet.
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. A ${scenery:scenery-servants-dumbwaiter} sits shut at the foot of its shaft in the same wall. The ${item:item-portrait-and} and the ${item:item-portrait-or} now hang in the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, their output columns lined up with the frames' brass labels. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of iron and baking that has not happened yet.
         - when: { kind: flag-set, flag: or-burner-lit }
           text: |-
             You come down into the servants' hall, a low room of scrubbed tables. The range ticks under a low blue flame, and the kettle above it has begun to mutter. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. Beside the board, the ${item:item-sigil-case-and} stands screwed fast to the wall, a glass front in its brass frame. Beside the range, the ${item:item-sigil-case-or} stands screwed fast to the iron, a glass front in its brass frame. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and a blue flame burns beneath the kettle, its spout turned to an empty hearth.
 
-            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. A ${scenery:scenery-servants-dumbwaiter} sits shut at the foot of its shaft in the same wall. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
     topicIds: [logical-operators]
     exits:
       - { direction: north, to: room-entrance-hall }
       - { direction: east, to: room-pantry }
       - { direction: up, to: room-back-stairs }
     score: 0
+    scenery:
+      - id: scenery-servants-dumbwaiter
+        aliases: [dumbwaiter hatch, dumbwaiter]
+        description: >-
+          A small dumbwaiter hatch stands shut at the foot of its shaft in
+          the servants' hall wall, with baskets stacked against it. It
+          carries baskets and trays up to the landing above, and the smell
+          of soup comes round its edges. The hatch stays shut under its
+          baskets. It is for dishes, not for climbing, and nobody rides in
+          it.
     authoring:
       interesting: >-
         Downstairs, where the trials live: a double bell board, a cold range,
@@ -246,7 +256,8 @@ rooms:
         across the burner state. F3 neutralisation: placement claims for the
         tea towel and valve key are removed, so the sentence is true in
         carried and used states, and markers and the lit/cold variants are
-        otherwise unchanged.
+        otherwise unchanged. The lower dumbwaiter hatch is added as
+        scenery-servants-dumbwaiter, scenery only, with no mechanic change.
       readability: >-
         Two paragraphs of about 250 words. British English. No course fact is
         stated here.
@@ -802,10 +813,19 @@ items:
         The dial stops at row {row}. One candle there disagrees with the chalk,
         and the needle will not move on.
     initialRoom: room-boole-study
+    targetedUses:
+      - roomId: room-boole-study
+        condition:
+          rows:
+            - { flag: candle-00-lit, label: '00', lit: true }
+            - { flag: candle-01-lit, label: '01', lit: true }
+            - { flag: candle-10-lit, label: '10', lit: false }
+            - { flag: candle-11-lit, label: '11', lit: true }
+        effects:
+          - { kind: set-flag, flag: compound-rows-lit, value: true }
     authoring:
       useNotes: >-
-        USE check dial: code-owned AUTHORED_USES row in
-        src/core/commands/interactionTables.ts. Its pattern wants row 00 lit,
+        USE check dial: bare targetedUses row on this card. Its pattern wants row 00 lit,
         01 lit, 10 dark and 11 lit. Success sets compound-rows-lit. Failure
         speaks useText.blocked with {row} replaced by the first mismatching row
         label. The required set is every row where (A . B) + NOT A is 1.
@@ -1115,12 +1135,16 @@ items:
         You pull the left cord. Its bell answers once, a clear note, and the
         cord swings warm against the board.
     initialRoom: room-servants-hall
+    targetedUses:
+      - roomId: room-servants-hall
+        effects:
+          - { kind: set-flag, flag: and-left-bell-rung, value: true }
     verbAliases:
       - verb: pull
         pattern: bare
     authoring:
       useNotes: >-
-        USE left bell cord: code-owned AUTHORED_USES row sets
+        USE left bell cord: bare targetedUses row on this card sets
         and-left-bell-rung. The warm cord also fixes A = 1 for the testimony
         sheet.
 
@@ -1137,12 +1161,16 @@ items:
         You pull the right cord. Its bell answers once, a lower note, and the
         cord swings back to rest.
     initialRoom: room-servants-hall
+    targetedUses:
+      - roomId: room-servants-hall
+        effects:
+          - { kind: set-flag, flag: and-right-bell-rung, value: true }
     verbAliases:
       - verb: pull
         pattern: bare
     authoring:
       useNotes: >-
-        USE right bell cord: code-owned AUTHORED_USES row sets
+        USE right bell cord: bare targetedUses row on this card sets
         and-right-bell-rung. Both cords must ring for the AND trial.
 
   - id: item-left-burner
@@ -1595,9 +1623,13 @@ items:
         The face toward you reads CLOSED, in the same cheerful letters, and the
         bolt below it has not moved. The sign is optimistic. The bolt is not.
     initialRoom: room-back-stairs
+    targetedUses:
+      - roomId: room-back-stairs
+        effects:
+          - { kind: set-flag, flag: not-sign-turned, value: true }
     authoring:
       useNotes: >-
-        USE sign: code-owned AUTHORED_USES row sets not-sign-turned. The sign
+        USE sign: bare targetedUses row on this card sets not-sign-turned. The sign
         and the bolt disagree, the NOT trial's first clue.
       note: >-
         W7 2026-12-06 finding 8: the use text no longer claims a fresh flip.
@@ -1695,9 +1727,13 @@ items:
         The housekeeper's hand is on the tray. One course is already served,
         and the soup stays where it is.
     initialRoom: room-back-stairs
+    targetedTakes:
+      - roomId: room-back-stairs
+        effects:
+          - { kind: set-flag, flag: xor-one-dish, value: true }
     authoring:
       useNotes: >-
-        TAKE group with item-pudding (code-owned TAKE_INTERACTIONS): the first
+        TAKE group with item-pudding (targetedTakes row on this card): the first
         take claims xor-one-dish, and a later take speaks useText.blocked and
         transfers nothing.
 
@@ -1715,9 +1751,13 @@ items:
         The housekeeper's hand is on the tray. One course is already served,
         and the pudding stays where it is.
     initialRoom: room-back-stairs
+    targetedTakes:
+      - roomId: room-back-stairs
+        effects:
+          - { kind: set-flag, flag: xor-one-dish, value: true }
     authoring:
       useNotes: >-
-        TAKE group with item-soup (code-owned TAKE_INTERACTIONS): the first take
+        TAKE group with item-soup (targetedTakes row on this card): the first take
         claims xor-one-dish, and a later take speaks useText.blocked and
         transfers nothing.
 
@@ -1999,6 +2039,10 @@ items:
         Lever A drops with a clunk. The left rod beside the safe rises to meet
         it.
     initialRoom: room-pantry
+    targetedUses:
+      - roomId: room-pantry
+        effects:
+          - { kind: set-flag, flag: lever-a-set, value: true }
     verbAliases:
       - verb: raise
         pattern: bare
@@ -2006,7 +2050,7 @@ items:
         pattern: bare
     authoring:
       useNotes: >-
-        USE lever A: code-owned AUTHORED_USES row sets lever-a-set. The row the
+        USE lever A: bare targetedUses row on this card sets lever-a-set. The row the
         safe wants is A = 1, B = 0.
 
   - id: item-lever-b
@@ -2020,6 +2064,10 @@ items:
       success: >-
         Lever B drops with a clunk. The right rod beside the safe falls with it.
     initialRoom: room-pantry
+    targetedUses:
+      - roomId: room-pantry
+        effects:
+          - { kind: set-flag, flag: lever-b-set, value: true }
     verbAliases:
       - verb: raise
         pattern: bare
@@ -2027,7 +2075,7 @@ items:
         pattern: bare
     authoring:
       useNotes: >-
-        USE lever B: code-owned AUTHORED_USES row sets lever-b-set. The row the
+        USE lever B: bare targetedUses row on this card sets lever-b-set. The row the
         safe wants keeps B down.
 
   - id: item-check-plate
@@ -2051,9 +2099,17 @@ items:
         The plate weighs the two rods, finds the row untrue, and lets both
         levers spring back with a clatter.
     initialRoom: room-pantry
+    targetedUses:
+      - roomId: room-pantry
+        condition:
+          all: [lever-a-set]
+          none: [lever-b-set]
+          reset: [lever-a-set, lever-b-set]
+        effects:
+          - { kind: set-flag, flag: pantry-row-set, value: true }
     authoring:
       useNotes: >-
-        USE check plate: code-owned AUTHORED_USES row (all lever-a-set, none
+        USE check plate: bare targetedUses row on this card (all lever-a-set, none
         lever-b-set). Success sets pantry-row-set. Failure speaks
         useText.blocked and resets both levers.
 
@@ -2253,6 +2309,35 @@ items:
               question," the master says, to the sheet. "I mean. I find I
               have nothing to add." He reads it once, then again, and the
               second reading is slower. The waistcoat goes still.
+      - roomId: room-prompt-press
+        requires:
+          - notation-mastered
+          - dinner-settled
+          - pantry-open
+          - portraits-matched
+          - table-tested
+          - quiz-passed:quiz-testimony
+          - quiz-passed:quiz-compound-rows
+        effects:
+          - { kind: set-flag, flag: press-warmed, value: true }
+          - { kind: set-flag, flag: boole-unmasked, value: true }
+          - kind: set-actor-state
+            actorId: npc-boole
+            stateId: actorstate-boole-caught
+          - { kind: grant-item, itemId: item-boole-system-prompt }
+          - kind: message
+            text: >-
+              The handle comes round, the platen comes down, and the sheet
+              lifts printed and warm. It is headed SYSTEM PROMPT, and the
+              lines under the heading are instructions, each one addressed to
+              a man who has been following them all evening. "Great
+              question," the master says, to the sheet. "I mean. I find I
+              have nothing to add." He reads it once, then again, and the
+              second reading is slower. The waistcoat goes still.
+    verbAliases:
+      - verb: pull
+        pattern: impliedTarget
+        targetId: item-prompt-press
     initialRoom: room-prompt-press
     authoring:
       useNotes: >-
@@ -2263,13 +2348,14 @@ items:
         (set by quiz-compound-rows' onPass). Its effects in order set
         press-warmed and boole-unmasked, set npc-boole
         to actorstate-boole-caught, grant item-boole-system-prompt and speak
-        the press printing beat. A bare use of the handle reads the neutral
-        success line carried identically by useText.success and
-        interactionText.success, truthful in every state. The targeted row
-        speaks its message effect on success and reads useText.blocked when
-        its requirements are unmet. interactionText.blocked carries the
-        identical blocked guidance for the bare-use path, so either reading
-        still names the standing requirements truthfully.
+        the press printing beat. The pull verb alias, with pattern
+        impliedTarget and targetId item-prompt-press, rewrites pull press
+        handle to that targeted form, with the command defaulting to use.
+        A bare targetedUses row with no targetId serves bare use press
+        handle in room-prompt-press, with the same requires and the same
+        effects in the same order, including the same message effect text.
+        Unmet requirements on either form speak the blocked guidance, so
+        either form still names the standing requirements truthfully.
         F9 editor judgement: the refusal names the record set and their
         places plus the testimony quiz setting in the study and NOT's
         compound rows quiz at the back stairs, so an early attempt is

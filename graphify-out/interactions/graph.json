@@ -7738,6 +7738,19 @@
       }
     },
     {
+      "id": "content_scenery_servants_dumbwaiter",
+      "label": "scenery-servants-dumbwaiter",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
       "id": "content_scenery_upper_landing_window",
       "label": "scenery-upper-landing-window",
       "source_file": "src/content/authored/rooms.ts",
@@ -8004,7 +8017,7 @@
       "id": "content_candle_00_lit",
       "label": "candle-00-lit",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L67",
+      "source_location": "L62",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8018,7 +8031,7 @@
       "id": "content_candle_01_lit",
       "label": "candle-01-lit",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L67",
+      "source_location": "L62",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8032,7 +8045,7 @@
       "id": "content_candle_10_lit",
       "label": "candle-10-lit",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L67",
+      "source_location": "L62",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8046,7 +8059,7 @@
       "id": "content_candle_11_lit",
       "label": "candle-11-lit",
       "source_file": "src/content/authored/items.ts",
-      "source_location": "L67",
+      "source_location": "L62",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8054,6 +8067,48 @@
         "card_path": "1-6-logical-operators/rooms.yaml",
         "area_id": "1-6-logical-operators",
         "namedBy": "targetedUses"
+      }
+    },
+    {
+      "id": "content_compound_rows_lit",
+      "label": "compound-rows-lit",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L22",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_and_left_bell_rung",
+      "label": "and-left-bell-rung",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L14",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_and_right_bell_rung",
+      "label": "and-right-bell-rung",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L14",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
       }
     },
     {
@@ -8141,6 +8196,34 @@
       }
     },
     {
+      "id": "content_not_sign_turned",
+      "label": "not-sign-turned",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_xor_one_dish",
+      "label": "xor-one-dish",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
+      }
+    },
+    {
       "id": "content_portrait_xor_hung",
       "label": "portrait-xor-hung",
       "source_file": "src/content/authored/puzzles.ts",
@@ -8159,6 +8242,48 @@
       "label": "portrait-not-hung",
       "source_file": "src/content/authored/puzzles.ts",
       "source_location": "L21",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_lever_a_set",
+      "label": "lever-a-set",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L20",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/puzzles.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_lever_b_set",
+      "label": "lever-b-set",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L102",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators",
+        "namedBy": "targetedUses"
+      }
+    },
+    {
+      "id": "content_pantry_row_set",
+      "label": "pantry-row-set",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L20",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8407,6 +8532,76 @@
       }
     },
     {
+      "id": "content_nia_observation_recovered",
+      "label": "nia-observation-recovered",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L25",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/puzzles.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_mateo_reading_recovered",
+      "label": "mateo-reading-recovered",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L25",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/puzzles.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_kofi_operation_recovered",
+      "label": "kofi-operation-recovered",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L25",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/puzzles.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_quiz_passed_quiz_assistance_orientation",
+      "label": "quiz-passed:quiz-assistance-orientation",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L25",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/puzzles.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_assistance_dial_calibrated",
+      "label": "assistance-dial-calibrated",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L25",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/puzzles.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "requirements"
+      }
+    },
+    {
       "id": "content_marks_done",
       "label": "marks-done",
       "source_file": "src/content/authored/puzzles.ts",
@@ -8547,20 +8742,6 @@
       }
     },
     {
-      "id": "content_xor_one_dish",
-      "label": "xor-one-dish",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L17",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
-      }
-    },
-    {
       "id": "content_xor_choice_said",
       "label": "xor-choice-said",
       "source_file": "src/content/authored/puzzles.ts",
@@ -8684,48 +8865,6 @@
         "card_path": "assistance-ward/npcs.yaml",
         "area_id": "assistance-ward",
         "namedBy": "isActive"
-      }
-    },
-    {
-      "id": "content_nia_observation_recovered",
-      "label": "nia-observation-recovered",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L25",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "assistance-ward/puzzles.yaml",
-        "area_id": "assistance-ward",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_mateo_reading_recovered",
-      "label": "mateo-reading-recovered",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L25",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "assistance-ward/puzzles.yaml",
-        "area_id": "assistance-ward",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_kofi_operation_recovered",
-      "label": "kofi-operation-recovered",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L25",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "assistance-ward/puzzles.yaml",
-        "area_id": "assistance-ward",
-        "namedBy": "requirements"
       }
     },
     {
@@ -8925,48 +9064,6 @@
       }
     },
     {
-      "id": "content_quiz_passed_quiz_assistance_orientation",
-      "label": "quiz-passed:quiz-assistance-orientation",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L25",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "assistance-ward/puzzles.yaml",
-        "area_id": "assistance-ward",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_and_left_bell_rung",
-      "label": "and-left-bell-rung",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L14",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_and_right_bell_rung",
-      "label": "and-right-bell-rung",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L14",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
-      }
-    },
-    {
       "id": "content_unlocked_item_sigil_case_and",
       "label": "unlocked:item-sigil-case-and",
       "source_file": "src/content/authored/puzzles.ts",
@@ -9020,20 +9117,6 @@
         "card_path": "1-6-logical-operators/puzzles.yaml",
         "area_id": "1-6-logical-operators",
         "namedBy": "onSolve"
-      }
-    },
-    {
-      "id": "content_not_sign_turned",
-      "label": "not-sign-turned",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L16",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
       }
     },
     {
@@ -9093,62 +9176,6 @@
       }
     },
     {
-      "id": "content_lever_a_set",
-      "label": "lever-a-set",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L20",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_pantry_row_set",
-      "label": "pantry-row-set",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L20",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_compound_rows_lit",
-      "label": "compound-rows-lit",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L22",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/puzzles.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "requirements"
-      }
-    },
-    {
-      "id": "content_assistance_dial_calibrated",
-      "label": "assistance-dial-calibrated",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L25",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "assistance-ward/puzzles.yaml",
-        "area_id": "assistance-ward",
-        "namedBy": "requirements"
-      }
-    },
-    {
       "id": "content_tutorial_complete",
       "label": "tutorial-complete",
       "source_file": "src/content/authored/puzzles.ts",
@@ -9175,317 +9202,9 @@
         "area_id": "assistance-ward",
         "namedBy": "description"
       }
-    },
-    {
-      "id": "content_lever_b_set",
-      "label": "lever-b-set",
-      "source_file": "src/core/commands/interactionTables.ts",
-      "source_location": "L118",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-6-logical-operators/rooms.yaml",
-        "area_id": "1-6-logical-operators",
-        "namedBy": "AUTHORED_USES"
-      }
     }
   ],
   "links": [
-    {
-      "source": "content_item_assistance_calibration_dial",
-      "target": "content_assistance_dial_calibrated",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-assistance-records"
-      }
-    },
-    {
-      "source": "content_item_assistance_calibration_dial",
-      "target": "content_nia_observation_recovered",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-assistance-records"
-      }
-    },
-    {
-      "source": "content_item_assistance_calibration_dial",
-      "target": "content_mateo_reading_recovered",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-assistance-records"
-      }
-    },
-    {
-      "source": "content_item_assistance_calibration_dial",
-      "target": "content_priya_reasoning_recovered",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-assistance-records"
-      }
-    },
-    {
-      "source": "content_item_assistance_calibration_dial",
-      "target": "content_kofi_operation_recovered",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-assistance-records"
-      }
-    },
-    {
-      "source": "content_item_assistance_calibration_dial",
-      "target": "content_quiz_passed_quiz_assistance_orientation",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L134",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-assistance-records"
-      }
-    },
-    {
-      "source": "content_item_left_bell_cord",
-      "target": "content_and_left_bell_rung",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L72",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-servants-hall"
-      }
-    },
-    {
-      "source": "content_item_right_bell_cord",
-      "target": "content_and_right_bell_rung",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L73",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-servants-hall"
-      }
-    },
-    {
-      "source": "content_item_sign",
-      "target": "content_not_sign_turned",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L86",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-back-stairs"
-      }
-    },
-    {
-      "source": "content_item_lever_a",
-      "target": "content_lever_a_set",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L101",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-pantry"
-      }
-    },
-    {
-      "source": "content_item_lever_b",
-      "target": "content_lever_b_set",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L102",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-pantry"
-      }
-    },
-    {
-      "source": "content_item_check_plate",
-      "target": "content_pantry_row_set",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L103",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-pantry"
-      }
-    },
-    {
-      "source": "content_item_check_plate",
-      "target": "content_lever_a_set",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L103",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-pantry"
-      }
-    },
-    {
-      "source": "content_item_check_plate",
-      "target": "content_lever_b_set",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L103",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-pantry"
-      }
-    },
-    {
-      "source": "content_item_check_dial",
-      "target": "content_compound_rows_lit",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L62",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-boole-study"
-      }
-    },
-    {
-      "source": "content_item_check_dial",
-      "target": "content_candle_00_lit",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L62",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-boole-study"
-      }
-    },
-    {
-      "source": "content_item_check_dial",
-      "target": "content_candle_01_lit",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L62",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-boole-study"
-      }
-    },
-    {
-      "source": "content_item_check_dial",
-      "target": "content_candle_10_lit",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L62",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-boole-study"
-      }
-    },
-    {
-      "source": "content_item_check_dial",
-      "target": "content_candle_11_lit",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L62",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "AUTHORED_USES",
-        "roomId": "room-boole-study"
-      }
-    },
-    {
-      "source": "content_item_soup",
-      "target": "content_xor_one_dish",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L90",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "TAKE_INTERACTIONS",
-        "roomId": "room-back-stairs"
-      }
-    },
-    {
-      "source": "content_item_pudding",
-      "target": "content_xor_one_dish",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/items.ts",
-      "source_location": "L91",
-      "_origin": "derived",
-      "metadata": {
-        "producer": "interaction-table",
-        "table": "TAKE_INTERACTIONS",
-        "roomId": "room-back-stairs"
-      }
-    },
     {
       "source": "content_item_sigil_case_and",
       "target": "content_unlocked_item_sigil_case_and",
@@ -12404,6 +12123,72 @@
       }
     },
     {
+      "source": "content_item_check_dial",
+      "target": "content_candle_00_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L62",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "candle-00-lit",
+        "roomId": "room-boole-study"
+      }
+    },
+    {
+      "source": "content_item_check_dial",
+      "target": "content_candle_01_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L62",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "candle-01-lit",
+        "roomId": "room-boole-study"
+      }
+    },
+    {
+      "source": "content_item_check_dial",
+      "target": "content_candle_10_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L62",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "candle-10-lit",
+        "roomId": "room-boole-study"
+      }
+    },
+    {
+      "source": "content_item_check_dial",
+      "target": "content_candle_11_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L62",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "candle-11-lit",
+        "roomId": "room-boole-study"
+      }
+    },
+    {
+      "source": "content_item_check_dial",
+      "target": "content_compound_rows_lit",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L62",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "compound-rows-lit",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_boole_study",
       "target": "content_item_candle_00",
       "relation": "holds",
@@ -12836,6 +12621,20 @@
       }
     },
     {
+      "source": "content_item_left_bell_cord",
+      "target": "content_and_left_bell_rung",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L72",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "and-left-bell-rung",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_servants_hall",
       "target": "content_item_right_bell_cord",
       "relation": "holds",
@@ -12845,6 +12644,20 @@
       "_origin": "derived",
       "metadata": {
         "initialRoom": "room-servants-hall"
+      }
+    },
+    {
+      "source": "content_item_right_bell_cord",
+      "target": "content_and_right_bell_rung",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L73",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "and-right-bell-rung",
+        "value": true
       }
     },
     {
@@ -13304,6 +13117,20 @@
       }
     },
     {
+      "source": "content_item_sign",
+      "target": "content_not_sign_turned",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L86",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "not-sign-turned",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_back_stairs",
       "target": "content_item_back_door",
       "relation": "holds",
@@ -13352,6 +13179,21 @@
       }
     },
     {
+      "source": "content_item_soup",
+      "target": "content_xor_one_dish",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L90",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "xor-one-dish",
+        "value": true,
+        "roomId": "room-back-stairs"
+      }
+    },
+    {
       "source": "content_room_back_stairs",
       "target": "content_item_pudding",
       "relation": "holds",
@@ -13361,6 +13203,21 @@
       "_origin": "derived",
       "metadata": {
         "initialRoom": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_item_pudding",
+      "target": "content_xor_one_dish",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L91",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "xor-one-dish",
+        "value": true,
+        "roomId": "room-back-stairs"
       }
     },
     {
@@ -13554,6 +13411,20 @@
       }
     },
     {
+      "source": "content_item_lever_a",
+      "target": "content_lever_a_set",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L101",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "lever-a-set",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_pantry",
       "target": "content_item_lever_b",
       "relation": "holds",
@@ -13566,6 +13437,20 @@
       }
     },
     {
+      "source": "content_item_lever_b",
+      "target": "content_lever_b_set",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L102",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "lever-b-set",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_pantry",
       "target": "content_item_check_plate",
       "relation": "holds",
@@ -13575,6 +13460,46 @@
       "_origin": "derived",
       "metadata": {
         "initialRoom": "room-pantry"
+      }
+    },
+    {
+      "source": "content_item_check_plate",
+      "target": "content_lever_a_set",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L103",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "lever-a-set",
+        "roomId": "room-pantry"
+      }
+    },
+    {
+      "source": "content_item_check_plate",
+      "target": "content_lever_b_set",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L103",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "lever-b-set",
+        "roomId": "room-pantry"
+      }
+    },
+    {
+      "source": "content_item_check_plate",
+      "target": "content_pantry_row_set",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L103",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "pantry-row-set",
+        "value": true
       }
     },
     {
@@ -13773,6 +13698,97 @@
       "metadata": {
         "effectKind": "grant-item",
         "itemId": "item-boole-system-prompt"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_notation_mastered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "notation-mastered",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_dinner_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "dinner-settled",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_pantry_open",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "pantry-open",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_portraits_matched",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "portraits-matched",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_table_tested",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "table-tested",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_quiz_passed_quiz_testimony",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "quiz-passed:quiz-testimony",
+        "roomId": "room-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
+      "target": "content_quiz_passed_quiz_compound_rows",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "quiz-passed:quiz-compound-rows",
+        "roomId": "room-prompt-press"
       }
     },
     {
@@ -14406,6 +14422,85 @@
       "_origin": "derived",
       "metadata": {
         "initialRoom": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_nia_observation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L134",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "nia-observation-recovered",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L134",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "mateo-reading-recovered",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_priya_reasoning_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L134",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "priya-reasoning-recovered",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_kofi_operation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L134",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "kofi-operation-recovered",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_quiz_passed_quiz_assistance_orientation",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L134",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "quiz-passed:quiz-assistance-orientation",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_assistance_dial_calibrated",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L134",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "assistance-dial-calibrated",
+        "value": true
       }
     },
     {

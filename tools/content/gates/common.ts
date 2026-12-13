@@ -13,7 +13,6 @@ import type {
 // re-exported here beside the targetedUses/targetedPuts checks so existing
 // imports from this module keep resolving it.
 export { verbAliasFindings } from './verbAliases.ts';
-export type { VerbAliasTableOverride } from './verbAliases.ts';
 
 // The shared card-entry reads live in ./cardEntries.ts, below this module,
 // so sibling gates can use them without cycling through this file. They are
@@ -252,8 +251,39 @@ export function allEffects(
 
 // Authoring meaning checks for the generic `targetedUses` field. The schema
 // keeps each effect kind verbatim, so an out-of-union kind can be named here.
-// A row's target is a reference to an item or declared scenery entry in the
-// same card set.
+// A targeted row's target is a reference to an item or declared scenery entry
+// in the same card set. A bare row (no `targetId`) skips the target check
+// and may not carry both `requires` and `condition`. A message effect on a
+// bare row is allowed: it is the row success prose at runtime.
+function targetedUseRowFindings(
+  item: CardEntry,
+  row: Record<string, unknown>,
+  targetIds: ReadonlySet<string>,
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const push = (message: string): void => {
+    found.push(finding(item.path, item.entry, message, 'content-ids'));
+  };
+  const declaringId = asText(item.data['id']);
+  const targetId = asText(row['targetId']);
+  if (targetId.length > 0 && !targetIds.has(targetId)) {
+    push(`targetedUses target '${targetId}' names no item in the card set`);
+  }
+  if (Object.hasOwn(row, 'requires') && Object.hasOwn(row, 'condition')) {
+    push(
+      `targetedUses row on '${declaringId}' carries both requires and condition`,
+    );
+  }
+  const effects = asObjectArray(row['effects']);
+  for (const effect of effects) {
+    const kind = asText(effect['kind']);
+    if (!EFFECT_KINDS.has(kind)) {
+      push(`unknown effect kind '${kind}' in targetedUses`);
+    }
+  }
+  return found;
+}
+
 export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
   const items = collection(cards, 'items');
   const targetIds = new Set([...idsOf(items), ...idsOf(sceneryEntries(cards))]);
@@ -261,31 +291,63 @@ export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
   for (const item of items) {
     const rows = asObjectArray(item.data['targetedUses']);
     for (const row of rows) {
-      const targetId = asText(row['targetId']);
-      if (targetId.length > 0 && !targetIds.has(targetId)) {
-        found.push(
-          finding(
-            item.path,
-            item.entry,
-            `targetedUses target '${targetId}' names no item in the card set`,
-            'content-ids',
-          ),
-        );
-      }
-      const effects = asObjectArray(row['effects']);
-      for (const effect of effects) {
-        const kind = asText(effect['kind']);
-        if (!EFFECT_KINDS.has(kind)) {
-          found.push(
-            finding(
-              item.path,
-              item.entry,
-              `unknown effect kind '${kind}' in targetedUses`,
-              'content-ids',
-            ),
-          );
-        }
-      }
+      found.push(...targetedUseRowFindings(item, row, targetIds));
+    }
+  }
+  // The take claim checks ride this seam: validate.ts already calls
+  // targetedUseFindings for every targeted row family, so the
+  // targetedTakes rule is enforced by content:validate here.
+  return [...found, ...targetedTakeFindings(cards)];
+}
+
+// Authoring meaning checks for the generic `targetedTakes` field, mirroring
+// the targetedPuts reference checks. A take row is declared on the taken
+// item, carries an explicit room the take happens in, and claims the flag of
+// its sole set-flag effect: exactly one effect, of kind `set-flag` with
+// value true, and no other effect kinds, so the claimed flag derivation
+// stays unambiguous.
+function targetedTakeRowFindings(
+  item: CardEntry,
+  row: Record<string, unknown>,
+  roomIds: ReadonlySet<string>,
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const push = (message: string): void => {
+    found.push(finding(item.path, item.entry, message, 'content-ids'));
+  };
+  const declaringId = asText(item.data['id']);
+  const roomId = asText(row['roomId']);
+  if (roomId.length > 0 && !roomIds.has(roomId)) {
+    push(`targetedTakes roomId '${roomId}' names no room in the card set`);
+  }
+  const effects = asObjectArray(row['effects']);
+  for (const effect of effects) {
+    const kind = asText(effect['kind']);
+    if (!EFFECT_KINDS.has(kind)) {
+      push(`unknown effect kind '${kind}' in targetedTakes`);
+    }
+  }
+  const sole = effects.length === 1 ? effects[0] : undefined;
+  if (
+    sole === undefined ||
+    asText(sole['kind']) !== 'set-flag' ||
+    sole['value'] !== true
+  ) {
+    push(
+      `targetedTakes row on '${declaringId}' in room '${roomId}' must carry exactly one set-flag effect with value true and no other effect kinds`,
+    );
+  }
+  return found;
+}
+
+export function targetedTakeFindings(cards: ParsedCardSet): readonly Finding[] {
+  const items = collection(cards, 'items');
+  const roomIds = idsOf(collection(cards, 'rooms'));
+  const found: Finding[] = [];
+  for (const item of items) {
+    const rows = asObjectArray(item.data['targetedTakes']);
+    for (const row of rows) {
+      found.push(...targetedTakeRowFindings(item, row, roomIds));
     }
   }
   return found;

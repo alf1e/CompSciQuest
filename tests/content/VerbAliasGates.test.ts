@@ -4,15 +4,12 @@
 // warrant and duplicate findings; the schema shape stays lenient (VA-GEN-03).
 // Synthetic in-memory YAML cards only; no authored card is read or written.
 import { describe, expect, it } from 'vitest';
-import { verbAliasFindings } from '../../tools/content/gates/common.ts';
-import type { VerbAliasTableOverride } from '../../tools/content/gates/verbAliases.ts';
 import {
   findingText,
   loadSchema,
   loadValidation,
   parsedCard,
   type Finding,
-  type ParsedCardSet,
 } from '../fixtures/contentToolchain';
 
 const ROOM_ID = 'room-alpha';
@@ -413,55 +410,41 @@ describe('VA-GATE verb-alias findings (content-toolchain.md §4)', () => {
     expect(findings, 'portrait-style targetedPuts warrant').toEqual([]);
   });
 
-  // VA-GATE-12 code-table branch (plan §5.3 bullet 4; matrix VA-GATE-12):
-  // a code-table warrant requires an EXACT (itemId, targetId) pair match in
-  // AUTHORED_USES or PUT_INTERACTIONS for the same pair; a bare (targetless)
-  // row never warrants an impliedTarget declaration. Corrected by code-lead
-  // ruling 2026-12-13, replacing the earlier by-item reading.
-  // Seam: the production gate `verbAliasFindings(cards, tables?)` imported
-  // from tools/content/gates/common.ts, where `tables` is the production
-  // `VerbAliasTableOverride` type from tools/content/gates/verbAliases.ts
-  // (an optional trailing override mirroring InteractionGraphSources in
-  // tools/content/graph/tables.ts).
-  it('VA-GATE-12: code-table-warranted impliedTarget and card-warranted impliedItem raise no finding', async () => {
-    const codeTableStyle = `${declaringWith([
-      { verb: 'yank', pattern: 'impliedTarget', targetId: 'item-kettle' },
-    ])}${KETTLE}`;
-    const { parseCardSet } = await loadSchema();
-    const parsed = parseCardSet({
-      files: [{ path: CARD_PATH, text: cardWithItems(codeTableStyle) }],
-    });
-    expect(
-      parsed.findings,
-      'the shape layer must stay lenient for gate-owned defects',
-    ).toEqual([]);
-    const cards: ParsedCardSet = {
-      cards: Object.entries(parsed.parsed).map(([path, data]) =>
-        parsedCard(path, data),
-      ),
-    };
-    const exactPairTables: VerbAliasTableOverride = {
-      authoredUses: [
-        { itemId: DECLARING, targetId: 'item-kettle', roomId: ROOM_ID },
-      ],
-    };
-    const exactPairFindings = filterVerbAliasFindings(
-      verbAliasFindings(cards, exactPairTables),
+  // VA-GATE-12 card-warrant branch (plan §5.3 bullet 4; matrix VA-GATE-12,
+  // REP66-03V and REP66-13): an impliedTarget declaration is warranted only
+  // by a card targetedUses row with the exact targetId, or a card
+  // targetedPuts pair. A bare targetedUses row (no targetId) never warrants
+  // an impliedTarget declaration.
+  it('VA-GATE-12: card-warranted impliedTarget raises no finding, a bare row alone does not warrant it, and card-warranted impliedItem raises no finding', async () => {
+    await expectClean(
+      'card targetedUses exact-pair warrant',
+      `${declaringWith(
+        [{ verb: 'yank', pattern: 'impliedTarget', targetId: 'item-kettle' }],
+        `    targetedUses:
+      - targetId: item-kettle
+        roomId: ${ROOM_ID}
+        effects:
+          - { kind: set-flag, flag: flag-yanked, value: true }
+`,
+      )}${KETTLE}`,
     );
-    expect(
-      exactPairFindings,
-      'exact (itemId,targetId) code-table pair warrant',
-    ).toEqual([]);
 
-    const bareRowTables: VerbAliasTableOverride = {
-      authoredUses: [{ itemId: DECLARING, roomId: ROOM_ID }],
-    };
-    const bareRowFindings = filterVerbAliasFindings(
-      verbAliasFindings(cards, bareRowTables),
+    const bareOnlyFindings = filterVerbAliasFindings(
+      await validateItems(
+        `${declaringWith(
+          [{ verb: 'yank', pattern: 'impliedTarget', targetId: 'item-kettle' }],
+          `    targetedUses:
+      - roomId: ${ROOM_ID}
+        effects:
+          - { kind: set-flag, flag: flag-yanked, value: true }
+`,
+        )}${KETTLE}`,
+      ),
+      DECLARING,
     );
     expect(
-      bareRowFindings,
-      'a bare (targetless) code-table row must not warrant impliedTarget',
+      bareOnlyFindings,
+      'a bare (targetless) card row must not warrant impliedTarget',
     ).toHaveLength(1);
 
     await expectClean(

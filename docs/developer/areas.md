@@ -372,20 +372,33 @@ enumerator, with no new selection mechanism. The runtime contract is owned by
 [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions);
 the card shape by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
 
-An item may also carry an optional `targetedUses` array for a targeted
-`use <item> on <target>` that applies authored effects. Declare each entry on
-the item card with IDs from the brief; the example identifiers are
-placeholders. Shape:
+An item may also carry an optional `targetedUses` array. A row with a
+`targetId` answers a targeted `use <item> on <target>`; a row with no
+`targetId` is the bare form and answers a bare `use <item>` in its `roomId`.
+Declare each entry on the used item card with IDs from the brief; the example
+identifiers are placeholders. A bare row carries either `requires` or a
+`condition` object (`all`, `none`, `rows`, `reset`), never both, and may
+carry a `message` effect. Its `effects` are the sole state writers on
+success. A message-carrying bare row speaks only its row messages on
+success; a message-less row takes its prose derived from the item
+(§5.2 states the suppression rule). Precedence, prose derivation
+and the repeat rule are owned by
+[application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)
+and [§5.2](application-and-ui.md#52-verb-table-and-handler-signature). Shape:
 [`targetedUseShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
-([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); runtime
-behaviour:
-[application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs).
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)).
 
 ```yaml
 targetedUses:
   - targetId: <target-item-id>
     roomId: <room-id>
     requires: [<flag-name>]
+    effects:
+      - { kind: set-flag, flag: <flag-name>, value: true }
+  - roomId: <room-id> # bare form: no targetId
+    condition:
+      all: [<flag-name>]
+      reset: [<other-flag-name>]
     effects:
       - { kind: set-flag, flag: <flag-name>, value: true }
 ```
@@ -398,7 +411,27 @@ an omitted `itemId` matches any item. Shape:
 resolution and precedence:
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature),
 item protection:
-[§5.1](application-and-ui.md#51-door-and-container-verbs).
+[§5.1](application-and-ui.md#51-door-and-container-verbs); repeat guard:
+[§5.1](application-and-ui.md#51-door-and-container-verbs) and
+[§5.4](application-and-ui.md#54-fixed-replies-for-the-item-verbs).
+
+An item may also carry an optional `targetedTakes` array for a grouped take.
+Declare each row on the taken item. A row is `{roomId, effects}` carrying
+exactly one `set-flag` effect with value `true` and no other effect kinds.
+The group flag is derived from that sole effect; the row names no separate
+flag field. The first take in that room claims the flag, and later group
+takes refuse in that room. Shape:
+[`targetedTakeShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); the
+claim and refusal contract is owned by
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
+
+```yaml
+targetedTakes:
+  - roomId: <room-id>
+    effects:
+      - { kind: set-flag, flag: <group-flag-name>, value: true }
+```
 
 An item may also carry an optional `verbAliases` array declaring extra command
 verbs scoped to that item. Omit the field when the item declares none. Each
@@ -438,13 +471,13 @@ Keep each entry coherent:
   `onTarget` and `wrappedIn` carry neither. A companion ID must name a declared
   item. Where `command` is present it is `use` or `put`, and `put` appears only
   with `impliedTarget`.
-- **Warrant.** Declare `impliedTarget` only where a matching row exists: a card
-  `targetedUses` row on the declaring item targeting `targetId`, a card
-  `targetedPuts` row on `targetId` naming the declaring item, or an exact
-  `(itemId, targetId)` pair in the code tables. Bare `useText` and a bare
-  code-table row never warrant it. Declare `impliedItem` only where the
-  `itemId` card carries a `targetedUses` row targeting the declaring item; no
-  code-table row warrants it.
+- **Warrant.** Declare `impliedTarget` only where an exact
+  `(itemId, targetId)` pair exists on cards: a card `targetedUses` row on
+  the declaring item targeting `targetId`, or a card `targetedPuts` row on
+  `targetId` naming the declaring item. A bare `targetedUses` row (no
+  `targetId`) and bare `useText` never warrant it. Declare `impliedItem`
+  only where the `itemId` card carries a `targetedUses` row targeting the
+  declaring item.
 - **Never more permissive.** An alias reaches the same handler, effects and
   refusals as its canonical form, so it never bypasses a visibility check or a
   required tool. Do not declare one expecting it to act on an item the player
