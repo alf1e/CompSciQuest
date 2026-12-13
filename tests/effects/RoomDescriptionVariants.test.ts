@@ -3,8 +3,8 @@
 // docs/developer/application-and-ui.md §6.1, §6.2; docs/developer/shared-rules.md
 // §5; branch-matrix CT-ROOM-01…13). Room descriptions resolve through
 // selectText with the neutral context in buildRoomSummary(), the move writes
-// the destination before building the summary while the area life gate still
-// reads the departed position, and World.getRoom is deleted. Content is built
+// the destination before building the summary, entry never changes lives
+// (application-and-ui.md §3.2; E-62-01/E-62-02), and World.getRoom is deleted. Content is built
 // directly here, bypassing authoring validation, so the self-visit snapshot
 // cases (CT-ROOM-07/08) can construct the shape validation rejects.
 import { describe, expect, expectTypeOf, it } from 'vitest';
@@ -25,7 +25,6 @@ import {
   CROSSED_ID,
   LIT_FLAG,
   LIVES_BEFORE,
-  LIVES_ON_ARRIVAL,
   MARKER_ID,
   PLAIN_ID,
   SAME_ID,
@@ -174,7 +173,7 @@ describe('conditional room descriptions (feature-32 S3)', () => {
     expect(state.player.position.roomId).toBe(CROSSED_ID);
   });
 
-  it('CT-ROOM-05: a cross-area move emits lives-changed from the departed area while the summary reads the entered room', () => {
+  it('CT-ROOM-05: a cross-area move emits room-entered only and changes no lives while the summary reads the entered room', () => {
     const bundle = ctBundle();
     const state = ctState({ roomId: START_ID });
     const events = createEffectApplier(state, {
@@ -183,18 +182,11 @@ describe('conditional room descriptions (feature-32 S3)', () => {
       random: new FakeRandom([0]),
     }).apply({ kind: 'move-player', roomId: CROSSED_ID, reason: 'go' });
 
-    expect(events.map((event) => event.type)).toEqual([
-      'room-entered',
-      'lives-changed',
-    ]);
-    expect(events.at(-1)).toEqual({
-      type: 'lives-changed',
-      lives: LIVES_ON_ARRIVAL,
-    });
+    expect(events.map((event) => event.type)).toEqual(['room-entered']);
     expect(roomEnteredOf(events).description).toBe(
       'Crossed room, entered now.',
     );
-    expect(state.player.lives).toBe(LIVES_ON_ARRIVAL);
+    expect(state.player.lives).toBe(LIVES_BEFORE);
     expect(state.player.position).toEqual({
       worldId: WORLD_ID,
       areaId: AREA_B,

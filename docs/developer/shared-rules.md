@@ -157,9 +157,7 @@ Conventions:
   Delegation stays behind this entry point: the `move-player` application in
   `src/core/effects/MovePlayerEffect.ts` (`applyMovePlayer()`, which writes the
   destination position and builds the room summary) is called only from
-  `EffectApplier`'s entity-effect path, and `areaChangeEvents()` stays in
-  `EffectApplier`, which appends its events, so the two modules do not import
-  each other.
+  `EffectApplier`'s entity-effect path.
   On a `roomDescription` message, `lines` are propagated unchanged to the
   emitted `message` event.
 - `transfer-item` uses the reserved owner ID `'player'`; other owners are actor
@@ -183,8 +181,8 @@ Conventions:
   trigger
   ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
 - `Session` owns game-over. There is no score-carrying effect variant.
-- `change-lives` also drives the gated area-entry reset; its gate and content
-  mapping are owned by
+- The area-completion lives restore also runs through the `change-lives`
+  writer; its completion definition and once-only rule are owned by
   [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions).
 
 ## 6. Scheduler (TADS fuse / daemon)

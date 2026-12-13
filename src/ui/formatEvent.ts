@@ -102,6 +102,11 @@ export function formatEvent(
       return [`Topic completed: **${topicLabel(bundle, event.topicId)}**.`];
     }
     case 'lives-changed': {
+      if (event.areaCompleted === true) {
+        return [
+          `Completing this area restores your lives to **${event.lives}**.`,
+        ];
+      }
       return [`Lives: **${event.lives}**.`];
     }
     case 'game-over': {

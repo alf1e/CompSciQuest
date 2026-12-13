@@ -5,5 +5,5 @@ export interface AreaDefinition {
   readonly name: string;
   readonly roomIds: readonly string[];
   readonly startRoomId: string; // level start for hazards and quiz failures
-  readonly lives: number; // reset value on entering the area
+  readonly lives: number; // lives restored on completing the area (§3.2)
 }
