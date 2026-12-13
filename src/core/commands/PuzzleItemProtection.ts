@@ -11,11 +11,6 @@ import type { Effect } from '../effects/Effect';
 import type { Condition } from '../rules/Condition';
 import { winGatingQuizzes } from '../scoring/WinSet';
 import type { TurnContext } from '../TurnContext';
-import {
-  AUTHORED_USES,
-  TAKE_INTERACTIONS,
-  USE_INTERACTIONS,
-} from './interactionTables';
 import { interactionFlagsForItem } from './InteractionRules';
 import { itemVisibility } from './ItemVisibility';
 import { flagsSetBy, producedFlagsForTopic } from './TopicFlags';
@@ -123,54 +118,44 @@ function seedExitPreconditions(
   }
 }
 
-// Every flag-producing rule in the fixed tables and the live bundle, with the
+// Every flag-producing rule in the live bundle, with the
 // room each row is scoped to. A row's produced flags are what it can set; its
 // read flags are what must already hold for it to set them. Conversation
 // topics produce their effects and started quizzes; their isActive conditions
 // gate activation, so they are not reads and topics carry no room.
 function flagProducers(context: TurnContext): readonly FlagProducer[] {
-  const useRows = USE_INTERACTIONS.map((row) => ({
-    produces: row.flags,
-    reads: row.requires ?? [],
-    roomId: row.roomId,
-  }));
-  const authoredRows = AUTHORED_USES.map((row) => {
-    const rule = row.rule ?? {};
-    return {
-      produces: row.setsFlag === undefined ? [] : [row.setsFlag],
-      reads: [
-        ...(row.requires ?? []),
-        ...(rule.all ?? []),
-        ...(rule.none ?? []),
-        ...(rule.reset ?? []),
-        ...(rule.rows ?? []).map((entry) => entry.flag),
-      ],
-      roomId: row.roomId,
-    };
-  });
   const targetedRows = context.bundle.items.all.flatMap((item) =>
-    (item.targetedUses ?? []).map((row) => ({
+    (item.targetedUses ?? []).map((row) => {
+      const reads: string[] = [...(row.requires ?? [])];
+      // Bare rows read their condition flags as well as plain requires.
+      if (row.targetId === undefined && row.condition !== undefined) {
+        const condition = row.condition;
+        reads.push(
+          ...(condition.all ?? []),
+          ...(condition.none ?? []),
+          ...(condition.reset ?? []),
+          ...(condition.rows ?? []).map((entry) => entry.flag),
+        );
+      }
+      return {
+        produces: flagsSetBy(row.effects),
+        reads,
+        roomId: row.roomId,
+      };
+    }),
+  );
+  const takeRows = context.bundle.items.all.flatMap((item) =>
+    (item.targetedTakes ?? []).map((row) => ({
       produces: flagsSetBy(row.effects),
-      reads: row.requires ?? [],
+      reads: [] as readonly string[],
       roomId: row.roomId,
     })),
   );
-  const takeRows = TAKE_INTERACTIONS.map((row) => ({
-    produces: [row.groupFlag],
-    reads: [],
-    roomId: row.roomId,
-  }));
   const topicRows = context.bundle.conversationTopics.all.map((topic) => ({
     produces: producedFlagsForTopic(context, topic),
     reads: [],
   }));
-  return [
-    ...useRows,
-    ...authoredRows,
-    ...targetedRows,
-    ...takeRows,
-    ...topicRows,
-  ];
+  return [...targetedRows, ...takeRows, ...topicRows];
 }
 
 // Repeat until no producer adds a flag: a producer whose output is needed adds

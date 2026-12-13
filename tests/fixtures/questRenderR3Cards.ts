@@ -1,7 +1,6 @@
 // R3 Actions renderer cards: deterministic in-memory literals appended to the
 // R1 fixture set. Every assertion runs through MemoryContentIo and runCli; no
 // real card set, filesystem, clock, randomness or network is touched.
-import { AUTHORED_USES } from '../../src/core/commands/interactionTables';
 import { MemoryContentIo } from './contentToolchain';
 import {
   ITEM_CACHE,
@@ -21,6 +20,11 @@ export const ITEM_PROSE = 'item-prose-dial';
 export const ITEM_CONTAINER = 'item-sorting-bin';
 export const ITEM_GIFT = 'item-gift-token';
 export const ITEM_MESSAGE = 'item-message-dial';
+export const ITEM_BARE = 'item-bare-dial';
+export const BARE_FLAG = 'flag-bare-rung';
+export const ITEM_DISH = 'item-soup';
+export const DISH_ROOM = 'room-back-stairs';
+export const DISH_FLAG = 'xor-one-dish';
 export const PUZZLE_R3_PRODUCER = 'puzzle-r3-producer';
 export const PUZZLE_R3_CONSUMER = 'puzzle-r3-consumer';
 
@@ -28,21 +32,14 @@ export const PUZZLE_R3_CONSUMER = 'puzzle-r3-consumer';
 // message as presence there, while §5.8 keeps the text for artefact printers.
 export const MESSAGE_TEXT = 'The message dial whispers the sorting rule.';
 
-// BME-39: the negative control's only interaction row stays code-owned in
-// AUTHORED_USES (the retained left bell cord, BME-25), so the control
-// derives its item, room and flag from that surviving row rather than
-// restating them. The migrated burner rows no longer qualify: their
-// cards now own targetedUses rows, which would print Actions lines.
-const codeOwned = AUTHORED_USES.find(
-  (row) => row.itemId === 'item-left-bell-cord',
-);
-if (codeOwned === undefined) {
-  throw new Error('R3 fixture: AUTHORED_USES must keep the left-bell-cord row');
-}
-export const CODE_OWNED_ITEM = codeOwned.itemId;
-export const CODE_OWNED_ROOM = codeOwned.roomId;
-export const CODE_OWNED_FLAG = codeOwned.setsFlag ?? '';
-export const CODE_OWNED_PROSE = 'The left bell cord swings and rings.';
+// BME-39 negative control: a useText-only fixture item carrying no card
+// rows at all. Its prose prints under the item, and no Actions line can
+// appear for it, preserving the intent the retired code-owned bell-cord
+// control served. It is distinct from the prose dial item so both steps
+// print their full item text.
+export const PROSE_CONTROL_ITEM = 'item-prose-control';
+export const PROSE_CONTROL_ROOM = ROOM_HALL;
+export const PROSE_CONTROL_PROSE = 'The control dial rests quietly.';
 
 // Exported so the test classifies them with the canonical predicate instead of
 // a copy of its rule (P §5.7).
@@ -79,11 +76,11 @@ export const USE_SCENERY_ROW: Data = {
   effects: [{ kind: 'set-flag', flag: 'hangers-used', value: true }],
 };
 
-function servantsRoom(): Data {
+function backStairsRoom(): Data {
   return {
-    id: CODE_OWNED_ROOM,
-    title: 'Servants Hall',
-    description: 'A hall of brass bells.',
+    id: DISH_ROOM,
+    title: 'The Back Stairs',
+    description: 'A stair landing with a tray.',
     exits: [],
     score: 0,
   };
@@ -131,6 +128,14 @@ function extraItems(): Data[] {
       initialRoom: ROOM_HALL,
     },
     {
+      id: PROSE_CONTROL_ITEM,
+      name: 'control dial',
+      portable: true,
+      description: 'A dial with only quiet prose.',
+      useText: { success: PROSE_CONTROL_PROSE },
+      initialRoom: PROSE_CONTROL_ROOM,
+    },
+    {
       id: ITEM_CONTAINER,
       name: 'sorting bin',
       fixture: 'container',
@@ -162,11 +167,32 @@ function extraItems(): Data[] {
       ],
     },
     {
-      id: CODE_OWNED_ITEM,
-      name: 'left bell cord',
-      description: 'A worn bell cord.',
-      useText: { success: CODE_OWNED_PROSE },
-      initialRoom: CODE_OWNED_ROOM,
+      id: ITEM_BARE,
+      name: 'bare dial',
+      aliases: ['bare dial'],
+      portable: true,
+      description: 'A dial with only a bare row.',
+      initialRoom: ROOM_HALL,
+      targetedUses: [
+        {
+          roomId: ROOM_HALL,
+          effects: [{ kind: 'set-flag', flag: BARE_FLAG, value: true }],
+        },
+      ],
+    },
+    {
+      id: ITEM_DISH,
+      name: 'soup',
+      aliases: ['soup'],
+      portable: true,
+      description: 'A bowl of soup waits on the tray.',
+      initialRoom: DISH_ROOM,
+      targetedTakes: [
+        {
+          roomId: DISH_ROOM,
+          effects: [{ kind: 'set-flag', flag: DISH_FLAG, value: true }],
+        },
+      ],
     },
   ];
 }
@@ -204,7 +230,7 @@ function extendedCard(path: string, extend: (data: Data) => void): string {
 
 function extendRooms(data: Data): void {
   const rooms = data['rooms'] as Data[];
-  rooms.push(servantsRoom());
+  rooms.push(backStairsRoom());
   const hall = rooms.find((room) => room['id'] === ROOM_HALL);
   const hangers = (hall?.['scenery'] as Data[] | undefined)?.find(
     (entry) => entry['id'] === SCENERY_HANGERS,
@@ -213,6 +239,22 @@ function extendRooms(data: Data): void {
     throw new Error('R3 fixture: the hall must keep its sample hangers');
   }
   hangers['targetedPuts'] = [PUT_SCENERY_ROW];
+  if (hall === undefined) {
+    throw new Error('R3 fixture: the hall must keep its sample hangers');
+  }
+  // QR-ACT-07: the hall description gains a variant selected only once the
+  // bare dial row has set its flag, so the credited bare use produces a
+  // room-change block. The default text is unchanged and the variant is
+  // dormant in every other R3 quest, which never sets that flag.
+  hall['description'] = {
+    default: 'A hall of five type bins.',
+    variants: [
+      {
+        when: { kind: 'flag-set', flag: BARE_FLAG },
+        text: 'A hall of five type bins, with the bare dial rung.',
+      },
+    ],
+  };
   const items = data['items'] as Data[];
   const cache = items.find((item) => item['id'] === ITEM_CACHE);
   if (cache === undefined) {

@@ -5,7 +5,6 @@
 import { describe, expect, it } from 'vitest';
 import { runCli } from '../../tools/content/cli';
 import { isPutDestructive } from '../../tools/content/gates/common';
-import { AUTHORED_USES } from '../../src/core/commands/interactionTables';
 import {
   AREA_ID,
   ITEM_CACHE,
@@ -24,22 +23,26 @@ import {
 } from '../fixtures/questRenderR2Output';
 import { entryQuest, PUZZLE_CONSUMER, r2Io } from '../fixtures/questRenderR2';
 import {
-  CODE_OWNED_FLAG,
-  CODE_OWNED_ITEM,
-  CODE_OWNED_PROSE,
-  CODE_OWNED_ROOM,
+  BARE_FLAG,
+  DISH_FLAG,
+  DISH_ROOM,
+  ITEM_BARE,
+  ITEM_DISH,
+  PROSE_CONTROL_PROSE,
   ITEM_CONTAINER,
   ITEM_USE,
   MESSAGE_TEXT,
   PUZZLE_R3_PRODUCER,
   PUT_SPECIFIC_ROW,
   PUT_WILDCARD_ROW,
+  bareQuest,
   messageQuest,
   positionQuest,
   proseQuest,
   putsQuest,
   r3Io,
   sceneryQuest,
+  takeQuest,
   topicsQuest,
   usesQuest,
 } from '../fixtures/questRenderR3';
@@ -49,6 +52,10 @@ const PROMPT_TOKEN = '(You could hand over the cache.)';
 
 function render(quests: readonly Data[]) {
   return runCli(['render', AREA_ID], r3Io(quests));
+}
+
+function renderPlayerFacing(quests: readonly Data[]): string {
+  return expectOk(runCli(['render', AREA_ID, '--player-facing'], r3Io(quests)));
 }
 
 function expectOk(run: RenderRun): string {
@@ -263,37 +270,62 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     expect(row).not.toMatch(new RegExp(`ON ${SCENERY_HANGERS}(?: |$)`));
   });
 
-  it('QR-ACT-03/BME-39: useText-only prose and a topic-only step both print no Actions block, and a code-owned AUTHORED_USES row yields no line either', () => {
-    // BME-39: the control now exercises the retained code-owned bell-cord
-    // row. The burner rows migrated to card targetedUses, so they no
-    // longer prove the ignore-code-tables principle.
-    expect(
-      AUTHORED_USES.some(
-        (row) =>
-          row.itemId === CODE_OWNED_ITEM &&
-          row.roomId === CODE_OWNED_ROOM &&
-          row.setsFlag === CODE_OWNED_FLAG,
-      ),
-      'AUTHORED_USES must own the bell-cord row this control exercises',
-    ).toBe(true);
+  it('QR-ACT-06: a credited targetedTakes row prints a TAKE line crediting the one-course flag', () => {
+    const out = expectOk(render([takeQuest()]));
+    const section = sectionOf(out, 'step-actions-take');
+    const actions = blockUnder(section, 'Actions');
 
+    expect(actions).not.toBe('');
+    expect(linesMatching(actions, /\bTAKE\b/)).toHaveLength(1);
+    const row = lineWith(actions, DISH_FLAG);
+    expect(row).toBe(
+      `- TAKE soup (${ITEM_DISH}) in The Back Stairs (${DISH_ROOM}): sets flag \`${DISH_FLAG}\``,
+    );
+
+    const player = renderPlayerFacing([takeQuest()]);
+    expect(player).toContain('`take soup`');
+  });
+
+  it('QR-ACT-07: a credited bare targetedUses row prints the bare USE form with no empty ON target', () => {
+    const out = expectOk(render([bareQuest()]));
+    const section = sectionOf(out, 'step-actions-bare-use');
+    const actions = blockUnder(section, 'Actions');
+
+    expect(actions).not.toBe('');
+    expect(linesMatching(actions, /\bUSE\b/)).toHaveLength(1);
+    const row = lineWith(actions, BARE_FLAG);
+    expect(row).toBe(
+      `- USE bare dial (${ITEM_BARE}) in Binary Hall (${ROOM_HALL}): sets flag \`${BARE_FLAG}\``,
+    );
+    expect(actions).not.toContain('ON  ');
+    expect(section).toContain(
+      '**Room description after USE bare dial: Binary Hall**',
+    );
+    expect(section).not.toContain('ON :');
+
+    const player = renderPlayerFacing([bareQuest()]);
+    expect(player).toContain('`use bare dial`');
+    expect(player).not.toContain('use bare dial on');
+  });
+
+  it('QR-ACT-03/BME-39: useText-only prose and a topic-only step both print no Actions block', () => {
     const out = expectOk(render([proseQuest()]));
 
-    // Negative control: the bell cord's only row is code-owned, and its
-    // step refs a topic with no targeted row. Topics never print under
-    // Actions, so the block is omitted entirely and no row line can
-    // appear at all, while its useText prose still prints with the item.
-    const codeOwned = sectionOf(out, 'step-actions-code-owned');
-    const codeOwnedActions = blockUnder(codeOwned, 'Actions');
-    expect(codeOwnedActions).toBe('');
-    expect(codeOwned.split('\n')).not.toContain('**Actions**');
-    expect(codeOwned).toContain(CODE_OWNED_PROSE);
-    expect(codeOwned).toContain('**Use text (success)**');
-    // No Actions bullet and no item targeted-row bullet: the bell cord's
-    // only row is code-owned, so nothing prints under a `- ` marker.
-    expect(linesMatching(codeOwned, /^- /)).toHaveLength(0);
-    expect(codeOwned).not.toContain(CODE_OWNED_FLAG);
-    expect(linesMatching(codeOwned, /\bUSE\b/)).toHaveLength(0);
+    // Negative control: the control item carries only useText prose (no
+    // card rows), and its step refs a topic with no targeted row. Topics
+    // never print under Actions, so the block is omitted entirely and no
+    // row line can appear at all, while its useText prose still prints
+    // with the item.
+    const control = sectionOf(out, 'step-actions-code-owned');
+    const controlActions = blockUnder(control, 'Actions');
+    expect(controlActions).toBe('');
+    expect(control.split('\n')).not.toContain('**Actions**');
+    expect(control).toContain(PROSE_CONTROL_PROSE);
+    expect(control).toContain('**Use text (success)**');
+    // No Actions bullet and no item targeted-row bullet for a prose-only
+    // item: nothing prints under a `- ` marker.
+    expect(linesMatching(control, /^- /)).toHaveLength(0);
+    expect(linesMatching(control, /\bUSE\b/)).toHaveLength(0);
 
     // Only useText prose, no targeted row and no topic: no Actions block at
     // all, while the fallback prose still prints with the item.

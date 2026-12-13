@@ -24,7 +24,11 @@ import {
 } from './index.ts';
 import { targetLabel, targetName } from './artefacts/labels.ts';
 import type { StepNode } from './modelTypes.ts';
-import { targetedRowKey, type RowCredits } from './producers.ts';
+import {
+  targetedRowKey,
+  type RowCredits,
+  type TargetedRowField,
+} from './producers.ts';
 
 // One Actions line with the command a room-prose change block labels itself
 // by. The line keeps its ID-bearing labels; the command uses the bare display
@@ -39,14 +43,14 @@ export interface ActionEntry {
   // row's effects without a second attribution walk.
   readonly declaringSlot: 'items' | 'scenery';
   readonly declaringId: string;
-  readonly field: 'targetedUses' | 'targetedPuts';
+  readonly field: TargetedRowField;
   readonly row: Readonly<Record<string, unknown>>;
 }
 
 interface DeclaredRow {
   readonly declaringId: string;
   readonly declaringSlot: 'items' | 'scenery';
-  readonly field: 'targetedUses' | 'targetedPuts';
+  readonly field: TargetedRowField;
   readonly key: string;
   readonly row: Record<string, unknown>;
 }
@@ -56,7 +60,7 @@ interface DeclaredRow {
 // shared row key the credit map is keyed by.
 function declaredRows(
   entry: IndexEntry | undefined,
-  field: 'targetedUses' | 'targetedPuts',
+  field: TargetedRowField,
   slot: 'items' | 'scenery',
 ): readonly DeclaredRow[] {
   if (entry === undefined) return [];
@@ -107,11 +111,16 @@ function useLine(index: RenderIndex, declared: DeclaredRow): string {
   const { declaringId, row } = declared;
   const targetId = asText(row['targetId']);
   const roomId = asText(row['roomId']);
-  return `USE ${itemLabel(index, declaringId)} ON ${targetLabel(index, targetId)} in ${roomName(index, roomId)} (${roomId})${requirementText(index, row['requires'])}${effectSummary(index, row)}`;
+  const onTarget =
+    targetId.length === 0 ? '' : ` ON ${targetLabel(index, targetId)}`;
+  return `USE ${itemLabel(index, declaringId)}${onTarget} in ${roomName(index, roomId)} (${roomId})${requirementText(index, row['requires'])}${effectSummary(index, row)}`;
 }
 
 function useCommand(index: RenderIndex, declared: DeclaredRow): string {
-  return `USE ${itemName(index, declared.declaringId)} ON ${targetName(index, asText(declared.row['targetId']))}`;
+  const targetId = asText(declared.row['targetId']);
+  return targetId.length === 0
+    ? `USE ${itemName(index, declared.declaringId)}`
+    : `USE ${itemName(index, declared.declaringId)} ON ${targetName(index, targetId)}`;
 }
 
 // targetedUses rows print only at their credited producing step (F1):
@@ -249,8 +258,55 @@ function putEntries(
   ];
 }
 
-// Every Actions entry for a step: uses then puts, each in the order the
-// crediting walk assigned them.
+function takeLine(index: RenderIndex, declared: DeclaredRow): string {
+  const { declaringId, row } = declared;
+  const roomId = asText(row['roomId']);
+  return `TAKE ${itemLabel(index, declaringId)} in ${roomName(index, roomId)} (${roomId})${effectSummary(index, row)}`;
+}
+
+function takeCommand(index: RenderIndex, declared: DeclaredRow): string {
+  return `TAKE ${itemName(index, declared.declaringId)}`;
+}
+
+// Take claim rows are declared on the taken item, mirroring use rows: they
+// print only at their credited producing step (F1), the first refing step
+// in the row room.
+function takeEntries(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly ActionEntry[] {
+  const rows: DeclaredRow[] = [];
+  const seen = new Set<string>();
+  for (const id of step.refs.items) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const declared = declaredRows(
+      index.items.get(id),
+      'targetedTakes',
+      'items',
+    );
+    rows.push(...declared.filter((row) => credits.get(row.key) === step.id));
+  }
+  const here = rows.filter(
+    ({ row }) => asText(row['roomId']) === step.effectiveRoom,
+  );
+  const elsewhere = rows.filter(
+    ({ row }) => asText(row['roomId']) !== step.effectiveRoom,
+  );
+  return [...here, ...elsewhere].map((declared) => ({
+    line: takeLine(index, declared),
+    command: takeCommand(index, declared),
+    rowKey: declared.key,
+    declaringSlot: declared.declaringSlot,
+    declaringId: declared.declaringId,
+    field: declared.field,
+    row: declared.row,
+  }));
+}
+
+// Every Actions entry for a step: uses, puts, then take claims, each in the
+// order the crediting walk assigned them.
 export function actionEntries(
   step: StepNode,
   index: RenderIndex,
@@ -259,5 +315,6 @@ export function actionEntries(
   return [
     ...useEntries(step, index, credits),
     ...putEntries(step, index, credits),
+    ...takeEntries(step, index, credits),
   ];
 }

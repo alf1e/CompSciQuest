@@ -60,10 +60,29 @@ const useTextShape = z.object({
 // The effect kind is deliberately left as a string. The shape keeps an
 // out-of-union kind verbatim so the authoring gate can name it in a finding.
 const targetedUseEffectShape = z.object({ kind: z.string() }).passthrough();
+const targetedUseConditionRowShape = z.object({
+  flag: z.string(),
+  label: z.string(),
+  lit: z.boolean(),
+});
+// The bare-row condition pattern: every `all` flag set, every `none` flag
+// clear, every expected `rows` entry matched, and `reset` flags cleared on
+// failure. Meaning (which flags exist, label interpolation) is gate-owned.
+const targetedUseConditionShape = z.object({
+  all: z.array(z.string()).optional(),
+  none: z.array(z.string()).optional(),
+  rows: z.array(targetedUseConditionRowShape).optional(),
+  reset: z.array(z.string()).optional(),
+});
 const targetedUseShape = z.object({
-  targetId: z.string(),
+  targetId: z.string().optional(),
   roomId: z.string(),
   requires: z.array(z.string()).optional(),
+  condition: targetedUseConditionShape.optional(),
+  effects: z.array(targetedUseEffectShape),
+});
+const targetedTakeShape = z.object({
+  roomId: z.string(),
   effects: z.array(targetedUseEffectShape),
 });
 // The put row mirrors the use row: the effect shape stays shared so an
@@ -98,6 +117,7 @@ const itemShape = entryShape.extend({
   aliases: aliasesShape,
   targetedUses: z.array(targetedUseShape).optional(),
   targetedPuts: z.array(targetedPutShape).optional(),
+  targetedTakes: z.array(targetedTakeShape).optional(),
   verbAliases: z.array(verbAliasShape).optional(),
   // §5.1 lock fields: the fixture kind, its optional lock state and the key
   // list. `unlockedBy` holds non-empty key IDs; whether each names a declared

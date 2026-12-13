@@ -1,6 +1,9 @@
 // TUF-06 and TUF-07: authoring-time validation of the generic `targetedUses`
-// field. Parse and validate an in-memory YAML card built here from synthetic
-// literals; no YAML card under docs/content is read and nothing is written.
+// field. REP66-08/18 pins: the bare-row findings (message effect, requires
+// plus condition) and the targetedTakes findings (sole set-flag claim,
+// declared room). Parse and validate an in-memory YAML card built here from
+// synthetic literals; no YAML card under docs/content is read and nothing
+// is written.
 
 import { describe, expect, it } from 'vitest';
 import {
@@ -65,14 +68,56 @@ items:
 `;
 }
 
-async function findingsFor(
-  effectsLine: string,
-  targetId: string,
-): Promise<readonly Finding[]> {
+// The same synthetic card with a free-form extra field block on the tool
+// item, for bare targetedUses and targetedTakes row cases.
+function toolCard(toolExtra: string): string {
+  return `kind: area
+areaId: zone-alpha
+status: draft
+topicIds: [topic-alpha]
+
+definition:
+  id: area-alpha
+  worldId: world-alpha
+  name: Area Alpha
+  startRoomId: room-alpha
+  lives: 3
+
+worlds:
+  - id: world-alpha
+    name: World Alpha
+    areaIds: [area-alpha]
+    startAreaId: area-alpha
+    lives: 3
+
+rooms:
+  - id: room-alpha
+    title: Room Alpha
+    description: A synthetic room.
+    exits: []
+    score: 0
+
+items:
+  - id: item-tool
+    name: Synthetic tool
+    aliases: [tool]
+    portable: true
+    description: A synthetic tool.
+    initialRoom: room-alpha
+${toolExtra}  - id: item-fixture
+    name: Synthetic fixture
+    aliases: [fixture]
+    portable: false
+    description: A synthetic fixture.
+    initialRoom: room-alpha
+`;
+}
+
+async function findingsForText(text: string): Promise<readonly Finding[]> {
   const { parseCardSet } = await loadSchema();
   const { validateCards } = await loadValidation();
   const parsed = parseCardSet({
-    files: [{ path: ROOMS_PATH, text: roomsCard(effectsLine, targetId) }],
+    files: [{ path: ROOMS_PATH, text }],
   });
   expect(parsed.findings, 'the synthetic card must parse cleanly').toEqual([]);
   return validateCards({
@@ -81,6 +126,13 @@ async function findingsFor(
       data,
     })),
   });
+}
+
+async function findingsFor(
+  effectsLine: string,
+  targetId: string,
+): Promise<readonly Finding[]> {
+  return findingsForText(roomsCard(effectsLine, targetId));
 }
 
 describe('targeted-use validation (TUF-06 and TUF-07)', () => {
@@ -102,5 +154,112 @@ describe('targeted-use validation (TUF-06 and TUF-07)', () => {
 
     const control = await findingsFor(GOOD_EFFECTS, TARGET_ID);
     expect(findingText(control)).not.toContain(MISSING_TARGET_ID);
+  });
+  it('REP66-08a: a message effect on a bare targetedUses row is named in a finding', async () => {
+    const bareMessage = await findingsForText(
+      toolCard(`    targetedUses:
+      - roomId: room-alpha
+        effects:
+          - { kind: message, text: Bare prose. }
+`),
+    );
+    expect(findingText(bareMessage)).toContain(
+      "a bare targetedUses row on 'item-tool' may not carry a message effect",
+    );
+
+    const control = await findingsForText(
+      toolCard(`    targetedUses:
+      - roomId: room-alpha
+        effects:
+          - { kind: set-flag, flag: flag-bare, value: true }
+`),
+    );
+    expect(
+      findingText(control),
+      'a bare set-flag row carries no message effect to forbid',
+    ).not.toContain('may not carry a message effect');
+  });
+
+  it('REP66-08b: a targetedUses row carrying both requires and condition is named in a finding', async () => {
+    const both = await findingsForText(
+      toolCard(`    targetedUses:
+      - roomId: room-alpha
+        requires: [flag-gate]
+        condition: { all: [flag-gate] }
+        effects:
+          - { kind: set-flag, flag: flag-both, value: true }
+`),
+    );
+    expect(findingText(both)).toContain(
+      "targetedUses row on 'item-tool' carries both requires and condition",
+    );
+
+    const control = await findingsForText(
+      toolCard(`    targetedUses:
+      - roomId: room-alpha
+        requires: [flag-gate]
+        effects:
+          - { kind: set-flag, flag: flag-both, value: true }
+`),
+    );
+    expect(findingText(control)).not.toContain(
+      'carries both requires and condition',
+    );
+  });
+
+  it('REP66-18a: a targetedTakes row with no effects is named in a finding', async () => {
+    const zero = await findingsForText(
+      toolCard(`    targetedTakes:
+      - roomId: room-alpha
+        effects: []
+`),
+    );
+    expect(findingText(zero)).toContain(
+      "targetedTakes row on 'item-tool' in room 'room-alpha' must carry exactly one set-flag effect with value true and no other effect kinds",
+    );
+
+    const control = await findingsForText(
+      toolCard(`    targetedTakes:
+      - roomId: room-alpha
+        effects:
+          - { kind: set-flag, flag: flag-taken, value: true }
+`),
+    );
+    expect(
+      findingText(control),
+      'a sole true set-flag claim satisfies the targetedTakes rule',
+    ).not.toContain('must carry exactly one set-flag effect');
+  });
+
+  it('REP66-18b: a targetedTakes row whose sole set-flag effect is false is named with the same finding', async () => {
+    const wrongValue = await findingsForText(
+      toolCard(`    targetedTakes:
+      - roomId: room-alpha
+        effects:
+          - { kind: set-flag, flag: flag-taken, value: false }
+`),
+    );
+    // The gate does not distinguish the zero-effect and wrong-value shapes:
+    // both fail the sole-effect check and read the one finding text.
+    expect(findingText(wrongValue)).toContain(
+      "targetedTakes row on 'item-tool' in room 'room-alpha' must carry exactly one set-flag effect with value true and no other effect kinds",
+    );
+  });
+
+  it('REP66-18c: a targetedTakes row naming an undeclared room is named in a finding', async () => {
+    const findings = await findingsForText(
+      toolCard(`    targetedTakes:
+      - roomId: room-absent
+        effects:
+          - { kind: set-flag, flag: flag-taken, value: true }
+`),
+    );
+    expect(findingText(findings)).toContain(
+      "targetedTakes roomId 'room-absent' names no room in the card set",
+    );
+    expect(
+      findingText(findings),
+      'the sole claim effect itself is valid, so only the room is named',
+    ).not.toContain('must carry exactly one set-flag effect');
   });
 });

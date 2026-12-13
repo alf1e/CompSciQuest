@@ -578,11 +578,14 @@ items:
       success: >-
         You give the striker a light tap and the bell answers with a single
         flat ding. Nothing else happens, exactly as the label promises.
+    targetedUses:
+      - roomId: room-assistance-demonstration
+        effects: []
     authoring:
       useNotes: >-
-        USE practice bell is harmless, scoreless and sets no flag. The authored
-        use table in application-and-ui.md §5.2 gives it no prerequisites, so the
-        row speaks this item's authored useText.success ring line and changes no
+        USE practice bell is harmless, scoreless and sets no flag. The bare
+        targetedUses row on this card gives it no prerequisites, so the row
+        speaks this item's authored useText.success ring line and changes no
         state, on the first ring and on every repeat. The article form (use the
         practice bell) resolves to the same action. The bell is not the taught
         USE example, so no tutorial step depends on it.
@@ -813,6 +816,16 @@ items:
     useText:
       success: 'The dial gives a small, reluctant click. All five sockets are lit. The ward records are complete.'
       blocked: 'The dial does not move. Each printed label names its source: DESCRIBE comes from Nia and the lyrics sheet, READ from Mateo and the computer screen, REASON from Priya and the poster, OPERATE from Kofi and the desktop, and ORIENTATION PASS from the practice quiz. Complete any missing record, then try again.'
+    targetedUses:
+      - roomId: room-assistance-records
+        requires:
+          - nia-observation-recovered
+          - mateo-reading-recovered
+          - priya-reasoning-recovered
+          - kofi-operation-recovered
+          - quiz-passed:quiz-assistance-orientation
+        effects:
+          - { kind: set-flag, flag: assistance-dial-calibrated, value: true }
     authoring:
       useNotes: >-
         USE calibration dial sets assistance-dial-calibrated only when all five
@@ -820,10 +833,9 @@ items:
         mateo-reading-recovered, priya-reasoning-recovered, kofi-operation-recovered
         and quiz-passed:quiz-assistance-orientation. Otherwise it leaves state
         unchanged, and the reply names each record's source and asks the player
-        to complete any missing record. The row is in the authored use
-        table in application-and-ui.md §5.2, so the action is live and its strings
-        come from this item's useText. No route or puzzle flag is set by possession
-        of the item.
+        to complete any missing record. The bare targetedUses row on this card
+        is live per application-and-ui.md §5.2, and its strings come from this
+        item's useText. No route or puzzle flag is set by possession of the item.
 
   - id: item-duck-clive
     name: CLIVE

@@ -1,10 +1,6 @@
 // BSP-30 and BSP-31: the repeat-success and no-useText boundaries of the
 // authored-use seam.
 import { describe, expect, it } from 'vitest';
-import {
-  AUTHORED_USES,
-  PUT_INTERACTIONS,
-} from '../../src/core/commands/interactionTables';
 import { loadContent } from '../../src/content/index';
 import { loadVerbTable } from '../fixtures/parser';
 import {
@@ -29,29 +25,6 @@ import {
 } from '../fixtures/useSeamFixtures';
 
 describe('Boole producer boundaries (BSP-30, BSP-31)', () => {
-  it('BME-44/BME-01/BME-02/BME-17: AUTHORED_USES holds no left-burner, right-burner or press-handle row', () => {
-    // The accepted cards own these rows via targetedUses. While the
-    // duplicate code rows survive, this is the red that pins the
-    // migration; the retained bell, sign, lever, plate and dial rows are
-    // code-owned and stay (BME-25 to BME-29).
-    const migrated = AUTHORED_USES.filter((row) =>
-      ['item-left-burner', 'item-right-burner', 'item-press-handle'].includes(
-        row.itemId,
-      ),
-    );
-    expect(migrated).toEqual([]);
-  });
-
-  it('BME-44/BME-10: PUT_INTERACTIONS holds no portrait rows and is empty', () => {
-    // BME-44 lead resolution: the export stays, empty like
-    // USE_INTERACTIONS, because the frame cards own the portrait puts
-    // via targetedPuts.
-    const portraits = PUT_INTERACTIONS.filter(
-      (row) => row.itemId?.startsWith('item-portrait-') ?? false,
-    );
-    expect(portraits).toEqual([]);
-    expect(PUT_INTERACTIONS).toEqual([]);
-  });
   it('BME-40/BME-36: PRESS_REQUIREMENTS matches the authored press-handle card requires with no final-exam-passed entry', () => {
     // Expected list derived from the authored bundle, never a hand-copied
     // literal: if the card drifts, this comparison fails the fixture
@@ -80,7 +53,7 @@ describe('Boole producer boundaries (BSP-30, BSP-31)', () => {
     const run = runBooleCommand(table, 'use left bell cord', state, bundle);
 
     expect(run.messages).toEqual([LEFT_BELL_SUCCESS]);
-    // No `repeated` copy exists for AUTHORED_USES rows: the flag is applied
+    // No `repeated` copy exists for bare card rows: the flag is applied
     // again and the applier publishes the same true value.
     expect(run.flagEvents).toEqual([{ flag: AND_LEFT, value: true }]);
     expect(run.changedFlags).toEqual([]);

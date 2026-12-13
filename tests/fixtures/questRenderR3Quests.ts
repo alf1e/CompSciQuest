@@ -12,9 +12,12 @@ import {
   TOPIC_TYPES,
 } from './questRender';
 import {
-  CODE_OWNED_ITEM,
-  CODE_OWNED_ROOM,
+  DISH_ROOM,
+  PROSE_CONTROL_ITEM,
+  PROSE_CONTROL_ROOM,
+  ITEM_BARE,
   ITEM_CONTAINER,
+  ITEM_DISH,
   ITEM_MESSAGE,
   ITEM_PROSE,
   ITEM_USE,
@@ -130,9 +133,9 @@ export function sceneryQuest(): Data {
   );
 }
 
-// QR-ACT-03/BME-39: the bell cord's only row is code-owned in
-// AUTHORED_USES (negative control), and the prose dial has only useText
-// and refs no topic.
+// QR-ACT-03/BME-39: the control item carries only useText prose and its
+// step refs a topic, and the prose dial step has only useText and refs no
+// topic.
 export function proseQuest(): Data {
   return questOf(
     'quest-actions-prose',
@@ -140,8 +143,8 @@ export function proseQuest(): Data {
     [
       step(
         'step-actions-code-owned',
-        { items: [CODE_OWNED_ITEM], topics: [TOPIC_TYPES] },
-        { room: CODE_OWNED_ROOM },
+        { items: [PROSE_CONTROL_ITEM], topics: [TOPIC_TYPES] },
+        { room: PROSE_CONTROL_ROOM },
       ),
       step(
         'step-actions-prose',
@@ -215,5 +218,39 @@ export function positionQuest(): Data {
       ),
     ],
     { completesWith: PUZZLE_R3_CONSUMER },
+  );
+}
+
+// QR-ACT-07: a credited bare targetedUses row on the bare dial, in the
+// hall where its row applies.
+export function bareQuest(): Data {
+  return questOf(
+    'quest-actions-bare',
+    'The Actions Bare Quest',
+    [
+      step(
+        'step-actions-bare-use',
+        { items: [ITEM_BARE], puzzles: [PUZZLE_R3_PRODUCER] },
+        { room: ROOM_HALL },
+      ),
+    ],
+    { completesWith: PUZZLE_R3_PRODUCER },
+  );
+}
+
+// QR-ACT-06: a credited targetedTakes row on the soup, in the back stairs
+// where its row applies.
+export function takeQuest(): Data {
+  return questOf(
+    'quest-actions-take',
+    'The Actions Take Quest',
+    [
+      step(
+        'step-actions-take',
+        { items: [ITEM_DISH], puzzles: [PUZZLE_R3_PRODUCER] },
+        { room: DISH_ROOM },
+      ),
+    ],
+    { completesWith: PUZZLE_R3_PRODUCER },
   );
 }

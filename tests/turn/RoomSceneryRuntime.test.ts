@@ -188,8 +188,9 @@ describe('room scenery reads the bundle (plan §5)', () => {
   it.each(['take', 'drop'] as const)(
     'RS-04: %s on visible scenery answers the fixed line with no transfer and no take-group claim',
     (kind) => {
-      // The scenery shares an ID with a TAKE_INTERACTIONS row, so a scenery
-      // check placed after the take gate would claim the XOR group flag.
+      // The scenery shares an ID with the soup item, whose targetedTakes
+      // row claims the one-course flag on a take, so a scenery check placed
+      // after the take gate would wrongly claim that flag.
       const bundle = sceneryBundle([
         {
           id: 'room-back-stairs',

@@ -1,17 +1,13 @@
 // Red-first tests for targeted-put runtime resolution (matrix rows TP-RES-01
 // to TP-RES-23; targeted-puts plan §2.2-§2.4, application-and-ui.md §5.1/§5.2).
-// TP-RES-02/03 were removed in boole-producer-migration: both used the
-// AND-portrait PUT_INTERACTIONS row as their only table exemplar, that
-// table becomes empty when the frame cards own the rows, and
-// putInteraction reads the const directly with no injection seam. A fake
-// table row would invent a producer, so TP-RES-01 keeps the observable
-// specific-beats-wildcard precedence intent.
-// While PUT_INTERACTIONS is empty, the table-tier pairings are untested:
-// table specific beats card wildcard, card specific beats table
-// specific, and table wildcard (application-and-ui.md §5.2 ranking).
-// Re-adding any table put row must restore an injection/test seam and
-// TP-RES-02/03-equivalent tests (or a vi.mock of the table module with a
-// synthetic row). TP-RES-01 remains.
+// TP-RES-02/03 were removed when the code-owned put table retired: both
+// used that table's AND-portrait row as their only exemplar, and the frame
+// cards own the portrait puts through targetedPuts. putInteraction reads
+// card rows directly with no injection seam, and the table ranking tiers
+// are deleted, not untested (application-and-ui.md §5.2 ranking is now card
+// specific, then card wildcard). A fake table row would invent a producer,
+// so TP-RES-01 keeps the observable specific-beats-wildcard precedence
+// intent. TP-RES-01 remains.
 // Card rows are authored on synthetic target cards and driven through the real
 // put resolution and the real put handler. Every collaborator is injected: no
 // authored YAML, real storage, clock, Math.random, network or file system.

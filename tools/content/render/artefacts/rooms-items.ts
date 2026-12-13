@@ -155,7 +155,11 @@ function targetedUseLines(
     const requirement =
       requires.length === 0 ? '' : ` requires ${requires.join(', ')}`;
     const room = roomName(options.index, roomId);
-    return `- Use on ${targetLabel(options.index, targetId)} in ${room} (${roomId})${requirement}: ${effects}`;
+    const onTarget =
+      targetId.length === 0
+        ? ''
+        : ` on ${targetLabel(options.index, targetId)}`;
+    return `- Use${onTarget} in ${room} (${roomId})${requirement}: ${effects}`;
   });
 }
 

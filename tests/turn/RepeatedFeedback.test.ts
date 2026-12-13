@@ -300,3 +300,50 @@ describe('targeted-use repeatability (TUR-REPEAT)', () => {
     ).toBe(settled);
   });
 });
+
+const PRESS_ROOM = 'room-prompt-press';
+const PRESS_HANDLE = 'item-press-handle';
+
+// Expected reply derived from the generated card, never a literal here. The
+// bare fallback reads only useText (§5.2 bareUseEffects); the real press
+// handle useText.success is a plain string, and a ConditionalText block would
+// need selectText() against live state, so this guard fails loudly instead.
+function authoredBareUseSuccess(itemId: string): string {
+  const item = authoredBundle.items.getById(itemId);
+  const success = item?.useText?.success;
+  if (typeof success !== 'string' || success.length === 0) {
+    throw new Error(
+      `Authored item '${itemId}' must carry a plain-string useText.success for REP66-04B derivation.`,
+    );
+  }
+  return success;
+}
+
+describe('bare-use fallback repeatability (REP66-04B)', () => {
+  it('REP66-04B: a bare use with no matching targeted or authored-use row repeats useText.success twice with no state change', () => {
+    const expected = authoredBareUseSuccess(PRESS_HANDLE);
+    const fixture = authoredGame({
+      state: authoredState({ roomId: PRESS_ROOM }),
+    });
+
+    // Fixture guard: the first bare use reaches the fallback (the press
+    // handle is a visible room item whose targeted row needs a target) and
+    // speaks the derived line without changing state.
+    const first = fixture.game.submit('use press handle');
+    expect(messageTexts(first)).toEqual([expected]);
+    expect(stateChangeTypes(first)).toEqual([]);
+    const settled = gameplaySnapshot(
+      readSave(fixture.game, fixture.storage).dto.state,
+    );
+
+    const second = fixture.game.submit('use press handle');
+
+    // Live bareUseEffects path (§5.2): the fallback has no once-per-state
+    // guard, so the repeat speaks the same useText.success line again.
+    expect(messageTexts(second)).toEqual([expected]);
+    expect(stateChangeTypes(second)).toEqual([]);
+    expect(
+      gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
+    ).toBe(settled);
+  });
+});

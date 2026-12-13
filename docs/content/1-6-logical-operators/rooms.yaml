@@ -802,10 +802,19 @@ items:
         The dial stops at row {row}. One candle there disagrees with the chalk,
         and the needle will not move on.
     initialRoom: room-boole-study
+    targetedUses:
+      - roomId: room-boole-study
+        condition:
+          rows:
+            - { flag: candle-00-lit, label: '00', lit: true }
+            - { flag: candle-01-lit, label: '01', lit: true }
+            - { flag: candle-10-lit, label: '10', lit: false }
+            - { flag: candle-11-lit, label: '11', lit: true }
+        effects:
+          - { kind: set-flag, flag: compound-rows-lit, value: true }
     authoring:
       useNotes: >-
-        USE check dial: code-owned AUTHORED_USES row in
-        src/core/commands/interactionTables.ts. Its pattern wants row 00 lit,
+        USE check dial: bare targetedUses row on this card. Its pattern wants row 00 lit,
         01 lit, 10 dark and 11 lit. Success sets compound-rows-lit. Failure
         speaks useText.blocked with {row} replaced by the first mismatching row
         label. The required set is every row where (A . B) + NOT A is 1.
@@ -1115,12 +1124,16 @@ items:
         You pull the left cord. Its bell answers once, a clear note, and the
         cord swings warm against the board.
     initialRoom: room-servants-hall
+    targetedUses:
+      - roomId: room-servants-hall
+        effects:
+          - { kind: set-flag, flag: and-left-bell-rung, value: true }
     verbAliases:
       - verb: pull
         pattern: bare
     authoring:
       useNotes: >-
-        USE left bell cord: code-owned AUTHORED_USES row sets
+        USE left bell cord: bare targetedUses row on this card sets
         and-left-bell-rung. The warm cord also fixes A = 1 for the testimony
         sheet.
 
@@ -1137,12 +1150,16 @@ items:
         You pull the right cord. Its bell answers once, a lower note, and the
         cord swings back to rest.
     initialRoom: room-servants-hall
+    targetedUses:
+      - roomId: room-servants-hall
+        effects:
+          - { kind: set-flag, flag: and-right-bell-rung, value: true }
     verbAliases:
       - verb: pull
         pattern: bare
     authoring:
       useNotes: >-
-        USE right bell cord: code-owned AUTHORED_USES row sets
+        USE right bell cord: bare targetedUses row on this card sets
         and-right-bell-rung. Both cords must ring for the AND trial.
 
   - id: item-left-burner
@@ -1595,9 +1612,13 @@ items:
         The face toward you reads CLOSED, in the same cheerful letters, and the
         bolt below it has not moved. The sign is optimistic. The bolt is not.
     initialRoom: room-back-stairs
+    targetedUses:
+      - roomId: room-back-stairs
+        effects:
+          - { kind: set-flag, flag: not-sign-turned, value: true }
     authoring:
       useNotes: >-
-        USE sign: code-owned AUTHORED_USES row sets not-sign-turned. The sign
+        USE sign: bare targetedUses row on this card sets not-sign-turned. The sign
         and the bolt disagree, the NOT trial's first clue.
       note: >-
         W7 2026-12-06 finding 8: the use text no longer claims a fresh flip.
@@ -1695,9 +1716,13 @@ items:
         The housekeeper's hand is on the tray. One course is already served,
         and the soup stays where it is.
     initialRoom: room-back-stairs
+    targetedTakes:
+      - roomId: room-back-stairs
+        effects:
+          - { kind: set-flag, flag: xor-one-dish, value: true }
     authoring:
       useNotes: >-
-        TAKE group with item-pudding (code-owned TAKE_INTERACTIONS): the first
+        TAKE group with item-pudding (targetedTakes row on this card): the first
         take claims xor-one-dish, and a later take speaks useText.blocked and
         transfers nothing.
 
@@ -1715,9 +1740,13 @@ items:
         The housekeeper's hand is on the tray. One course is already served,
         and the pudding stays where it is.
     initialRoom: room-back-stairs
+    targetedTakes:
+      - roomId: room-back-stairs
+        effects:
+          - { kind: set-flag, flag: xor-one-dish, value: true }
     authoring:
       useNotes: >-
-        TAKE group with item-soup (code-owned TAKE_INTERACTIONS): the first take
+        TAKE group with item-soup (targetedTakes row on this card): the first take
         claims xor-one-dish, and a later take speaks useText.blocked and
         transfers nothing.
 
@@ -1999,6 +2028,10 @@ items:
         Lever A drops with a clunk. The left rod beside the safe rises to meet
         it.
     initialRoom: room-pantry
+    targetedUses:
+      - roomId: room-pantry
+        effects:
+          - { kind: set-flag, flag: lever-a-set, value: true }
     verbAliases:
       - verb: raise
         pattern: bare
@@ -2006,7 +2039,7 @@ items:
         pattern: bare
     authoring:
       useNotes: >-
-        USE lever A: code-owned AUTHORED_USES row sets lever-a-set. The row the
+        USE lever A: bare targetedUses row on this card sets lever-a-set. The row the
         safe wants is A = 1, B = 0.
 
   - id: item-lever-b
@@ -2020,6 +2053,10 @@ items:
       success: >-
         Lever B drops with a clunk. The right rod beside the safe falls with it.
     initialRoom: room-pantry
+    targetedUses:
+      - roomId: room-pantry
+        effects:
+          - { kind: set-flag, flag: lever-b-set, value: true }
     verbAliases:
       - verb: raise
         pattern: bare
@@ -2027,7 +2064,7 @@ items:
         pattern: bare
     authoring:
       useNotes: >-
-        USE lever B: code-owned AUTHORED_USES row sets lever-b-set. The row the
+        USE lever B: bare targetedUses row on this card sets lever-b-set. The row the
         safe wants keeps B down.
 
   - id: item-check-plate
@@ -2051,9 +2088,17 @@ items:
         The plate weighs the two rods, finds the row untrue, and lets both
         levers spring back with a clatter.
     initialRoom: room-pantry
+    targetedUses:
+      - roomId: room-pantry
+        condition:
+          all: [lever-a-set]
+          none: [lever-b-set]
+          reset: [lever-a-set, lever-b-set]
+        effects:
+          - { kind: set-flag, flag: pantry-row-set, value: true }
     authoring:
       useNotes: >-
-        USE check plate: code-owned AUTHORED_USES row (all lever-a-set, none
+        USE check plate: bare targetedUses row on this card (all lever-a-set, none
         lever-b-set). Success sets pantry-row-set. Failure speaks
         useText.blocked and resets both levers.
 

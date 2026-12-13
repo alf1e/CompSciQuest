@@ -7,14 +7,6 @@
 
 import type { Finding, ParsedCardSet } from '../contracts.ts';
 import {
-  AUTHORED_USES,
-  PUT_INTERACTIONS,
-} from '../../../src/core/commands/interactionTables.ts';
-import type {
-  AuthoredUseInteraction,
-  PutInteraction,
-} from '../../../src/core/commands/interactionTables.ts';
-import {
   COMMAND_TABLE,
   DIRECTIONS,
 } from '../../../src/core/commands/CommandTable.ts';
@@ -27,13 +19,6 @@ import {
   idsOf,
   type CardEntry,
 } from './cardEntries.ts';
-
-// Optional code-table override, mirroring InteractionGraphSources in
-// ../graph/tables.ts: an injected list replaces the real table list.
-export interface VerbAliasTableOverride {
-  readonly authoredUses?: readonly AuthoredUseInteraction[];
-  readonly putInteractions?: readonly PutInteraction[];
-}
 
 const PATTERNS: ReadonlySet<string> = new Set([
   'bare',
@@ -83,8 +68,6 @@ function hasCanonicalCollision(verbTokens: readonly string[]): boolean {
 interface AliasContext {
   readonly itemsById: ReadonlyMap<string, CardEntry>;
   readonly itemIds: ReadonlySet<string>;
-  readonly authoredUses: readonly AuthoredUseInteraction[];
-  readonly putInteractions: readonly PutInteraction[];
 }
 
 type Push = (message: string) => void;
@@ -162,10 +145,10 @@ function hasTargetedUseTo(
 }
 
 // `impliedTarget` warrant (plan §5.3, corrected reading): a card
-// targetedUses row on the declaring item, a card targetedPuts row on the
-// target naming the declaring item, or an EXACT (itemId, targetId) pair in
-// a code table. A bare (targetless) code-table row never warrants, and
-// bare `useText` on the declaring item never warrants either.
+// targetedUses row on the declaring item with the exact target, or a card
+// targetedPuts row on the target naming the declaring item. A bare
+// (targetless) targetedUses row never warrants, and bare `useText` on the
+// declaring item never warrants either.
 function isImpliedTargetWarranted(
   context: AliasContext,
   declaring: CardEntry,
@@ -178,18 +161,12 @@ function isImpliedTargetWarranted(
     (target !== undefined &&
       asObjectArray(target.data['targetedPuts']).some(
         (row) => asText(row['itemId']) === declaringId,
-      )) ||
-    context.authoredUses.some(
-      (row) => row.itemId === declaringId && row.targetId === targetId,
-    ) ||
-    context.putInteractions.some(
-      (row) => row.itemId === declaringId && row.targetId === targetId,
-    )
+      ))
   );
 }
 
 // `impliedItem` warrant: only a card targetedUses row on the companion item
-// targeting the declaring item. No code-table row warrants this pattern.
+// targeting the declaring item. No other row warrants this pattern.
 function isImpliedItemWarranted(
   context: AliasContext,
   declaringId: string,
@@ -218,7 +195,7 @@ function warrantFindings(
     !isImpliedTargetWarranted(context, item, declaringId, companionId)
   ) {
     push(
-      `${label} with pattern 'impliedTarget' target '${companionId}' has no matching targetedUses, targetedPuts or code-table interaction row`,
+      `${label} with pattern 'impliedTarget' target '${companionId}' has no matching targetedUses or targetedPuts row`,
     );
   } else if (
     pattern === 'impliedItem' &&
@@ -279,21 +256,15 @@ function entryFindings(
   warrantFindings(push, context, item, declaringId, verb, pattern, companionId);
 }
 
-// Meaning checks for the `verbAliases` field on every item card. `tables`
-// optionally replaces the real AUTHORED_USES/PUT_INTERACTIONS lists for the
-// impliedTarget code-table warrant; omitting a list keeps the real table.
-export function verbAliasFindings(
-  cards: ParsedCardSet,
-  tables?: VerbAliasTableOverride,
-): readonly Finding[] {
+// Meaning checks for the `verbAliases` field on every item card. The
+// impliedTarget warrant reads card targetedUses and targetedPuts rows only.
+export function verbAliasFindings(cards: ParsedCardSet): readonly Finding[] {
   const items = collection(cards, 'items');
   const context: AliasContext = {
     itemsById: new Map(
       items.map((item) => [asText(item.data['id']), item] as const),
     ),
     itemIds: idsOf(items),
-    authoredUses: tables?.authoredUses ?? AUTHORED_USES,
-    putInteractions: tables?.putInteractions ?? PUT_INTERACTIONS,
   };
   const found: Finding[] = [];
   for (const item of items) {
