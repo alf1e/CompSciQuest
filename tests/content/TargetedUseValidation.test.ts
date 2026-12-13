@@ -155,7 +155,7 @@ describe('targeted-use validation (TUF-06 and TUF-07)', () => {
     const control = await findingsFor(GOOD_EFFECTS, TARGET_ID);
     expect(findingText(control)).not.toContain(MISSING_TARGET_ID);
   });
-  it('REP66-08a: a message effect on a bare targetedUses row is named in a finding', async () => {
+  it('PRESS66-01/REP66-08a: a message effect on a bare targetedUses row is the allowed shape (no finding)', async () => {
     const bareMessage = await findingsForText(
       toolCard(`    targetedUses:
       - roomId: room-alpha
@@ -163,9 +163,14 @@ describe('targeted-use validation (TUF-06 and TUF-07)', () => {
           - { kind: message, text: Bare prose. }
 `),
     );
-    expect(findingText(bareMessage)).toContain(
-      "a bare targetedUses row on 'item-tool' may not carry a message effect",
-    );
+    expect(
+      findingText(bareMessage),
+      'a bare row may carry a message effect; its message is the success prose',
+    ).not.toContain('may not carry a message effect');
+    expect(
+      findingText(bareMessage),
+      'the allowed bare message row raises no targetedUses finding at all',
+    ).not.toContain('targetedUses row on');
 
     const control = await findingsForText(
       toolCard(`    targetedUses:
@@ -176,8 +181,9 @@ describe('targeted-use validation (TUF-06 and TUF-07)', () => {
     );
     expect(
       findingText(control),
-      'a bare set-flag row carries no message effect to forbid',
+      'a message-less bare row is the control shape and also raises no finding',
     ).not.toContain('may not carry a message effect');
+    expect(findingText(control)).not.toContain('targetedUses row on');
   });
 
   it('REP66-08b: a targetedUses row carrying both requires and condition is named in a finding', async () => {

@@ -402,10 +402,12 @@ fallback (§5.2). A targeted command never matches a bare row. A bare row
 carries either `requires` (every listed flag must be set) or a `condition`
 object (`all` flags set, `none` clear, `rows` expected states matched,
 `reset` flags cleared on failure), never both. Its `effects` are the sole
-state writers on success, and the validator prohibits `message` effects on
-bare rows. Success prose is derived from the used item, never carried by the
-row: `interactionText`, then `useText`, then `description`, appended after
-the row effects. The plain and rule flavours compose their success, blocked
+state writers on success, and a bare row may carry a `message` effect.
+When a `message` effect is present, the row's effects are the only messages
+on success and no derived success line is appended. A message-less row
+takes its success prose derived from the used item: `interactionText`, then
+`useText`, then `description`, appended after the row effects. The plain
+and rule flavours compose their success, blocked
 and decline outcomes as §5.2 states. Bare rows never enter the spoken guard:
 no mark is written, the §5.4 refusal never applies to them, and a repeat
 re-runs the row.
@@ -627,17 +629,22 @@ trace, whose rows act on room items and scenery without an intervening `take`
 Bare `use <item>` with no target matches a bare card row: a `targetedUses`
 entry with no `targetId` on the used item's own card whose `roomId` is the
 player's room (§5.1 owns matching, precedence and the no-guard repeat rule).
-The first matching bare row in card order applies. All player-facing text
-comes from the item (§3.2), preferring `interactionText` and falling back to
-`useText`. A bare row carries one gate flavour, plain or rule, never both.
+The first matching bare row in card order applies. All derived
+player-facing text comes from the item (§3.2), preferring
+`interactionText` and falling back to `useText`. A bare row carries one gate
+flavour, plain or rule, never both.
 
 Plain flavour: `requires` lists flags that must all be set. With text
 present and every requirement met, the row's `effects` apply, then the
-derived `success` line is spoken. With no text at all and requirements met,
-only the item's `description` is spoken and no row effect applies. With
-requirements unmet and text present, the derived `blocked` line is spoken
-and no effect applies; with no `blocked` line the row declines and the
-handler's fixed refusal answers (§5.4). A row carrying both `requires` and
+derived `success` line is spoken, unless a row effect is a `message`
+effect, in which case the row effects are the only messages spoken. With
+no text at all and requirements met, a message-less row speaks only the
+item's `description` and applies no row effect, while a message-carrying
+row applies its effects and speaks only them. With no text at all and
+requirements unmet, the row declines. With requirements unmet and text
+present, the derived `blocked` line is spoken and no effect applies; with
+no `blocked` line the row declines and the handler's fixed refusal answers
+(§5.4). A row carrying both `requires` and
 `condition` is a validator finding; if both somehow reach runtime,
 `condition` governs and `requires` is ignored.
 
@@ -647,7 +654,9 @@ be clear, `rows` the expected row states (each a flag, a label and its
 expected `lit` value) and `reset` flags cleared when the pattern fails. The
 engine runs the pattern generically; no content flag name appears in engine
 logic. Success applies the row's effects, then speaks the derived success
-line (`text.success`, falling back to `description`). Failure applies the
+line (`text.success`, falling back to `description`), unless a row effect
+is a `message` effect, in which case the row effects are the only messages
+spoken. Failure applies the
 `reset` clears, then speaks the derived blocked line (`text.blocked`,
 falling back to `description`), with `{row}` replaced by the first
 mismatching row's label in declared order when `rows` mismatch. A blocked

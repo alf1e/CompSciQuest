@@ -252,9 +252,9 @@ export function allEffects(
 // Authoring meaning checks for the generic `targetedUses` field. The schema
 // keeps each effect kind verbatim, so an out-of-union kind can be named here.
 // A targeted row's target is a reference to an item or declared scenery entry
-// in the same card set. A bare row (no `targetId`) skips the target check,
-// may not carry a message effect (its prose stays on the item and is derived
-// at runtime), and may not carry both `requires` and `condition`.
+// in the same card set. A bare row (no `targetId`) skips the target check
+// and may not carry both `requires` and `condition`. A message effect on a
+// bare row is allowed: it is the row success prose at runtime.
 function targetedUseRowFindings(
   item: CardEntry,
   row: Record<string, unknown>,
@@ -279,10 +279,6 @@ function targetedUseRowFindings(
     const kind = asText(effect['kind']);
     if (!EFFECT_KINDS.has(kind)) {
       push(`unknown effect kind '${kind}' in targetedUses`);
-    } else if (kind === 'message' && targetId.length === 0) {
-      push(
-        `a bare targetedUses row on '${declaringId}' may not carry a message effect`,
-      );
     }
   }
   return found;

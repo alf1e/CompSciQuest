@@ -11,7 +11,6 @@ import {
   GENERIC_TAKE_REFUSAL,
   ownerOf,
   PRESS_ANVIL_ID,
-  PRESS_BARE_USE,
   PRESS_BLOCKED,
   PRESS_HANDLE_ID,
   PRESS_REQUIREMENTS,
@@ -118,6 +117,63 @@ describe('XOR one-course takes (BSP-23 to BSP-26)', () => {
   });
 });
 
+// PRESS66-05/06: expectations derived from the generated press-handle
+// card, never literals. Blocked reads the selected text
+// (`interactionText ?? useText`, the runtime precedence in
+// bareCardUseEffects) and must be a plain string on the card.
+function authoredPressHandle(): NonNullable<
+  ReturnType<typeof authoredBundle.items.getById>
+> {
+  const handle = authoredBundle.items.getById(PRESS_HANDLE_ID);
+  if (handle === undefined) {
+    throw new Error(`Authored item '${PRESS_HANDLE_ID}' is missing.`);
+  }
+  return handle;
+}
+
+type PressRow = NonNullable<
+  NonNullable<ReturnType<typeof authoredPressHandle>['targetedUses']>[number]
+>;
+
+function pressBareRow(): PressRow {
+  const row = authoredPressHandle().targetedUses?.find(
+    (entry) =>
+      entry.targetId === undefined && entry.roomId === ROOM_PROMPT_PRESS,
+  );
+  if (row === undefined) {
+    throw new Error(
+      `Authored item '${PRESS_HANDLE_ID}' must carry a bare targetedUses row in '${ROOM_PROMPT_PRESS}' after regeneration.`,
+    );
+  }
+  return row;
+}
+
+function pressPrintingMessage(row: PressRow): string {
+  const message = row.effects.find((effect) => effect.kind === 'message');
+  if (message === undefined || message.kind !== 'message') {
+    throw new Error('The authored bare press row must carry a message effect.');
+  }
+  return message.text;
+}
+
+function pressBlockedText(): string {
+  const handle = authoredPressHandle();
+  const text = handle.interactionText ?? handle.useText;
+  const blocked = text?.blocked;
+  if (typeof blocked !== 'string' || blocked.length === 0) {
+    throw new Error(
+      `Authored item '${PRESS_HANDLE_ID}' must carry a plain-string blocked line.`,
+    );
+  }
+  return blocked;
+}
+
+function pressRequiredFlags(
+  requires: readonly string[],
+): Record<string, boolean> {
+  return Object.fromEntries(requires.map((flag) => [flag, true]));
+}
+
 describe('System-prompt press (BSP-27 to BSP-29)', () => {
   it('BSP-27: every requirement set warms the press and stays set', async () => {
     const table = await loadVerbTable();
@@ -222,6 +278,122 @@ describe('System-prompt press (BSP-27 to BSP-29)', () => {
     expect(run.changedFlags).toEqual(
       expect.arrayContaining(setFlags.map((effect) => effect.flag)),
     );
+  });
+
+  it('PRESS66-05a (authored bundle): bare use press handle with requirements unmet speaks only the blocked guidance and sets no flag', async () => {
+    const table = await loadVerbTable();
+    const blocked = pressBlockedText();
+    const row = pressBareRow();
+    const requires = row.requires ?? [];
+    if (requires.length === 0) {
+      throw new Error('The authored bare press row must declare its requires.');
+    }
+    const state = authoredState({
+      roomId: ROOM_PROMPT_PRESS,
+      heldItems: [PRESS_HANDLE_ID],
+      flags: pressRequiredFlags(requires.slice(1)),
+    });
+
+    const run = runBooleCommand(
+      table,
+      'use press handle',
+      state,
+      authoredBundle,
+    );
+
+    expect(run.messages).toEqual([blocked]);
+    expect(run.changedFlags).toEqual([]);
+    expect(state.flags[PRESS_WARMED]).toBeUndefined();
+  });
+
+  it('PRESS66-05b (authored bundle): bare use press handle with all requirements met speaks only the printing message', async () => {
+    const table = await loadVerbTable();
+    const row = pressBareRow();
+    const printing = pressPrintingMessage(row);
+    const requires = row.requires ?? [];
+    if (requires.length === 0) {
+      throw new Error('The authored bare press row must declare its requires.');
+    }
+    const setFlags = row.effects.flatMap((effect) =>
+      effect.kind === 'set-flag' ? [effect] : [],
+    );
+    expect(setFlags.length).toBeGreaterThan(0);
+    const state = authoredState({
+      roomId: ROOM_PROMPT_PRESS,
+      heldItems: [PRESS_HANDLE_ID],
+      flags: pressRequiredFlags(requires),
+    });
+
+    const run = runBooleCommand(
+      table,
+      'use press handle',
+      state,
+      authoredBundle,
+    );
+
+    for (const effect of row.effects) {
+      expect(run.effects, effect.kind).toContainEqual(effect);
+    }
+    // Exact list equality: no neutral useText/interactionText line appends
+    // after the row message.
+    expect(run.messages).toEqual([printing]);
+    for (const effect of setFlags) {
+      expect(state.flags[effect.flag], effect.flag).toBe(effect.value);
+    }
+    expect(state.flags[PRESS_WARMED]).toBe(true);
+    expect(state.flags['boole-unmasked']).toBe(true);
+  });
+
+  it('PRESS66-05c (authored bundle): pull press handle with requirements unmet speaks only the blocked guidance', async () => {
+    const table = await loadVerbTable();
+    const blocked = pressBlockedText();
+    const row = pressBareRow();
+    const requires = row.requires ?? [];
+    if (requires.length === 0) {
+      throw new Error('The authored bare press row must declare its requires.');
+    }
+    const state = authoredState({
+      roomId: ROOM_PROMPT_PRESS,
+      heldItems: [PRESS_HANDLE_ID],
+      flags: pressRequiredFlags(requires.slice(1)),
+    });
+
+    const run = runBooleCommand(
+      table,
+      'pull press handle',
+      state,
+      authoredBundle,
+    );
+
+    expect(run.messages).toEqual([blocked]);
+    expect(run.changedFlags).toEqual([]);
+    expect(state.flags[PRESS_WARMED]).toBeUndefined();
+  });
+
+  it('PRESS66-05d (authored bundle): pull press handle with all requirements met speaks only the printing message', async () => {
+    const table = await loadVerbTable();
+    const row = pressBareRow();
+    const printing = pressPrintingMessage(row);
+    const requires = row.requires ?? [];
+    if (requires.length === 0) {
+      throw new Error('The authored bare press row must declare its requires.');
+    }
+    const state = authoredState({
+      roomId: ROOM_PROMPT_PRESS,
+      heldItems: [PRESS_HANDLE_ID],
+      flags: pressRequiredFlags(requires),
+    });
+
+    const run = runBooleCommand(
+      table,
+      'pull press handle',
+      state,
+      authoredBundle,
+    );
+
+    expect(run.messages).toEqual([printing]);
+    expect(state.flags[PRESS_WARMED]).toBe(true);
+    expect(state.flags['boole-unmasked']).toBe(true);
   });
 
   it('BSP-28: any one missing requirement speaks the blocked line and sets nothing', async () => {
@@ -343,35 +515,40 @@ describe('System-prompt press (BSP-27 to BSP-29)', () => {
     expect(state.flags[PRESS_WARMED]).toBe(true);
   });
 
-  it('BSP-32/BME-21: a bare use of the press handle speaks its bare useText line and sets no flag', async () => {
+  it('BSP-32/BME-21 (PRESS66-06): a bare use of the press handle speaks blocked unmet and only the row message when met', async () => {
     const table = await loadVerbTable();
     const bundle = booleBundle(booleItems('pressHandle', 'promptPress'));
-    const cases: readonly {
-      readonly name: string;
-      readonly missing: readonly string[];
-    }[] = [
-      { name: 'all requirements set', missing: [] },
-      { name: 'one requirement missing', missing: [PRESS_REQUIREMENTS[0]] },
-    ];
+    // PRESS66-06: the fixture handle now mirrors the authored bare row
+    // (same requires, effects incl. the printing message), so the bare
+    // form no longer reaches the fallback. PRESS_BARE_USE stays as the
+    // fixture useText.success to prove no derived line appends: unmet
+    // speaks PRESS_BLOCKED only, met speaks PRESS_SUCCESS only.
+    const unmet = booleState({
+      roomId: ROOM_PROMPT_PRESS,
+      inventory: [PRESS_HANDLE_ID],
+      roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
+      flags: pressRequirementFlags([PRESS_REQUIREMENTS[0]]),
+    });
+    const blockedRun = runBooleCommand(
+      table,
+      'use press handle',
+      unmet,
+      bundle,
+    );
+    expect(blockedRun.messages, 'unmet').toEqual([PRESS_BLOCKED]);
+    expect(blockedRun.changedFlags, 'unmet').toEqual([]);
+    expect(blockedRun.afterSnapshot, 'unmet').toBe(blockedRun.beforeSnapshot);
+    expect(unmet.flags[PRESS_WARMED], 'unmet').toBeUndefined();
 
-    for (const variant of cases) {
-      const state = booleState({
-        roomId: ROOM_PROMPT_PRESS,
-        inventory: [PRESS_HANDLE_ID],
-        roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
-        flags: pressRequirementFlags(variant.missing),
-      });
-
-      const run = runBooleCommand(table, 'use press handle', state, bundle);
-
-      // BME-21: with useText on the fixture handle, the bare fallback
-      // speaks useText.success in every requirement state and sets no
-      // flag. The old fixed-refusal expectation retired with the
-      // interactionText-only fixture shape.
-      expect(run.messages, variant.name).toEqual([PRESS_BARE_USE]);
-      expect(run.changedFlags, variant.name).toEqual([]);
-      expect(run.afterSnapshot, variant.name).toBe(run.beforeSnapshot);
-      expect(state.flags[PRESS_WARMED], variant.name).toBeUndefined();
-    }
+    const met = booleState({
+      roomId: ROOM_PROMPT_PRESS,
+      inventory: [PRESS_HANDLE_ID],
+      roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
+      flags: pressRequirementFlags(),
+    });
+    const metRun = runBooleCommand(table, 'use press handle', met, bundle);
+    expect(metRun.messages, 'met').toEqual([PRESS_SUCCESS]);
+    expect(metRun.changedFlags, 'met').toEqual([PRESS_WARMED]);
+    expect(met.flags[PRESS_WARMED], 'met').toBe(true);
   });
 });

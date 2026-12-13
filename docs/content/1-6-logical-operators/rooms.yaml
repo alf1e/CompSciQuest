@@ -2298,6 +2298,35 @@ items:
               question," the master says, to the sheet. "I mean. I find I
               have nothing to add." He reads it once, then again, and the
               second reading is slower. The waistcoat goes still.
+      - roomId: room-prompt-press
+        requires:
+          - notation-mastered
+          - dinner-settled
+          - pantry-open
+          - portraits-matched
+          - table-tested
+          - quiz-passed:quiz-testimony
+          - quiz-passed:quiz-compound-rows
+        effects:
+          - { kind: set-flag, flag: press-warmed, value: true }
+          - { kind: set-flag, flag: boole-unmasked, value: true }
+          - kind: set-actor-state
+            actorId: npc-boole
+            stateId: actorstate-boole-caught
+          - { kind: grant-item, itemId: item-boole-system-prompt }
+          - kind: message
+            text: >-
+              The handle comes round, the platen comes down, and the sheet
+              lifts printed and warm. It is headed SYSTEM PROMPT, and the
+              lines under the heading are instructions, each one addressed to
+              a man who has been following them all evening. "Great
+              question," the master says, to the sheet. "I mean. I find I
+              have nothing to add." He reads it once, then again, and the
+              second reading is slower. The waistcoat goes still.
+    verbAliases:
+      - verb: pull
+        pattern: impliedTarget
+        targetId: item-prompt-press
     initialRoom: room-prompt-press
     authoring:
       useNotes: >-
@@ -2308,13 +2337,14 @@ items:
         (set by quiz-compound-rows' onPass). Its effects in order set
         press-warmed and boole-unmasked, set npc-boole
         to actorstate-boole-caught, grant item-boole-system-prompt and speak
-        the press printing beat. A bare use of the handle reads the neutral
-        success line carried identically by useText.success and
-        interactionText.success, truthful in every state. The targeted row
-        speaks its message effect on success and reads useText.blocked when
-        its requirements are unmet. interactionText.blocked carries the
-        identical blocked guidance for the bare-use path, so either reading
-        still names the standing requirements truthfully.
+        the press printing beat. The pull verb alias, with pattern
+        impliedTarget and targetId item-prompt-press, rewrites pull press
+        handle to that targeted form, with the command defaulting to use.
+        A bare targetedUses row with no targetId serves bare use press
+        handle in room-prompt-press, with the same requires and the same
+        effects in the same order, including the same message effect text.
+        Unmet requirements on either form speak the blocked guidance, so
+        either form still names the standing requirements truthfully.
         F9 editor judgement: the refusal names the record set and their
         places plus the testimony quiz setting in the study and NOT's
         compound rows quiz at the back stairs, so an early attempt is

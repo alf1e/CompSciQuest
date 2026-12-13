@@ -377,9 +377,11 @@ An item may also carry an optional `targetedUses` array. A row with a
 `targetId` is the bare form and answers a bare `use <item>` in its `roomId`.
 Declare each entry on the used item card with IDs from the brief; the example
 identifiers are placeholders. A bare row carries either `requires` or a
-`condition` object (`all`, `none`, `rows`, `reset`), never both, and must
-not carry a `message` effect: its `effects` are the sole state writers and
-its prose is derived from the item at runtime. Precedence, prose derivation
+`condition` object (`all`, `none`, `rows`, `reset`), never both, and may
+carry a `message` effect. Its `effects` are the sole state writers on
+success. A message-carrying bare row speaks only its row messages on
+success; a message-less row takes its prose derived from the item
+(§5.2 states the suppression rule). Precedence, prose derivation
 and the repeat rule are owned by
 [application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)
 and [§5.2](application-and-ui.md#52-verb-table-and-handler-signature). Shape:

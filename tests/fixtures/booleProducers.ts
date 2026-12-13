@@ -523,16 +523,26 @@ const SPECS = {
     aliases: ['press handle'],
     roomId: ROOM_PROMPT_PRESS,
     description: 'An iron handle beside the press.',
-    // BME-17/BME-21: targeted blocked reads useText.blocked and the bare
-    // fallback speaks useText.success (InteractionRules), so the fixture
-    // carries useText rather than the retired code-table prose slot.
-    // Fixture simplification: the card row also sets boole-unmasked, sets
-    // the npc-boole actor state and grants item-boole-system-prompt; the
-    // fixture row keeps only press-warmed and the success message.
+    // BME-17/BME-21/PRESS66-06: targeted blocked reads useText.blocked.
+    // The second row mirrors the authored bare row (same requires and
+    // effects incl. the printing message): bare unmet speaks PRESS_BLOCKED
+    // and bare met speaks PRESS_SUCCESS only, with PRESS_BARE_USE staying
+    // as useText.success to prove no derived line appends.
+    // Fixture simplification: the card rows also set boole-unmasked, set
+    // the npc-boole actor state and grant item-boole-system-prompt; the
+    // fixture rows keep only press-warmed and the success message.
     useText: { success: PRESS_BARE_USE, blocked: PRESS_BLOCKED },
     targetedUses: [
       {
         targetId: PROMPT_PRESS_ID,
+        roomId: ROOM_PROMPT_PRESS,
+        requires: PRESS_REQUIREMENTS,
+        effects: [
+          { kind: 'set-flag', flag: PRESS_WARMED, value: true },
+          { kind: 'message', text: PRESS_SUCCESS },
+        ],
+      },
+      {
         roomId: ROOM_PROMPT_PRESS,
         requires: PRESS_REQUIREMENTS,
         effects: [
