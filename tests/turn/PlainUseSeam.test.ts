@@ -307,6 +307,29 @@ describe('plain-use seam — a matched authored row owns the response (applicati
 
     expect(effects).toEqual([{ kind: 'message', text: BELL_DESCRIPTION }]);
     expect(stateSnapshot(state)).toBe(before);
+
+    // REP66-28: the bell row is message-less, so its first use speaks the
+    // description through the no-text branch and writes the spoken bare
+    // record; a second bare use on the same state is the bare repeat
+    // refusal (behavioural shape; literal homed in BSP-30), not the
+    // description again. handleUse returns effects without applying them,
+    // so the record rides on the live state object identity.
+    const command = useCommandFrom('use practice bell', state, bundle);
+    const second = handleUse(table, 'use practice bell', state, bundle);
+    expect(second).toHaveLength(1);
+    expect(second).not.toEqual([{ kind: 'message', text: BELL_DESCRIPTION }]);
+    const secondMessage = second[0];
+    if (secondMessage === undefined || secondMessage.kind !== 'message') {
+      throw new Error(
+        'The second practice bell use must speak exactly one message.',
+      );
+    }
+    expect(secondMessage.text).toMatch(
+      / has already been used\. Nothing changes\. Try another action or look around\.$/u,
+    );
+    expect(useInteraction(command, useContext(command, state, bundle))).toEqual(
+      second,
+    );
   });
 
   it('PRESS66-03a: a condition bare row carrying a message speaks only its row message on success, with no derived append', async () => {

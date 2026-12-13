@@ -1,11 +1,15 @@
-// Red-first tests for targeted-put repeat semantics (matrix rows TP-REP-01 to
-// TP-REP-03; targeted-puts plan §2.6). Card rows have no spoken-row guard, so a
-// message-only row, a set-flag row and a destructive reward row all run again on
-// the next put. REP66-02B below pins the same rule through the real Game and
-// the committed authored bundle (item-frame-and speaksItemText reading the
-// portrait's interactionText.success, application-and-ui.md §5.2). Every
-// collaborator is injected: no authored YAML is parsed, and there is no real
-// storage, clock, Math.random, network or file system.
+// Targeted-put repeat semantics (matrix rows TP-REP-01 to TP-REP-03,
+// REP66-29/30/33). The putEffects seam drives putHandler via
+// getCommandHandler (tests/fixtures/putSeam.ts), so the REP66-29 repeat
+// guard fires at the seam exactly as in the Game: putInteraction stays
+// pure row resolution, and a second put of an already placed item whose
+// row would change no flag emits only the put repeat refusal (template
+// literal homed in REP66-02B below; derived here from the fixture item
+// name). REP66-02B pins the same guard through the real Game and the
+// committed authored bundle (item-frame-and speaksItemText reading the
+// portrait's interactionText.success, application-and-ui.md §5.2).
+// Every collaborator is injected: no authored YAML is parsed, and there
+// is no real storage, clock, Math.random, network or file system.
 import { describe, expect, it } from 'vitest';
 import type { Effect } from '../../src/core/effects/Effect';
 import {
@@ -40,8 +44,18 @@ function messageTexts(effects: readonly Effect[]): readonly string[] {
   return effects.filter(isMessage).map((effect) => effect.text);
 }
 
+// The put repeat refusal derived from the fixture item name; the full
+// template literal is homed once in REP66-02B below (REP66-33).
+function putRefusalFor(scene: PutScene): string {
+  const name = scene.bundle.items.getById(PUT_ITEM_ID)?.name;
+  if (name === undefined) {
+    throw new Error('The fixture bundle must carry the put item.');
+  }
+  return `The ${name} has already been placed. Nothing changes. Try another action or look around.`;
+}
+
 describe('targeted put repeat semantics (TP-REP-01 to TP-REP-03)', () => {
-  it('TP-REP-01: a message-only card row repeats on every put', () => {
+  it('TP-REP-01: a message-only card row speaks on the first put and the second put is the put repeat refusal', () => {
     const target = targetItem([
       putRow({
         itemId: PUT_ITEM_ID,
@@ -55,13 +69,14 @@ describe('targeted put repeat semantics (TP-REP-01 to TP-REP-03)', () => {
     const second = runPut(scene);
 
     expect(messageTexts(first)).toContain(REPEAT_MESSAGE);
-    expect(
-      messageTexts(second),
-      'there is no spoken-row guard, so the second put speaks again',
-    ).toContain(REPEAT_MESSAGE);
+    // REP66-29: the handler transferred the item on the first put and the
+    // spoken put record is present; a message-only row changes no flag, so
+    // the second put emits only the put refusal, never the row message.
+    expect(messageTexts(second)).toEqual([putRefusalFor(scene)]);
+    expect(second.filter((effect) => effect.kind === 'set-flag')).toEqual([]);
   });
 
-  it('TP-REP-02: a set-flag card row emits the same flag both times', () => {
+  it('TP-REP-02: a set-flag card row emits its flag on the first put; the second put is the put repeat refusal and the flag stays true', () => {
     const target = targetItem([
       putRow({ itemId: PUT_ITEM_ID, effects: [flagEffect(REPEAT_FLAG)] }),
     ]);
@@ -72,7 +87,11 @@ describe('targeted put repeat semantics (TP-REP-01 to TP-REP-03)', () => {
     const second = runPut(scene);
 
     expect(first).toContainEqual(flagEffect(REPEAT_FLAG));
-    expect(second).toContainEqual(flagEffect(REPEAT_FLAG));
+    // REP66-29: no set-flag effect would change on the second put and the
+    // item is placed, so the handler emits only the put refusal. The flag
+    // stays true from the first put; it is not re-emitted.
+    expect(second).not.toContainEqual(flagEffect(REPEAT_FLAG));
+    expect(messageTexts(second)).toEqual([putRefusalFor(scene)]);
     applyEffects(scene.state, scene.bundle, second);
     expect(scene.state.flags[REPEAT_FLAG]).toBe(true);
   });
@@ -148,7 +167,7 @@ function authoredPortraitSuccess(): string {
 }
 
 describe('authored targetedPut repeat (REP66-02B)', () => {
-  it('REP66-02B: putting the AND portrait into the AND frame twice repeats the derived interactionText.success line and keeps portrait-and-hung set', () => {
+  it('REP66-02B (REP66-29/30): a placed AND portrait re-put is the put repeat refusal; taken back and re-put it speaks the placement line again', () => {
     const expected = authoredPortraitSuccess();
     const fixture = authoredGame({
       state: authoredState({
@@ -168,9 +187,37 @@ describe('authored targetedPut repeat (REP66-02B)', () => {
 
     const second = fixture.game.submit('put and portrait in and frame');
 
-    // §5.2: a put row repeats on every match; there is no spoken-row guard.
-    expect(authoredMessageTexts(second)).toEqual([expected]);
-    expect(changedFlags(second)).toContain(PORTRAIT_AND_HUNG);
+    // REP66-29: the placed portrait is already in the frame and the row
+    // would change no flag, so the put repeat refusal answers with no
+    // transfer and no flag change. The put template literal is homed
+    // here only (REP66-33); the item name derives from the bundle card.
+    const portraitName = authoredBundle.items.getById(
+      AND_PORTRAIT_ID_REP66,
+    )?.name;
+    if (portraitName === undefined) {
+      throw new Error("Authored item 'item-portrait-and' must carry a name.");
+    }
+    expect(authoredMessageTexts(second)).toEqual([
+      'The AND portrait has already been placed. Nothing changes. Try another action or look around.',
+    ]);
+    expect(changedFlags(second)).toEqual([]);
+    const placed = readSave(fixture.game, fixture.storage).dto;
+    expect(placed.state.flags[PORTRAIT_AND_HUNG]).toBe(true);
+    expect(placed.state.rooms[SERVANTS_HALL]?.inventory).toContain(
+      AND_PORTRAIT_ID_REP66,
+    );
+
+    // REP66-30: taking the portrait back makes its owner the player
+    // again, so the next put executes normally and speaks the derived
+    // placement line (re-hang), re-applying the flag.
+    fixture.game.submit('take and portrait');
+    expect(
+      readSave(fixture.game, fixture.storage).dto.state.player.inventory,
+    ).toContain(AND_PORTRAIT_ID_REP66);
+
+    const third = fixture.game.submit('put and portrait in and frame');
+    expect(authoredMessageTexts(third)).toEqual([expected]);
+    expect(changedFlags(third)).toContain(PORTRAIT_AND_HUNG);
     const dto = readSave(fixture.game, fixture.storage).dto;
     expect(dto.state.flags[PORTRAIT_AND_HUNG]).toBe(true);
     expect(dto.state.rooms[SERVANTS_HALL]?.inventory).toContain(

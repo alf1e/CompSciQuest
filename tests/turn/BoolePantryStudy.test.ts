@@ -46,6 +46,22 @@ describe('Boole pantry and compound-row producers (BSP-17 to BSP-22)', () => {
 
     expect(run.messages).toEqual([LEVER_A_SUCCESS]);
     expect(run.changedFlags).toEqual([LEVER_A]);
+
+    // REP66-27: a second bare lever use is the bare repeat refusal. The
+    // expectation is name-derived from the fixture item (the bare template
+    // literal itself is homed once in BooleBoundaries BSP-30), so no
+    // second full literal lives here.
+    const leverName = bundle.items.getById(LEVER_A_ID)?.name;
+    if (leverName === undefined) {
+      throw new Error('The fixture bundle must carry lever A.');
+    }
+    const second = runBooleCommand(table, 'use lever A', state, bundle);
+    expect(second.messages).toEqual([
+      `The ${leverName} has already been used. Nothing changes. Try another action or look around.`,
+    ]);
+    expect(second.flagEvents).toEqual([]);
+    expect(second.changedFlags).toEqual([]);
+    expect(state.flags[LEVER_A]).toBe(true);
   });
 
   it('BSP-18: lever B sets only lever-b-set and leaves lever-a-set alone', async () => {
@@ -79,6 +95,25 @@ describe('Boole pantry and compound-row producers (BSP-17 to BSP-22)', () => {
     expect(run.changedFlags).toEqual([PANTRY_ROW]);
     expect(state.flags[LEVER_A]).toBe(true);
     expect(state.flags[LEVER_B]).not.toBe(true);
+
+    // REP66-27 (rule flavour): a second successful bare use is the bare
+    // repeat refusal, with no success re-speak and no reset effects. The
+    // condition still holds, so the lever flags stay untouched.
+    // Behavioural assertion; the bare template literal lives in BSP-30.
+    const second = runBooleCommand(table, 'use check plate', state, bundle);
+    expect(second.messages).toHaveLength(1);
+    expect(second.messages).not.toEqual([PLATE_SUCCESS]);
+    expect(second.messages[0]).toMatch(
+      / has already been used\. Nothing changes\. Try another action or look around\.$/u,
+    );
+    expect(second.changedFlags).toEqual([]);
+    expect(second.flagEvents).toEqual([]);
+    expect(state.flags[LEVER_A]).toBe(true);
+    expect(state.flags[LEVER_B]).not.toBe(true);
+
+    // Guard-on-success-only evidence: BSP-20 below owns the failure
+    // flavour, including its post-success state (PANTRY_ROW set with both
+    // levers set still speaks PLATE_BLOCKED and resets both levers).
   });
 
   it('BSP-20: a wrong row speaks the blocked line and resets both levers', async () => {
