@@ -5,8 +5,10 @@ import type { Command } from '../Command';
 import {
   GENERIC_TAKE_REFUSAL,
   isSceneryVisible,
+  markPutSpoken,
   type TargetedPutOutcome,
   putInteraction,
+  putRepeatRefusal,
   takeInteraction,
   targetDisplayName,
   useInteraction,
@@ -102,6 +104,12 @@ export function putHandler(
   const outcome = putInteraction(command, context);
   const refusal = putRefusal(command, context, outcome);
   if (refusal !== undefined) return refusal;
+  // A placed repeat answers alone, with no transfer, after the protection
+  // refusals above keep their precedence. Only an executing matched put
+  // marks the spoken record.
+  const repeat = putRepeatRefusal(command, context, outcome);
+  if (repeat !== undefined) return repeat;
+  if (outcome.matched) markPutSpoken(command, context);
   // storage-schema.md §3.3: transfer-item owner keys are 'player', actor IDs
   // or room IDs. Scenery and authored item fixtures are interaction targets,
   // not room catalogue entries, so a put onto either belongs to the room it

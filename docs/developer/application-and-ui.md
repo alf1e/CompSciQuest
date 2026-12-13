@@ -408,9 +408,28 @@ on success and no derived success line is appended. A message-less row
 takes its success prose derived from the used item: `interactionText`, then
 `useText`, then `description`, appended after the row effects. The plain
 and rule flavours compose their success, blocked
-and decline outcomes as §5.2 states. Bare rows never enter the spoken guard:
-no mark is written, the §5.4 refusal never applies to them, and a repeat
-re-runs the row.
+and decline outcomes as §5.2 states.
+
+Bare rows carry a spoken guard of their own, keyed by item and room in the
+live state and not persisted, marked only on a success path. A bare repeat
+that would change state (a `set-flag` effect would flip a flag) runs again
+and re-speaks success. A bare repeat that would change no state takes the
+§5.4 bare refusal and applies nothing. Failures never mark: blocked,
+decline and reset outcomes run exactly as §5.2 states on every attempt. A
+message-less no-text row refuses on the spoken mark alone, because its
+success path applies no effects.
+
+A targeted `put` row is remembered the same way, keyed by item, target and
+room in the live state and not persisted, marked only when the put
+executes. A put repeat is a no-op only when all three hold: the row has
+spoken, no `set-flag` effect in the matched row would change its flag (an
+absent flag counts as false), and the put item is currently placed (its
+owner is the target item or the current room, not carried by the player).
+A no-op put repeat takes the §5.4 put refusal, applies nothing and speaks
+no success prose. The guard runs in the put handler after the protection
+refusals, so their order and wording are unchanged. An unmatched put, a
+second instance of a destructive row, and a take-back-and-rehang are not
+no-ops: they run normally, the last because the item is carried again.
 
 #### Protected items
 
@@ -565,7 +584,9 @@ input still wins. A match rewrites the input to a canonical `use` or `put`
 refusals and effect rules then apply exactly as for the typed canonical form.
 An alias is therefore never more permissive than its canonical equivalent: an
 invisible implied companion speaks the canonical refusal, and an absent implied
-tool keeps the canonical unreachable-source refusal.
+tool keeps the canonical unreachable-source refusal. Form-independence
+includes the repeat guards: an alias-rewritten `use` or `put` takes the
+identical guard and §5.4 reply as the canonical typed form (§5.1).
 
 | Pattern         | Typed form                       | Canonical command                                     |
 | --------------- | -------------------------------- | ----------------------------------------------------- |
@@ -628,7 +649,7 @@ trace, whose rows act on room items and scenery without an intervening `take`
 
 Bare `use <item>` with no target matches a bare card row: a `targetedUses`
 entry with no `targetId` on the used item's own card whose `roomId` is the
-player's room (§5.1 owns matching, precedence and the no-guard repeat rule).
+player's room (§5.1 owns matching, precedence and the repeat guard).
 The first matching bare row in card order applies. All derived
 player-facing text comes from the item (§3.2), preferring
 `interactionText` and falling back to `useText`. A bare row carries one gate
@@ -665,8 +686,10 @@ alone, is spoken unchanged. The rule flavour never declines.
 
 The bare form also has a general fallback: a `use <item>` with no target that
 matches no targeted row and no bare card row emits one `message` with the
-item's authored `useText.success` and changes no state. The fallback reads
-only `useText`, never `interactionText`. The
+item's authored `useText.success` and changes no state. This fallback tier
+carries no spoken guard, so a repeat reaching it re-speaks the same line
+(§5.4), unlike a bare card row. The fallback reads only `useText`, never
+`interactionText`. The
 condition is which rows match the command as given, not the
 item's shape: an item whose `targetedUses` rows address other targets still
 reaches the fallback when none of them matches. An item with no `useText`
@@ -706,7 +729,9 @@ may speak the item, and then speaks the actual item put. A row carries at most
 one reply source: one of `text`, `speaksItemText`, `speaksTargetText` or
 message effects, which count as one source however many there are.
 
-A put row repeats on every match; there is no spoken-row guard.
+A put repeat that would change no state takes the §5.4 put refusal and
+speaks no success prose; a repeat that would change state runs and speaks
+success again (§5.1 states the no-op test).
 
 The targeted `use <item> on <target>` seam is authored on the item card. The
 item card author supplies the `targetedUses` entries
@@ -763,8 +788,8 @@ These engine-owned lines answer `use`, `take`, `drop` and `put` when no authored
 content speaks. Angle-bracketed parts are filled from resolved display names
 (§5.3), never printed literally: the nudge uses the bare name, and the take
 lines and the repeated-use refusal apply the article rule, with the
-repeated-use item slot taking the sentence-article form (§5.3) and the target
-slot the article form. `take` checks portability and an existing copy before
+repeated item slots taking the sentence-article form (§5.3) and the
+targeted-use target slot the article form. `take` checks portability and an existing copy before
 visibility; `use` and `put` check the source before the target.
 
 | Situation                                                                                                   | Exact reply                                                                                     |
@@ -774,6 +799,8 @@ visibility; `use` and `put` check the source before the target.
 | `use` with a target matches no USE row, and the PUT path would accept the pair                              | `That does not fit as a use. Put <item> on <target> instead.`                                   |
 | `use` with a target matches no USE row, and the PUT path would not accept it                                | `That does not fit the mechanism here.`                                                         |
 | repeated targeted `use` whose card row would change no flag (§5.1)                                          | `<Item> has already been used on <target>. Nothing changes. Try another action or look around.` |
+| repeated bare `use` whose card row would change no state (§5.1)                                             | `<Item> has already been used. Nothing changes. Try another action or look around.`             |
+| repeated targeted `put` that would change no state (§5.1)                                                   | `<Item> has already been placed. Nothing changes. Try another action or look around.`           |
 | `take` or `drop` of visible room scenery                                                                    | `That is part of the room. It stays where it is.`                                               |
 | `take` of a non-portable item with no `refusalText`                                                         | `You cannot take that item with you.`                                                           |
 | second `take` of a carried item                                                                             | `You already have <item> with you. Check your inventory or try using it.`                       |
@@ -785,18 +812,16 @@ visibility; `use` and `put` check the source before the target.
 The scenery line answers before any transfer or take-group claim, so a scenery
 name moves nothing and claims no group flag.
 
-There is no single repeated-use reply. A repeated targeted `put` matches its
-card row again, re-applies its effects and speaks the row's own reply again
-(literal `targetedPuts[].text`, or the card line by the §5.2 precedence). It
-never takes the targeted-use refusal above and has no spoken-row guard. A
-repeated bare card row speaks the same derived success line again
-(`interactionText`, then `useText.success`, then `description`, per §5.2) and
-re-applies its effects, with no spoken guard and no refusal. A bare-use
-fallback repeat, with no targeted or bare card row matching, speaks the
-item's `useText.success` again and changes no state. Targeted and bare use,
-targeted put and grouped take behaviour comes only from card rows
-(`targetedUses`, `targetedPuts` and `targetedTakes`). No code table supplies
-any of them.
+Repeats are per family. A targeted-use, bare-use or targeted-put repeat
+that would change no state takes its fixed reply in the table and applies
+nothing; a repeat that would change state runs and speaks success again
+(the no-op tests are in §5.1). The bare-use fallback is a lower tier with
+no card row: it carries no spoken guard and re-speaks `useText.success` on
+a repeat. `take` is unchanged by this family rule: a second take of a
+carried item keeps its table line, and a grouped take keeps its authored
+blocked prose (§5.2). Targeted and bare use, targeted put and grouped take
+behaviour comes only from card rows (`targetedUses`, `targetedPuts` and
+`targetedTakes`). No code table supplies any of them.
 
 ## 6. Canonical event union and rendering
 

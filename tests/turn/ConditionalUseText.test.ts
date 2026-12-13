@@ -491,12 +491,31 @@ describe('conditional item text — handler-time timing (CT-ITEM-19)', () => {
     ).toEqual(['The dial clicks round to the ward mark.']);
     expect(state.flags[DIAL_FLAG]).toBe(true);
 
-    // Contrast: the same item now reads the post-effect variant, proving the
-    // fixture discriminates. The first reply above was read before the flag
-    // effect landed.
-    expect(handleWith(state, bundle, command)).toEqual([
+    // Contrast: a fresh state with the flag already set (and no spoken
+    // bare record yet) reads the post-effect variant on its first use,
+    // proving the fixture discriminates. The first reply above was read
+    // before the flag effect landed; the bare guard (REP66-27) keys on
+    // the spoken record, so this first use on the fresh state still runs.
+    const postState = dialState({ ...dialFlags(), [DIAL_FLAG]: true });
+    expect(handleWith(postState, bundle, command)).toEqual([
       { kind: 'set-flag', flag: DIAL_FLAG, value: true },
       { kind: 'message', text: 'The dial already bears the ward mark.' },
+    ]);
+
+    // REP66-27: a second bare use on the original state is now the bare
+    // repeat refusal (the dial-calibrated flag is already true and the
+    // spoken bare record is present), so no set-flag effect re-emits and
+    // neither variant text re-speaks. Derived from the dial item name;
+    // the bare template literal lives in BooleBoundaries BSP-30.
+    const dialName = bundle.items.getById(DIAL_ID)?.name;
+    if (dialName === undefined) {
+      throw new Error('The CT bundle must carry the dial item.');
+    }
+    expect(handleWith(state, bundle, command)).toEqual([
+      {
+        kind: 'message',
+        text: `The ${dialName} has already been used. Nothing changes. Try another action or look around.`,
+      },
     ]);
 
     const keyId = 'item-ct-key';

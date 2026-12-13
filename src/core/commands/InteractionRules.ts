@@ -9,6 +9,7 @@ import type { TurnContext } from '../TurnContext';
 import { withArticle, withArticleSentence } from '../displayNames';
 import { selectText } from '../rules/TextSelection';
 import { type ResolvedItemText, resolveItemText } from './ItemText';
+import { itemVisibility } from './ItemVisibility';
 import { type NameCandidate, resolveName } from './NameMatching';
 import {
   buildNameIndex,
@@ -156,25 +157,46 @@ function isFlagSet(context: TurnContext, flag: string): boolean {
   return context.state.flags[flag] === true;
 }
 
-// One bare card row, resolved against its own item card. When the row
-// carries a message effect, that message is the success prose and no
-// derived text appends on success. A message-less row derives prose from
-// the item (`interactionText`, then `useText`, then description) and
-// appends it after the row effects on success. Plain flavour (no
-// `condition`): with no text at all, a message-less met row speaks the
-// description only and applies no effects, a message-carrying met row
-// returns its own effects, and unmet prerequisites speak `blocked` or
-// decline (undefined) when there is none. Condition flavour: success
-// applies effects and derived success (or row effects only when the row
-// carries a message), failure applies the reset clears and derived
-// blocked, naming the first disagreeing expected row in `{row}` only on a
-// `rows` mismatch, and never declines. Failure flavours never speak the
-// row success message. When both `requires` and `condition` somehow reach
-// runtime the condition governs. Bare rows never enter the spoken guard:
-// a repeat re-runs the row.
+// One bare card row, resolved against its own item card. A row carrying
+// a message effect speaks it as the success prose with no derived append;
+// a message-less row derives prose (`interactionText`, then `useText`,
+// then description) appended after its effects. Plain no-text rows apply
+// no effects (description only). Condition failure applies reset clears
+// and derived blocked, naming the first disagreeing row in `{row}` only
+// on a `rows` mismatch, and never declines; plain unmet speaks `blocked`
+// or declines. Failure flavours never speak the row message, guard or
+// mark. A successful run marks the bare spoken record: a repeat that
+// would change nothing answers with the bare refusal, a state-changing
+// repeat re-runs. When both fields reach runtime, condition governs.
 type BareUseRow = NonNullable<ItemDefinition['targetedUses']>[number];
 
+function bareSpokenKey(item: ItemDefinition, context: TurnContext): string {
+  return `bare:${item.id}:${context.state.player.position.roomId}`;
+}
+
+function bareRepeatReply(itemName: string): readonly Effect[] {
+  const text = `${withArticleSentence(itemName)} has already been used. Nothing changes. Try another action or look around.`;
+  return [{ kind: 'message', text }];
+}
+
+function bareRepeatRefusal(
+  item: ItemDefinition,
+  row: BareUseRow,
+  context: TurnContext,
+): readonly Effect[] | undefined {
+  const key = bareSpokenKey(item, context);
+  return hasSpoken(context.state, key) &&
+    !willChangeFlagState(row.effects, context)
+    ? bareRepeatReply(item.name)
+    : undefined;
+}
+
+function markBareSpoken(item: ItemDefinition, context: TurnContext): void {
+  markSpoken(context.state, bareSpokenKey(item, context));
+}
+
 function bareConditionUseEffects(
+  item: ItemDefinition,
   row: BareUseRow,
   resolved: ResolvedItemText,
   context: TurnContext,
@@ -193,6 +215,9 @@ function bareConditionUseEffects(
     (entry) => isFlagSet(context, entry.flag) !== entry.lit,
   );
   if (allSet && noneSet && mismatch === undefined) {
+    const refusal = bareRepeatRefusal(item, row, context);
+    if (refusal !== undefined) return refusal;
+    markBareSpoken(item, context);
     return hasMessage
       ? row.effects
       : [
@@ -214,7 +239,32 @@ function bareConditionUseEffects(
   return effects;
 }
 
+function bareNoTextUseEffects(
+  item: ItemDefinition,
+  row: BareUseRow,
+  resolved: ResolvedItemText,
+  context: TurnContext,
+  hasMessage: boolean,
+  areFlagsSet: boolean,
+): readonly Effect[] | undefined {
+  if (!areFlagsSet) return undefined;
+  if (!hasMessage) {
+    // Effects are dropped by definition in this branch, so the spoken
+    // record alone guards the repeat; willChangeFlagState is not consulted.
+    if (hasSpoken(context.state, bareSpokenKey(item, context))) {
+      return bareRepeatReply(item.name);
+    }
+    markBareSpoken(item, context);
+    return [{ kind: 'message', text: resolved.description }];
+  }
+  const refusal = bareRepeatRefusal(item, row, context);
+  if (refusal !== undefined) return refusal;
+  markBareSpoken(item, context);
+  return row.effects;
+}
+
 function barePlainUseEffects(
+  item: ItemDefinition,
   row: BareUseRow,
   resolved: ResolvedItemText,
   context: TurnContext,
@@ -225,16 +275,23 @@ function barePlainUseEffects(
     isFlagSet(context, flag),
   );
   if (text === undefined) {
-    if (!allFlagsSet) return undefined;
-    return hasMessage
-      ? row.effects
-      : [{ kind: 'message', text: resolved.description }];
+    return bareNoTextUseEffects(
+      item,
+      row,
+      resolved,
+      context,
+      hasMessage,
+      allFlagsSet,
+    );
   }
   if (!allFlagsSet) {
     return text.blocked === undefined
       ? undefined
       : [{ kind: 'message', text: text.blocked }];
   }
+  const refusal = bareRepeatRefusal(item, row, context);
+  if (refusal !== undefined) return refusal;
+  markBareSpoken(item, context);
   return hasMessage
     ? row.effects
     : [...row.effects, { kind: 'message', text: text.success }];
@@ -248,16 +305,16 @@ function bareCardUseEffects(
   const resolved = resolveItemText(item, context);
   const hasMessage = row.effects.some((effect) => effect.kind === 'message');
   return row.condition === undefined
-    ? barePlainUseEffects(row, resolved, context, hasMessage)
-    : bareConditionUseEffects(row, resolved, context, hasMessage);
+    ? barePlainUseEffects(item, row, resolved, context, hasMessage)
+    : bareConditionUseEffects(item, row, resolved, context, hasMessage);
 }
 
-// An authored targeted-use row has no `repeated` copy and no persisted
-// completion field. Remember, for the life of the live state, which row has
-// already spoken its success, so a repeat gives fresh feedback instead of
-// replaying stale prose. This is the same non-persisted per-state mark pattern
-// HazardSystem and PuzzleSystem use for once-per-turn rules (areas.md N5,
-// shared-rules.md §2); no save shape or item owner is touched.
+// Targeted, bare and put rows have no persisted completion field.
+// Remember, for the life of the live state, which row already spoke its
+// success, so a no-change repeat gives fresh feedback instead of stale
+// prose. Records are namespaced by form in one store and never consulted
+// across forms. Same non-persisted mark pattern as HazardSystem and
+// PuzzleSystem (areas.md N5, shared-rules.md §2); no save shape touched.
 const spokenUses = new WeakMap<GameState, Set<string>>();
 
 function hasSpoken(state: GameState, key: string): boolean {
@@ -295,6 +352,46 @@ function willChangeFlagState(
       effect.kind === 'set-flag' &&
       isFlagSet(context, effect.flag) !== effect.value,
   );
+}
+
+function putSpokenKey(
+  command: Extract<TurnContext['command'], { kind: 'put' }>,
+  context: TurnContext,
+): string {
+  return `put:${command.itemId}:${command.targetId}:${context.state.player.position.roomId}`;
+}
+
+// The placed-put repeat refusal, consulted by the put handler only after
+// its protection refusals clear. No-op precisely when a matched put
+// already spoke for this item, target and room, no set-flag effect in the
+// outcome would change state, and the item is placed (owned by target or
+// current room, not carried). `putInteraction` stays pure resolution.
+export function putRepeatRefusal(
+  command: Extract<TurnContext['command'], { kind: 'put' }>,
+  context: TurnContext,
+  outcome: TargetedPutOutcome,
+): readonly Effect[] | undefined {
+  if (!outcome.matched) return undefined;
+  if (!hasSpoken(context.state, putSpokenKey(command, context))) {
+    return undefined;
+  }
+  if (willChangeFlagState(outcome.effects, context)) return undefined;
+  const owner = itemVisibility.ownerOf(context.state, command.itemId);
+  const roomId = context.state.player.position.roomId;
+  if (owner !== roomId && owner !== command.targetId) return undefined;
+  const itemName =
+    context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
+  const text = `${withArticleSentence(itemName)} has already been placed. Nothing changes. Try another action or look around.`;
+  return [{ kind: 'message', text }];
+}
+
+// Records an executed matched put. Called by the put handler only, after
+// its refusals clear, so read-only consultations never mark.
+export function markPutSpoken(
+  command: Extract<TurnContext['command'], { kind: 'put' }>,
+  context: TurnContext,
+): void {
+  markSpoken(context.state, putSpokenKey(command, context));
 }
 
 // Card-authored targeted uses are read from the used item itself, so the item

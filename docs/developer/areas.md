@@ -411,7 +411,9 @@ an omitted `itemId` matches any item. Shape:
 resolution and precedence:
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature),
 item protection:
-[§5.1](application-and-ui.md#51-door-and-container-verbs).
+[§5.1](application-and-ui.md#51-door-and-container-verbs); repeat guard:
+[§5.1](application-and-ui.md#51-door-and-container-verbs) and
+[§5.4](application-and-ui.md#54-fixed-replies-for-the-item-verbs).
 
 An item may also carry an optional `targetedTakes` array for a grouped take.
 Declare each row on the taken item. A row is `{roomId, effects}` carrying
