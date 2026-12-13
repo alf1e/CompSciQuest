@@ -22,7 +22,7 @@ quests:
       simple tasks without it. Their independence records are blank and
       the ward cannot tell whether they can manage alone.
     goal: >-
-      The OBSERVE, READ, REASON and OPERATE records are signed, the
+      The DESCRIBE, READ, REASON and OPERATE records are signed, the
       orientation audit is passed and the calibration dial is used.
     outline: Help four pupils do their own work, pass the audit and calibrate the dial.
     startingPoint: >-
@@ -75,7 +75,7 @@ quests:
         chains:
           - id: chain-nia-observation
             room: room-assistance-intake
-            outline: Nia names her song and signs OBSERVE.
+            outline: Nia names her song and signs DESCRIBE.
             steps:
               - id: step-nia-lyrics
                 outline: Examine the folded lyrics sheet on the counter.
@@ -83,9 +83,9 @@ quests:
                   items: [item-assistance-lyrics-sheet]
                   actors: [npc-nia]
                   actorStates: [actorstate-ready]
-                  topics: [topic-nia-default]
+                  topics: [topic-nia-song-stall, topic-nia-default]
               - id: step-nia-observation
-                outline: Ask Nia about her song, sign OBSERVE, then say bye.
+                outline: Ask Nia about her song, sign DESCRIBE, then say bye.
                 refs:
                   items: [item-assistance-lyrics-sheet]
                   actors: [npc-nia, npc-the-ai]
@@ -141,6 +141,7 @@ quests:
                   items: [item-assistance-computer-screen]
                   actors: [npc-mateo]
                   actorStates: [actorstate-ready]
+                  topics: [topic-mateo-reading-stall, topic-mateo-default]
               - id: step-mateo-choice
                 outline: Tell Mateo to refresh the page or delete System32, sign READ, then say bye.
                 refs:
@@ -163,7 +164,7 @@ quests:
                   items: [item-assistance-desktop]
                   actors: [npc-kofi]
                   actorStates: [actorstate-ready]
-                  topics: [topic-kofi-default]
+                  topics: [topic-kofi-button-stall, topic-kofi-default]
               - id: step-kofi-base
                 outline: Tell Kofi to press the big button first.
                 refs:
@@ -200,7 +201,12 @@ quests:
                 refs:
                   items: [item-priya-poster]
                   actors: [npc-priya]
-                  topics: [topic-priya-choice-start, topic-priya-default]
+                  topics:
+                    [
+                      topic-priya-choice-start,
+                      topic-priya-font-stall,
+                      topic-priya-default,
+                    ]
                   nodes: [node-priya-choice]
               - id: step-priya-choice
                 outline: Give Priya the good-person line, hear her choice, then say bye.

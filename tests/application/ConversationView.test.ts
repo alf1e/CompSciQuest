@@ -26,6 +26,7 @@ import {
   sessionGame,
   sessionState,
 } from '../fixtures/conversationSession';
+import { authoredBundle } from '../fixtures/authored';
 import { makeGameDependencies, makeStateDto } from '../fixtures/persistence';
 
 function viewBundle(): ContentBundle {
@@ -119,6 +120,26 @@ describe('conversation view and terminal close (application-and-ui.md §7.2)', (
       actorId: FIRST_ACTOR_ID,
       text: '(You could ask the speaker anything.)',
     });
+  });
+
+  it('UI-MENU-01: menuLabel returns the full parenthesis-stripped prompt with no truncation for a prompt over 60 characters', () => {
+    const prompt = authoredBundle.conversationTopics.getById(
+      'topic-priya-choice-made',
+    )?.prompt;
+    if (prompt === undefined) {
+      throw new Error(
+        "Authored topic 'topic-priya-choice-made' is missing from the bundle.",
+      );
+    }
+    const stripped = prompt.replaceAll(/[()]/gu, '').trim();
+    expect(stripped.length).toBeGreaterThan(60);
+
+    expect(menuLabel(prompt)).toBe(stripped);
+    expect(menuLabel(prompt)).not.toContain('…');
+    expect(menuLabel('(You could ask the speaker anything.)')).toBe(
+      'You could ask the speaker anything.',
+    );
+    expect(menuLabel(undefined)).toBe('');
   });
 
   it('S-04: createFromDto builds a restored state with no session and no session in its DTO', () => {

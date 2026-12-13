@@ -91,3 +91,12 @@ Additional constraints for a cross room task:
 - Fixture led actions are authored as `targetedUses` rows; their shape is owned
   by [content-toolchain.md §2](../developer/content-toolchain.md#2-authoring-format).
   Keep the item and its target as registered nouns.
+
+### Comic Sans good-person bit
+
+- Status: confirmed
+- First noticed in: `assistance-ward/npcs.yaml` (`topic-priya-choice-made`) and the Comic Sans cartridge beats in the Relay Tower cards.
+- Why it works: it is a classroom in-joke with a shared premise. Comic Sans is awful and only terrible people use it, so affirming that Priya is a good person eliminates Comic Sans and lets her commit to Gill Sans with a reason she can check.
+- Example: "You're right. Good people never use Comic Sans. I choose Gill Sans."
+- Non-example: softening the premise into a generic font preference, or explaining the joke as a real moral claim outside the classroom bit.
+- Use in: Priya's font choice in the Assistance Ward and any Comic Sans cartridge beat. Keep the premise visible before Priya acts on it, in her voice, never as a lesson in [wjec-unit1.md](../exam-specs/wjec-unit1.md) or a coverage claim.

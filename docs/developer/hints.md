@@ -147,12 +147,13 @@ canonical union in
 `HintPanel` renders it through the markdown block channel
 ([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping)).
 
-A `quiz-started` for a new attempt or a change to a different room clears
-hints from the **view** only: until a fresh `hint-shown` arrives,
-`GameViewData.hints` is empty. A ladder also stops appearing once its own
-puzzle is solved or its own quiz is passed, while other displayed ladders
-stay. A blocked retry that emits no `quiz-started` leaves the visible hint
-in place
+A `quiz-started` for a new attempt, a change to a different room or a
+conversation starting clears hints from the **view** only: until a fresh
+`hint-shown` arrives, `GameViewData.hints` is empty, and ending the
+conversation with `bye` does not restore it without a fresh `hint-shown`. A
+ladder also stops appearing once its own puzzle is solved or its own quiz is
+passed, while other displayed ladders stay. A blocked retry that emits no
+`quiz-started` leaves the visible hint in place
 ([application-and-ui.md §7.2](application-and-ui.md#72-view-data),
 [combat.md §3](combat.md#3-flow)). `HintPanel` renders the list it receives
 and adds no special case for a clear.
@@ -289,7 +290,7 @@ card set, whether the topic is declared in `conversationTopics` or nested in
 unquoted answer-revealing prose, quoted prose that is not an exact authored
 prompt, and a partial prompt quote are reported when they trip the pattern, in
 assessed and non-assessed ladders alike. The allowance covers that exact form
-only: single or curly quotes, a case-changed quote, the
-authored-parenthesised form inside quotes, and a `menuLabel`-truncated form
-are pattern-tested as ordinary text, and a truncated quote that trips no
+only: single or curly quotes, a case-changed quote and the
+authored-parenthesised form inside quotes are pattern-tested as ordinary
+text, and a truncated quote that trips no
 pattern alternative still validates.

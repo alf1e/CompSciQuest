@@ -2,6 +2,7 @@
 // application-and-ui.md §7.2 and hints.md §3: a room change empties the view,
 // and a ladder whose target completes stops appearing while other ladders stay.
 // Both clears are view-only; persisted hint records and counters do not move.
+// UI-HINT-02 adds the conversation-start clear on the same view-only terms.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { HintLevel } from '../../src/core/hints/HintSequence';
@@ -244,5 +245,73 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     const afterImport = readSave(game, storage).dto.state;
     expect(afterImport.hints).toEqual(dto.state.hints);
     expect(afterImport.counters['hints-shown:hint-assistance-intake']).toBe(1);
+  });
+
+  it('UI-HINT-02: conversation start clears the hint view only, the stale view does not reappear after bye, and a fresh hint inside the conversation restores the next level', () => {
+    const { game, storage } = authoredGame({
+      state: authoredState({ roomId: 'room-assistance-intake' }),
+    });
+    const first = levelOf(authoredBundle, 'hint-assistance-intake', 1);
+    const second = levelOf(authoredBundle, 'hint-assistance-intake', 2);
+    expect(game.submit('hint')).toContainEqual({
+      type: 'hint-shown',
+      hintId: 'hint-assistance-intake',
+      level: 1,
+      text: first.text,
+    });
+    expect(game.getViewData().hints).toEqual([
+      { hintId: 'hint-assistance-intake', level: 1, text: first.text },
+    ]);
+    const beforeTalk = readSave(game, storage).dto.state;
+    expect(beforeTalk.hints['hint-assistance-intake']).toEqual({
+      levelsShown: [1],
+      lastShownTurn: beforeTalk.turn,
+    });
+    expect(beforeTalk.counters['hints-shown:hint-assistance-intake']).toBe(1);
+
+    expect(game.submit('talk-to nia')).toContainEqual(
+      expect.objectContaining({
+        type: 'conversation-started',
+        actorId: 'npc-nia',
+      }),
+    );
+    expect(game.getViewData().conversation?.actorId).toBe('npc-nia');
+    expect(game.getViewData().hints).toEqual([]);
+    const afterTalk = readSave(game, storage).dto.state;
+    expect(afterTalk.hints).toEqual(beforeTalk.hints);
+    expect(afterTalk.counters['hints-shown:hint-assistance-intake']).toBe(1);
+
+    game.submit('bye');
+    expect(game.getViewData().conversation).toBeUndefined();
+    expect(game.getViewData().hints).toEqual([]);
+
+    expect(game.submit('talk-to nia')).toContainEqual(
+      expect.objectContaining({
+        type: 'conversation-started',
+        actorId: 'npc-nia',
+      }),
+    );
+    expect(game.getViewData().hints).toEqual([]);
+    // Advance an ordinary turn inside the conversation to clear the intake
+    // ladder cooldown (2 turns); look does not close the conversation.
+    game.submit('look');
+    expect(game.getViewData().conversation?.actorId).toBe('npc-nia');
+    expect(game.getViewData().hints).toEqual([]);
+
+    expect(game.submit('hint')).toContainEqual({
+      type: 'hint-shown',
+      hintId: 'hint-assistance-intake',
+      level: 2,
+      text: second.text,
+    });
+    expect(game.getViewData().conversation?.actorId).toBe('npc-nia');
+    expect(game.getViewData().hints).toEqual([
+      { hintId: 'hint-assistance-intake', level: 2, text: second.text },
+    ]);
+    const afterFresh = readSave(game, storage).dto.state;
+    expect(afterFresh.hints['hint-assistance-intake']?.levelsShown).toEqual([
+      1, 2,
+    ]);
+    expect(afterFresh.counters['hints-shown:hint-assistance-intake']).toBe(2);
   });
 });
