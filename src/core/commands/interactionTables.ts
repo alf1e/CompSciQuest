@@ -93,8 +93,7 @@ export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [
     itemId: 'item-assistance-practice-bell',
     roomId: 'room-assistance-demonstration',
   },
-  // The Boole Study producers: bare uses set one operator flag each, and the
-  // conditional rows read the trial flags the puzzles already own.
+  // The Boole Study bell producers: bare uses set one operator flag each.
   {
     itemId: 'item-left-bell-cord',
     roomId: 'room-servants-hall',
@@ -104,16 +103,6 @@ export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [
     itemId: 'item-right-bell-cord',
     roomId: 'room-servants-hall',
     setsFlag: 'and-right-bell-rung',
-  },
-  {
-    itemId: 'item-left-burner',
-    roomId: 'room-servants-hall',
-    setsFlag: 'or-burner-lit',
-  },
-  {
-    itemId: 'item-right-burner',
-    roomId: 'room-servants-hall',
-    setsFlag: 'or-burner-lit',
   },
   {
     itemId: 'item-sign',
@@ -153,54 +142,10 @@ export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [
     },
     setsFlag: 'compound-rows-lit',
   },
-  {
-    itemId: 'item-press-handle',
-    targetId: 'item-prompt-press',
-    roomId: 'room-prompt-press',
-    requires: [
-      'notation-mastered',
-      'final-exam-passed',
-      'dinner-settled',
-      'pantry-open',
-      'portraits-matched',
-      'table-tested',
-      'quiz-passed:quiz-testimony',
-    ],
-    setsFlag: 'press-warmed',
-  },
 ];
 
-export const PUT_INTERACTIONS: readonly PutInteraction[] = [
-  // Each operator portrait speaks its own card's success line when hung.
-  {
-    itemId: 'item-portrait-and',
-    targetId: 'item-frame-and',
-    roomId: 'room-servants-hall',
-    flags: ['portrait-and-hung'],
-    speaksItemText: true,
-  },
-  {
-    itemId: 'item-portrait-or',
-    targetId: 'item-frame-or',
-    roomId: 'room-servants-hall',
-    flags: ['portrait-or-hung'],
-    speaksItemText: true,
-  },
-  {
-    itemId: 'item-portrait-xor',
-    targetId: 'item-frame-xor',
-    roomId: 'room-back-stairs',
-    flags: ['portrait-xor-hung'],
-    speaksItemText: true,
-  },
-  {
-    itemId: 'item-portrait-not',
-    targetId: 'item-frame-not',
-    roomId: 'room-back-stairs',
-    flags: ['portrait-not-hung'],
-    speaksItemText: true,
-  },
-];
+// Portrait puts are card-owned targetedPuts on the frames.
+export const PUT_INTERACTIONS: readonly PutInteraction[] = [];
 
 // The XOR trial serves one course: whichever dish is taken first claims the
 // group flag, and the other refuses through its own card prose.

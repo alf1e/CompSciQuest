@@ -7,61 +7,41 @@ import type {
   ValidationOptions,
 } from '../contracts.ts';
 
-export interface CardEntry {
-  readonly path: string;
-  readonly entry: string;
-  readonly data: Record<string, unknown>;
-}
+// The verb-alias gate lives in ./verbAliases.ts, a sibling gate module below
+// this re-export seam; the shared card reads it needs sit in
+// ./cardEntries.ts so no common-to-verbAliases import cycle forms. It is
+// re-exported here beside the targetedUses/targetedPuts checks so existing
+// imports from this module keep resolving it.
+export { verbAliasFindings } from './verbAliases.ts';
+export type { VerbAliasTableOverride } from './verbAliases.ts';
 
-export function asRecord(value: unknown): Record<string, unknown> | undefined {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : undefined;
-}
-
-export function asArray(value: unknown): readonly unknown[] {
-  return Array.isArray(value) ? value : [];
-}
-
-export function asText(value: unknown): string {
-  return typeof value === 'string' ? value : '';
-}
+// The shared card-entry reads live in ./cardEntries.ts, below this module,
+// so sibling gates can use them without cycling through this file. They are
+// re-exported here so every existing import from this module is unchanged,
+// and imported for this module's own checks.
+export {
+  asArray,
+  asObjectArray,
+  asRecord,
+  asText,
+  collection,
+  finding,
+  idsOf,
+} from './cardEntries.ts';
+export type { CardEntry } from './cardEntries.ts';
+import {
+  asArray,
+  asObjectArray,
+  asRecord,
+  asText,
+  collection,
+  finding,
+  idsOf,
+  type CardEntry,
+} from './cardEntries.ts';
 
 export function asNumber(value: unknown): number {
   return typeof value === 'number' ? value : NaN;
-}
-
-export function asObjectArray(
-  value: unknown,
-): readonly Record<string, unknown>[] {
-  return asArray(value).flatMap((item) => {
-    const record = asRecord(item);
-    return record === undefined ? [] : [record];
-  });
-}
-
-export function finding(
-  path: string,
-  entry: string,
-  message: string,
-  gate: string,
-  level?: 'error' | 'warning',
-): Finding {
-  // Omit an absent level so error findings keep their exact contract shape.
-  return { path, entry, message, gate, ...(level !== undefined && { level }) };
-}
-
-export function collection(
-  cards: ParsedCardSet,
-  key: string,
-): readonly CardEntry[] {
-  return cards.cards.flatMap((card) =>
-    asObjectArray(card.data[key]).map((data) => ({
-      path: card.path,
-      entry: asText(data['id']) || key,
-      data,
-    })),
-  );
 }
 
 export function entriesWith(
@@ -176,14 +156,6 @@ export function normalisedCards(cards: ParsedCardSet): ParsedCardSet {
       };
     }),
   };
-}
-
-export function idsOf(entries: readonly CardEntry[]): ReadonlySet<string> {
-  return new Set(
-    entries
-      .map((item) => asText(item.data['id']))
-      .filter((id) => id.length > 0),
-  );
 }
 
 export function authoringOf(

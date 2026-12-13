@@ -25,7 +25,7 @@ import {
 } from './helpers';
 
 const SERVANTS_HALL = "The Servants' Hall";
-const ENTRANCE_HALL = 'The Entrance Hall';
+const MAIN_HALL = 'The Main Hall';
 const STUDY = 'The Study';
 const PANTRY = 'The Pantry';
 const BACK_STAIRS = 'The Back Stairs';
@@ -111,7 +111,7 @@ async function startInServantsHall(page: Page): Promise<void> {
   await submit(page, 'east');
   await submit(page, 'in');
   await submit(page, 'north');
-  await waitForLine(page, ENTRANCE_HALL);
+  await waitForLine(page, MAIN_HALL);
   await submit(page, 'down');
   await waitForLine(page, SERVANTS_HALL);
 }
@@ -124,14 +124,14 @@ async function startInPantry(page: Page): Promise<void> {
 
 async function startInStudy(page: Page): Promise<void> {
   await startInServantsHall(page);
-  await submit(page, 'up');
-  await waitForLine(page, ENTRANCE_HALL);
+  await submit(page, 'north');
+  await waitForLine(page, MAIN_HALL);
   await submit(page, 'north');
   await waitForLine(page, STUDY);
 }
 
 // CT-E2E-03 (h) fixture: the Prompt Press is reached with the four sigils
-// through the Notation Cabinet, with the six records still incomplete. The
+// through the Notation Cabinet, with the five records still incomplete. The
 // sigils are carried in a crafted valid save built by editing the live New
 // Game state (the seedFromLiveSave pattern in relay-tower-browser.spec.ts);
 // the movement north through the cabinet stays on ordinary commands.
@@ -238,7 +238,7 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
     await expectReply(page, rung, 'use hand bell', 'note is swallowed whole');
 
     // Room variant, selected side: lighting one burner switches the prose.
-    await submit(page, 'use left burner');
+    await submit(page, 'use left burner on kettle');
     const litLook = await act(page, 'look');
     await expectReply(
       page,
@@ -284,7 +284,7 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
     );
 
     // One burner lit: the room variant and OR's examine text.
-    await submit(page, 'use left burner');
+    await submit(page, 'use left burner on kettle');
     const litLook = await act(page, 'look');
     await expectReply(
       page,
@@ -318,7 +318,6 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
     // Back Stairs: hot entry, then cooled boiler and turned sign.
     await submit(page, 'west');
     await submit(page, 'up');
-    await submit(page, 'up');
     await waitForLine(page, BACK_STAIRS);
     const hotLook = await act(page, 'look');
     await expectReply(page, hotLook, 'look', 'well into the red');
@@ -341,7 +340,9 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
 
     // Study: the testimony sheet points at the operators.
     await submit(page, 'down');
-    await waitForLine(page, ENTRANCE_HALL);
+    await waitForLine(page, SERVANTS_HALL);
+    await submit(page, 'north');
+    await waitForLine(page, MAIN_HALL);
     await submit(page, 'north');
     await waitForLine(page, STUDY);
     const sheet = await act(page, 'examine testimony sheet');
@@ -377,7 +378,7 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
     ]);
   });
 
-  test('CT-E2E-03 (c) F3 — carried valve key is not placed by room prose in the Servants Hall or Entrance Hall', async ({
+  test('CT-E2E-03 (c) F3 — carried valve key is not placed by room prose in the Servants Hall or Main Hall', async ({
     page,
   }) => {
     await startInServantsHall(page);
@@ -390,10 +391,10 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
       "belong to the scrubbed table's morning order",
       ['hangs from a nail', 'hangs on a nail'],
     );
-    await submit(page, 'up');
-    await waitForLine(page, ENTRANCE_HALL);
+    await submit(page, 'north');
+    await waitForLine(page, MAIN_HALL);
     const hallLook = await act(page, 'look');
-    await expectReply(page, hallLook, 'look', ENTRANCE_HALL, [
+    await expectReply(page, hallLook, 'look', MAIN_HALL, [
       'hangs from a nail',
       'hangs on a nail',
     ]);
@@ -403,8 +404,8 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
     page,
   }) => {
     await startInServantsHall(page);
-    await submit(page, 'use left burner');
-    await submit(page, 'use right burner');
+    await submit(page, 'use left burner on kettle');
+    await submit(page, 'use right burner on kettle');
     const looked = await act(page, 'look');
     await expectReply(
       page,
@@ -419,7 +420,7 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
     page,
   }) => {
     await startInServantsHall(page);
-    await submit(page, 'use left burner');
+    await submit(page, 'use left burner on kettle');
     const examined = await act(page, 'examine OR');
     await expectReply(
       page,
@@ -471,7 +472,7 @@ test.describe('Conditional text mechanism, Boole sequence and W7 regressions', (
       page,
       pressed,
       'use press handle on prompt press',
-      'Six household records hold the press shut',
+      'Five household records hold the press shut',
     );
     expect(refusal).toContain('in the study for the testimony quiz');
     expect(refusal).toContain('check each record where it lives');

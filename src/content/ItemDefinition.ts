@@ -17,6 +17,23 @@ export interface TargetedPut {
   readonly destroysItem?: boolean;
 }
 
+// One item-scoped verb alias (application-and-ui.md §5.2, areas.md §7). The
+// declaring item is the item carrying the entry. `pattern` fixes the typed
+// form and the canonical `use`/`put` rewrite; `command` defaults to `use`
+// and is `put` only for an `impliedTarget` entry, `targetId` is required
+// only for `impliedTarget`, and `itemId` only for `impliedItem` (the gate
+// in tools/content/gates/verbAliases.ts owns that coherence). Runtime
+// resolution lives in src/application/verbAliasResolution.ts and only ever
+// rewrites to a canonical Command.
+export interface VerbAlias {
+  readonly verb: string;
+  readonly pattern:
+    'bare' | 'onTarget' | 'wrappedIn' | 'impliedTarget' | 'impliedItem';
+  readonly command?: 'use' | 'put';
+  readonly targetId?: string;
+  readonly itemId?: string;
+}
+
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -81,6 +98,9 @@ export interface ItemDefinition {
   // item; omit when absent (targeted-puts plan §2.1, §3). The card author
   // supplies every identifier, effect and prose flag.
   readonly targetedPuts?: readonly TargetedPut[];
+  // Optional item-scoped verb aliases; omit when absent (§5.2). An empty
+  // array is copied verbatim by the generator and declares no aliases.
+  readonly verbAliases?: readonly VerbAlias[];
   // areas.md §3: an optional collectible duck; omit otherwise.
   readonly collection?: 'duck';
 }

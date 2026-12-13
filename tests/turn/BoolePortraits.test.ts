@@ -111,6 +111,37 @@ describe('Boole portrait producers (BSP-12 to BSP-16)', () => {
     });
   }
 
+  it('BME-15/BSP-12-repeat: a repeat portrait put re-applies its flag and speaks the placement line again', async () => {
+    const table = await loadVerbTable();
+    const bundle = booleBundle(booleItems('andPortrait', 'andFrame'));
+    const state = booleState({
+      roomId: ROOM_SERVANTS_HALL,
+      inventory: [AND_PORTRAIT_ID],
+      roomInventory: { [ROOM_SERVANTS_HALL]: [AND_FRAME_ID] },
+      flags: { [UNRELATED_FLAG]: true },
+    });
+
+    const first = runBooleCommand(
+      table,
+      'put and portrait in and frame',
+      state,
+      bundle,
+    );
+    expect(first.changedFlags).toEqual([PORTRAIT_AND]);
+    const second = runBooleCommand(
+      table,
+      'put and portrait in and frame',
+      state,
+      bundle,
+    );
+
+    // Put rows repeat on every match with no spoken-row guard (§5.2).
+    expect(second.messages).toEqual([PORTRAIT_AND_SUCCESS]);
+    expect(second.flagEvents).toEqual([{ flag: PORTRAIT_AND, value: true }]);
+    expect(second.changedFlags).toEqual([]);
+    expect(state.flags[PORTRAIT_AND]).toBe(true);
+  });
+
   it('BSP-16: a portrait put into the wrong frame transfers and speaks the generic line with no portrait flag', async () => {
     const table = await loadVerbTable();
     const bundle = booleBundle(booleItems('andPortrait', 'orFrame'));

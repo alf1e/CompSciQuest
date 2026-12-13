@@ -238,7 +238,8 @@ test('E2E-62-01 — looping south and north across the Garden Gate boundary neve
 
   const north = await command(page, 'north');
   expect(north).toContain('> north');
-  expect(north).toContain('The Entrance Hall');
+  // Accepted BME card title for room-entrance-hall (rooms.yaml).
+  expect(north).toContain('The Main Hall');
   expect(north.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 

@@ -356,6 +356,12 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             ...(Array.isArray(item['targetedPuts']) && {
               targetedPuts: item['targetedPuts'],
             }),
+            // Copy the authored verb aliases verbatim, including an empty
+            // array; omit the field when the card supplies none so no value
+            // is invented under exactOptionalPropertyTypes (§5.2).
+            ...(Array.isArray(item['verbAliases']) && {
+              verbAliases: item['verbAliases'],
+            }),
             // §5.1 lock fields are copied only when the card supplies them;
             // never materialise undefined. The unlock key list keeps an explicit
             // [] because it declares a lock that accepts no key.

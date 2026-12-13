@@ -28,16 +28,21 @@ export const PUZZLE_R3_CONSUMER = 'puzzle-r3-consumer';
 // message as presence there, while §5.8 keeps the text for artefact printers.
 export const MESSAGE_TEXT = 'The message dial whispers the sorting rule.';
 
-// The burner's only interaction row is code-owned (AUTHORED_USES), so the
-// negative control derives its item, room and flag from the table itself
-// rather than restating them.
-const burner = AUTHORED_USES.find((row) => row.itemId === 'item-left-burner');
-if (burner === undefined) {
-  throw new Error('R3 fixture: AUTHORED_USES must keep the left-burner row');
+// BME-39: the negative control's only interaction row stays code-owned in
+// AUTHORED_USES (the retained left bell cord, BME-25), so the control
+// derives its item, room and flag from that surviving row rather than
+// restating them. The migrated burner rows no longer qualify: their
+// cards now own targetedUses rows, which would print Actions lines.
+const codeOwned = AUTHORED_USES.find(
+  (row) => row.itemId === 'item-left-bell-cord',
+);
+if (codeOwned === undefined) {
+  throw new Error('R3 fixture: AUTHORED_USES must keep the left-bell-cord row');
 }
-export const BURNER_ITEM = burner.itemId;
-export const BURNER_ROOM = burner.roomId;
-export const BURNER_FLAG = burner.setsFlag ?? '';
+export const CODE_OWNED_ITEM = codeOwned.itemId;
+export const CODE_OWNED_ROOM = codeOwned.roomId;
+export const CODE_OWNED_FLAG = codeOwned.setsFlag ?? '';
+export const CODE_OWNED_PROSE = 'The left bell cord swings and rings.';
 
 // Exported so the test classifies them with the canonical predicate instead of
 // a copy of its rule (P §5.7).
@@ -76,9 +81,9 @@ export const USE_SCENERY_ROW: Data = {
 
 function servantsRoom(): Data {
   return {
-    id: BURNER_ROOM,
+    id: CODE_OWNED_ROOM,
     title: 'Servants Hall',
-    description: 'A hall of brass bells and burners.',
+    description: 'A hall of brass bells.',
     exits: [],
     score: 0,
   };
@@ -157,11 +162,11 @@ function extraItems(): Data[] {
       ],
     },
     {
-      id: BURNER_ITEM,
-      name: 'left burner',
-      description: 'A brass burner.',
-      useText: { success: 'The left burner flares.' },
-      initialRoom: BURNER_ROOM,
+      id: CODE_OWNED_ITEM,
+      name: 'left bell cord',
+      description: 'A worn bell cord.',
+      useText: { success: CODE_OWNED_PROSE },
+      initialRoom: CODE_OWNED_ROOM,
     },
   ];
 }

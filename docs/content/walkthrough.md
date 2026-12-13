@@ -35,17 +35,17 @@ below; status, evidence and scores for each are recorded in
 [`spec-topics.yaml`](spec-topics.yaml). Each topic below has a `complete-topic`
 source on the path in §2, from a quiz `onPass` or a puzzle `onSolve`.
 
-| Spec topic ID                    | Completion source(s) on the path                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `switch-to-bit`                  | `quiz-relay-prologue` onPass after the engineer lesson (step 2), unscored and harmless                             |
-| `data-types`                     | `quiz-relay-types` onPass and `puzzle-bin-the-values` onSolve (steps 4 and 5)                                      |
-| `number-conversion`              | `quiz-relay-conversion` onPass and `puzzle-tally-the-carries` onSolve (steps 6 and 7)                              |
-| `character-representation`       | `quiz-relay-characters` onPass, `puzzle-verify-the-glyphs` and the `puzzle-file-the-marks` sign off (steps 7 to 9) |
-| `graphics-representation`        | `quiz-relay-graphics` onPass and `puzzle-frame-the-mosaic` onSolve (steps 7 and 8)                                 |
-| `sound-representation`           | `quiz-relay-sound` onPass, `puzzle-sample-the-wave` and the `puzzle-sign-the-signals` sign off (steps 10 to 12)    |
-| `data-storage-units`             | `quiz-relay-capacity` onPass and `puzzle-climb-the-ladder` onSolve (steps 10 and 11)                               |
-| `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 13 to 15)                             |
-| `logical-operators` (Zone B, W5) | every Boole puzzle onSolve and every Boole quiz onPass (§6 steps 21–33)                                            |
+| Spec topic ID                    | Completion source(s) on the path                                                                                                                |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `switch-to-bit`                  | `quiz-relay-prologue` onPass after the engineer lesson (step 2), unscored and harmless                                                          |
+| `data-types`                     | `quiz-relay-types` onPass and `puzzle-bin-the-values` onSolve (steps 4 and 5)                                                                   |
+| `number-conversion`              | `quiz-relay-conversion` onPass and `puzzle-tally-the-carries` onSolve (steps 6 and 7)                                                           |
+| `character-representation`       | `quiz-relay-characters` onPass, `puzzle-verify-the-glyphs` and the `puzzle-file-the-marks` sign off (steps 7 to 9)                              |
+| `graphics-representation`        | `quiz-relay-graphics` onPass and `puzzle-frame-the-mosaic` onSolve (steps 7 and 8)                                                              |
+| `sound-representation`           | `quiz-relay-sound` onPass, `puzzle-sample-the-wave` and the `puzzle-sign-the-signals` sign off (steps 10 to 12)                                 |
+| `data-storage-units`             | `quiz-relay-capacity` onPass and `puzzle-climb-the-ladder` onSolve (steps 10 and 11)                                                            |
+| `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 13 to 15)                                                          |
+| `logical-operators` (Zone B, W5) | quiz passes and puzzle solves complete the topic; `quiz-final-demonstration` pass (§6 step 34) is the last win-gating quiz and fires `game-won` |
 
 Where both a quiz `onPass` and a puzzle `onSolve` carry `complete-topic` for the
 same Relay Tower topic, the quiz pass normally lands first in play, so the topic
@@ -54,7 +54,7 @@ completion notice fires there. Scoring is per achievement
 the puzzle awards its point at completion, with no second completion notice.
 The gate flags are unaffected by that ordering.
 
-The end state is §6 step 33, because the win check also requires every
+The end state is §6 step 34, because the win check also requires every
 covered-topic quiz with questions to have been passed. Step 17 below is the
 Relay Tower milestone. `tutorial-mechanics` and the duck are outside the win
 set and are not completion sources; their status is recorded in
@@ -372,7 +372,7 @@ lamp drips carried ones into a tray.` No life is lost. Talk to
 16. **West → `room-1-2-concourse`** (gate `archive-packed`), then **west →
     `room-network-hub`** (ungated dome exit). Every Relay Tower topic has a
     completion source and the zone can be left cleanly.
-17. **Relay Tower topics complete.** The whole-game win is §6 step 33;
+17. **Relay Tower topics complete.** The whole-game win is §6 step 34;
     continue at §6 step 19.
 
 ## 3. Gate conditions and their in-world satisfaction
@@ -468,173 +468,214 @@ These cross-artefact rules hold across the accepted cards and this trace.
 
 ## 6. Zone B — The Boole Study (1.6.1 logical operators)
 
-Zone B's cards are `docs/content/1-6-concourse/rooms.yaml` and the six cards under
-`docs/content/1-6-logical-operators/`, plus the `network-hub` `in` exit.
-The pinned design lives in their `authoring:` records. The area's `startRoomId` is
-`room-entrance-hall`. The concourse is navigation-only, and `in` from the hub with
-`out` back keeps the approach planar; `up` and
-`down` exist only inside the house.
+Zone B's cards are `docs/content/1-6-concourse/rooms.yaml` and the seven cards
+under `docs/content/1-6-logical-operators/` (rooms, npcs, quizzes, puzzles,
+hazards, hints, quests), plus the `network-hub` `in` exit. The quest trace in
+`quests.yaml` (`quest-boole-study`) is the ordered reading view; scene prose
+is cited from `npm run content:render -- 1-6-logical-operators
+--player-facing`. The area's `startRoomId` is `room-entrance-hall`, titled
+The Main Hall. The concourse is navigation-only; `in` from the hub with `out`
+back keeps the approach planar. Inside the house, the Main Hall stair rises
+to the new Upper Landing (navigation-only), the landing's west door opens to
+the back stairs, and the servants' hall connects north to the Main Hall,
+east to the pantry and up the service stair to the back stairs.
 
 ### 6.1 Zone B win-set contribution and completion sources
 
 Zone B contributes one topic, `logical-operators` (1.6.1, L1706–1770: truth
 tables for AND, OR, NOT and XOR, Boolean notation, Boolean algebra history,
-solving problems). Every Boole puzzle's onSolve and every Boole quiz's onPass
-carries `complete-topic logical-operators`, so the topic completes at the first
-trial. The win check also requires every covered-topic quiz with questions
-passed, so the winning run passes every Boole quiz. Question counts and pass
-marks are in the quizzes card. Status and scores are recorded in
-[`spec-topics.yaml`](spec-topics.yaml).
+solving problems). Every Boole quiz `onPass` carries `complete-topic
+logical-operators` and every Boole puzzle solve completes the topic by its
+authored effect or the derived completion in puzzles.md §3, so the topic
+normally completes at the first trial or quiz. The win check also requires
+every covered-topic quiz with questions passed, so the winning run ends with
+the AI's closing quiz. Scores and status are recorded in
+[`spec-topics.yaml`](spec-topics.yaml) (natural total 20: puzzles 12,
+quizzes 8).
 
-**Win point.** The compound-rows quiz is the last win-set quiz on this order: the
-prompt press and the confession come first, and `quiz-compound-rows` at step 33
-triggers `game-won`. This keeps every entity reachable before the end state,
-because `application-and-ui.md` §4 suppresses commands after `game-won`.
+**Win point.** `quiz-final-demonstration` in the Prompt Press is the last
+win-set quiz on this order: its topic is gated on `puzzle-settle-the-study`
+solved, which needs the press printed, the confession heard and all four
+operators settled. Passing it at step 34 triggers `game-won`. This keeps
+every entity reachable before the end state, because
+`application-and-ui.md` §4 suppresses commands after `game-won`.
 
 The system-prompt beat frames `ai-ethics-and-implications` and is not in the
 win set.
 
-### 6.2 Ordered path, continued (steps 19–33)
+### 6.2 Ordered path, continued (steps 19–34)
 
-Step numbers are retained trace identifiers, and step 18 was a deleted summary beat.
+Step numbers are retained trace identifiers, and step 18 was a deleted
+summary beat.
 
-- **19 — Hub hand-off.** From `room-network-hub`, `in` → `room-1-6-concourse`
-  (area change). `out` is the way back and `north` enters the
-  house. No cast, item, topic or score.
-- **20 — North → `room-entrance-hall`** (area change into Zone B;
-  the area's `startRoomId`). Talk to `npc-boole` (his
-  default topics). Four exits: south to the Garden Gate, north to the study, up
-  to the back stairs, down to the servants' hall. No gate.
-- **21 — Down → `room-servants-hall`.** AND and OR. **TAKE the valve key** and
-  **the tea towel**. Ask **`topic-and-trial-clue`**, then **USE left bell
-  cord**, **USE right bell cord** → `puzzle-and-trial` onSolve
-  (`item-sigil-dot`, `and-recruited`, `actorstate-and-recruited`);
-  **`topic-and-quiz`** → **`quiz-and`** (3 q) → pass. Ask
-  **`topic-or-trial-clue`**; **USE a burner** → `or-burner-lit`;
-  **`topic-or-tea-order`** → `or-order-given` → `puzzle-or-trial` onSolve
-  (`item-sigil-plus`, `or-recruited`); **`quiz-or`** (3 q) → pass. **PUT AND
-  portrait in AND frame**; **PUT OR portrait in OR frame**. Do not ring the
-  hand bell: `hazard-pop-quiz` triggers on it.
-  **Optional, the rubbish chute:** the chute is set in the servants' hall wall.
-  **USE tea towel on chute** → `chute-lashed`, which disarms the fall. Looking
-  in without lashing (`look in chute` or `use chute`) → `hazard-rubbish-chute`,
-  one life and a return to the entrance hall, once only. Putting any carried
-  item in destroys it (`/dev/null`), but items still needed by an unsolved
-  puzzle, an unpassed win-gating quiz or an exit whose target room still needs a
-  producer are refused. Putting the Comic Sans cartridge from the Relay Hall in
-  instead destroys it and grants one life.
-- **22 — Up → hall; up → `room-back-stairs`.** Carrying the valve key, so
-  `hazard-boiler-overheat` does not fire on entry (its `has-item` arm). Ask
-  **`topic-not-trial-clue`** and **`topic-xor-trial-clue`** before their trials.
-  **USE valve key on brass valve** → `boiler-cooled`, the lasting disarm.
-  **USE the sign** → `not-sign-turned`; **`topic-not-door-closed`** →
-  `not-door-asked` → `puzzle-not-trial` onSolve (`item-sigil-negation`,
-  `not-recruited`); **`quiz-not`** (3 q) → pass. **TAKE soup** →
-  `xor-one-dish`; **`topic-xor-one-course`** → `xor-choice-said` →
-  `puzzle-xor-trial` onSolve (`item-sigil-xor`, `xor-recruited`);
-  **`quiz-xor`** (3 q) → pass. **PUT XOR portrait in XOR frame**; **PUT NOT
-  portrait in NOT frame** → all four hung → `puzzle-operator-portraits`
-  onSolve → `portraits-matched`.
-- **23 — Down → hall; north → `room-boole-study`.** The truth table is the
-  teaching beat: the four tables with `A . B`, `A + B`, `NOT A` and `A ⊕ B`.
-  **TAKE the black seal.** **Optional:** OPEN ornament box, TAKE wooden goose
-  (`item-wooden-goose`, collectible). **Down to the servants' hall** and **SHOW black seal
-  to AND** (the show topic is scoped there, and AND is recruited) →
-  `testimony-liar-named` → `puzzle-testimony-table` onSolve → `dinner-settled`.
-  Return **up to the hall, north to the study** and talk to Boole (`in-room`
-  scope): `topic-boole-testimony-quiz` → **`quiz-testimony`** (3 q) → pass.
-- **24 — Candles and dial.** **USE spill on candles 00, 01 and 11** (use the
-  snuffer on 10 if it was lit) → `candle-00-lit`, `candle-01-lit`,
-  `candle-11-lit`; **USE check dial** → `compound-rows-lit` →
-  `puzzle-compound-rows` onSolve → `table-tested`. The compound-rows quiz waits
-  until after the press.
-- **25 — North → `room-notation-cabinet`** (gate: two sigils, satisfied by the
-  four held). **USE each sigil on the notation press** → the four stamps →
+- **19 — Hub hand-off and entry.** From `room-network-hub`, `in` →
+  `room-1-6-concourse` (area change). `out` is the way back and
+  `north` enters the Main Hall (`room-entrance-hall`, the area's
+  `startRoomId`; area change). Talk to `npc-boole` (disguise
+  defaults; his hall topics include the pendulum clock). Main Hall exits:
+  south to the Garden Gate, north to the study, up to the Upper Landing,
+  down to the servants' hall. No gate.
+- **20 — The Upper Landing (navigation-only).** `up` from the Main Hall →
+  `room-upper-landing` (no topic, cast, score or hazard; `down` to the Main
+  Hall, `west` to the back stairs). Its window shows the Garden Gate marks
+  and its bolted bedroom door opens nothing. The canonical route crosses it
+  at step 24 and again at step 34.
+- **21 — Downstairs trials (any order).** `down` → `room-servants-hall`.
+  **AND:** ask `topic-and-trial-clue` (bell board card), optionally wrap the
+  hand bell in the tea towel (`topic` none; card row sets
+  `pop-quiz-muffled`) and lash the rubbish chute (`chute-lashed`), pull both
+  bell cords → `puzzle-and-trial` onSolve (opens
+  `item-sigil-case-and`; TAKE `item-sigil-dot` from it; `and-recruited`,
+  `actorstate-and-recruited`); `topic-and-quiz` →
+  `quiz-and` (3 q) → pass (`actorstate-and-recruited` restored).
+  **OR:** ask `topic-or-trial-clue`; USE a burner ON the kettle (card
+  `targetedUses` row) → `or-burner-lit`; `topic-or-tea-order` →
+  `or-order-given` → `puzzle-or-trial` onSolve (opens
+  `item-sigil-case-or`; TAKE `item-sigil-plus` from it; `or-recruited`);
+  `quiz-or` (3 q) → pass. Do not ring an unmuffled hand
+  bell: `hazard-pop-quiz` triggers once, one life, return to the Main Hall.
+  Looking in an unlashed chute triggers `hazard-rubbish-chute` likewise;
+  putting a carried item in the chute destroys it (`/dev/null`), refused
+  for items still needed by an unsolved puzzle, an unpassed win-gating quiz
+  or an exit whose target room still needs a producer. Putting the Comic
+  Sans cartridge from the Relay Hall in instead destroys it and grants one
+  life.
+- **22 — Valve key.** In the servants' hall, TAKE `item-valve-key` (and the
+  tea towel if not taken). Entering the back stairs without the key and
+  without `boiler-cooled` triggers `hazard-boiler-overheat` once.
+- **23 — Upstairs trials (any order).** `up` the service stair (or landing
+  west) → `room-back-stairs`, carrying the valve key. **NOT:** USE valve
+  key on brass valve → `boiler-cooled` (lasting disarm); ask
+  `topic-not-trial-clue`; USE the sign (code-owned row) →
+  `not-sign-turned`; `topic-not-door-closed` → `not-door-asked` →
+  `puzzle-not-trial` onSolve (opens `item-sigil-case-not`; TAKE
+  `item-sigil-negation` from it; `not-recruited`); the
+  door stays bolted and the sign now agrees with it; `quiz-not` (3 q) →
+  pass. **XOR:** ask `topic-xor-trial-clue`; TAKE one dish (soup or pudding;
+  code-owned take group sets `xor-one-dish`); `topic-xor-one-course` →
+  `xor-choice-said` → `puzzle-xor-trial` onSolve (opens
+  `item-sigil-xor`'s case `item-sigil-case-xor`; TAKE `item-sigil-xor` from
+  it; `xor-recruited`); `quiz-xor` (3 q) → pass.
+- **24 — Portraits and crossing.** PUT XOR portrait in XOR frame and NOT
+  portrait in NOT frame (back stairs); east to the Upper Landing, down to
+  the Main Hall, down to the servants' hall; PUT AND portrait in AND frame
+  and OR portrait in OR frame → `puzzle-operator-portraits` onSolve →
+  `portraits-matched` (hung flags are set by the frames' card
+  `targetedPuts` rows).
+- **25 — Study.** North to the Main Hall, north → `room-boole-study`. Read
+  `item-truth-table` (the teaching consolidation) and the testimony sheet;
+  TAKE the black seal. Optional: OPEN ornament box, TAKE wooden goose
+  (`item-wooden-goose`, collectible duck).
+- **26 — Testimony.** Down to the servants' hall and SHOW black seal to AND
+  (`topic-and-black-seal`, scoped there) → `testimony-liar-named` →
+  `puzzle-testimony-table` onSolve → `dinner-settled`. (Showing the seal to
+  OR, XOR or NOT gives their flavour readings and sets no flag.) Return
+  north to the study and talk to Boole: `topic-boole-testimony-quiz` →
+  `quiz-testimony` (3 q) → pass.
+- **27 — Pantry row.** Servants' hall east → `room-pantry`. Read the riddle
+  plate (`A . NOT B`); USE lever A, leave lever B, USE check plate
+  (code-owned judgement row) → `pantry-row-set` → `puzzle-pantry-row`
+  onSolve → `pantry-open`. A wrong row is refused and both levers spring
+  back, so the attempt repeats.
+- **28 — Compound rows and quiz.** Study: USE spill on candles 00, 01 and
+  11 (snuffer on 10 if lit) → the three lit flags; USE check dial
+  (code-owned pattern row) → `compound-rows-lit` →
+  `puzzle-compound-rows` onSolve → `table-tested`. Back stairs: SHOW
+  negation sigil to NOT → `topic-not-compound-quiz` (gated on the compound
+  puzzle solved, `not-recruited`, `quiz-not` passed and not
+  `study-settled`) → `quiz-compound-rows` (4 q) → pass
+  (`actorstate-not-recruited` restored).
+- **29 — Stamp notation.** North → `room-notation-cabinet` (gate: all four
+  sigils held). USE each sigil on the notation press → the four stamps →
   `puzzle-stamp-notation` onSolve → `notation-mastered`.
-- **26 — South to the study, south to the hall, down to the servants' hall,
-  east → `room-pantry`.** **USE lever A**, leave lever B, **USE check plate** →
-  `pantry-row-set` → `puzzle-pantry-row` onSolve → `pantry-open`. A wrong row is
-  refused and springs both levers, so the attempt repeats.
-- **27 — Back to the hall, north to the study, north to the cabinet, north →
-  `room-prompt-press`** (gate: four sigils). Talk to Boole here:
-  `topic-boole-final-exam` (the four operator quizzes passed) →
-  **`quiz-final-press`** (5 q) → pass → `final-exam-passed`. No win yet:
-  `quiz-compound-rows` is still unpassed.
-- **28 — The press.** **USE press handle on prompt press** (the six records
-  hold: `notation-mastered`, `final-exam-passed`, `dinner-settled`,
-  `pantry-open`, `portraits-matched`, `table-tested`; the testimony quiz is
-  passed since step 23) → `press-warmed` →
-  `puzzle-press-system-prompt` onSolve → `boole-unmasked`, `study-settled`,
-  `actorstate-boole-caught`, `item-boole-system-prompt` granted, the prompt
-  printed and the system-prompt beat read.
-- **29–31 — Confession.** Talk to `npc-boole` → `topic-boole-confession` (once;
-  enters `node-boole-confession`) → `topic-boole-prompt-defined` (the first
-  answer still opens "Great question." and sets `actorstate-boole-unmasked`)
-  → `topic-boole-who-was-boole` (the exact biography; the slop drops) →
-  `topic-boole-what-now` (plain and final; sets `actorstate-boole-gone` and
-  exits the node).
-- **32 — The household settles (optional for the win; done before step 33 so
-  the topics remain reachable before `game-won`).** Travel to the servants' hall for
-  `topic-and-settled` and `topic-or-settled`, then to the back stairs for
-  `topic-xor-settled` (which repeats the biography in every run) and
-  `topic-not-settled`. Each is gated on `study-settled` and the gone state,
-  and each shows the household's relief at its determinism.
-- **33 — Back stairs. SHOW negation sigil to NOT** → `topic-not-compound-quiz`
-  (gated on `actorstate-boole-gone`, so it opens only after the confession) →
-  **`quiz-compound-rows`** (4 q) → pass. The quiz's onPass delivers the done
-  line and restores `actorstate-not-settled`, so NOT's settled presentation
-  survives the quiz reset. All win-set quizzes are passed and every covered
-  topic is complete → **`game-won`**. End state: won, 3 of 3 lives.
+- **30 — The press.** North → `room-prompt-press` (gate: all four sigils).
+  USE press handle ON prompt press (card `targetedUses` row; requires the
+  five records `notation-mastered`, `dinner-settled`, `pantry-open`,
+  `portraits-matched`, `table-tested` plus `quiz-passed:quiz-testimony` and
+  `quiz-passed:quiz-compound-rows`) → `press-warmed`, `boole-unmasked`,
+  `actorstate-boole-caught`, `item-boole-system-prompt` granted and the
+  prompt printed (step scene in the player-facing render). Bare `use press
+handle` is neutral and prints nothing false.
+- **31 — Confession.** Talk to `npc-boole` → `topic-boole-confession`
+  (once; enters `node-boole-confession`) → `topic-boole-prompt-defined`
+  (still opens "Great question."; sets `actorstate-boole-unmasked`) →
+  `topic-boole-who-was-boole` (the exact biography; the slop drops) →
+  `topic-boole-what-now` (plain and final; sets `actorstate-boole-gone`,
+  exits the node and sets `confession-heard`). The press puzzle's
+  requirements now all hold, so `puzzle-press-system-prompt` solves in the
+  same turn → `study-settled` with its aftermath message.
+- **32 — Settled visits (any order).** Servants' hall: `topic-and-settled`
+  and `topic-or-settled` (each gated on `study-settled` and the gone state;
+  each sets its `settled-*` flag and settled state). Back stairs:
+  `topic-xor-settled` and `topic-not-settled` likewise.
+- **33 — Settle puzzle.** The fourth settled flag completes
+  `puzzle-settle-the-study` in that operator's room (canonical order above
+  ends with NOT at the back stairs) → its settled-household message.
+- **34 — Final demonstration.** Return east to the Upper Landing, down to
+  the Main Hall, north to the study, north to the cabinet and north to the
+  Prompt Press. Talk to `npc-the-ai` → `topic-ai-final-demonstration`
+  (gated on `puzzle-settle-the-study` solved; the AI drops the professor
+  costume and offers the way out in return for one final demonstration) →
+  `quiz-final-demonstration` (9 q, pass 7) → pass. The topic is complete
+  and every win-set quiz is now passed → **`game-won`**. End state: won,
+  3 of 3 lives on the canonical path.
 
 ### 6.3 Gate conditions and their in-world satisfaction
 
 Headline gates; full conditions are in the cards.
 
-| Gate                     | Condition                                                                                                                                               | Satisfied at                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Hub `in` → concourse     | none                                                                                                                                                    | step 19                                                         |
-| Concourse `north` → hall | none                                                                                                                                                    | step 20                                                         |
-| Hall's four exits        | none                                                                                                                                                    | steps 21–23                                                     |
-| Study `north` → cabinet  | `has-item` for any two of the four sigils                                                                                                               | step 25 (all four held since 21–22)                             |
-| Cabinet `north` → press  | `has-item` for all four sigils                                                                                                                          | step 27                                                         |
-| Seal show                | `in-room: room-servants-hall` AND not `testimony-liar-named`                                                                                            | step 23                                                         |
-| Testimony solve          | `testimony-liar-named` AND `and-recruited`                                                                                                              | step 23 (AND recruited at 21)                                   |
-| Compound solve           | `compound-rows-lit` AND AND, OR and NOT recruited                                                                                                       | step 24 (all recruited by 22)                                   |
-| Press handle             | the six records AND `quiz-passed:quiz-testimony`                                                                                                        | step 28 (records by 22–27, quiz at 23)                          |
-| Press puzzle             | `press-warmed` AND the six records                                                                                                                      | step 28                                                         |
-| Confession entry         | `boole-unmasked` and `in-room room-prompt-press`                                                                                                        | step 29                                                         |
-| Confession               | `boole-unmasked`, then the node's ordered gates                                                                                                         | steps 29–31                                                     |
-| Settled lines            | in-room per actor, `study-settled` AND `actorstate-boole-gone`, plus the prerequisites in each topic's card                                             | step 32                                                         |
-| Compound quiz            | `in-room: room-back-stairs`, `table-tested`, the negation sigil, `actorstate-boole-gone`, plus the NOT trial prerequisites in `topic-not-compound-quiz` | step 33                                                         |
-| Chute fall               | `on-item-used item-rubbish-chute` AND `not chute-lashed`                                                                                                | avoided at step 21 (not looked in) or disarmed by the tea towel |
+| Gate                                                                          | Condition                                                                                  | Satisfied at                                                    |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| Hub `in` → concourse                                                          | none                                                                                       | step 19                                                         |
+| Concourse `north` → Main Hall                                                 | none                                                                                       | step 19                                                         |
+| Main Hall exits                                                               | none                                                                                       | steps 19–24                                                     |
+| Landing `west`/`down`, back-stairs `east`/`down`, servants' hall `north`/`up` | none                                                                                       | steps 20–24, 34                                                 |
+| Study `north` → cabinet                                                       | `has-item` all four sigils                                                                 | step 29 (all four held since 21–23)                             |
+| Cabinet `north` → press                                                       | `has-item` all four sigils                                                                 | step 30                                                         |
+| Burner light                                                                  | card `targetedUses` burner on kettle                                                       | step 21                                                         |
+| Portrait hangs                                                                | frame card `targetedPuts` rows                                                             | step 24                                                         |
+| Seal show                                                                     | `in-room: room-servants-hall` AND not `testimony-liar-named`                               | step 26                                                         |
+| Testimony solve                                                               | `testimony-liar-named` AND `and-recruited`                                                 | step 26 (AND recruited at 21)                                   |
+| Compound solve                                                                | `compound-rows-lit` AND AND, OR and NOT recruited                                          | step 28                                                         |
+| Compound quiz                                                                 | back stairs, compound puzzle solved, NOT recruited, `quiz-not` passed, not `study-settled` | step 28                                                         |
+| Press handle                                                                  | five records AND `quiz-passed:quiz-testimony` AND `quiz-passed:quiz-compound-rows`         | step 30 (records by 21–29, quizzes at 26, 28)                   |
+| Press puzzle                                                                  | `press-warmed`, five records, `confession-heard`, `quiz-passed:quiz-compound-rows`         | step 31                                                         |
+| Confession entry                                                              | `boole-unmasked`, in-room press room, not settle puzzle solved                             | steps 30–31                                                     |
+| Settled lines                                                                 | in-room per actor, `study-settled` AND `actorstate-boole-gone`                             | step 32                                                         |
+| Settle puzzle                                                                 | `settled-and/or/xor/not`                                                                   | step 33                                                         |
+| Final demonstration                                                           | in-room press room, settle puzzle solved, quiz not yet passed                              | step 34                                                         |
+| Chute fall                                                                    | `on-item-used item-rubbish-chute` AND `not chute-lashed`                                   | avoided at step 21 (not looked in) or disarmed by the tea towel |
 
 ### 6.4 Reachability table (Zone B)
 
-Declarations and counts are in the Zone B cards; this table records where each
-entity is reached.
+Declarations and counts are in the Zone B cards and `quests.yaml`; this
+table records where each entity is reached. Quest steps are the trace in
+`quests.yaml`; walkthrough steps above follow the same order.
 
-| Entity                                                                                                                                   | Covered at                                                                                                                         |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `room-1-6-concourse`                                                                                                                     | step 19                                                                                                                            |
-| The Zone B rooms (`room-entrance-hall` as `startRoomId`, the study, servants' hall, pantry, back stairs, notation cabinet, prompt press) | steps 20–33                                                                                                                        |
-| Items declared in the Zone B cards, plus the goose inside the ornament box and the prompt sheet inside the press                         | present in rooms on the path at the covering steps (not all examined); the duck `item-wooden-goose` is taken optionally at step 23 |
-| `npc-boole` and `node-boole-confession`                                                                                                  | steps 20, 23, 27, 29–31; the incidental hall and study topics at steps 20–23                                                       |
-| `npc-and-operator` and `npc-or-operator`                                                                                                 | steps 21, 23, 32                                                                                                                   |
-| `npc-xor-operator` and `npc-not-operator`                                                                                                | steps 22, 32, 33                                                                                                                   |
-| Zone B quizzes                                                                                                                           | steps 21, 22, 23, 27, 33                                                                                                           |
-| Zone B puzzles                                                                                                                           | steps 21–28                                                                                                                        |
-| Zone B hazard triggers                                                                                                                   | steps 21–22 (all avoided; the chute is optional)                                                                                   |
-| Hint ladders in the Zone B cards                                                                                                         | every target is step-covered: trial ladders 21–22, stamp 25, testimony 23, pantry 26, portraits 22, compound 24, press 28          |
-| All exits in the extension                                                                                                               | steps 19–33                                                                                                                        |
+| Entity                                                                                                                                                            | Covered at                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `room-1-6-concourse`                                                                                                                                              | step 19                                                                                                                                                                 |
+| The Zone B rooms (`room-entrance-hall` Main Hall as `startRoomId`, the study, servants' hall, pantry, back stairs, Upper Landing, notation cabinet, prompt press) | steps 19–34                                                                                                                                                             |
+| Items declared in the Zone B cards, plus the goose inside the ornament box and the prompt sheet inside the press                                                  | present in rooms on the path at the covering steps (not all examined); the duck `item-wooden-goose` is taken optionally at step 25                                      |
+| `npc-boole` and `node-boole-confession`                                                                                                                           | steps 19, 25–26, 30–31; the gone-state default after step 31                                                                                                            |
+| `npc-and-operator` and `npc-or-operator`                                                                                                                          | steps 21, 26 (AND seal; OR seal flavour), 32                                                                                                                            |
+| `npc-xor-operator` and `npc-not-operator`                                                                                                                         | steps 23, 28 (NOT compound quiz), 32                                                                                                                                    |
+| `npc-the-ai` (final demonstration)                                                                                                                                | step 34                                                                                                                                                                 |
+| Zone B quizzes                                                                                                                                                    | steps 21, 23, 26, 28, 34                                                                                                                                                |
+| Zone B puzzles                                                                                                                                                    | steps 21–33                                                                                                                                                             |
+| Zone B hazard triggers                                                                                                                                            | steps 21–23 (all avoided on the canonical path; the chute and bell are optional)                                                                                        |
+| Hint ladders in the Zone B cards                                                                                                                                  | every target is step-covered: trial ladders 21–23, portraits 24, testimony 26, pantry 27, compound 28, stamp 29, press/confession 31, settle 33, final demonstration 34 |
+| All exits in the extension                                                                                                                                        | steps 19–34                                                                                                                                                             |
+| Off-trace flavour reachable in play                                                                                                                               | `topic-boole-coal-fire` (Main Hall after `quiz-testimony`, before unmasking), XOR/NOT black-seal topics (their rooms, seal held), the wooden goose (step 25)            |
 
 ### 6.5 Per-topic evidence completion (Zone B)
 
-| Spec topic                              | References                                                                                                                   | Evidence on the path                                                                                                                                                                                        |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `logical-operators` (1.6.1; L1706–1770) | truth tables for AND, OR, NOT and XOR (L1712–1760); notation `A . B`, `A + B`, `A ⊕ B`; Boolean algebra history (L1762–1770) | taught in the study's truth table (step 23) and the operators' trial clues; retrieved in the Zone B quizzes (steps 21–33); applied in the Zone B puzzles; completed by every puzzle onSolve and quiz onPass |
+| Spec topic                              | References                                                                                                                   | Evidence on the path                                                                                                                                                                                                                                                                    |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `logical-operators` (1.6.1; L1706–1770) | truth tables for AND, OR, NOT and XOR (L1712–1760); notation `A . B`, `A + B`, `A ⊕ B`; Boolean algebra history (L1762–1770) | taught in the trial clues and the study truth table (steps 21–25); retrieved in the Zone B quizzes (steps 21–34, seven quizzes, 28 questions); applied in the eleven Zone B puzzles (steps 21–33); completed through quiz `onPass` and puzzle solves, won at `quiz-final-demonstration` |
 
 ## 7. Verdict
 
 All declared entities on the traced path (§§2–4 and §6) are reachable or
-triggerable before step 33, with no soft-lock. Every win-set topic has a
+triggerable before step 34, with no soft-lock. Every win-set topic has a
 completion source on the path, and the canonical path loses no life.

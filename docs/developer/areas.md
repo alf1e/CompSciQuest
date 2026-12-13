@@ -188,6 +188,47 @@ fact.
   ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
   CLIVE in the Assistance Ward is the implemented instance of this contract.
 
+### Locked-container portable items
+
+Gate a puzzle-granted portable item by containment, not by `portable: false`:
+a non-portable fixture that is dropped can never be retaken, because
+`takeGate` refuses non-portable items
+([`itemHandlers.ts`](../../src/core/commands/verbs/itemHandlers.ts)). Place
+the portable item inside a fixed locked container at its station and let the
+producing puzzle open the container on solve:
+
+- **Container:** a `fixture: container` item with `portable: false`,
+  `lockable: true`, `locked: true` and `unlockedBy: []`, a lock no key fits
+  (shape and lock coherence: [§7](#7-card-format);
+  [application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+  Name the container in the room prose at its station.
+- **Item:** `portable: true` with `initialRoom` naming the container. Its
+  contents stay hidden from name resolution and `take` until the container
+  opens
+  ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+- **Producing puzzle:** `onSolve` sets `unlocked:<containerId>` and
+  `open:<containerId>` true and does not grant the item
+  ([puzzles.md](puzzles.md)). After opening, the item is visible and takeable
+  and behaves as ordinary portable: droppable, retakable, and satisfying
+  `has-item` gates.
+
+Authoring checklist for such a case:
+
+- The case `description` names its contents and the unlock condition in world.
+- The case `refusalText` carries the gating voice before opening, in place of
+  any refusal on the contained item.
+- `description` variants keyed on `open:<containerId>`, alone and with
+  `has-item` for the contained item, keep the case text truthful after opening
+  and after taking ([§7](#7-card-format)).
+- Quest refs put the case on the producing puzzle's step.
+
+The Boole Study sigil cases in
+[`docs/content/1-6-logical-operators/rooms.yaml`](../content/1-6-logical-operators/rooms.yaml)
+are the worked instance: each trial puzzle in
+[`puzzles.yaml`](../content/1-6-logical-operators/puzzles.yaml) sets
+`unlocked:` and `open:` on its case, freeing its `portable: true` sigil
+inside for an ordinary take.
+
 Tally and side panel rules are owned by
 [application-and-ui.md §7.2](application-and-ui.md#72-view-data); persistence
 by [storage-schema.md §3.3](storage-schema.md#33-invariants).
@@ -358,6 +399,56 @@ resolution and precedence:
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature),
 item protection:
 [§5.1](application-and-ui.md#51-door-and-container-verbs).
+
+An item may also carry an optional `verbAliases` array declaring extra command
+verbs scoped to that item. Omit the field when the item declares none. Each
+entry names a `verb` and a `pattern`, plus one companion ID exactly where the
+pattern requires it; `command` is optional and defaults to `use` at runtime.
+Declare `bare` for `<verb> <item>`, `onTarget` for
+`<verb> <item> on <target>`, `wrappedIn` for `<verb> <target> in <item>`,
+`impliedTarget` for `<verb> <item>` with the target supplied by `targetId`, and
+`impliedItem` for `<verb> <item>` with the acting item supplied by `itemId`.
+The rewrite each form produces is owned by
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
+Shape:
+[`verbAliasShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)).
+
+```yaml
+verbAliases:
+  - verb: <verb>
+    pattern: bare | onTarget | wrappedIn | impliedTarget | impliedItem
+    command: use # optional; put only with impliedTarget
+    targetId: <target-item-id> # impliedTarget only
+    itemId: <source-item-id> # impliedItem only
+```
+
+Keep each entry coherent:
+
+- **Verb.** One or two tokens. Each token is lower-case letters a-z, with
+  single hyphens only between letters (no leading, trailing or doubled hyphen),
+  and tokens are joined by a single space. Digits, uppercase and other
+  punctuation are gate findings. The runtime tokenises the authored verb, so
+  authored `turn-on` equals typed `turn on`. A verb may not re-scope a canonical
+  verb, alias, direction or canonical phrase; the sole turn-initial multiword
+  exception is the literal phrase `turn on`. Declare each tokenised verb at
+  most once per item.
+- **Pattern and companion.** `impliedTarget` requires `targetId` and carries no
+  `itemId`; `impliedItem` requires `itemId` and carries no `targetId`; `bare`,
+  `onTarget` and `wrappedIn` carry neither. A companion ID must name a declared
+  item. Where `command` is present it is `use` or `put`, and `put` appears only
+  with `impliedTarget`.
+- **Warrant.** Declare `impliedTarget` only where a matching row exists: a card
+  `targetedUses` row on the declaring item targeting `targetId`, a card
+  `targetedPuts` row on `targetId` naming the declaring item, or an exact
+  `(itemId, targetId)` pair in the code tables. Bare `useText` and a bare
+  code-table row never warrant it. Declare `impliedItem` only where the
+  `itemId` card carries a `targetedUses` row targeting the declaring item; no
+  code-table row warrants it.
+- **Never more permissive.** An alias reaches the same handler, effects and
+  refusals as its canonical form, so it never bypasses a visibility check or a
+  required tool. Do not declare one expecting it to act on an item the player
+  cannot reach.
 
 An item may also declare an openable fixture (`door` or `container`). Keep the
 lock fields coherent: `lockable: false` wins over `locked: true`; omit
