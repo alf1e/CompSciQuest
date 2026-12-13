@@ -356,36 +356,111 @@ export function authoredQuizQuestionIds(quizId: string): string[] {
   return [...quiz.questionIds];
 }
 
-// Questions are shuffled at runtime (decision escalation 4), so a correct
-// answer is located from the displayed prompt and verbatim option text rather
-// than from a question number or catalogue position. Single owner of the
+// A Markdown separator row is a line whose non-empty pipe cells are all
+// `---` cells (an optional leading or trailing colon is alignment syntax).
+function isMarkdownSeparatorRow(line: string): boolean {
+  const cells = line
+    .split('|')
+    .map((cell) => cell.trim())
+    .filter((cell) => cell !== '');
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/u.test(cell));
+}
+
+// The single normalisation applied to both the displayed prompt and the
+// authored prompt: drop Markdown separator rows, remove `|` characters,
+// collapse every whitespace run to one space, and trim.
+function normaliseQuizText(text: string): string {
+  return text
+    .split('\n')
+    .filter((line) => !isMarkdownSeparatorRow(line))
+    .join('\n')
+    .replaceAll('|', '')
+    .replaceAll(/\s+/gu, ' ')
+    .trim();
+}
+
+// Questions are shuffled at runtime, so a correct answer is located from the
+// displayed prompt and verbatim option text rather than from a question
+// number or catalogue position. Single owner of the
 // displayed-prompt-to-correct-option derivation, reused by passAuthoredQuiz
 // and by specs that answer one displayed question.
+//
+// The displayed prompt is derived in the page from the prompt blocks only:
+// the direct element children of `.quiz-panel`, excluding text nodes (the
+// bare `Question N of M: ` chrome), DIVs that are option wrappers (trimmed
+// text matching /^\d+\.\s/) and the requirement paragraph (identified by
+// aria-live="polite"). A `div.table-scroll` is a prompt block, not an
+// option, even when its text starts with a digit. Prompt blocks are
+// serialised joined by a newline; a block containing a table serialises
+// that table with a space between cells and a newline between rows, and
+// any other block serialises as its textContent, so cell texts cannot
+// fuse. That serialisation and the authored prompt both pass through
+// normaliseQuizText, so a table-first prompt, whose first block is a table
+// rather than a paragraph, matches its authored Markdown table. Options
+// are the direct DIV children excluding `div.table-scroll` whose trimmed
+// text matches /^\d+\.\s/; the returned number is parsed from the matching
+// wrapper's own prefix, never from its position among all DIV children.
 export async function displayedCorrectAnswer(
   page: Page,
   quizId: string,
 ): Promise<number> {
   const questionIds = authoredQuizQuestionIds(quizId);
-  const promptLine = await page
-    .locator('.quiz-panel > p')
-    .first()
-    .textContent();
-  const prompt = (promptLine ?? '').replace(/^Question \d+ of \d+: /u, '');
+  const displayed = await page.evaluate(() => {
+    const panel = document.querySelector('.quiz-panel');
+    if (panel === null) return { prompt: '', options: [] as string[] };
+    const promptBlocks: string[] = [];
+    const options: string[] = [];
+    for (const node of panel.childNodes) {
+      if (
+        !(node instanceof Element) ||
+        node.getAttribute('aria-live') === 'polite'
+      )
+        continue;
+      const text = node.textContent ?? '';
+      const isTableScroll = node.classList.contains('table-scroll');
+      if (
+        !isTableScroll &&
+        node.tagName === 'DIV' &&
+        /^\d+\.\s/u.test(text.trim())
+      ) {
+        options.push(text);
+        continue;
+      }
+      const table =
+        node.tagName === 'TABLE' ? node : node.querySelector('table');
+      promptBlocks.push(
+        table === null
+          ? text
+          : [...table.querySelectorAll('tr')]
+              .map((row) =>
+                [...row.querySelectorAll('th, td')]
+                  .map((cell) => cell.textContent ?? '')
+                  .join(' '),
+              )
+              .join('\n'),
+      );
+    }
+    return { prompt: promptBlocks.join('\n'), options };
+  });
+  const prompt = displayed.prompt;
+  const normalisedPrompt = normaliseQuizText(prompt);
   const question = questionIds
     .map((id) => questions.find((entry) => entry.id === id))
-    .find((entry) => entry?.prompt === prompt);
+    .find(
+      (entry) =>
+        entry !== undefined &&
+        normaliseQuizText(entry.prompt) === normalisedPrompt,
+    );
   if (question === undefined) throw new Error(`No question for ${prompt}`);
-  const options = await page.locator('.quiz-panel > div').allTextContents();
   const correct = question.correctOptionIds[0];
   if (correct === undefined) throw new Error(`No answer for ${question.id}`);
   const correctText = question.options[correct];
-  const shown = options.findIndex((line) => {
-    const match = /^\d+\. (.+)$/u.exec(line.trim());
-    return match?.[1] === correctText;
-  });
-  if (shown === -1)
+  const shown = displayed.options
+    .map((text) => /^(\d+)\.\s(.*)$/su.exec(text.trim()))
+    .find((match) => match?.[2] === correctText);
+  if (shown?.[1] === undefined)
     throw new Error(`Correct option not displayed for ${prompt}`);
-  return shown + 1;
+  return Number(shown[1]);
 }
 
 export async function passAuthoredQuiz(
