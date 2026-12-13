@@ -129,7 +129,13 @@ The world is **hub-and-spoke**. The Network Hub is the hub; every Unit 1.x zone
 attaches through its own concourse-type area — one room, navigation-only, no
 score, no topics — that links back to the hub and, once its zone is built,
 forward to the zone's entry room. The 1.4 concourse currently links back to the
-hub only and ends at its sealed archways. Inter-zone movement travels via the
+hub only and ends at its sealed archways. Each concourse and the first room on
+entry into its teaching area ends its room description with a plain, explicit
+line naming the specification section number and heading name: a concourse
+reads `Specification ahead: ...`, because it teaches nothing itself, and the
+entry room reads `Specification covered here: ...`. Areas that cover no WJEC
+specification topic (the Network Hub, the Arrival Bay framing and the
+Assistance Ward tutorial) carry no such line. Inter-zone movement travels via the
 hub and the concourses, with one opening exception: the
 `area-assistance-ward` tutorial (`room-assistance-intake`) is reachable
 directly from `room-arrival` and south from `room-network-hub`. The tutorial is

@@ -18,7 +18,7 @@ rooms:
     description: |-
       The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the staircase ahead of you and waits at the turn, as if it has been told to.
 
-      The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The stair rail above is warm to the touch, and the brass valve key that turns the pressure down belongs downstairs in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening.
+      The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The stair rail above is warm to the touch, and the brass valve key that turns the pressure down belongs downstairs in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening. Specification covered here: 1.6.1 Logical operators.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-1-6-concourse }
@@ -56,12 +56,13 @@ rooms:
         Warm deadpan. The master's grandeur is played straight and undercut by
         the house itself.
       readability: >-
-        Two paragraphs of about 240 words for a 12 year old reader.
+        Two paragraphs of about 214 words for a 12 year old reader.
         British English. No technical term is needed here beyond the scene.
       note: >-
         F3: the valve key placement verb is neutralised so the sentence
         stays true once the key is carried, while the downstairs clue is
-        preserved.
+        preserved. The final sentence is the user-approved explicit spec
+        signpost (world-design.md Standing topology).
 
   - id: room-boole-study
     title: The Study
