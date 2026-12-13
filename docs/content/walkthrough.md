@@ -587,7 +587,6 @@ summary beat.
   (`actorstate-not-recruited` restored).
 - **29 — Stamp notation.** North → `room-notation-cabinet` (gate: all four
   sigils held). USE each sigil on the notation press → the four stamps →
->>>>>>> 6f71c92 (refactor(content): retire duplicate Boole producers, cards own the rows (BME-01..BME-44))
   `puzzle-stamp-notation` onSolve → `notation-mastered`.
 - **30 — The press.** North → `room-prompt-press` (gate: all four sigils).
   USE press handle ON prompt press (card `targetedUses` row; requires the
