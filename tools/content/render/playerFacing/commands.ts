@@ -5,6 +5,7 @@
 
 import { asText } from '../../gates/common.ts';
 import type { ActionEntry } from '../actions.ts';
+import { visibleName } from '../artefacts/labels.ts';
 import { actionEntries } from '../actions.ts';
 import { atomsAfter, type FactsWalk } from '../facts.ts';
 import type { RenderIndex } from '../index.ts';
@@ -16,7 +17,6 @@ import {
   advanceRoomProse,
   nameOfId,
   rawProseLines,
-  visibleName,
   type RoomTracker,
 } from './text.ts';
 
