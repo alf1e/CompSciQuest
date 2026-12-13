@@ -20,13 +20,14 @@ export class QuizPanel {
     if (quiz === undefined) {
       return;
     }
-    // The prompt keeps the paragraph produced by the block renderer. Its nodes
-    // go straight into the panel so the only direct div children are the
-    // numbered options (§7.1).
+    // The chrome stays a separate text node, not glued into the prompt:
+    // gluing it to a table-first prompt breaks GFM table parsing and leaks
+    // the raw pipe-delimited rows. Prompt block nodes go straight in.
     this.element.append(
-      ...renderBlock(
-        `Question ${quiz.questionNumber} of ${quiz.questionCount}: ${quiz.prompt}`,
+      document.createTextNode(
+        `Question ${quiz.questionNumber} of ${quiz.questionCount}: `,
       ),
+      ...renderBlock(quiz.prompt),
     );
 
     let index = 0;
