@@ -412,20 +412,30 @@ test.describe('first-steps guidance surfaces', () => {
     const terminal = page.locator('.terminal');
     await expect(terminal).toBeVisible();
 
-    const placement = await panel.evaluate((element) => {
-      const terminalElement = document.querySelector('.terminal');
-      return {
-        inMain: element.closest('main') !== null,
-        afterTerminal:
-          terminalElement !== null &&
-          Boolean(
-            terminalElement.compareDocumentPosition(element) &
-            Node.DOCUMENT_POSITION_FOLLOWING,
-          ),
-      };
-    });
-    expect(placement.inMain).toBe(true);
-    expect(placement.afterTerminal).toBe(true);
+    // Placement rides the matchMedia change event (GameWindow
+    // watchCommandReferencePlacement), so poll for the narrow mount
+    // instead of reading it the moment the viewport changes: the panel
+    // is visible in both placements.
+    await expect
+      .poll(
+        async () => {
+          const placement = await panel.evaluate((element) => {
+            const terminalElement = document.querySelector('.terminal');
+            return {
+              inMain: element.closest('main') !== null,
+              afterTerminal:
+                terminalElement !== null &&
+                Boolean(
+                  terminalElement.compareDocumentPosition(element) &
+                  Node.DOCUMENT_POSITION_FOLLOWING,
+                ),
+            };
+          });
+          return placement.inMain && placement.afterTerminal;
+        },
+        { message: 'panel follows the terminal at a narrow viewport' },
+      )
+      .toBe(true);
 
     const panelBox = await panel.boundingBox();
     const terminalBox = await terminal.boundingBox();
@@ -463,10 +473,15 @@ test.describe('first-steps guidance surfaces', () => {
     // in the aside again and stays visible with its entries.
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(panel).toBeVisible();
-    const backInAside = await panel.evaluate(
-      (element) => element.closest('aside') !== null,
-    );
-    expect(backInAside).toBe(true);
+    // Same matchMedia relocation on the way back: poll for the aside
+    // mount (the CI flake read placement before the change event ran).
+    await expect
+      .poll(
+        async () =>
+          panel.evaluate((element) => element.closest('aside') !== null),
+        { message: 'panel mounts in the aside at a wide viewport' },
+      )
+      .toBe(true);
     await expect
       .poll(() => commandReferenceCodes(page))
       .toContain('talk-to ai');

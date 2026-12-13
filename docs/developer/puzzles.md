@@ -143,6 +143,9 @@ gated by `counter-at-least` conditions such as `turns-since:<puzzleId>` or
 - **Items:** the `use` verb carries an optional `targetId` in the canonical
   `Command` union
   ([application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs)).
+- **Portable items granted on solve:** gate them by containment in a fixed
+  locked container opened by `onSolve`, not by `portable: false`
+  ([areas.md §3](areas.md#3-exits-and-items)).
 - **Doors and exits:** movement is gated by `Exit.preconditions`
   ([application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures)).
 - **NPCs:** a conversation topic can set a puzzle flag, or a quiz pass can emit

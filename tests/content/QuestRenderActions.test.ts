@@ -24,9 +24,10 @@ import {
 } from '../fixtures/questRenderR2Output';
 import { entryQuest, PUZZLE_CONSUMER, r2Io } from '../fixtures/questRenderR2';
 import {
-  BURNER_FLAG,
-  BURNER_ITEM,
-  BURNER_ROOM,
+  CODE_OWNED_FLAG,
+  CODE_OWNED_ITEM,
+  CODE_OWNED_PROSE,
+  CODE_OWNED_ROOM,
   ITEM_CONTAINER,
   ITEM_USE,
   MESSAGE_TEXT,
@@ -262,31 +263,37 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     expect(row).not.toMatch(new RegExp(`ON ${SCENERY_HANGERS}(?: |$)`));
   });
 
-  it('QR-ACT-03: useText-only prose and a topic-only step both print no Actions block, and a code-owned AUTHORED_USES row yields no line either', () => {
+  it('QR-ACT-03/BME-39: useText-only prose and a topic-only step both print no Actions block, and a code-owned AUTHORED_USES row yields no line either', () => {
+    // BME-39: the control now exercises the retained code-owned bell-cord
+    // row. The burner rows migrated to card targetedUses, so they no
+    // longer prove the ignore-code-tables principle.
     expect(
       AUTHORED_USES.some(
         (row) =>
-          row.itemId === BURNER_ITEM &&
-          row.roomId === BURNER_ROOM &&
-          row.setsFlag === BURNER_FLAG,
+          row.itemId === CODE_OWNED_ITEM &&
+          row.roomId === CODE_OWNED_ROOM &&
+          row.setsFlag === CODE_OWNED_FLAG,
       ),
-      'AUTHORED_USES must own the burner row this control exercises',
+      'AUTHORED_USES must own the bell-cord row this control exercises',
     ).toBe(true);
 
     const out = expectOk(render([proseQuest()]));
 
-    // Negative control: the burner's only row is code-owned, and its step
-    // refs a topic with no targeted row. Topics never print under Actions,
-    // so the block is omitted entirely and no row line can appear at all.
-    const burner = sectionOf(out, 'step-actions-burner');
-    const burnerActions = blockUnder(burner, 'Actions');
-    expect(burnerActions).toBe('');
-    expect(burner.split('\n')).not.toContain('**Actions**');
-    // No Actions bullet and no item targeted-row bullet: the burner's only
-    // row is code-owned, so nothing prints under a `- ` marker at all.
-    expect(linesMatching(burner, /^- /)).toHaveLength(0);
-    expect(burner).not.toContain(BURNER_FLAG);
-    expect(linesMatching(burner, /\bUSE\b/)).toHaveLength(0);
+    // Negative control: the bell cord's only row is code-owned, and its
+    // step refs a topic with no targeted row. Topics never print under
+    // Actions, so the block is omitted entirely and no row line can
+    // appear at all, while its useText prose still prints with the item.
+    const codeOwned = sectionOf(out, 'step-actions-code-owned');
+    const codeOwnedActions = blockUnder(codeOwned, 'Actions');
+    expect(codeOwnedActions).toBe('');
+    expect(codeOwned.split('\n')).not.toContain('**Actions**');
+    expect(codeOwned).toContain(CODE_OWNED_PROSE);
+    expect(codeOwned).toContain('**Use text (success)**');
+    // No Actions bullet and no item targeted-row bullet: the bell cord's
+    // only row is code-owned, so nothing prints under a `- ` marker.
+    expect(linesMatching(codeOwned, /^- /)).toHaveLength(0);
+    expect(codeOwned).not.toContain(CODE_OWNED_FLAG);
+    expect(linesMatching(codeOwned, /\bUSE\b/)).toHaveLength(0);
 
     // Only useText prose, no targeted row and no topic: no Actions block at
     // all, while the fallback prose still prints with the item.

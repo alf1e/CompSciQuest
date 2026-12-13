@@ -47,6 +47,28 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   Room cards carry no `aliases` (retired; movement is by direction);
   `retiredAliasFindings()` reports a lingering key instead of passing it
   silently.
+- **Verb aliases.** An item may carry `verbAliases` entries
+  `{ verb, pattern, command?, targetId?, itemId? }`, with the YAML keys matching
+  the runtime field names (D3); [areas.md §7](areas.md#7-card-format) owns the
+  authoring meaning, including the verb charset, and
+  [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
+  owns resolution. The schema shape (`verbAliasShape` in
+  `tools/content/schema/shapes.ts`) owns structure and types only: an array of
+  objects with required string `verb` and `pattern` and optional string
+  `command`, `targetId` and `itemId`. Meaning belongs to `verbAliasFindings`
+  in `tools/content/gates/verbAliases.ts`, re-exported from
+  `tools/content/gates/common.ts` (§4): the verb charset and canonical
+  collisions on the tokenised verb, the pattern enum, companion coherence
+  (`targetId` exactly for `impliedTarget`, `itemId` exactly for `impliedItem`,
+  `command: put` only with `impliedTarget`), companion IDs naming declared
+  items, and one tokenised verb per item. Its row warrants are exact:
+  `impliedTarget` needs a card `targetedUses` row on the declaring item to the
+  `targetId`, a card `targetedPuts` row on the `targetId` naming the declaring
+  item, or an exact `(itemId, targetId)` pair in `AUTHORED_USES` /
+  `PUT_INTERACTIONS`; `impliedItem` needs a card `targetedUses` row on the
+  `itemId` targeting the declaring item, and no code-table row warrants it.
+  Generation copies a supplied array verbatim, including an empty
+  `verbAliases: []`, and omits the key when the card supplies none (§5).
 - **Actor states.** A top-level `specialDesc` key on an `actorStates` entry
   is retired. `retiredSpecialDescFindings()` in
   `tools/content/schema/findings.ts` reports one `shape` finding per

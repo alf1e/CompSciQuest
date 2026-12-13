@@ -424,7 +424,7 @@ state unchanged. The accepted card owns the mechanic and the refusal wording
 
 ### 5.2 Verb table and handler signature
 
-Verbs and aliases are owned by `COMMAND_TABLE` in
+Canonical verbs and aliases are owned by `COMMAND_TABLE` in
 [`src/core/commands/CommandTable.ts`](../../src/core/commands/CommandTable.ts);
 help text derives from the same constant. The `CommandHandler` type is owned by
 [`src/core/commands/CommandHandler.ts`](../../src/core/commands/CommandHandler.ts).
@@ -527,7 +527,51 @@ before splitting an item/target pair: `use dot sigil` resolves the `dot sigil`
 item, not the pair `dot` and `sigil`, even when `dot` alone names an actor. A
 prepositioned `use <item> on <target>` is split at `on`, `with` or `using` first;
 the pair reading applies only when the whole phrase names no item. A particle
-form such as `turn on the lantern` leaves the item half empty and stays `unknown`.
+form such as `turn on the lantern` leaves the item half empty and stays
+`unknown`, unless the resolved item declares that verb alias (below):
+`turn on <burner>` works only where an item declares `turn on`. A postposed
+form such as `turn <item> on` stays `unknown`; no pattern covers a particle
+after the item.
+
+#### Per-item verb aliases
+
+An item may declare item-scoped verb aliases in `ItemDefinition.verbAliases`
+([areas.md §7](areas.md#7-card-format) owns the card shape). In
+`resolveGameCommand()`, `verbAliasCommand()` in
+[`src/application/verbAliasResolution.ts`](../../src/application/verbAliasResolution.ts)
+runs after the exact-option quiz seam, so a quiz option matching the whole raw
+input still wins. A match rewrites the input to a canonical `use` or `put`
+`Command` and to no other command; the existing handlers, visibility tiers,
+refusals and effect rules then apply exactly as for the typed canonical form.
+An alias is therefore never more permissive than its canonical equivalent: an
+invisible implied companion speaks the canonical refusal, and an absent implied
+tool keeps the canonical unreachable-source refusal.
+
+| Pattern         | Typed form                       | Canonical command                                     |
+| --------------- | -------------------------------- | ----------------------------------------------------- |
+| `bare`          | `<verb> <declaring>`             | `use <declaring>`                                     |
+| `onTarget`      | `<verb> <declaring> on <target>` | `use <declaring> on <target>`                         |
+| `wrappedIn`     | `<verb> <target> in <declaring>` | `use <declaring> on <target>`                         |
+| `impliedTarget` | `<verb> <declaring>`             | `<command> <declaring> on <targetId>` (default `use`) |
+| `impliedItem`   | `<verb> <declaring as target>`   | `use <itemId> on <declaring>`                         |
+
+The longest declared verb token sequence at the input start wins, so a
+two-token verb beats a one-token candidate at the same start. The authored verb
+runs through the existing tokenizer, so authored `turn-on` matches typed
+`turn on`. Each noun phrase resolves through the ordinary tiered resolver after
+stripping exactly one leading article, and the resolved item must be the
+declaring item in the place the pattern requires: the first phrase, except for
+`wrappedIn`, where it is the phrase after `in`. Any non-match falls through to
+the existing resolution unchanged: an undeclared item or verb, an unresolved or
+ambiguous phrase, a bare verb with no noun phrase, a verb away from the input
+start, and extra words the pattern does not cover. For `impliedTarget` and
+`impliedItem` the whole remainder must resolve to the declaring item alone, so
+`light <burner> on <target>` and `hang <portrait> on <frame>` stay `unknown`
+even though their canonical forms work.
+
+Per-item aliases live only in this resolution step. `COMMAND_TABLE`, the parser
+and the help text carry canonical verbs only, so help never lists a per-item
+alias.
 
 `take` transfers a visible portable item to the player. A
 visible item whose `portable` is `false` is never transferred: it stays in the
