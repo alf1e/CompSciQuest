@@ -1638,7 +1638,7 @@ conversationTopics:
         | 0 | 1 |
         | 1 | 0 |
 
-        0 becomes 1. 1 becomes 0. That is the whole table. Some tables print it beside a second column and make it look like four answers. It is two. One bit in, that is one 0 or 1. The other bit out. I have said it once. I am not saying it again.
+        0 becomes 1. 1 becomes 0. That is the whole table. Some tables print it beside a second column and make it look like four answers. It is two. One bit in, one bit out: that is one 0 or 1, flipped. I have said it once. I am not saying it again.
     strategy: { kind: once }
     effects:
       - {

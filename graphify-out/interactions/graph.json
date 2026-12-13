@@ -7738,6 +7738,19 @@
       }
     },
     {
+      "id": "content_scenery_servants_dumbwaiter",
+      "label": "scenery-servants-dumbwaiter",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-6-logical-operators/rooms.yaml",
+        "area_id": "1-6-logical-operators"
+      }
+    },
+    {
       "id": "content_scenery_upper_landing_window",
       "label": "scenery-upper-landing-window",
       "source_file": "src/content/authored/rooms.ts",

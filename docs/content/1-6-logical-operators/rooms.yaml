@@ -185,7 +185,7 @@ rooms:
       default: |-
         You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. Beside the board, the ${item:item-sigil-case-and} stands screwed fast to the wall, a glass front in its brass frame. Beside the range, the ${item:item-sigil-case-or} stands screwed fast to the iron, a glass front in its brass frame. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
+        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. A ${scenery:scenery-servants-dumbwaiter} sits shut at the foot of its shaft in the same wall. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
       variants:
         - when:
             kind: all
@@ -195,18 +195,28 @@ rooms:
           text: |-
             You come down into the servants' hall, a low room of scrubbed tables and a range. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. Beside the board, the ${item:item-sigil-case-and} stands screwed fast to the wall, a glass front in its brass frame. Beside the range, the ${item:item-sigil-case-or} stands screwed fast to the iron, a glass front in its brass frame. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} now hang in the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, their output columns lined up with the frames' brass labels. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of iron and baking that has not happened yet.
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. A ${scenery:scenery-servants-dumbwaiter} sits shut at the foot of its shaft in the same wall. The ${item:item-portrait-and} and the ${item:item-portrait-or} now hang in the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, their output columns lined up with the frames' brass labels. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of iron and baking that has not happened yet.
         - when: { kind: flag-set, flag: or-burner-lit }
           text: |-
             You come down into the servants' hall, a low room of scrubbed tables. The range ticks under a low blue flame, and the kettle above it has begun to mutter. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. Beside the board, the ${item:item-sigil-case-and} stands screwed fast to the wall, a glass front in its brass frame. Beside the range, the ${item:item-sigil-case-or} stands screwed fast to the iron, a glass front in its brass frame. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and a blue flame burns beneath the kettle, its spout turned to an empty hearth.
 
-            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. A ${scenery:scenery-servants-dumbwaiter} sits shut at the foot of its shaft in the same wall. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The north door leads back to the Main Hall, and the service stair door climbs to the back stairs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
     topicIds: [logical-operators]
     exits:
       - { direction: north, to: room-entrance-hall }
       - { direction: east, to: room-pantry }
       - { direction: up, to: room-back-stairs }
     score: 0
+    scenery:
+      - id: scenery-servants-dumbwaiter
+        aliases: [dumbwaiter hatch, dumbwaiter]
+        description: >-
+          A small dumbwaiter hatch stands shut at the foot of its shaft in
+          the servants' hall wall, with baskets stacked against it. It
+          carries baskets and trays up to the landing above, and the smell
+          of soup comes round its edges. The hatch stays shut under its
+          baskets. It is for dishes, not for climbing, and nobody rides in
+          it.
     authoring:
       interesting: >-
         Downstairs, where the trials live: a double bell board, a cold range,
@@ -246,7 +256,8 @@ rooms:
         across the burner state. F3 neutralisation: placement claims for the
         tea towel and valve key are removed, so the sentence is true in
         carried and used states, and markers and the lit/cold variants are
-        otherwise unchanged.
+        otherwise unchanged. The lower dumbwaiter hatch is added as
+        scenery-servants-dumbwaiter, scenery only, with no mechanic change.
       readability: >-
         Two paragraphs of about 250 words. British English. No course fact is
         stated here.
