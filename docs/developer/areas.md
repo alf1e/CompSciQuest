@@ -400,6 +400,56 @@ resolution and precedence:
 item protection:
 [§5.1](application-and-ui.md#51-door-and-container-verbs).
 
+An item may also carry an optional `verbAliases` array declaring extra command
+verbs scoped to that item. Omit the field when the item declares none. Each
+entry names a `verb` and a `pattern`, plus one companion ID exactly where the
+pattern requires it; `command` is optional and defaults to `use` at runtime.
+Declare `bare` for `<verb> <item>`, `onTarget` for
+`<verb> <item> on <target>`, `wrappedIn` for `<verb> <target> in <item>`,
+`impliedTarget` for `<verb> <item>` with the target supplied by `targetId`, and
+`impliedItem` for `<verb> <item>` with the acting item supplied by `itemId`.
+The rewrite each form produces is owned by
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
+Shape:
+[`verbAliasShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)).
+
+```yaml
+verbAliases:
+  - verb: <verb>
+    pattern: bare | onTarget | wrappedIn | impliedTarget | impliedItem
+    command: use # optional; put only with impliedTarget
+    targetId: <target-item-id> # impliedTarget only
+    itemId: <source-item-id> # impliedItem only
+```
+
+Keep each entry coherent:
+
+- **Verb.** One or two tokens. Each token is lower-case letters a-z, with
+  single hyphens only between letters (no leading, trailing or doubled hyphen),
+  and tokens are joined by a single space. Digits, uppercase and other
+  punctuation are gate findings. The runtime tokenises the authored verb, so
+  authored `turn-on` equals typed `turn on`. A verb may not re-scope a canonical
+  verb, alias, direction or canonical phrase; the sole turn-initial multiword
+  exception is the literal phrase `turn on`. Declare each tokenised verb at
+  most once per item.
+- **Pattern and companion.** `impliedTarget` requires `targetId` and carries no
+  `itemId`; `impliedItem` requires `itemId` and carries no `targetId`; `bare`,
+  `onTarget` and `wrappedIn` carry neither. A companion ID must name a declared
+  item. Where `command` is present it is `use` or `put`, and `put` appears only
+  with `impliedTarget`.
+- **Warrant.** Declare `impliedTarget` only where a matching row exists: a card
+  `targetedUses` row on the declaring item targeting `targetId`, a card
+  `targetedPuts` row on `targetId` naming the declaring item, or an exact
+  `(itemId, targetId)` pair in the code tables. Bare `useText` and a bare
+  code-table row never warrant it. Declare `impliedItem` only where the
+  `itemId` card carries a `targetedUses` row targeting the declaring item; no
+  code-table row warrants it.
+- **Never more permissive.** An alias reaches the same handler, effects and
+  refusals as its canonical form, so it never bypasses a visibility check or a
+  required tool. Do not declare one expecting it to act on an item the player
+  cannot reach.
+
 An item may also declare an openable fixture (`door` or `container`). Keep the
 lock fields coherent: `lockable: false` wins over `locked: true`; omit
 `unlockedBy` and any carried item unlocks, declare `[]` and the lock accepts

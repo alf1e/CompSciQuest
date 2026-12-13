@@ -78,6 +78,17 @@ const targetedPutShape = z.object({
   speaksTargetText: z.boolean().optional(),
   destroysItem: z.boolean().optional(),
 });
+// One item-scoped verb-alias entry (areas.md §7). Structure and types only:
+// the pattern enum, companion coherence and every other meaning check belong
+// to the verb-alias gate (tools/content/gates/verbAliases.ts), so `verb` and
+// `pattern` stay plain required strings here.
+const verbAliasShape = z.object({
+  verb: z.string(),
+  pattern: z.string(),
+  command: z.string().optional(),
+  itemId: z.string().optional(),
+  targetId: z.string().optional(),
+});
 const itemShape = entryShape.extend({
   description: variantTextShape.optional(),
   refusalText: variantTextShape.optional(),
@@ -87,6 +98,7 @@ const itemShape = entryShape.extend({
   aliases: aliasesShape,
   targetedUses: z.array(targetedUseShape).optional(),
   targetedPuts: z.array(targetedPutShape).optional(),
+  verbAliases: z.array(verbAliasShape).optional(),
   // §5.1 lock fields: the fixture kind, its optional lock state and the key
   // list. `unlockedBy` holds non-empty key IDs; whether each names a declared
   // item, and every other cross-field meaning (lock fields need a fixture),

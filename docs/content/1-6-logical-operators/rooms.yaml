@@ -826,6 +826,13 @@ items:
             holder stamped 00, its wick trimmed to a fresh point and burning with a
             small steady flame. Wax has run down one side and set in a pale streak.
     initialRoom: room-boole-study
+    verbAliases:
+      - verb: light
+        pattern: impliedItem
+        itemId: item-spill
+      - verb: snuff
+        pattern: impliedItem
+        itemId: item-snuffer
     authoring:
       useNotes: >-
         Target of the card-owned targetedUses on item-spill and item-snuffer.
@@ -847,6 +854,13 @@ items:
             burning. The wick is curled like a question mark, and a small flame
             stands at its tip.
     initialRoom: room-boole-study
+    verbAliases:
+      - verb: light
+        pattern: impliedItem
+        itemId: item-spill
+      - verb: snuff
+        pattern: impliedItem
+        itemId: item-snuffer
     authoring:
       useNotes: >-
         Target of the card-owned targetedUses on item-spill and item-snuffer.
@@ -868,6 +882,13 @@ items:
             burning with a small steady flame. The holder is dented at the rim,
             as if it has been dropped once.
     initialRoom: room-boole-study
+    verbAliases:
+      - verb: light
+        pattern: impliedItem
+        itemId: item-spill
+      - verb: snuff
+        pattern: impliedItem
+        itemId: item-snuffer
     authoring:
       useNotes: >-
         Target of the card-owned targetedUses on item-spill and item-snuffer.
@@ -889,6 +910,13 @@ items:
             burning with a small steady flame. It is the shortest of the four,
             and its wax is the freshest.
     initialRoom: room-boole-study
+    verbAliases:
+      - verb: light
+        pattern: impliedItem
+        itemId: item-spill
+      - verb: snuff
+        pattern: impliedItem
+        itemId: item-snuffer
     authoring:
       useNotes: >-
         Target of the card-owned targetedUses on item-spill and item-snuffer.
@@ -1087,6 +1115,9 @@ items:
         You pull the left cord. Its bell answers once, a clear note, and the
         cord swings warm against the board.
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: pull
+        pattern: bare
     authoring:
       useNotes: >-
         USE left bell cord: code-owned AUTHORED_USES row sets
@@ -1106,6 +1137,9 @@ items:
         You pull the right cord. Its bell answers once, a lower note, and the
         cord swings back to rest.
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: pull
+        pattern: bare
     authoring:
       useNotes: >-
         USE right bell cord: code-owned AUTHORED_USES row sets
@@ -1138,6 +1172,13 @@ items:
               A burner is already lit under the kettle, and the kettle is
               warming. This one can stay cold.
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: light
+        pattern: impliedTarget
+        targetId: item-kettle
+      - verb: turn on
+        pattern: impliedTarget
+        targetId: item-kettle
     authoring:
       useNotes: >-
         USE left burner on kettle sets or-burner-lit (card-owned
@@ -1175,6 +1216,13 @@ items:
               A burner is already lit under the kettle, and the kettle is
               warming. This one can stay cold.
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: light
+        pattern: impliedTarget
+        targetId: item-kettle
+      - verb: turn on
+        pattern: impliedTarget
+        targetId: item-kettle
     authoring:
       useNotes: >-
         USE right burner on kettle sets or-burner-lit (card-owned
@@ -1371,6 +1419,9 @@ items:
             }
           - { kind: set-flag, flag: chute-lashed, value: true }
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: wrap
+        pattern: wrappedIn
     authoring:
       useNotes: >-
         USE tea towel on hand bell sets pop-quiz-muffled (card-owned
@@ -1420,6 +1471,11 @@ items:
         AND frame, the column on his back has no brass label to meet, so he must
         be put into it.
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: hang
+        pattern: impliedTarget
+        command: put
+        targetId: item-frame-and
     authoring:
       useNotes: >-
         PUT AND portrait in AND frame matches the card-owned targetedPuts row
@@ -1446,6 +1502,11 @@ items:
         and she seems content to wait. She still needs the OR frame, where her
         column can meet its brass label, so put her into it.
     initialRoom: room-servants-hall
+    verbAliases:
+      - verb: hang
+        pattern: impliedTarget
+        command: put
+        targetId: item-frame-or
     authoring:
       useNotes: >-
         PUT OR portrait in OR frame matches the card-owned targetedPuts row
@@ -1765,6 +1826,11 @@ items:
         decided as a verdict. She needs the XOR frame before her column can be
         read against a label, so put her into it.
     initialRoom: room-back-stairs
+    verbAliases:
+      - verb: hang
+        pattern: impliedTarget
+        command: put
+        targetId: item-frame-xor
     authoring:
       useNotes: >-
         PUT XOR portrait in XOR frame matches the card-owned targetedPuts row
@@ -1791,6 +1857,11 @@ items:
         raised, and he looks as though he expects to be argued with. His column
         needs the NOT frame's label, so put him into it.
     initialRoom: room-back-stairs
+    verbAliases:
+      - verb: hang
+        pattern: impliedTarget
+        command: put
+        targetId: item-frame-not
     authoring:
       useNotes: >-
         PUT NOT portrait in NOT frame matches the card-owned targetedPuts row
@@ -1928,6 +1999,11 @@ items:
         Lever A drops with a clunk. The left rod beside the safe rises to meet
         it.
     initialRoom: room-pantry
+    verbAliases:
+      - verb: raise
+        pattern: bare
+      - verb: pull
+        pattern: bare
     authoring:
       useNotes: >-
         USE lever A: code-owned AUTHORED_USES row sets lever-a-set. The row the
@@ -1944,6 +2020,11 @@ items:
       success: >-
         Lever B drops with a clunk. The right rod beside the safe falls with it.
     initialRoom: room-pantry
+    verbAliases:
+      - verb: raise
+        pattern: bare
+      - verb: pull
+        pattern: bare
     authoring:
       useNotes: >-
         USE lever B: code-owned AUTHORED_USES row sets lever-b-set. The row the
@@ -2439,6 +2520,9 @@ items:
               text: "The press takes the dot sigil and stamps a full stop into the ledger's first line.",
             }
           - { kind: set-flag, flag: notation-dot-stamped, value: true }
+    verbAliases:
+      - verb: stamp
+        pattern: onTarget
     authoring:
       useNotes: >-
         Locked in item-sigil-case-and until puzzle-and-trial onSolve sets
@@ -2469,6 +2553,9 @@ items:
               text: "The press takes the plus sigil and stamps a cross into the ledger's second line.",
             }
           - { kind: set-flag, flag: notation-plus-stamped, value: true }
+    verbAliases:
+      - verb: stamp
+        pattern: onTarget
     authoring:
       useNotes: >-
         Locked in item-sigil-case-or until puzzle-or-trial onSolve sets
@@ -2504,6 +2591,9 @@ items:
               text: "The press takes the negation sigil and stamps a bar over the ledger's last mark.",
             }
           - { kind: set-flag, flag: notation-negation-stamped, value: true }
+    verbAliases:
+      - verb: stamp
+        pattern: onTarget
     authoring:
       useNotes: >-
         Locked in item-sigil-case-not until puzzle-not-trial onSolve sets
@@ -2541,6 +2631,9 @@ items:
               text: "The press takes the XOR sigil and stamps a ringed plus into the ledger's last line.",
             }
           - { kind: set-flag, flag: notation-xor-stamped, value: true }
+    verbAliases:
+      - verb: stamp
+        pattern: onTarget
     authoring:
       useNotes: >-
         Locked in item-sigil-case-xor until puzzle-xor-trial onSolve sets

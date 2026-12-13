@@ -15,6 +15,7 @@ import {
   normalisedCards,
   targetedPutFindings,
   targetedUseFindings,
+  verbAliasFindings,
 } from './gates/common.ts';
 import { lockFieldFindings } from './gates/lockFields.ts';
 import { checkContentIds } from './gates/contentIds.ts';
@@ -75,6 +76,7 @@ export function validateCards(
     ...checkQuestContent(normalised, options),
     ...targetedUseFindings(normalised),
     ...targetedPutFindings(normalised),
+    ...verbAliasFindings(normalised),
     ...lockFieldFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),
