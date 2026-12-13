@@ -126,6 +126,7 @@ const itemShape = entryShape.extend({
   fixture: z.enum(['door', 'container']).optional(),
   lockable: z.boolean().optional(),
   locked: z.boolean().optional(),
+  transparent: z.boolean().optional(),
   unlockedBy: z.array(z.string().min(1)).optional(),
   // §5.1/§3.2: bare-unlock nudge, a plain string (not variant text) because it
   // is resolved at parse time. Any string passes here, including a blank one:

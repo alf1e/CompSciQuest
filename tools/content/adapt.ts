@@ -212,6 +212,34 @@ function entriesOf(
   });
 }
 
+// §5.1 lock fields are copied only when the card supplies them; never
+// materialise undefined. The unlock key list keeps an explicit [] because it
+// declares a lock that accepts no key.
+function lockFieldsOf(
+  item: Record<string, unknown>,
+): Readonly<Record<string, unknown>> {
+  return {
+    ...((item['fixture'] === 'door' || item['fixture'] === 'container') && {
+      fixture: item['fixture'],
+    }),
+    ...(typeof item['lockable'] === 'boolean' && {
+      lockable: item['lockable'],
+    }),
+    ...(typeof item['locked'] === 'boolean' && {
+      locked: item['locked'],
+    }),
+    ...(typeof item['transparent'] === 'boolean' && {
+      transparent: item['transparent'],
+    }),
+    ...(Array.isArray(item['unlockedBy']) && {
+      unlockedBy: item['unlockedBy'],
+    }),
+    ...(typeof item['unlockNudge'] === 'string' && {
+      unlockNudge: item['unlockNudge'],
+    }),
+  };
+}
+
 export function bundleOf(cards: ParsedCardSet): ContentBundle {
   const of = (key: string): readonly Record<string, unknown>[] =>
     cards.cards.flatMap((card) => unpack(card.data[key]));
@@ -367,28 +395,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             ...(Array.isArray(item['verbAliases']) && {
               verbAliases: item['verbAliases'],
             }),
-            // §5.1 lock fields are copied only when the card supplies them;
-            // never materialise undefined. The unlock key list keeps an explicit
-            // [] because it declares a lock that accepts no key.
-            ...((item['fixture'] === 'door' ||
-              item['fixture'] === 'container') && {
-              fixture: item['fixture'],
-            }),
-            ...(typeof item['lockable'] === 'boolean' && {
-              lockable: item['lockable'],
-            }),
-            ...(typeof item['locked'] === 'boolean' && {
-              locked: item['locked'],
-            }),
-            ...(Array.isArray(item['unlockedBy']) && {
-              unlockedBy: item['unlockedBy'],
-            }),
-            // §5.1: copy the authored bare-unlock nudge verbatim and omit the
-            // field when the card has none; never materialise an explicit
-            // `undefined` under exactOptionalPropertyTypes.
-            ...(typeof item['unlockNudge'] === 'string' && {
-              unlockNudge: item['unlockNudge'],
-            }),
+            ...lockFieldsOf(item),
             // The top-level marker is copied to the canonical item; a key under
             // authoring: never reaches this field (content-toolchain.md §5).
             ...(item['collection'] === 'duck' && {

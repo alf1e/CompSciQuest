@@ -359,16 +359,30 @@ definition, an empty ID or an empty list.
 #### Fixture visibility and contents
 
 An item whose declared `initialRoom` names a non-portable fixture stays hidden
-from name resolution and `take` until `open:<fixtureId>` is true: held-item
-visibility reads the `open:` flag for every fixture, door or container alike.
-Opening a `container` fixture emits one engine-generated line naming its
-contents, with each revealed handleable item name in bold Markdown through the
-existing Markdown-block `message` channel and no authored card prose for that
-reveal. A `door` fixture, or a contents-holding item that declares no
-`fixture`, speaks the plain open line instead. An item placed into a fixture
-during play stays nameable and retrievable while the fixture is closed: `put`
-transfers it without setting `open:<fixtureId>`. The unlock/open/close/put/take
-cycle keeps its flags and item transfers as described above.
+from name resolution and `take` until `open:<fixtureId>` is true, unless its
+holder declares `transparent: true`: authored contents of a visible transparent
+holder are nameable while it is closed. Held-item visibility reads the `open:`
+flag for every opaque fixture, door or container alike, through live ownership
+chains only, so a transparent holder inside a closed opaque holder stays hidden
+with its contents. Opening a `container` fixture emits one engine-generated
+line naming its contents, with each revealed handleable item name in bold
+Markdown through the existing Markdown-block `message` channel and no authored
+card prose for that reveal. A `door` fixture, or a contents-holding item that
+declares no `fixture`, speaks the plain open line instead. An item placed into
+a fixture during play stays nameable and retrievable while the fixture is
+closed: `put` transfers it without setting `open:<fixtureId>`. The
+unlock/open/close/put/take cycle keeps its flags and item transfers as
+described above.
+
+Authored contents live-owned by a closed transparent holder are sealed. They
+refuse as a `take`, `use` or `put` source with the holder's resolved
+`refusalText`; a holder with none speaks `It is locked.` while locked and
+`It is closed.` while unlocked but closed, with locked and unlocked carrying
+the meanings above. A sealed refusal transfers nothing, writes no flag and
+claims no take group, and the read-only put predicate `isPutAllowed()` refuses
+a sealed source as the `put` handler does. Examining sealed contents speaks
+the contents item's description; the container-owner suffix in §5.3 belongs to
+an open holder.
 
 #### Targeted use rows
 
@@ -622,7 +636,9 @@ take refusal (§5.4). The fallback is nullish: a resolved `''` is a present
 value. This is in-world feedback under
 [narrative-principles.md §2](../content/narrative-principles.md#2-register-and-voice), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
-by `portable`: it transfers from the player to the room.
+by `portable`: it transfers from the player to the room. A portable item sealed
+in a closed transparent holder refuses under §5.1 instead, after the
+already-carried check and before any group claim.
 
 Grouped take uses card `targetedTakes` rows on the taken item. A row carries
 `roomId` and `effects` with exactly one `set-flag` effect whose value is
@@ -640,7 +656,12 @@ the fixed scenery line (§5.4) with no transfer and no flag change.
 
 `use` and `put` accept a **visible source**: a carried item, a visible room item
 or a visible scenery ID. `use` has an optional target and `put` requires one;
-both targets must be visible. `put` derives `fromOwnerId` from live state —
+both targets must be visible. Sealed transparent contents are visible room
+items by that rule, but refuse as a source before any interaction runs (§5.1).
+The sealed refusal applies to the source only; a sealed item named as a target
+or companion, and `give` or `show` naming sealed contents, follow the
+handlers' ordinary visibility rules. `put` derives `fromOwnerId` from live
+state —
 `player` when the source is carried, otherwise the current room — and sends a
 scenery target's transfer to that room. An unreachable source keeps the source
 refusal (§5.4). This is the runtime allowance for the authored

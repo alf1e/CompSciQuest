@@ -487,6 +487,12 @@ An item may also declare an openable fixture (`door` or `container`). Keep the
 lock fields coherent: `lockable: false` wins over `locked: true`; omit
 `unlockedBy` and any carried item unlocks, declare `[]` and the lock accepts
 nothing; `unlockNudge` is valid only on an item that declares `unlockedBy`.
+`transparent: true` belongs only on a non-portable `fixture: container` item:
+its authored contents stay nameable while it is closed and sealed as a
+`take`, `use` or `put` source until it opens
+([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+Omit the field for an opaque holder; `transparent: false` on an item carries
+no finding.
 Shape:
 [`itemShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
 ([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); handler
@@ -495,6 +501,7 @@ and reply contract:
 
 ```yaml
 fixture: container
+transparent: true # non-portable container only; omit for an opaque holder
 unlockedBy: [<accepted-key-item-id>]
 ```
 
