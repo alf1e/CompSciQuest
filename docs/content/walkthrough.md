@@ -479,9 +479,9 @@ win set.
 Step numbers are retained trace identifiers, and step 18 was a deleted summary beat.
 
 - **19 — Hub hand-off.** From `room-network-hub`, `in` → `room-1-6-concourse`
-  (area change; lives reset). `out` is the way back and `north` enters the
+  (area change). `out` is the way back and `north` enters the
   house. No cast, item, topic or score.
-- **20 — North → `room-entrance-hall`** (area change into Zone B; lives reset;
+- **20 — North → `room-entrance-hall`** (area change into Zone B;
   the area's `startRoomId`). Talk to `npc-boole` (his
   default topics). Four exits: south to the Garden Gate, north to the study, up
   to the back stairs, down to the servants' hall. No gate.

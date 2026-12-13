@@ -290,7 +290,8 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across five areas keeps only the cur
   await submit(page, 'west');
   await expectCurrentCard(page, dome.id, 0, 0, dome.roomIds.length, 0);
   await submit(page, 'west');
-  // The return crossing resets lives to the area value of 3 (Group 9).
+  // No lives were lost on this walk, and crossing into the hub restores
+  // none: lives restore on area completion only (§3.2, issue-62).
   await expectCurrentCard(page, hub.id, 0, 0, hub.roomIds.length, 0);
 
   await submit(page, 'north');

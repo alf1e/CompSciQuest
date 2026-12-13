@@ -1,15 +1,21 @@
-// ENG15-LIFEGATE-01 — browser evidence for the area-entry life gate.
-// On an area crossing, lives reset to the destination's declared value only
-// when every quiz and puzzle of the DEPARTED area is solved. Saves are crafted
-// from a live New Game save so only real authored IDs and real DTO shapes are
-// used; the quiz flags and puzzle phases are the canonical persisted facts.
+// E2E-62-01/E2E-62-02 — browser evidence for the area-completion lives
+// rule (application-and-ui.md §3.2): entering or re-entering an area never
+// heals, and completing an area restores lives once, on the transition,
+// rendering the marked sentence of §6.1. Saves are crafted from a live
+// New Game save so only real authored IDs and real DTO shapes are used;
+// the quiz flags and completed topics are the canonical persisted facts.
+// Behaviour was confirmed in the running app first (qa-report.md for
+// issue-62-area-win-lives); these specs pin that confirmed sequence.
 import { expect, test, type Page } from 'playwright/test';
+import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
-import { puzzles } from '../src/content/authored/puzzles';
+import { conversationTopics } from '../src/content/authored/conversation-topics';
 import { quizzes } from '../src/content/authored/quizzes';
 import { specTopics } from '../src/content/authored/spec-topics';
+import { worlds } from '../src/content/authored/worlds';
 import {
   SAVE_KEY,
+  passAuthoredQuiz,
   readStorage,
   seedStorage,
   startNewGame,
@@ -18,56 +24,50 @@ import {
   watchConsole,
 } from './helpers';
 
-const WORLD = 'world-wjec-gcse-computer-science-2025-spec';
-const HUB_ROOM = 'room-network-hub';
-// The Relay Dock's west exit now reaches the Lexicon Dome before the hub.
-const DOME_ROOM = 'room-1-2-concourse';
-const DOME_AREA = 'area-1-2-concourse';
-// Group 4: the retired Binary Hall is the Relay Hall in the Relay Tower area.
-const SWITCHYARD_ROOM = 'room-relay-hall';
+const WORLD = worlds[0]?.id ?? '';
+const ENTRANCE_HALL_ROOM = 'room-entrance-hall';
+const BOOLE_AREA = 'area-1-6-logical-operators';
+const RELAY_HALL_ROOM = 'room-relay-hall';
+const RELAY_AREA = 'area-1-2-1-data-representation';
+// The driven final quiz: its conversation lesson is active in the Relay
+// Hall on room presence alone, so the real menu-to-quiz path is short.
+const FINAL_QUIZ_ID = 'quiz-relay-types';
 
-function switchyardArea(): (typeof areas)[number] {
-  const area = areas.find(
-    (entry) => entry.id === 'area-1-2-1-data-representation',
-  );
-  if (area === undefined)
-    throw new Error('Authored Switchyard area is missing');
+function requireArea(id: string): (typeof areas)[number] {
+  const area = areas.find((entry) => entry.id === id);
+  if (area === undefined) throw new Error(`Authored area '${id}' is missing`);
   return area;
 }
 
-function gateIds(): { quizzes: readonly string[]; puzzles: readonly string[] } {
-  const area = switchyardArea();
-  const topicIds = new Set(
-    specTopics
-      .filter((topic) =>
-        topic.roomIds.some((roomId) => area.roomIds.includes(roomId)),
-      )
-      .map((topic) => topic.id),
-  );
-  return {
-    quizzes: quizzes
-      .filter((quiz) => topicIds.has(quiz.topicId))
-      .map((quiz) => quiz.id),
-    puzzles: puzzles
-      .filter(
-        (puzzle) =>
-          puzzle.topicId !== undefined && topicIds.has(puzzle.topicId),
-      )
-      .map((puzzle) => puzzle.id),
-  };
+function requireById<T extends { readonly id: string }>(
+  entries: readonly T[],
+  id: string,
+  label: string,
+): T {
+  const found = entries.find((entry) => entry.id === id);
+  if (found === undefined)
+    throw new Error(`Authored ${label} '${id}' is missing`);
+  return found;
 }
 
-const GATE_IDS = gateIds();
-
-function firstId(ids: readonly string[], label: string): string {
-  const id = ids[0];
-  if (id === undefined) throw new Error(`Authored ${label} ID is missing`);
-  return id;
-}
-
-function secondId(ids: readonly string[], label: string): string {
-  return ids[1] ?? firstId(ids, label);
-}
+// The Relay Tower win set, derived the way WinSet derives it: covered
+// topics with evidence mapped to the area, and quizzes with questions on
+// those topics as the gating set. The crafted completion save holds every
+// member except the final quiz and its topic.
+const relayArea = requireArea(RELAY_AREA);
+const relayWinTopics = specTopics.filter(
+  (topic) =>
+    topic.status === 'covered' &&
+    topic.evidence.trim() !== '' &&
+    topic.roomIds.some((roomId) => relayArea.roomIds.includes(roomId)),
+);
+const relayGatingQuizzes = quizzes.filter(
+  (quiz) =>
+    quiz.questionIds.length > 0 &&
+    relayWinTopics.some((topic) => topic.id === quiz.topicId),
+);
+const finalQuiz = requireById(quizzes, FINAL_QUIZ_ID, 'quiz');
+const finalTopicId = finalQuiz.topicId;
 
 interface SaveState {
   player: {
@@ -104,37 +104,18 @@ interface SaveState {
   [key: string]: unknown;
 }
 
-interface GateOverrides {
-  readonly flags?: Readonly<Record<string, boolean>>;
-  readonly puzzles?: Readonly<Record<string, { readonly phase: string }>>;
+interface Craft {
+  readonly roomId: string;
+  readonly areaId: string;
+  readonly lives: number;
+  readonly flags: Readonly<Record<string, boolean>>;
+  readonly progress: SaveState['progress'];
 }
 
-// Extends the scoped-boundary helper locally: flags are cleared rather than
-// inherited, and puzzle phases can be set so the departed-area gate is exact.
-function saveAt(
-  state: SaveState,
-  roomId: string,
-  areaId: string,
-  overrides: GateOverrides = {},
-): string {
-  // Group 1: the Relay Hall reaches the hub via the gallery, dock and dome. Carrying
-  // the dock's winding key prevents the gallery's entry hazard, so move the key
-  // out of the dock room rather than duplicating its ownership (the save
-  // validator rejects two owners for one item).
-  const rooms =
-    roomId === SWITCHYARD_ROOM
-      ? Object.fromEntries(
-          Object.entries(state.rooms).map(([id, room]) => [
-            id,
-            {
-              ...room,
-              inventory: room.inventory.filter(
-                (itemId) => itemId !== 'item-clock-key',
-              ),
-            },
-          ]),
-        )
-      : state.rooms;
+// Craft a save from the live template the way the confirmed QA flows did:
+// position and lives set, flags and progress rows replaced, no quiz
+// active. Nothing is edited again after Continue.
+function saveAt(state: SaveState, craft: Craft): string {
   return JSON.stringify({
     version: 1,
     savedAt: '2026-11-24T12:06:00.000Z',
@@ -142,16 +123,17 @@ function saveAt(
       ...state,
       player: {
         ...state.player,
-        inventory:
-          roomId === SWITCHYARD_ROOM
-            ? [...new Set([...state.player.inventory, 'item-clock-key'])]
-            : state.player.inventory,
-        position: { worldId: WORLD, areaId, roomId },
-        lives: 2,
+        position: {
+          worldId: WORLD,
+          areaId: craft.areaId,
+          roomId: craft.roomId,
+        },
+        lives: craft.lives,
       },
-      rooms,
-      flags: overrides.flags ?? {},
-      puzzles: { ...state.puzzles, ...overrides.puzzles },
+      flags: { ...craft.flags },
+      progress: craft.progress,
+      quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
+      quizAttempts: {},
     },
   });
 }
@@ -187,22 +169,6 @@ async function command(page: Page, raw: string): Promise<string[]> {
   return lines.slice(before);
 }
 
-interface SolvedGate {
-  readonly flags: Readonly<Record<string, boolean>>;
-  readonly puzzles: Readonly<Record<string, { readonly phase: string }>>;
-}
-
-function allSolved(): SolvedGate {
-  return {
-    flags: Object.fromEntries(
-      GATE_IDS.quizzes.map((id) => [`quiz-passed:${id}`, true]),
-    ),
-    puzzles: Object.fromEntries(
-      GATE_IDS.puzzles.map((id) => [id, { phase: 'solved' }]),
-    ),
-  };
-}
-
 async function savedState(page: Page): Promise<SaveState> {
   await command(page, 'save');
   const raw = await readStorage(page, SAVE_KEY);
@@ -210,129 +176,129 @@ async function savedState(page: Page): Promise<SaveState> {
   return (JSON.parse(raw) as { state: SaveState }).state;
 }
 
+// The conversation option that starts the final quiz, and the number to
+// type for it, both derived from the authored bundles: the topic whose
+// effect starts the quiz, and the rendered menu order.
+async function chooseQuizLesson(page: Page): Promise<void> {
+  const actor = requireById(actors, finalQuiz.actorId, 'actor');
+  const alias = actor.aliases[0]?.name;
+  if (alias === undefined)
+    throw new Error(`Authored actor '${actor.id}' has no alias`);
+  const lesson = conversationTopics.find((topic) =>
+    topic.effects.some(
+      (effect) =>
+        effect.kind === 'start-quiz' && effect.quizId === FINAL_QUIZ_ID,
+    ),
+  );
+  const prompt = lesson?.prompt;
+  if (prompt === undefined)
+    throw new Error(`No authored conversation topic starts ${FINAL_QUIZ_ID}`);
+  const label = prompt.replaceAll(/^\(|\)$/gu, '');
+
+  await submit(page, `talk-to ${alias}`);
+  const options = await page
+    .locator('.conversation-options button')
+    .allTextContents();
+  const index = options.findIndex((text) => text.trim() === label);
+  if (index === -1)
+    throw new Error(
+      `Quiz lesson '${label}' is not in the conversation menu; present options: ${JSON.stringify(options)}`,
+    );
+  await submit(page, String(index + 1));
+  await expect(page.locator('.quiz-panel')).toBeVisible();
+}
+
 test.beforeEach(async ({ page }) => {
   await seedStorage(page);
 });
 
-test('ENG15-LIFEGATE-01 — an unsolved Relay Tower quiz and puzzle carry lives across west into the Lexicon Dome', async ({
+test('E2E-62-01 — looping south and north across the Garden Gate boundary never restores lives', async ({
   page,
 }) => {
   const errors = watchConsole(page);
-  expect(GATE_IDS.quizzes.length).toBeGreaterThan(0);
-  expect(GATE_IDS.puzzles.length).toBeGreaterThan(0);
   const template = await liveSave(page);
-  const raw = saveAt(template, SWITCHYARD_ROOM, switchyardArea().id, {
-    flags: { [`quiz-passed:${firstId(GATE_IDS.quizzes, 'quiz')}`]: false },
-    puzzles: { [firstId(GATE_IDS.puzzles, 'puzzle')]: { phase: 'active' } },
+  const raw = saveAt(template, {
+    roomId: ENTRANCE_HALL_ROOM,
+    areaId: BOOLE_AREA,
+    lives: 2,
+    flags: {},
+    progress: template.progress.map((row) => ({
+      ...row,
+      completedTopics: [],
+    })),
   });
   await continueFrom(page, raw);
+  await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 
-  await command(page, 'down');
-  await command(page, 'down');
-  const lines = await command(page, 'west');
-  expect(lines).toContain('> west');
-  expect(lines).toContain('The Lexicon Dome');
-  expect(lines.filter((line) => line.startsWith('Lives: '))).toEqual([]);
+  const south = await command(page, 'south');
+  expect(south).toContain('> south');
+  expect(south).toContain('The Garden Gate');
+  expect(south.filter((line) => line.startsWith('Lives: '))).toEqual([]);
+  await expect(page.locator('.score-panel')).toContainText('Lives: 2');
+
+  const north = await command(page, 'north');
+  expect(north).toContain('> north');
+  expect(north).toContain('The Entrance Hall');
+  expect(north.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 
   const state = await savedState(page);
   expect(state.player.lives).toBe(2);
   expect(state.player.position).toEqual({
     worldId: WORLD,
-    areaId: DOME_AREA,
-    roomId: DOME_ROOM,
+    areaId: BOOLE_AREA,
+    roomId: ENTRANCE_HALL_ROOM,
   });
   expect(errors()).toEqual([]);
 });
 
-test('ENG15-LIFEGATE-01 — all quizzes passed but one puzzle unsolved still carries lives into the dome', async ({
+test('E2E-62-02 — passing the last Relay Tower gating quiz restores lives with the completion sentence', async ({
   page,
 }) => {
   const errors = watchConsole(page);
+  expect(relayWinTopics.length).toBeGreaterThan(1);
+  expect(relayGatingQuizzes.length).toBe(relayWinTopics.length);
   const template = await liveSave(page);
-  const solved = allSolved();
-  const withUnsolvedPuzzle: GateOverrides = {
-    flags: solved.flags,
-    puzzles: {
-      ...solved.puzzles,
-      [secondId(GATE_IDS.puzzles, 'puzzle')]: { phase: 'unsolved' },
-    },
-  };
-  await continueFrom(
-    page,
-    saveAt(template, SWITCHYARD_ROOM, switchyardArea().id, withUnsolvedPuzzle),
+  const otherTopicIds = relayWinTopics
+    .map((topic) => topic.id)
+    .filter((id) => id !== finalTopicId);
+  const otherQuizFlags = Object.fromEntries(
+    relayGatingQuizzes
+      .filter((quiz) => quiz.id !== FINAL_QUIZ_ID)
+      .map((quiz) => [`quiz-passed:${quiz.id}`, true]),
   );
-
-  await command(page, 'down');
-  await command(page, 'down');
-  const lines = await command(page, 'west');
-  expect(lines).toContain('The Lexicon Dome');
-  expect(lines.filter((line) => line.startsWith('Lives: '))).toEqual([]);
+  const raw = saveAt(template, {
+    roomId: RELAY_HALL_ROOM,
+    areaId: RELAY_AREA,
+    lives: 2,
+    flags: otherQuizFlags,
+    progress: [
+      {
+        worldId: WORLD,
+        areaId: RELAY_AREA,
+        visitedRooms: [RELAY_HALL_ROOM],
+        completedTopics: otherTopicIds,
+        earnedScore: 0,
+        maxScore: 0,
+      },
+    ],
+  });
+  await continueFrom(page, raw);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
-  const partialState = await savedState(page);
-  expect(partialState.player.lives).toBe(2);
-  expect(partialState.player.position.roomId).toBe(DOME_ROOM);
-  expect(errors()).toEqual([]);
-});
 
-test('ENG15-LIFEGATE-01 — every Relay Tower quiz and puzzle solved permits the life reset to 3', async ({
-  page,
-}) => {
-  const errors = watchConsole(page);
-  const template = await liveSave(page);
-  await continueFrom(
-    page,
-    saveAt(template, SWITCHYARD_ROOM, switchyardArea().id, allSolved()),
-  );
+  await chooseQuizLesson(page);
+  await passAuthoredQuiz(page, FINAL_QUIZ_ID);
+  await expect(page.locator('.quiz-panel')).toBeHidden();
 
-  await command(page, 'down');
-  await command(page, 'down');
-  const lines = await command(page, 'west');
-  expect(lines).toContain('> west');
-  expect(lines).toContain('The Lexicon Dome');
-  expect(lines).toContain('Lives: 3.');
+  const lines = await transcript(page);
+  const restore = 'Completing this area restores your lives to 3.';
+  expect(lines.filter((line) => line.includes(restore))).toHaveLength(1);
+  expect(lines.filter((line) => line === 'Lives: 3.')).toEqual([]);
+  expect(lines.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 3');
 
   const state = await savedState(page);
   expect(state.player.lives).toBe(3);
-  expect(state.player.position).toEqual({
-    worldId: WORLD,
-    areaId: DOME_AREA,
-    roomId: DOME_ROOM,
-  });
-
-  // The dome owns no quizzes or puzzles, so its own gate is satisfied and the
-  // onward crossing keeps the restored life count into the hub.
-  const onward = await command(page, 'west');
-  expect(onward).toContain('The Network Hub');
-  const onwardState = await savedState(page);
-  expect(onwardState.player.lives).toBe(3);
-  expect(onwardState.player.position.roomId).toBe(HUB_ROOM);
-  expect(errors()).toEqual([]);
-});
-
-test('ENG15-LIFEGATE-01 — the hub satisfies the gate vacuously when heading north to the concourse', async ({
-  page,
-}) => {
-  const errors = watchConsole(page);
-  const template = await liveSave(page);
-  // The accepted hub card gates north on the ward calibration mark; seed that
-  // single precondition while keeping the life-gate assertions unchanged.
-  await continueFrom(
-    page,
-    saveAt(template, HUB_ROOM, 'area-network-hub', {
-      flags: { 'tutorial-complete': true },
-    }),
-  );
-
-  const lines = await command(page, 'north');
-  expect(lines).toContain('> north');
-  expect(lines).toContain('The House of Wisdom');
-  expect(lines).toContain('Lives: 3.');
-  await expect(page.locator('.score-panel')).toContainText('Lives: 3');
-
-  const state = await savedState(page);
-  expect(state.player.lives).toBe(3);
-  expect(state.player.position.areaId).toBe('area-1-4-concourse');
+  expect(state.flags[`quiz-passed:${FINAL_QUIZ_ID}`]).toBe(true);
   expect(errors()).toEqual([]);
 });

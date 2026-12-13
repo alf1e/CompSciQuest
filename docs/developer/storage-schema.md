@@ -206,6 +206,11 @@ owned by `Session.observe` in phase 5
 ([application-and-ui.md §11](application-and-ui.md#11-win-check-owner)); restore
 only derives and never emits.
 
+Restore derives no lives value. Lives load as saved, so a save in a completed
+area with lives below the area's restore value loads at the saved value and is
+not refilled on load
+([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions)).
+
 ## 8. Validation contract
 
 ### 8.1 Strictness

@@ -124,17 +124,27 @@ shut exit. The card keys `direction`, `to` and `conditions` become `direction`,
 [content-toolchain.md D4](content-toolchain.md#authoring-rules) owns the authoring
 rule for `startRoomId` and `lives`. A new game starts with 3 lives:
 `Session.newGame` assigns them after `createInitial` has read `WorldDefinition.lives`, so a world that declares
-another value is not yet honoured. After the start, lives change through
-`change-lives` and on a gated area change.
+another value is not yet honoured. After the start, ordinary lives changes run
+through `change-lives`.
 
-A `move-player` across an area or world boundary resets lives to the destination
-area's `AreaDefinition.lives` only when every quiz and puzzle of the **departed**
-area is solved; otherwise lives carry across unchanged. Quizzes and puzzles map
-to that area through their `topicId` and
-`bundle.specTopics.getByAreaId(worldId, areaId)`; an area with none satisfies the
-gate. A quiz counts solved when `quiz-passed:<quizId>` is true, a puzzle when
-`state.puzzles[id].phase` is `solved`. Movement within one area never resets
-lives, and the reset still runs through `change-lives` (§9).
+**Area completion restores lives.** An area completes when it has at least one
+win-set topic, every win-set topic mapped to that area through
+`SpecTopicCatalogue.getByAreaId` appears in some `progress[].completedTopics`,
+and every win-gating quiz for those topics has been passed. A win-set topic
+has status `covered` with non-empty evidence, and a win-gating quiz has
+questions and a topic in the area's win-set topics (§11). Puzzles do not gate
+completion.
+
+On the transition into completion, lives restore upward to the area's
+`AreaDefinition.lives` when they are below it. Lives at or above that value
+stay unchanged and no lives event fires. The restore fires once only: entering
+or re-entering an area and loading a save never heal, and post-completion
+losses persist. This check reads `quiz-passed:<quizId>` flags as the persisted
+pass fact, so a flagless same-batch `quiz-ended` pass (the direct-achievement
+path in §11) does not count here. The restore runs through the `change-lives`
+writer and emits one marked `lives-changed` event (§§6.1, 9). No persisted
+field records the restore; the transition derives from completed topics and
+pass flags.
 
 ### 3.3 Loading and validation
 
@@ -721,7 +731,7 @@ the two paths cannot drift.
 | `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                   |
 | `score-changed`                                                                                                                          | no line without a real gain; on a real gain, one friendly gain line with the bold value, no internal `reason` string and no room ID      | ScorePanel via view data    |
 | `topic-completed`                                                                                                                        | one friendly completion line with the bold title derived from `topicId` via the bundle                                                   | ScorePanel via view data    |
-| `lives-changed`                                                                                                                          | one friendly lives line with the bold value                                                                                              | ScorePanel (lives)          |
+| `lives-changed`                                                                                                                          | one friendly lives line, bold value; marked: `Completing this area restores your lives to **N**.`; unmarked: `Lives: **N**.`             | ScorePanel (lives)          |
 | `hazard-triggered`, `conversation-started`, `conversation-ended`, `quiz-started`, `quiz-ended`, `hint-penalty-applied`                   | suppressed — no transcript line, no internal ID or debug string                                                                          | —                           |
 | `puzzle-activated`                                                                                                                       | suppressed — no transcript line, no internal puzzle ID or repeated activation notice                                                     | ScorePanel via view data    |
 | `puzzle-solved`                                                                                                                          | suppressed — no transcript line, no internal ID or implementation string; the single `topic-completed` line shows the completion outcome | ScorePanel via view data    |
@@ -1051,12 +1061,12 @@ live attempt, which is a no-op. The complete mapping is:
 
 | Effect                                       | Event                                                                                                                                         |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `set-flag`                                   | `flag-changed`                                                                                                                                |
+| `set-flag`                                   | `flag-changed`, plus marked `lives-changed` on an area-completion transition (§3.2)                                                           |
 | `message`                                    | `message`                                                                                                                                     |
 | `change-lives`                               | `lives-changed`                                                                                                                               |
-| `complete-topic`                             | `topic-completed`                                                                                                                             |
+| `complete-topic`                             | `topic-completed`, plus marked `lives-changed` on an area-completion transition (§3.2)                                                        |
 | `grant-item`, `remove-item`, `transfer-item` | `item-moved`                                                                                                                                  |
-| `move-player`                                | `room-entered`, plus `lives-changed` on a gated area or world-boundary crossing when the delta is non-zero                                    |
+| `move-player`                                | `room-entered`                                                                                                                                |
 | `set-actor-state`                            | `actor-state-changed`                                                                                                                         |
 | `learn-topic`                                | `knowledge-gained`                                                                                                                            |
 | `enter-node`                                 | `node-entered`                                                                                                                                |
@@ -1147,7 +1157,9 @@ injected `ContentBundle` and follows
 `lives <= 0` is tested before the win conditions, so a loss wins over a
 same-batch win. Either end first closes any open conversation
 (`conversation-ended`, suppressed in the transcript) and then emits its end
-event.
+event. An area-completion restore (§3.2) applies in phases 3–4, before this
+phase-5 check, so `Session` reads the restored lives value when completion
+and the whole-game win land in the same turn.
 
 Two conditions must both hold:
 
