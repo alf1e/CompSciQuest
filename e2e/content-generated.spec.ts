@@ -64,8 +64,13 @@ const bundle = loadContent();
 function renderedDescription(description: ConditionalText): string {
   const text =
     typeof description === 'string' ? description : description.default;
+  // Pass the whole description as one structured line, as production does:
+  // roomEntryLines (src/core/RoomText.ts) puts the description in a single
+  // element, so formatEvent resolves markers within it and internal newlines
+  // never make a marker a sentence start. Without `lines`, formatEvent would
+  // split on every '\n' and capitalise a marker starting a physical line.
   const resolved = formatEvent(
-    { type: 'message', text, roomDescription: true },
+    { type: 'message', text, lines: [text], roomDescription: true },
     bundle,
   )
     .join('\n')
