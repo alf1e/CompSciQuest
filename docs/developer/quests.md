@@ -10,9 +10,9 @@ isolation.
 **Status:** The `quest` schema kind, the scaffold and the Markdown renderer
 are implemented. The `quest-content` gate is implemented as the tenth gate
 in `content:validate` (§9). The Assistance Ward pilot `quests.yaml` exists
-at `status: reviewed`; no Boole Study `quests.yaml` exists. Additional
-implemented gate checks exist whose defect classification is pending user
-decision.
+at `status: reviewed`; the Boole Study `quests.yaml` exists at
+`status: approved`. Additional implemented gate checks exist whose defect
+classification is pending user decision.
 
 Rule map: [purpose and limits](#1-purpose-and-limits), [model](#2-model),
 [card envelope](#3-card-envelope), [root narrative fields](#4-root-narrative-fields),
@@ -143,13 +143,13 @@ renderer prints them in the same order.
   has made the household non-deterministic. The staff are unhappy, and
   strange things happen in the house."
 - **`goal`** test: a testable end state checkable against game state.
-  "Learn about AND" is an activity and fails. "The system prompt printed
-  and the professor unmasked" passes.
+  "Learn about AND" is an activity and fails. "The system prompt printed,
+  the professor unmasked and the final demonstration passed" passes.
 - **`outline`** test: it MUST be true of the step trace below it. If the
   rendered steps do not do what the outline says, either the trace or the
   outline is wrong; that mismatch is a reviewer finding, not a wording
-  preference. Example: "Catch the professor in his own tables and hear the
-  confession."
+  preference. Example: "Catch the professor in his own tables, hear the
+  confession and settle the household."
 
 ### `startingPoint`, `midpoint`, `payoff`
 
@@ -165,7 +165,7 @@ renderer prints them in the same order.
 ### `teaching`
 
 Example: "`logical-operators`: AO1 taught in the trials, AO2 assessed in
-each operator quiz and the final press." A quest carrying no teaching
+each operator quiz and the final demonstration." A quest carrying no teaching
 claim states that instead, with the reason, rather than omitting the
 field. Per-step teaching detail stays in the owning cards; the steps trace
 where each beat lands in sequence.
@@ -346,61 +346,59 @@ least two discoverable clues.
 
 ## 7. Worked example
 
-Condensed Boole Study shape, illustrative. The all-four-sigil study door in
-the example is the intended design for a future Boole content change. The
-current `rooms.yaml` study north exit admits any two sigils, and the
-all-four condition in the current cards gates the notation cabinet to
-prompt press route, not the study door. Using the example in content would
-require changing that exit condition, its room authoring clues and the
-walkthrough trace. The same applies to the burner steps: `or-burner-lit`
-currently comes from code-owned `AUTHORED_USES` rows that predate card
-`targetedUses`. The intended form in the example is card `targetedUses`
-rows (use a burner on the kettle, §8), so using the example in content also
-requires that migration. No Boole pilot `quests.yaml` is created by this
-contract.
-Within the trace, refs pin AND's and OR's before and recruited states. The
-tea towel step sets `pop-quiz-muffled`, and the later ring step in the same
-chain is where the hand bell's muffled text variants annotate as selected,
-because same-step producers never select their own step (§6). The
-valve-key step after the trials group renders the servants' hall lit-range
-room variant, its `or-burner-lit` condition produced by the completed OR
-chain.
+Condensed Boole Study shape, illustrative. The study's north door to the
+notation cabinet requires all four sigils. The burners, the portraits and
+the press handle carry their producers in card `targetedUses` and
+`targetedPuts` rows, so the renderer prints Actions for them (§8). Within
+the trace, refs pin AND's and OR's before and recruited states. The
+valve-key step between the downstairs and upstairs trial groups renders
+the servants' hall lit-range room variant, its `or-burner-lit` condition
+produced by the completed OR chain.
 
 ```yaml
 kind: quest
 areaId: 1-6-logical-operators
-status: draft
+status: approved
 
 quests:
   - id: quest-boole-study
     title: The Boole Study
     premise: >-
       The AI is passing itself off as George Boole and has made the household
-      non-deterministic. The staff are unhappy, and strange things happen
-      in the house.
-    goal: The system prompt printed and the professor unmasked.
-    outline: Catch the professor in his own tables and hear the confession.
-    startingPoint: The player arrives at the entrance hall, unbriefed.
-    midpoint: The household's records disagree with the master's story.
-    payoff: The press prints the prompt and the disguise fails.
+      non-deterministic. The staff are unhappy. In the Main Hall, a pendulum
+      swings a beat too often.
+    goal: >-
+      The printed system prompt has unmasked the professor, every operator
+      is settled in the restored household and the final demonstration is
+      passed.
+    outline: Catch the professor in his own tables, hear the confession and settle the household.
+    startingPoint: The player comes through the Garden Gate into the Main Hall unbriefed.
+    midpoint: The household's records disagree with the master story.
+    payoff: >-
+      The press prints the prompt and the disguise fails. The operators
+      settle, then the AI offers one final demonstration.
     room: room-entrance-hall
     specTopics: [logical-operators]
-    teaching: logical-operators, AO1 taught, AO2 assessed per quiz.
-    completesWith: puzzle-press-system-prompt
+    teaching: >-
+      `logical-operators`: AO1 taught in the trials, AO2 assessed in seven
+      quizzes including the final demonstration.
+    completesWith: quiz-final-demonstration
     steps:
-      - id: group-trials
-        title: The four trials
+      - id: group-downstairs-trials
+        title: The downstairs trials
         narrativePoint: startingPoint
-        outline: Recruit the four operators, each on their own table.
+        room: room-servants-hall
+        outline: Recruit AND and OR downstairs, each on its own table.
         chains:
           - id: chain-and-trial
             room: room-servants-hall
             outline: Recruit AND on the double bell board.
             steps:
-              - id: step-and-table
-                outline: Read AND's table and the bell board card.
+              - id: step-and-clue
+                outline: Hear why one bell rings nothing at the bell board.
                 refs:
-                  items: [item-bell-board]
+                  items:
+                    [item-bell-board, item-left-bell-cord, item-right-bell-cord]
                   actors: [npc-and-operator]
                   actorStates: [actorstate-and-before]
                   topics: [topic-and-trial-clue]
@@ -415,16 +413,12 @@ quests:
                   items: [item-left-bell-cord, item-right-bell-cord]
                   puzzles: [puzzle-and-trial]
               - id: step-and-quiz
-                outline: Pass AND's quiz and take the dot sigil.
+                outline: Sigil in hand from the trial, pass AND's quiz, then say bye.
                 refs:
                   items: [item-sigil-dot]
-                  actorStates: [actorstate-and-recruited]
+                  actorStates: [actorstate-and-before, actorstate-and-recruited]
                   topics: [topic-and-quiz]
                   quizzes: [quiz-and]
-              - id: step-and-ring
-                outline: Ring the muffled hand bell.
-                refs:
-                  items: [item-hand-bell]
           - id: chain-or-trial
             room: room-servants-hall
             outline: Warm the kettle and settle OR's tea order.
@@ -447,30 +441,101 @@ quests:
                   actorStates: [actorstate-or-before, actorstate-or-recruited]
                   topics: [topic-or-tea-order]
                   puzzles: [puzzle-or-trial]
-          # The NOT and XOR chains follow in the same shape, each
-          # independently completable.
+              - id: step-or-quiz
+                outline: Sigil in hand from the trial, pass OR's quiz, then say bye.
+                refs:
+                  items: [item-sigil-plus]
+                  actorStates: [actorstate-or-before, actorstate-or-recruited]
+                  topics: [topic-or-quiz]
+                  quizzes: [quiz-or]
       - id: step-take-valve-key
         narrativePoint: startingPoint
         room: room-servants-hall
-        outline: Take the brass valve key from its nail.
+        outline: Take the brass valve key.
         refs:
           items: [item-valve-key]
           hazards: [hazard-boiler-overheat]
+      - id: group-upstairs-trials
+        title: The upstairs trials
+        narrativePoint: midpoint
+        room: room-back-stairs
+        outline: Recruit NOT and XOR upstairs, each on its own table.
+        chains:
+          - id: chain-not-trial
+            outline: Cool the boiler with the valve key and recruit NOT.
+            steps:
+              - id: step-not-boiler
+                outline: Use the valve key on the brass valve.
+                refs:
+                  items: [item-valve-key, item-brass-valve, item-boiler]
+                  actors: [npc-not-operator]
+                  actorStates: [actorstate-not-before]
+              - id: step-not-quiz
+                outline: Sigil in hand from the trial, pass NOT's quiz, then say bye.
+                refs:
+                  items: [item-sigil-negation]
+                  actorStates: [actorstate-not-before, actorstate-not-recruited]
+                  quizzes: [quiz-not]
+          - id: chain-xor-trial
+            outline: Serve XOR one course and recruit her.
+            steps:
+              - id: step-xor-choice
+                outline: Say the one course to XOR.
+                refs:
+                  actors: [npc-xor-operator]
+                  puzzles: [puzzle-xor-trial]
+              - id: step-xor-quiz
+                outline: Sigil in hand from the trial, pass XOR's quiz, then say bye.
+                refs:
+                  items: [item-sigil-xor]
+                  actorStates: [actorstate-xor-before, actorstate-xor-recruited]
+                  quizzes: [quiz-xor]
+      # Portrait, truth-table, testimony, pantry and compound steps
+      # follow in order before the notation stamp.
       - id: step-stamp-notation
         narrativePoint: midpoint
-        room: room-boole-study
-        outline: Open the cabinet with the four sigils and stamp the marks.
+        room: room-notation-cabinet
+        outline: Stamp all four sigils into the notation press.
         refs:
-          rooms: [room-notation-cabinet]
+          items:
+            [
+              item-sigil-dot,
+              item-sigil-plus,
+              item-sigil-negation,
+              item-sigil-xor,
+              item-notation-press,
+            ]
           puzzles: [puzzle-stamp-notation]
-      # The testimony and pantry steps follow in order, then a second
-      # any-order group for the portraits and compound rows, then the
-      # press steps tagged payoff, ending with the step that references
-      # puzzle-press-system-prompt named in the root completesWith. The
-      # press steps reference npc-boole through actorstate-boole-disguise,
-      # then actorstate-boole-caught and actorstate-boole-unmasked, with
-      # node-boole-confession referenced on the step carrying its topic ladder
-      # in conversation order.
+      - id: step-press-handle
+        narrativePoint: payoff
+        room: room-prompt-press
+        outline: Pull the press handle and print the system prompt.
+        refs:
+          items: [item-press-handle, item-prompt-press]
+          actors: [npc-boole]
+          actorStates: [actorstate-boole-disguise, actorstate-boole-caught]
+      - id: step-confession
+        narrativePoint: payoff
+        room: room-prompt-press
+        outline: Hear the professor's confession.
+        refs:
+          actors: [npc-boole]
+          actorStates: [actorstate-boole-caught, actorstate-boole-unmasked]
+          topics: [topic-boole-confession]
+          nodes: [node-boole-confession]
+          puzzles: [puzzle-press-system-prompt]
+      # The settled-household group follows, with one settled visit
+      # per operator in any order, then the settle step.
+      - id: step-final-demonstration
+        narrativePoint: payoff
+        room: room-prompt-press
+        outline: Pass the AI's final demonstration in the Prompt Press.
+        refs:
+          items: [item-boole-system-prompt]
+          actors: [npc-the-ai]
+          actorStates: [actorstate-ai-cold]
+          topics: [topic-ai-final-demonstration]
+          quizzes: [quiz-final-demonstration]
 ```
 
 The Boole cards declare no scenery entries, so a short Relay Tower excerpt
@@ -500,9 +565,8 @@ steps:
 card set into Markdown. It is a reading view for writers and reviewers,
 not a record: rendered output is a working artefact and the cards remain
 the source. Expected actions derive from card `targetedUses` and
-`targetedPuts` rows. Code-owned interaction
-tables are never consulted, and a producer that lives only in code shows no
-action line until it migrates to a card row (§7 burner note).
+`targetedPuts` rows. Code-owned interaction tables are never consulted,
+so a producer with no card row shows no action line.
 
 ```sh
 npm run content:render -- <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]

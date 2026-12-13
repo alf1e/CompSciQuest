@@ -12,8 +12,8 @@ import {
   TOPIC_TYPES,
 } from './questRender';
 import {
-  BURNER_ITEM,
-  BURNER_ROOM,
+  CODE_OWNED_ITEM,
+  CODE_OWNED_ROOM,
   ITEM_CONTAINER,
   ITEM_MESSAGE,
   ITEM_PROSE,
@@ -130,17 +130,18 @@ export function sceneryQuest(): Data {
   );
 }
 
-// QR-ACT-03: the burner's only row is in AUTHORED_USES (negative control), and
-// the prose dial has only useText and refs no topic.
+// QR-ACT-03/BME-39: the bell cord's only row is code-owned in
+// AUTHORED_USES (negative control), and the prose dial has only useText
+// and refs no topic.
 export function proseQuest(): Data {
   return questOf(
     'quest-actions-prose',
     'The Actions Prose Quest',
     [
       step(
-        'step-actions-burner',
-        { items: [BURNER_ITEM], topics: [TOPIC_TYPES] },
-        { room: BURNER_ROOM },
+        'step-actions-code-owned',
+        { items: [CODE_OWNED_ITEM], topics: [TOPIC_TYPES] },
+        { room: CODE_OWNED_ROOM },
       ),
       step(
         'step-actions-prose',

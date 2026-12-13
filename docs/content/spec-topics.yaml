@@ -467,11 +467,21 @@ topics:
     codeLocation: ''
     status: covered
     evidence: >-
-      The Boole Study cards teach the AND, OR, NOT and XOR truth tables and
-      their Boolean notation (the study's truth table and the operators' trial
-      clues), assess them in seven quizzes (24 questions) and apply them in ten
-      puzzles. The full prose and PCK reviews passed and the V4 trace records
-      the completion path in walkthrough.md section 6.
+      Teaching — each operator's trial clue teaches its table in household
+      form (both bell cords for AND, one lit burner for OR, turn the sign and
+      claim the shut door for NOT, one course for XOR), consolidated by the
+      study truth table with A . B, A + B, NOT A and A ⊕ B notation and
+      aware-depth Boolean history. Retrieval — quiz-and, quiz-or, quiz-not,
+      quiz-xor (3 questions each), quiz-testimony (3), quiz-compound-rows (4)
+      and the AI's closing quiz-final-demonstration (9): seven quizzes, 28
+      questions. Application — eleven puzzles: the four trials,
+      puzzle-testimony-table, puzzle-pantry-row, puzzle-operator-portraits,
+      puzzle-compound-rows, puzzle-stamp-notation,
+      puzzle-press-system-prompt (completes at the confession's end) and
+      puzzle-settle-the-study. The Upper Landing is navigation-only and
+      excluded. Passing quiz-final-demonstration last completes the win set
+      for this topic; maxScore 20 is the natural total (puzzles 12, quizzes
+      8). The V4 trace records the completion path in walkthrough.md §6.
     roomIds:
       [
         room-entrance-hall,
@@ -482,7 +492,7 @@ topics:
         room-notation-cabinet,
         room-prompt-press,
       ]
-    maxScore: 19
+    maxScore: 20
 
   - id: operating-systems
     title: Operating systems

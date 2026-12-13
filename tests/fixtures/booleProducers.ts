@@ -5,24 +5,9 @@
 // (docs/content/topics/1-6-logical-operations.md §5/§6) or, for pinned engine
 // replies, the engine's own copy. No authored YAML, real storage, wall clock,
 // Math.random, network or file system is used.
-import { resolveGameCommand } from '../../src/application/commandResolution';
-import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
-import type { Command } from '../../src/core/commands/Command';
-import type { Effect } from '../../src/core/effects/Effect';
-import { createEffectApplier } from '../../src/core/effects/EffectApplier';
-import type { GameEvent } from '../../src/core/events/GameEvent';
-import type { GameState } from '../../src/core/GameState';
-import type { TurnContext } from '../../src/core/TurnContext';
 import { scopedAliases } from './aliases';
-import type { VerbTableLike } from './parser';
-import {
-  catalogueOf,
-  FakeRandom,
-  makeBundle,
-  makeRuntimeState,
-  makeStateDto,
-} from './persistence';
+import { PRESS_REQUIREMENTS } from './booleHarness';
 
 // ---------------------------------------------------------------------------
 // Rooms and flags from the approved design record
@@ -61,17 +46,10 @@ export const CANDLE_FLAGS = [
   CANDLE_11,
 ] as const;
 
-export const PRESS_REQUIREMENTS = [
-  'notation-mastered',
-  'final-exam-passed',
-  'dinner-settled',
-  'pantry-open',
-  'portraits-matched',
-  'table-tested',
-  // The score tracker writes quiz completion as an ordinary state flag, so
-  // the press can gate on it like any other requirement.
-  'quiz-passed:quiz-testimony',
-] as const;
+// BME-17/BME-40: PRESS_REQUIREMENTS is owned by booleHarness (imported
+// above for the press spec) and re-exported from this module via
+// `export * from './booleHarness'` below, so existing imports keep
+// working and the dependency runs one way (no cycle).
 
 // An unrelated flag seeded in several fixtures: it must survive every producer.
 export const UNRELATED_FLAG = 'unrelated-household-record';
@@ -117,6 +95,11 @@ export const PRESS_SUCCESS =
   'The handle turns and the press warms under your hand.';
 export const PRESS_BLOCKED =
   'The press stays cold; a household record is still unsettled.';
+// BME-21/BSP-32: the fixture bare-use line. A bare `use press handle`
+// speaks `useText.success` through the bare fallback and sets no flag, so
+// it must differ from the targeted success message above.
+export const PRESS_BARE_USE =
+  'The iron handle is cold and will not turn the press on its own.';
 
 // Pinned engine copy, read from the current handlers rather than invented.
 // Verbs/index.ts `useHandler()` falls back to FIXED_USE_REFUSAL; the generic
@@ -141,6 +124,11 @@ export interface FixtureItemSpec {
   readonly useText?: ItemDefinition['useText'];
   readonly interactionText?: ItemDefinition['interactionText'];
   readonly refusalText?: string;
+  // BME-01/BME-10/BME-17: card-mirroring targeted rows, passed through to
+  // the item definition so the fixture bundle drives the same resolution
+  // the accepted cards own after the code tables retire their duplicates.
+  readonly targetedUses?: ItemDefinition['targetedUses'];
+  readonly targetedPuts?: ItemDefinition['targetedPuts'];
 }
 
 function fixtureItem(spec: FixtureItemSpec): ItemDefinition {
@@ -156,6 +144,12 @@ function fixtureItem(spec: FixtureItemSpec): ItemDefinition {
       interactionText: spec.interactionText,
     }),
     ...(spec.refusalText !== undefined && { refusalText: spec.refusalText }),
+    ...(spec.targetedUses !== undefined && {
+      targetedUses: spec.targetedUses,
+    }),
+    ...(spec.targetedPuts !== undefined && {
+      targetedPuts: spec.targetedPuts,
+    }),
   };
 }
 
@@ -163,6 +157,7 @@ export const LEFT_BELL_ID = 'item-left-bell-cord';
 export const RIGHT_BELL_ID = 'item-right-bell-cord';
 export const LEFT_BURNER_ID = 'item-left-burner';
 export const RIGHT_BURNER_ID = 'item-right-burner';
+export const KETTLE_ID = 'item-kettle';
 export const SIGN_ID = 'item-sign';
 export const LEVER_A_ID = 'item-lever-a';
 export const LEVER_B_ID = 'item-lever-b';
@@ -206,6 +201,18 @@ const SPECS = {
     roomId: ROOM_SERVANTS_HALL,
     description: 'The left burner sits cold under the kettle.',
     useText: { success: OR_BURNER_SUCCESS },
+    // BME-01: mirrors the card targetedUses row (rooms.yaml
+    // item-left-burner). The bare fallback speaks useText instead (BME-06).
+    targetedUses: [
+      {
+        targetId: KETTLE_ID,
+        roomId: ROOM_SERVANTS_HALL,
+        effects: [
+          { kind: 'set-flag', flag: OR_BURNER, value: true },
+          { kind: 'message', text: OR_BURNER_SUCCESS },
+        ],
+      },
+    ],
   },
   rightBurner: {
     id: RIGHT_BURNER_ID,
@@ -214,6 +221,26 @@ const SPECS = {
     roomId: ROOM_SERVANTS_HALL,
     description: 'The right burner sits cold under the kettle.',
     useText: { success: OR_BURNER_SUCCESS },
+    // BME-02: mirrors the card targetedUses row (rooms.yaml
+    // item-right-burner), sharing the or-burner-lit flag with the left.
+    targetedUses: [
+      {
+        targetId: KETTLE_ID,
+        roomId: ROOM_SERVANTS_HALL,
+        effects: [
+          { kind: 'set-flag', flag: OR_BURNER, value: true },
+          { kind: 'message', text: OR_BURNER_SUCCESS },
+        ],
+      },
+    ],
+  },
+  kettle: {
+    id: KETTLE_ID,
+    name: 'Kettle',
+    aliases: ['kettle'],
+    roomId: ROOM_SERVANTS_HALL,
+    description: 'A brass kettle sits on the range.',
+    portable: false,
   },
   sign: {
     id: SIGN_ID,
@@ -276,6 +303,8 @@ const SPECS = {
     aliases: ['and portrait'],
     roomId: ROOM_SERVANTS_HALL,
     description: 'A framed portrait of AND.',
+    // BME-10: speaksItemText reads interactionText.success first.
+    interactionText: { success: PORTRAIT_AND_SUCCESS },
     useText: { success: PORTRAIT_AND_SUCCESS },
   },
   andFrame: {
@@ -285,6 +314,15 @@ const SPECS = {
     roomId: ROOM_SERVANTS_HALL,
     description: 'An empty frame under the AND column.',
     portable: false,
+    // BME-10: mirrors the card targetedPuts row on item-frame-and.
+    targetedPuts: [
+      {
+        itemId: AND_PORTRAIT_ID,
+        roomId: ROOM_SERVANTS_HALL,
+        speaksItemText: true,
+        effects: [{ kind: 'set-flag', flag: PORTRAIT_AND, value: true }],
+      },
+    ],
   },
   orPortrait: {
     id: OR_PORTRAIT_ID,
@@ -292,6 +330,7 @@ const SPECS = {
     aliases: ['or portrait'],
     roomId: ROOM_SERVANTS_HALL,
     description: 'A framed portrait of OR.',
+    interactionText: { success: PORTRAIT_OR_SUCCESS },
     useText: { success: PORTRAIT_OR_SUCCESS },
   },
   orFrame: {
@@ -301,6 +340,15 @@ const SPECS = {
     roomId: ROOM_SERVANTS_HALL,
     description: 'An empty frame under the OR column.',
     portable: false,
+    // BME-11: mirrors the card targetedPuts row on item-frame-or.
+    targetedPuts: [
+      {
+        itemId: OR_PORTRAIT_ID,
+        roomId: ROOM_SERVANTS_HALL,
+        speaksItemText: true,
+        effects: [{ kind: 'set-flag', flag: PORTRAIT_OR, value: true }],
+      },
+    ],
   },
   xorPortrait: {
     id: XOR_PORTRAIT_ID,
@@ -308,6 +356,7 @@ const SPECS = {
     aliases: ['xor portrait'],
     roomId: ROOM_BACK_STAIRS,
     description: 'A framed portrait of XOR.',
+    interactionText: { success: PORTRAIT_XOR_SUCCESS },
     useText: { success: PORTRAIT_XOR_SUCCESS },
   },
   xorFrame: {
@@ -317,6 +366,15 @@ const SPECS = {
     roomId: ROOM_BACK_STAIRS,
     description: 'An empty frame under the XOR column.',
     portable: false,
+    // BME-12: mirrors the card targetedPuts row on item-frame-xor.
+    targetedPuts: [
+      {
+        itemId: XOR_PORTRAIT_ID,
+        roomId: ROOM_BACK_STAIRS,
+        speaksItemText: true,
+        effects: [{ kind: 'set-flag', flag: PORTRAIT_XOR, value: true }],
+      },
+    ],
   },
   notPortrait: {
     id: NOT_PORTRAIT_ID,
@@ -324,6 +382,7 @@ const SPECS = {
     aliases: ['not portrait'],
     roomId: ROOM_BACK_STAIRS,
     description: 'A framed portrait of NOT.',
+    interactionText: { success: PORTRAIT_NOT_SUCCESS },
     useText: { success: PORTRAIT_NOT_SUCCESS },
   },
   notFrame: {
@@ -333,6 +392,15 @@ const SPECS = {
     roomId: ROOM_BACK_STAIRS,
     description: 'An empty frame under the NOT column.',
     portable: false,
+    // BME-13: mirrors the card targetedPuts row on item-frame-not.
+    targetedPuts: [
+      {
+        itemId: NOT_PORTRAIT_ID,
+        roomId: ROOM_BACK_STAIRS,
+        speaksItemText: true,
+        effects: [{ kind: 'set-flag', flag: PORTRAIT_NOT, value: true }],
+      },
+    ],
   },
   soup: {
     id: SOUP_ID,
@@ -377,7 +445,24 @@ const SPECS = {
     aliases: ['press handle'],
     roomId: ROOM_PROMPT_PRESS,
     description: 'An iron handle beside the press.',
-    interactionText: { success: PRESS_SUCCESS, blocked: PRESS_BLOCKED },
+    // BME-17/BME-21: targeted blocked reads useText.blocked and the bare
+    // fallback speaks useText.success (InteractionRules), so the fixture
+    // carries useText rather than the retired AUTHORED_USES prose slot.
+    // Fixture simplification: the card row also sets boole-unmasked, sets
+    // the npc-boole actor state and grants item-boole-system-prompt; the
+    // fixture row keeps only press-warmed and the success message.
+    useText: { success: PRESS_BARE_USE, blocked: PRESS_BLOCKED },
+    targetedUses: [
+      {
+        targetId: PROMPT_PRESS_ID,
+        roomId: ROOM_PROMPT_PRESS,
+        requires: PRESS_REQUIREMENTS,
+        effects: [
+          { kind: 'set-flag', flag: PRESS_WARMED, value: true },
+          { kind: 'message', text: PRESS_SUCCESS },
+        ],
+      },
+    ],
   },
   promptPress: {
     id: PROMPT_PRESS_ID,
@@ -409,166 +494,7 @@ export function booleItems(
   return keys.map((key) => booleItem(key));
 }
 
-// ---------------------------------------------------------------------------
-// Bundle, state and command harness
-// ---------------------------------------------------------------------------
-
-export function booleBundle(items: readonly ItemDefinition[]): ContentBundle {
-  return { ...makeBundle(), items: catalogueOf(items) };
-}
-
-export interface BooleStateOptions {
-  readonly roomId: string;
-  readonly inventory?: readonly string[];
-  readonly roomInventory?: Readonly<Record<string, readonly string[]>>;
-  readonly flags?: Readonly<Record<string, boolean>>;
-}
-
-export function booleState(options: BooleStateOptions): GameState {
-  const rooms: Record<string, { inventory: string[] }> = {
-    [options.roomId]: { inventory: [] },
-  };
-  const extraRooms = Object.entries(options.roomInventory ?? {});
-  for (const [roomId, inventory] of extraRooms) {
-    rooms[roomId] = { inventory: [...inventory] };
-  }
-  return makeRuntimeState(
-    makeStateDto({
-      player: {
-        position: {
-          worldId: 'world-stub',
-          areaId: 'area-stub',
-          roomId: options.roomId,
-        },
-        inventory: [...(options.inventory ?? [])],
-        lives: 3,
-      },
-      rooms,
-      flags: { ...options.flags },
-    }),
-  );
-}
-
-export function ownerOf(state: GameState, itemId: string): string | undefined {
-  if (state.player.inventory.includes(itemId)) return 'player';
-  const npc = Object.entries(state.npcs).find(([, entry]) =>
-    entry.inventory.includes(itemId),
-  );
-  return npc === undefined
-    ? Object.entries(state.rooms).find(([, entry]) =>
-        entry.inventory.includes(itemId),
-      )?.[0]
-    : npc[0];
-}
-
-export function booleSnapshot(state: GameState): string {
-  return JSON.stringify({
-    player: state.player,
-    rooms: state.rooms,
-    npcs: state.npcs,
-    flags: state.flags,
-    counters: state.counters,
-    status: state.status,
-  });
-}
-
-export interface FlagEvent {
-  readonly flag: string;
-  readonly value: boolean;
-}
-
-export interface CommandRun {
-  readonly command: Command;
-  readonly effects: readonly Effect[];
-  readonly events: readonly GameEvent[];
-  readonly messages: readonly string[];
-  readonly flagEvents: readonly FlagEvent[];
-  readonly changedFlags: readonly string[];
-  readonly beforeSnapshot: string;
-  readonly afterSnapshot: string;
-}
-
-function changedFlags(
-  before: Readonly<Record<string, boolean>>,
-  after: Readonly<Record<string, boolean>>,
-): readonly string[] {
-  const keys = [
-    ...new Set([...Object.keys(before), ...Object.keys(after)]),
-  ].filter((key) => before[key] !== after[key]);
-  keys.sort((left, right) => left.localeCompare(right));
-  return keys;
-}
-
-export function runResolvedCommand(
-  table: VerbTableLike,
-  command: Command,
-  state: GameState,
-  bundle: ContentBundle,
-): CommandRun {
-  const handler = table.getCommandHandler(command);
-  if (handler === undefined) {
-    throw new Error(`No verb handler for '${command.kind}'.`);
-  }
-  const context: TurnContext = {
-    turn: state.turn,
-    state,
-    bundle,
-    random: new FakeRandom([0]),
-    command,
-  };
-  const beforeFlags = { ...state.flags };
-  const beforeSnapshot = booleSnapshot(state);
-  const effects = handler(command, context);
-  const applier = createEffectApplier(state, {
-    random: new FakeRandom([0]),
-    bundle,
-  });
-  const events = effects.flatMap((effect) => applier.apply(effect));
-  return {
-    command,
-    effects,
-    events,
-    messages: events.flatMap((event) =>
-      event.type === 'message' ? [event.text] : [],
-    ),
-    flagEvents: events.flatMap((event) =>
-      event.type === 'flag-changed'
-        ? { flag: event.flag, value: event.value }
-        : [],
-    ),
-    changedFlags: changedFlags(beforeFlags, state.flags),
-    beforeSnapshot,
-    afterSnapshot: booleSnapshot(state),
-  };
-}
-
-export function runBooleCommand(
-  table: VerbTableLike,
-  raw: string,
-  state: GameState,
-  bundle: ContentBundle,
-): CommandRun {
-  return runResolvedCommand(
-    table,
-    resolveGameCommand(raw, state, bundle),
-    state,
-    bundle,
-  );
-}
-
-// The press requirements are seeded by the test, never read from the table
-// under test, so a success cannot be tautological.
-export function pressRequirementFlags(
-  missing: readonly string[] = [],
-): Record<string, boolean> {
-  return Object.fromEntries(
-    PRESS_REQUIREMENTS.filter((flag) => !missing.includes(flag)).map((flag) => [
-      flag,
-      true,
-    ]),
-  );
-}
-
-export function litCandles(lit: readonly string[]): Record<string, boolean> {
-  return Object.fromEntries(lit.map((flag) => [flag, true]));
-}
+// The harness half lives in booleHarness.ts (split by responsibility:
+// catalogue here, command running there) and is re-exported so every
+// existing import from this module keeps working.
+export * from './booleHarness';

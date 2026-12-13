@@ -170,6 +170,9 @@
           "item-sigil-xor"
         ]
       },
+      "room-upper-landing": {
+        "inventory": ["item-upper-landing-bedroom-door"]
+      },
       "room-notation-cabinet": {
         "inventory": [
           "item-notation-press",

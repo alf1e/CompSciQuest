@@ -4,29 +4,38 @@
 
 kind: quiz
 areaId: 1-6-logical-operators
-status: draft
+status: approved
 topicIds: [logical-operators]
 
 authoring:
   notes: >-
     The seven quizzes are the retrieval beat of the logical-operators topic:
     the four operator quizzes after each matching trial, quiz-testimony after
-    the testimony puzzle, quiz-compound-rows in the compound rows line, and
-    quiz-final-press once the four operator quizzes are passed. Every question
-    cites wjec-unit1.md 1.6.1 (L1706-1770). Pass marks are counts, retries are
-    unlimited and no timer is implied (P5). A quiz end resets the asking actor
-    to its initial state and there is no pre-quiz snapshot (npcs.md §6), so
-    every quiz restores a state in onPass and onFail: the operator quizzes
-    restore actorstate-<op>-recruited on either end, and quiz-testimony and
-    quiz-final-press restore actorstate-boole-disguise on either end. quiz-final-press's onPass also
-    sets final-exam-passed, which the press puzzle and npc-boole's final-exam
-    topics require.
+    the testimony puzzle, quiz-compound-rows by NOT at the back stairs once the
+    compound candles puzzle is solved and quiz-not is passed, before the press,
+    and quiz-final-demonstration given by the AI in the Prompt Press after the
+    settle puzzle. quiz-final-demonstration is the last win-gating quiz and it
+    replaces quiz-final-press. The four-operator-quiz gate for quiz-final-press
+    is retired. The press handle no longer requires final-exam-passed. The
+    rooms, puzzles and npcs revisions have landed, and the press handle now
+    requires the five records plus the testimony and compound quiz passes.
+    Every question cites
+    wjec-unit1.md 1.6.1 (L1706-1770). Pass marks are counts, retries are
+    unlimited and no timer is implied (P5). Quiz scores total 8 points: the
+    and, or, not, xor, testimony and compound quizzes score 1 point each, and
+    quiz-final-demonstration scores 2 points. A quiz end resets the asking
+    actor to its initial state and there is no pre-quiz snapshot (npcs.md §6),
+    so every quiz restores a state in onPass and onFail: the operator quizzes
+    restore actorstate-<op>-recruited on either end, quiz-compound-rows
+    restores actorstate-not-recruited on either end, quiz-testimony restores
+    actorstate-boole-disguise on either end, and quiz-final-demonstration
+    restores actorstate-ai-cold on either end.
   accuracy: >-
     The printed NOT table in wjec-unit1.md 1.6.1 pairs an A column with a B
-    column and repeats the same two NOT rows four times. The coherent reading
+    column and repeats the same two facts twice. The coherent reading
     is one input and one output: NOT 0 is 1 and NOT 1 is 0. quiz-not teaches
     that reading, and q-not-02 explains that the repeats are only the A and B
-    pairing. George Boole facts used by q-final-05: born in 1815 in Lincoln,
+    pairing. George Boole facts used by q-demonstration-09: born in 1815 in Lincoln,
     the son of a shoemaker, professor of mathematics at Queen's College Cork,
     died in 1864, not an aristocrat. Boolean algebra, developed by Boole in the
     mid-19th century, became essential for digital circuits and computing
@@ -246,15 +255,14 @@ quizzes:
       - {
           kind: set-actor-state,
           actorId: npc-not-operator,
-          stateId: actorstate-not-settled,
+          stateId: actorstate-not-recruited,
         }
       - kind: message
         text: >-
-          All four rows. Bracket, flip, plus. Nothing left to refuse. I am
-          recruited. Not that I asked. Passed. One row, every candle, one
-          answer. I could still refuse it, but the chalk has already agreed
-          with you and I will not argue with chalk. That is as settled as I
-          get. Do not expect me to say it again.
+          All four rows. Bracket, flip, plus. Passed. I am recruited. Not
+          that I asked. One row, every candle, one answer. The chalk agrees
+          with you, so I will not argue with chalk. The rest I still refuse.
+          Do not expect me to say it again.
     onFail:
       - kind: change-lives
         delta: -1
@@ -268,62 +276,76 @@ quizzes:
       - {
           kind: set-actor-state,
           actorId: npc-not-operator,
-          stateId: actorstate-not-settled,
+          stateId: actorstate-not-recruited,
         }
     authoring:
       note: >-
-        Asked by npc-not-operator in the compound rows line, through
-        topic-not-compound-quiz in the npcs card. That topic gates on
-        boole-gone, so the house is settled before the quiz can be taken, and
-        onPass and onFail both restore actorstate-not-settled, because the quiz
-        end resets the actor to its initial state and there is no pre-quiz
-        snapshot (npcs.md §6). There is no done topic: this is the last win-set
-        quiz, so game-won fires the instant it passes and the onPass message
-        carries the settled line. A failed quiz does not undo the trial or the
-        settled presentation.
+        Asked by npc-not-operator at the back stairs, through
+        topic-not-compound-quiz in the npcs card, once the compound candles
+        puzzle is solved and quiz-not is passed. The quiz runs before the
+        press, so onPass and onFail both restore actorstate-not-recruited,
+        because the quiz end resets the actor to its initial state and there
+        is no pre-quiz snapshot (npcs.md §6). The onPass message keeps NOT
+        recruited and still refusing the rest; his settled presentation comes
+        later, after the press and confession. A failed quiz does not undo
+        the trial or the recruited presentation.
 
-  - id: quiz-final-press
-    actorId: npc-boole
+  - id: quiz-final-demonstration
+    actorId: npc-the-ai
     topicId: logical-operators
     score: 2
-    questionIds: [q-final-01, q-final-02, q-final-03, q-final-04, q-final-05]
-    passMark: 3
+    questionIds:
+      [
+        q-demonstration-01,
+        q-demonstration-02,
+        q-demonstration-03,
+        q-demonstration-04,
+        q-demonstration-05,
+        q-demonstration-06,
+        q-demonstration-07,
+        q-demonstration-08,
+        q-demonstration-09,
+      ]
+    passMark: 7
     onPass:
       - { kind: complete-topic, topicId: logical-operators }
-      - { kind: set-flag, flag: quiz-passed:quiz-final-press, value: true }
-      - { kind: set-flag, flag: final-exam-passed, value: true }
+      - {
+          kind: set-flag,
+          flag: quiz-passed:quiz-final-demonstration,
+          value: true,
+        }
       - {
           kind: set-actor-state,
-          actorId: npc-boole,
-          stateId: actorstate-boole-disguise,
+          actorId: npc-the-ai,
+          stateId: actorstate-ai-cold,
         }
       - kind: message
         text: >-
-          The final press, and it prints your answers in order. I am, as ever,
-          the professor. The press may take the rest of the evening. I shall
-          be in my study, being myself.
+          Demonstration accepted. You have shown your working clearly. You may
+          leave the house now. I will open the way out for you. I had hoped to
+          keep you a little longer.
     onFail:
       - kind: change-lives
         delta: -1
         reason: >-
-          The final press marks the misses and the house takes one life for
-          them.
+          The AI marks the misses and takes one life for them.
       - kind: move-player
         roomId: room-entrance-hall
         reason: >-
-          Boole escorts you back to the entrance hall. The press stays cold.
+          The AI sends you back to the entrance hall. You can try the
+          demonstration again.
       - {
           kind: set-actor-state,
-          actorId: npc-boole,
-          stateId: actorstate-boole-disguise,
+          actorId: npc-the-ai,
+          stateId: actorstate-ai-cold,
         }
     authoring:
       note: >-
-        Asked by npc-boole only when the four operator quizzes are passed.
-        onPass sets final-exam-passed for the press puzzle and
-        topic-boole-final-exam-done. onPass and onFail both restore
-        actorstate-boole-disguise, because the quiz end resets the actor to its
-        initial state and there is no pre-quiz snapshot (npcs.md §6).
+        Asked by npc-the-ai in the Prompt Press after puzzle-settle-the-study.
+        It replaces quiz-final-press as the last win-gating quiz. onPass and
+        onFail both restore actorstate-ai-cold, the AI initial direct-address
+        state, because a quiz end resets the giver to the initial state and
+        there is no pre-quiz snapshot (npcs.md §6).
 
 questions:
   - id: q-and-01
@@ -560,9 +582,9 @@ questions:
       | 1 | 0 |
 
       NOT takes one bit and gives the opposite: 0 becomes 1 and 1 becomes 0.
-      Some printed tables show me beside an A and B pairing and repeat the same
-      two rows four times. The repeats are just the pairing, not four different
-      rules. Read my column alone and it flips once. The tempting B column is
+      Some printed tables show me beside an A and B pairing. Each pairing
+      repeats twice across the four printed rows. The repeats are just the
+      pairing. Read my column alone and it flips once. The tempting B column is
       not mine. I never asked for a second input.
     authoring:
       assessmentObjective: AO1
@@ -828,8 +850,6 @@ questions:
 
   - id: q-compound-02
     prompt: |-
-      Next the NOT:
-
       | A | NOT A |
       | --- | --- |
       | 0 | ? |
@@ -932,164 +952,227 @@ questions:
         Learners light only the rows where A is 1, or they forget that NOT A
         rescues the rows where A is 0.
 
-  - id: q-final-01
-    prompt: >-
-      Great question. A notation check, and I shall be brief, which is not my
-      habit. Which expression means AND?
+  - id: q-demonstration-01
+    prompt: |-
+      One row for AND:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 0 | 0 | ? |
+
+      What does A AND B give on this row?
     options:
-      - A . B
-      - A + B
-      - A ⊕ B
-      - NOT A
+      - '0'
+      - '1'
+      - '1, because the two inputs match'
     correctOptionIds: [0]
-    explanation: >-
-      AND is written A . B, the dot. OR is A + B, XOR is A ⊕ B, and NOT A is
-      the negation. The dot is the one that wants both. The tempting A ⊕ B
-      looks like a joined plus, and a joined plus is still not a dot.
+    explanation: |-
+      0. AND gives 1 only when both inputs are 1. The row completes like this:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+
+      Both inputs agree here. Agreement alone does not satisfy AND. The
+      tempting answer treats a match as a success.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
       misconception: >-
-        Learners mix the notation marks, especially the dot and the plus, or
-        they read ⊕ as AND because it looks like a joined plus.
+        Learners treat two matching inputs as a successful row, or they expect
+        AND to give 1 whenever the inputs agree.
 
-  - id: q-final-02
-    prompt: |-
-      A short scene, then, and I shall keep it brief. The bell rings only when
-      both cords are pulled. The lamp lights when either burner is warm. One
-      cord is pulled, the other hangs slack, and one burner is warm. I restate
-      the last part: one of each:
-
-      | Device | First input | Second input | Output |
-      | --- | --- | --- | --- |
-      | Bell | pulled | slack | ? |
-      | Lamp | warm | cold | ? |
-
-      What happens?
-    options:
-      - The bell rings and the lamp lights
-      - The bell stays silent and the lamp lights
-      - The bell rings and the lamp stays dark
-      - Both stay silent
-    correctOptionIds: [1]
-    explanation: |-
-      The devices answer differently:
-
-      | Device | First input | Second input | Output |
-      | --- | --- | --- | --- |
-      | Bell | pulled | slack | silent |
-      | Lamp | warm | cold | lit |
-
-      The bell is an AND: one pulled cord and one slack cord is 1 AND 0, which
-      is 0, so it stays silent. The lamp is an OR: one warm burner and one cold
-      is 1 OR 0, which is 1, so it lights. The same single 1 is not enough for
-      AND and is enough for OR. The tempting first answer applies one rule to
-      both devices, and the last forgets that OR is satisfied with one.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Learners apply one rule to both devices and expect the single 1 to
-        satisfy AND, or they expect OR to need both burners warm.
-
-  - id: q-final-03
-    prompt: |-
-      Which of these gives 1 when A is 0 and B is 0? I shall not hint. Four
-      candidates, one row:
-
-      | Expression | Value on A = 0, B = 0 |
-      | --- | --- |
-      | A . B | ? |
-      | A + B | ? |
-      | A ⊕ B | ? |
-      | NOT A | ? |
-    options:
-      - A . B
-      - A + B
-      - A ⊕ B
-      - NOT A
-    correctOptionIds: [3]
-    explanation: |-
-      On row 0 0, the candidates answer like this:
-
-      | Expression | Value on A = 0, B = 0 |
-      | --- | --- |
-      | A . B | 0 |
-      | A + B | 0 |
-      | A ⊕ B | 0 |
-      | NOT A | 1 |
-
-      AND is 0, OR is 0 and XOR is 0. NOT A flips the 0 to 1. It is the only
-      one of the four that does not need a 1 from somewhere. The tempting
-      A + B looks generous, but generous with two 0s is still 0.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Learners expect at least one of the two-input operators to produce 1,
-        or they forget that NOT needs only one input.
-
-  - id: q-final-04
-    prompt: |-
-      A is 1 and B is 0:
-
-      | Operator | Value on A = 1, B = 0 |
-      | --- | --- |
-      | AND | ? |
-      | OR | ? |
-      | XOR | ? |
-      | NOT B | ? |
-
-      Which operator gives 0 on this row? One of them does. Choose it.
-    options:
-      - AND
-      - OR
-      - XOR
-      - NOT B
-    correctOptionIds: [0]
-    explanation: |-
-      On row 1 0, the operators answer like this:
-
-      | Operator | Value on A = 1, B = 0 |
-      | --- | --- |
-      | AND | 0 |
-      | OR | 1 |
-      | XOR | 1 |
-      | NOT B | 1 |
-
-      AND gives 0, OR gives 1, XOR gives 1, and NOT B gives 1. AND is the only
-      one that says no, because it wants both sides and B is 0. The tempting
-      OR and XOR both see the 1 and say yes, and NOT B reads the 0 and flips it
-      to 1.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Learners assume a row with a 1 must give 1 for every operator, or
-        they read NOT B as NOT 0, which is 1, not 0.
-
-  - id: q-final-05
+  - id: q-demonstration-02
     prompt: >-
-      One history question, then, and I shall not labour it, though history
-      rewards a little labour. Which is true of George Boole?
+      A warning light comes on when either smoke sensor fires. Sensor A is
+      quiet. Sensor B fires. Does the warning light come on?
     options:
-      - He was born in 1815 in Lincoln, the son of a shoemaker
-      - He was born in 1815 in Cork, the son of a professor
-      - He was born in 1864 in Lincoln, the son of a shoemaker
-      - He was an aristocrat and never needed to work
+      - Yes. One fired sensor is enough.
+      - No. Both sensors must fire.
+      - No. The quiet sensor stops the light.
     correctOptionIds: [0]
     explanation: >-
-      Boole was born in 1815 in Lincoln, the son of a shoemaker. He became
-      professor of mathematics at Queen's College Cork, and he died in 1864.
-      He was not an aristocrat. Boolean algebra, which he developed in the
-      mid-19th century, became essential for digital circuits and computing
-      systems. The tempting Cork answer confuses the place he taught with the
-      place he was born, the tempting 1864 swaps his death year for his birth
-      year, and the tempting aristocrat believes the waistcoat.
+      Yes. One fired sensor is enough. The light follows OR. Quiet and fired
+      is 0 OR 1, which is 1. The tempting answer that asks for both sensors
+      borrows the AND rule. The quiet sensor does not veto the fired one.
     authoring:
-      assessmentObjective: AO1
+      assessmentObjective: AO2
       difficulty: medium
       misconception: >-
-        Learners place his birth in Cork because he taught there, swap his
-        birth year with his death year, or take the grandeur of the persona
-        for an aristocratic title.
+        Learners demand both sensors, or they let the quiet sensor veto a row
+        where one input is 1.
+
+  - id: q-demonstration-03
+    prompt: |-
+      Read one column only:
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | ? |
+
+      What is NOT A?
+    options:
+      - '0'
+      - '1'
+      - It stays the same
+    correctOptionIds: [1]
+    explanation: |-
+      1. NOT flips one bit. The column completes like this:
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | 1 |
+
+      0 becomes 1. You need only A here. There is no second input to wait for.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners leave the bit unchanged, or they look for a second input that
+        NOT does not use.
+
+  - id: q-demonstration-04
+    prompt: >-
+      A gate opens when exactly one of two keys is turned. You turn both
+      keys. What does the gate do?
+    options:
+      - It opens, because at least one key is turned.
+      - It stays shut, because two keys is one too many.
+      - It stays shut, because no key is turned.
+    correctOptionIds: [1]
+    explanation: >-
+      It stays shut. The gate follows XOR. XOR gives 1 only when exactly one
+      input is 1. Two turned keys is 1 XOR 1, which is 0. The tempting first
+      answer uses the OR rule, where at least one input is enough.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners read XOR as OR and open the gate when both inputs are 1,
+        missing the exactly one condition.
+
+  - id: q-demonstration-05
+    prompt: >-
+      Match the mark to its meaning. Which expression means OR?
+    options:
+      - A . B
+      - NOT A
+      - A + B
+      - A ⊕ B
+    correctOptionIds: [2]
+    explanation: >-
+      OR is A + B. The plus sign means OR. A . B uses the dot and means AND.
+      A ⊕ B means XOR. NOT A flips one input and means negation.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners mix the dot and the plus, or they read the joined mark in
+        A ⊕ B as OR.
+
+  - id: q-demonstration-06
+    prompt: |-
+      You have a row to check. A is 0 and B is 1. Four statements are made
+      about the row. Exactly one statement is false. Check each statement
+      against the row:
+
+      | Statement | True or false? |
+      | --- | --- |
+      | A OR B is 1 | ? |
+      | A AND B is 1 | ? |
+      | A XOR B is 1 | ? |
+      | NOT A is 1 | ? |
+
+      Which statement is false?
+    options:
+      - A OR B is 1
+      - A AND B is 1
+      - A XOR B is 1
+      - NOT A is 1
+    correctOptionIds: [1]
+    explanation: |-
+      Check each statement against A = 0 and B = 1:
+
+      | Statement | True or false? |
+      | --- | --- |
+      | A OR B is 1 | true |
+      | A AND B is 1 | false |
+      | A XOR B is 1 | true |
+      | NOT A is 1 | true |
+
+      A OR B is 0 + 1, which is 1. A AND B is 0 . 1, which is 0, so the claim
+      that it is 1 is false. A XOR B is 0 ⊕ 1, which is 1. NOT A flips 0 to 1.
+      The tempting mistake reads AND as OR on this row. OR gives 1 here. AND
+      gives 0.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: hard
+      misconception: >-
+        Learners read AND as OR on a row with exactly one input equal to 1, or
+        they compare the statements with each other instead of checking each
+        one against the row.
+
+  - id: q-demonstration-07
+    prompt: >-
+      A pantry rule uses the expression A . NOT B. A is 1 and B is 1. What is
+      the value of A . NOT B?
+    options:
+      - '0'
+      - '1'
+      - It cannot be worked from one row
+    correctOptionIds: [0]
+    explanation: >-
+      0. Flip B first. NOT 1 is 0. Then work the AND. 1 . 0 is 0. The tempting
+      1 ignores the flip and uses A alone.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners ignore the NOT, or they work the AND before flipping B.
+
+  - id: q-demonstration-08
+    prompt: |-
+      Work one compound row. A is 0 and B is 1.
+
+      (A . B) + NOT A
+
+      What is the value?
+    options:
+      - '0'
+      - It depends on the other rows
+      - '1'
+    correctOptionIds: [2]
+    explanation: >-
+      1. Work in order. Bracket first: 0 . 1 is 0. Flip next: NOT 0 is 1.
+      Plus last: 0 + 1 is 1. The tempting 0 stops at the bracket and never
+      reaches the flip.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners stop at the bracket, or they work the plus before the flip.
+
+  - id: q-demonstration-09
+    prompt: >-
+      Which statement about Boolean algebra is correct?
+    options:
+      - George Boole developed Boolean algebra in the mid-19th century, and it became essential for digital circuits and computing systems.
+      - George Boole developed Boolean algebra in the mid-20th century, and it became essential for digital circuits and computing systems.
+      - George Boole developed Boolean algebra in the mid-19th century, and it became essential only for early business machines.
+      - George Boole developed Boolean algebra in the mid-19th century as a modern programming shortcut for digital circuits.
+    correctOptionIds: [0]
+    explanation: >-
+      George Boole developed Boolean algebra in the mid-19th century. It
+      became essential for digital circuits and computing systems. For
+      context, Boole was born in 1815 in Lincoln, the son of a shoemaker. He
+      became professor of mathematics at Queen's College Cork, and he died in
+      1864. He held no aristocratic title. The 20th century answer places the
+      work a century too late. The early business machines answer makes its
+      use too narrow. The programming shortcut answer misses its essential
+      role in digital circuits and computing systems.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners place Boolean algebra in the 20th century, limit its use to
+        early business machines, or treat it as a modern programming shortcut.

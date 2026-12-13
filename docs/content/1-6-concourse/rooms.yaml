@@ -2,7 +2,7 @@
 # Rules in scope: N1-N10, P1, D2, D3, D4, V1
 kind: area
 areaId: 1-6-concourse
-status: draft
+status: approved
 
 definition:
   id: area-1-6-concourse

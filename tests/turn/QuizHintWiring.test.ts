@@ -26,13 +26,18 @@ function activeQuiz(quizId: string): GameStateDto['quiz'] {
 }
 
 describe('production quiz and hint wiring', () => {
-  it('QUIZ-HINT-01: all authored quizzes and hints resolve, phase 4 solves before hinting and quiz answers stay in the command batch', () => {
+  it('QUIZ-HINT-01/BME-35/BME-36: all authored quizzes and hints resolve, phase 4 solves before hinting and quiz answers stay in the command batch', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/1-2-1-data-representation/hints.yaml, the Boole Study quiz
     // and hint cards under docs/content/1-6-logical-operators/ and
-    // walkthrough.md.
+    // walkthrough.md. BME-35/BME-36: 24 hints (was 22),
+    // quiz-final-demonstration present, quiz-final-press absent, quizzes 16.
     expect(authoredBundle.quizzes.all).toHaveLength(16);
-    expect(authoredBundle.hints.all).toHaveLength(22);
+    expect(authoredBundle.hints.all).toHaveLength(24);
+    expect(
+      authoredBundle.quizzes.getById('quiz-final-demonstration'),
+    ).toBeDefined();
+    expect(authoredBundle.quizzes.getById('quiz-final-press')).toBeUndefined();
     for (const quiz of authoredBundle.quizzes.all) {
       expect(authoredBundle.quizzes.getById(quiz.id)).toBe(quiz);
     }
