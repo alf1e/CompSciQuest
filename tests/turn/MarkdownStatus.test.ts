@@ -165,6 +165,22 @@ describe('MD-STATUS generated markdown status lines', () => {
     ).toEqual(['Lives: **2**.']);
   });
 
+  it('UI-62-01: a marked lives-changed renders the restore sentence and an unmarked event still renders Lives', async () => {
+    const formatEvent = await loadFormatEvent();
+    const marked: GameEvent = {
+      type: 'lives-changed',
+      lives: 4,
+      areaCompleted: true,
+    };
+
+    expect(formatEvent(marked, makeBundle())).toEqual([
+      'Completing this area restores your lives to **4**.',
+    ]);
+    expect(
+      formatEvent({ type: 'lives-changed', lives: 4 }, makeBundle()),
+    ).toEqual(['Lives: **4**.']);
+  });
+
   it('MD-STATUS-05: topic-completed derives the title from the bundle and bolds only the title', async () => {
     const formatEvent = await loadFormatEvent();
     const bundle = makeBundle({

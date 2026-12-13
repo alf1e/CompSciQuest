@@ -208,6 +208,56 @@ describe('restore-time derivation', () => {
     expect(game.getViewData().areas[0]?.maxScore).toBe(7);
   });
 
+  it('S-62-01: restore of a DTO saved in a completed area loads lives as saved', async () => {
+    // storage-schema.md §7: restore derives no lives value. The DTO facts
+    // show the area complete and lives below the area value at save time.
+    const bundle: ContentBundle = {
+      ...makeBundle(),
+      quizzes: catalogueOf<Quiz>([
+        {
+          id: 'quiz-1',
+          actorId: 'npc-1',
+          topicId: 'topic-1',
+          score: 0,
+          questionIds: ['question-1'],
+          passMark: 1,
+          onPass: [],
+          onFail: [],
+        },
+      ]),
+    };
+    const dto = makeStateDto({
+      player: {
+        position: {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          roomId: 'room-stub-start',
+        },
+        inventory: [],
+        lives: 1,
+      },
+      flags: { 'quiz-passed:quiz-1': true },
+      quizAttempts: { 'quiz-1': 1 },
+      progress: [
+        {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          visitedRooms: ['room-stub-start'],
+          completedTopics: ['topic-1'],
+          earnedScore: 3,
+          maxScore: 10,
+        },
+      ],
+    });
+    const manager = await loadSaveManager(dependencies(bundle));
+
+    const restored = manager.restore(makeEnvelope(dto));
+
+    expect(restored.progress[0]?.completedTopics).toEqual(['topic-1']);
+    expect(restored.flags['quiz-passed:quiz-1']).toBe(true);
+    expect(restored.player.lives).toBe(1);
+  });
+
   it('I23-BOOT: continueGame writes no storage key', async () => {
     const { game, storage } = await bootGame();
 
