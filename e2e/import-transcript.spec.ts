@@ -26,6 +26,12 @@ const ARRIVAL_TITLE = 'The Arrival Bay';
 // message, so the assertions below stay phrase-based rather than line-exact.
 const ARRIVAL_DESCRIPTION = 'The attendance record lies open';
 
+// Exit labels name their destination room (E-GLO-20..26), so a mention of the
+// arrival room is not arrival text. Only the standalone heading is the room.
+function isArrivalText(line: string): boolean {
+  return line.trim() === ARRIVAL_TITLE || line.includes(ARRIVAL_DESCRIPTION);
+}
+
 async function openImport(page: Page): Promise<FileChooser> {
   const chooser = page.waitForEvent('filechooser');
   await selectSavesTab(page);
@@ -60,10 +66,7 @@ async function expectRestoredHub(page: Page): Promise<void> {
         titles: lines.filter((line) => line.includes(HUB_TITLE)).length,
         descriptions: lines.filter((line) => line.includes(HUB_DESCRIPTION))
           .length,
-        arrival: lines.some(
-          (line) =>
-            line.includes(ARRIVAL_TITLE) || line.includes(ARRIVAL_DESCRIPTION),
-        ),
+        arrival: lines.some((line) => isArrivalText(line)),
       };
     })
     .toEqual({
@@ -81,8 +84,7 @@ async function expectRestoredHub(page: Page): Promise<void> {
 async function expectNoStaleArrival(page: Page): Promise<void> {
   const lines = await transcript(page);
   expect(lines.filter((line) => line.trim() === NOTICE)).toHaveLength(1);
-  expect(lines.some((line) => line.includes(ARRIVAL_TITLE))).toBe(false);
-  expect(lines.some((line) => line.includes(ARRIVAL_DESCRIPTION))).toBe(false);
+  expect(lines.some((line) => isArrivalText(line))).toBe(false);
   await expect(scorePanel(page)).toContainText(HUB_TITLE);
 }
 
@@ -149,7 +151,7 @@ test.describe('import transcript', () => {
     await startNewGame(page);
     await submit(page, 'look');
     const before = await transcript(page);
-    expect(before.some((line) => line.includes(ARRIVAL_TITLE))).toBe(true);
+    expect(before.some((line) => isArrivalText(line))).toBe(true);
 
     await importInvalid(page);
 
