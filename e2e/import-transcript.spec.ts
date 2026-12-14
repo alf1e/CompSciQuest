@@ -26,6 +26,16 @@ const ARRIVAL_TITLE = 'The Arrival Bay';
 // message, so the assertions below stay phrase-based rather than line-exact.
 const ARRIVAL_DESCRIPTION = 'The attendance record lies open';
 
+// Arrival text is the arrival room block, never a mere mention of the room:
+// exit lines name their destination after a direction prefix, for example
+// "🔓West: The Arrival Bay". The room block's title is the bare title line, so
+// the title only counts when it is the whole line; the description phrase stays
+// a substring match because it can share a line with other prose.
+function isArrivalText(line: string): boolean {
+  const trimmed = line.trim();
+  return trimmed === ARRIVAL_TITLE || trimmed.includes(ARRIVAL_DESCRIPTION);
+}
+
 async function openImport(page: Page): Promise<FileChooser> {
   const chooser = page.waitForEvent('filechooser');
   await selectSavesTab(page);
@@ -60,10 +70,7 @@ async function expectRestoredHub(page: Page): Promise<void> {
         titles: lines.filter((line) => line.includes(HUB_TITLE)).length,
         descriptions: lines.filter((line) => line.includes(HUB_DESCRIPTION))
           .length,
-        arrival: lines.some(
-          (line) =>
-            line.includes(ARRIVAL_TITLE) || line.includes(ARRIVAL_DESCRIPTION),
-        ),
+        arrival: lines.some((line) => isArrivalText(line)),
       };
     })
     .toEqual({
@@ -81,8 +88,7 @@ async function expectRestoredHub(page: Page): Promise<void> {
 async function expectNoStaleArrival(page: Page): Promise<void> {
   const lines = await transcript(page);
   expect(lines.filter((line) => line.trim() === NOTICE)).toHaveLength(1);
-  expect(lines.some((line) => line.includes(ARRIVAL_TITLE))).toBe(false);
-  expect(lines.some((line) => line.includes(ARRIVAL_DESCRIPTION))).toBe(false);
+  expect(lines.some((line) => isArrivalText(line))).toBe(false);
   await expect(scorePanel(page)).toContainText(HUB_TITLE);
 }
 
