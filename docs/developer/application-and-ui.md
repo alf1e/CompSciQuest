@@ -1164,8 +1164,13 @@ Events are a stream. `Game.getViewData()` in
 [`src/application/Game.ts`](../../src/application/Game.ts) is the state channel
 for panels that need current aggregates. `GameViewData` and its member views
 are owned by [`src/application/GameViewData.ts`](../../src/application/GameViewData.ts);
-the builders are in [`src/application/game/viewBuilders.ts`](../../src/application/game/viewBuilders.ts).
-This section states only builder-derivation rules.
+the builders are in [`src/application/game/viewBuilders.ts`](../../src/application/game/viewBuilders.ts),
+except the command reference, whose availability builder is
+[`commandReferenceView.ts`](../../src/application/game/commandReferenceView.ts)
+and whose verb presentation is
+[`commandReferenceVerbs.ts`](../../src/application/game/commandReferenceVerbs.ts);
+`commandReferenceView` is re-exported from `viewBuilders.ts`. This section
+states only builder-derivation rules.
 
 - Transcript and transient panels read events. `ScorePanel` reads
   `GameViewData`. No panel computes scores, resolves aliases or decides game
@@ -1195,20 +1200,34 @@ This section states only builder-derivation rules.
   [storage-schema.md §10](storage-schema.md#10-api-contracts). An invalid
   summary carries `status` `invalid` only. The list is built on every call, so
   `SlotsPanel` reads no storage and derives no slot state.
-- `commandReference` is built from current state on every call through
-  `commandReferenceView(state, bundle, { conversationActorId?, quizActive })`.
-  The builder reads a read-only `neutralContext` and the single-owner
-  predicates the handlers use. It derives nothing from the event stream or the
-  last examined object. Item commands use the authored `name` verbatim and
-  actor commands the first alias. Descriptions use `withArticle` and
-  `displayNameOf` (§5.3). Candidate sets: while a quiz is active, only the
-  answer forms; in `won`/`lost` status, only `look` and `inventory`; otherwise
-  entries for the open conversation, visible actors, carried and visible room
-  items, examinable scenery and gated `put` rows. Candidates are deduplicated
-  by command string and capped at six in priority order Talking, puts,
-  open/close entries, carried items, remaining visible room items, then the
-  Here core. `truncated` is set when the deduplicated list exceeds six. Groups
-  stay Talking, Here and Carrying in the view model, with empty groups omitted.
+- `commandReference` is built on every `Game.getViewData()` call through
+  `commandReferenceView(state, bundle, { conversationActorId?, quizActive, world })`.
+  It derives nothing from the event stream or the last examined object, reads
+  a read-only `neutralContext` and the single-owner predicates the handlers
+  use, and mutates no state. Availability collapses the concrete candidate
+  pool by verb, plus unlock, show and `targetedUses` existence checks that
+  mirror the handler gates. No concrete entity command is offered: one
+  template per available verb, transitive verbs as the verb plus one
+  trailing space and intransitives (`look`, `inventory`, `bye`, directions,
+  select ranges) as exact words. Normal play follows the fixed order
+  talk-to, examine, take, use, put, unlock, open, close, show, drop,
+  directions, look, inventory, capped at six with `truncated` when more are
+  available; directions keep authored exit order and appear only when
+  `world.canTraverse` passes. One group per mode: `Talking` for conversation
+  (select range, only when topics exist, plus `bye`) and quiz (select range
+  plus the `answer` template, no group when there are no options),
+  `Here` otherwise, with won/lost showing only `look` and `inventory`.
+  Unlock needs a visible locked effectively lockable target and a carried
+  key accepted under `unlockedBy` (a declared list narrows; an omitted list
+  accepts any carried item), excluding the non-portable-key/portable-target
+  nudge pair. Show needs a carried item and an in-room aliased actor. A
+  `targetedUses` row feeds `use` by row matching alone (current room,
+  visible source with carried items counting as visible and, when present,
+  visible target or visible scenery; prerequisites unread,
+  `useInteraction` never called). Sealed contents of
+  a closed transparent holder feed no take, use or put template. `give`,
+  `hint`, `help` and `score` are deliberately not offered. Descriptions are
+  builder-owned per-verb glosses; the panel renders command strings only.
 - `QuizView.passMark` is the authored `quiz.passMark` count.
   `QuizView.remainingWrong` is `questionCount - quiz.passMark` minus the wrong
   answers in the live attempt, clamped at zero, where `questionCount` is
