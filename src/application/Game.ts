@@ -570,6 +570,7 @@ export function createGame(dependencies: GameDependencies): Game {
         commandReference: commandReferenceView(state, dependencies.bundle, {
           ...(actorId !== undefined && { conversationActorId: actorId }),
           quizActive: state.quiz.activeQuizId !== undefined,
+          world,
         }),
       };
     },
