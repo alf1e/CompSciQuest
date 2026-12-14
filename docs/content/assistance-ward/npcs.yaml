@@ -101,6 +101,14 @@ authoring:
       ward can be lost. The dependency is the cause, and the recovery is the
       player demonstrating the skill and the pupil doing it once with their own
       hands.
+    - >-
+      Post-state fallbacks (14 Dec 2026): topic-priya-default and
+      topic-kofi-default carry a variant on every response, keyed to
+      priya-choice-taken and kofi-base-on, so no pre-choice or pre-base claim
+      can surface after the state changes. Neither topic is an authorised
+      lesson topic, and no variant lists parser commands. topic-nia-observation
+      no longer asserts an examine or that the player read the sheet: Nia names
+      the song and the singer herself.
 
 actors:
   - id: npc-nia
@@ -768,15 +776,14 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
     responses:
       - >-
-        You examined the sheet first, and Nia reads the title and the singer
-        herself. 'Never Gonna Give You Up, by Rick Astley.' She checks the
-        title once, with you beside her as the second person who has read it
-        too. 'I stopped saying what I saw. The AI said it first, and it sounded
-        better.' She writes her own account on the record, small and careful.
-        The AI allows itself one faint note. 'A 1987 pop single, identified
-        unaided. I shall alert the press, and the form.' Nia glances at the
-        east doorway. 'The bench is next, inspector.' Type `east` when you
-        are ready.
+        Nia reads the title and the singer herself. 'Never Gonna Give You Up, by Rick Astley.'
+        She checks the title once, with you beside her as the second person to
+        hear it. 'I stopped saying what I saw. The AI said it first, and it
+        sounded better.' She writes her own account on the record, small and
+        careful. The AI allows itself one faint note. 'A 1987 pop single,
+        identified unaided. I shall alert the press, and the form.' Nia glances
+        at the east doorway. 'The bench is next, inspector.' Type `east` when
+        you are ready.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: nia-observation-recovered, value: true }
@@ -1126,18 +1133,37 @@ conversationTopics:
         - { kind: in-room, roomId: room-assistance-records }
         - { kind: not, of: { kind: flag-set, flag: priya-reasoning-recovered } }
     responses:
-      - >-
-        Priya taps the poster. 'Which font should it use, Comic Sans or Gill
-        Sans?' She looks at you and waits. 'Good people never use Comic Sans,
-        so tell me I am right to leave it out.'
-      - >-
-        Priya can name every font on the desk and still will not choose.
-        'Which one is right?' she asks you. 'The AI will not confirm it, so
-        I need my own reason backed before I commit.'
-      - >-
-        Priya asks, 'Comic Sans or Gill Sans?' and waits for your answer.
-        'Gill Sans is my instinct,' she says. 'I still need it backed by a
-        reason I can check on the poster.'
+      - default: >-
+          Priya taps the poster. 'Which font should it use, Comic Sans or Gill
+          Sans?' She looks at you and waits. 'Good people never use Comic Sans,
+          so tell me I am right to leave it out.'
+        variants:
+          - when: { kind: flag-set, flag: priya-choice-taken }
+            text: >-
+              Priya taps the poster with one finger. 'Gill Sans. I said it out
+              loud and it held. Even strokes, a straight heading, margins that
+              agree, and every one of those is on the poster where I can point
+              at it.'
+      - default: >-
+          Priya can name every font on the desk and still will not choose.
+          'Which one is right?' she asks you. 'The AI will not confirm it, so
+          I need my own reason backed before I commit.'
+        variants:
+          - when: { kind: flag-set, flag: priya-choice-taken }
+            text: >-
+              'The font is on the desk, ready for the poster,' Priya says. 'I
+              checked the reason twice and got the same answer both times:
+              even strokes, straight heading, agreeing margins.'
+      - default: >-
+          Priya asks, 'Comic Sans or Gill Sans?' and waits for your answer.
+          'Gill Sans is my instinct,' she says. 'I still need it backed by a
+          reason I can check on the poster.'
+        variants:
+          - when: { kind: flag-set, flag: priya-choice-taken }
+            text: >-
+              Priya lines the heading up with the edge of the poster. 'I picked
+              with a reason this time. Even strokes, a straight heading, and
+              margins that agree. You can check all three yourself.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1278,18 +1304,36 @@ conversationTopics:
         - { kind: in-room, roomId: room-assistance-demonstration }
         - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
     responses:
-      - >-
-        Kofi holds one hand open above the base button. 'On a tablet, one
-        button wakes everything,' he says. He waits for the AI to press it
-        while he watches what lights.
-      - >-
-        Kofi hovers both hands between the base button marked BASE FIRST and
-        the screen button. 'On a tablet, one press usually does it,' he says.
-        'I'm waiting for your order here.'
-      - >-
-        Kofi points at the base button, then at the screen button. 'Start,
-        turn, finish,' he says. 'I have not pressed either one myself yet, so
-        we are still at the start.'
+      - default: >-
+          Kofi holds one hand open above the base button. 'On a tablet, one
+          button wakes everything,' he says. He waits for the AI to press it
+          while he watches what lights.
+        variants:
+          - when: { kind: flag-set, flag: kofi-base-on }
+            text: >-
+              Kofi keeps one hand on the base unit. 'The base button is
+              pressed. The fan runs, so the power is in. The screen is dark and
+              waiting for its own button.'
+      - default: >-
+          Kofi hovers both hands between the base button marked BASE FIRST and
+          the screen button. 'On a tablet, one press usually does it,' he says.
+          'I'm waiting for your order here.'
+        variants:
+          - when: { kind: flag-set, flag: kofi-base-on }
+            text: >-
+              'First the base, then the screen,' Kofi says. 'The fan is going
+              and the screen has not woken yet. We press the second button when
+              you say.'
+      - default: >-
+          Kofi points at the base button, then at the screen button. 'Start,
+          turn, finish,' he says. 'I have not pressed either one myself yet, so
+          we are still at the start.'
+        variants:
+          - when: { kind: flag-set, flag: kofi-base-on }
+            text: >-
+              Kofi points at the dark screen. 'Base is on. The fan tells us the
+              power reached it. The screen button is the next part, and it is
+              waiting.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-

@@ -5216,23 +5216,10 @@
       }
     },
     {
-      "id": "content_node_ai_verdict",
-      "label": "node-ai-verdict",
-      "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L9",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "conversation-node",
-        "card_path": "entry-interface/npcs.yaml",
-        "area_id": "entry-interface"
-      }
-    },
-    {
       "id": "content_node_ai_respectable",
       "label": "node-ai-respectable",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L10",
+      "source_location": "L9",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -16900,7 +16887,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L10",
+      "source_location": "L9",
       "_origin": "derived",
       "metadata": {
         "topicId": "topic-ai-respectable-yes"
@@ -16912,7 +16899,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L10",
+      "source_location": "L9",
       "_origin": "derived",
       "metadata": {
         "topicId": "topic-ai-respectable-no"
@@ -16924,7 +16911,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L10",
+      "source_location": "L9",
       "_origin": "derived",
       "metadata": {
         "topicId": "topic-ai-respectable-default",
@@ -24240,20 +24227,6 @@
     },
     {
       "source": "content_topic_ai_why_here",
-      "target": "content_node_ai_verdict",
-      "relation": "enters-node",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L161",
-      "_origin": "derived",
-      "metadata": {
-        "effectKind": "enter-node",
-        "actorId": "npc-the-ai",
-        "nodeId": "node-ai-verdict"
-      }
-    },
-    {
-      "source": "content_topic_ai_why_here",
       "target": "content_room_arrival",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -24279,6 +24252,34 @@
       }
     },
     {
+      "source": "content_topic_ai_ducks",
+      "target": "content_npc_the_ai",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L162",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "ai-ethics-and-implications"
+      }
+    },
+    {
+      "source": "content_topic_ai_ducks",
+      "target": "content_ai_ethics_and_implications",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L162",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "ai-ethics-and-implications"
+      }
+    },
+    {
       "source": "content_topic_ai_failure",
       "target": "content_room_arrival",
       "relation": "requires-room",
@@ -24289,6 +24290,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-arrival"
+      }
+    },
+    {
+      "source": "content_topic_ai_failure",
+      "target": "content_npc_the_ai",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L163",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "ai-ethics-and-implications"
+      }
+    },
+    {
+      "source": "content_topic_ai_failure",
+      "target": "content_ai_ethics_and_implications",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L163",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "ai-ethics-and-implications"
       }
     },
     {
@@ -24316,6 +24345,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-arrival"
+      }
+    },
+    {
+      "source": "content_topic_ai_recycling_bin",
+      "target": "content_npc_the_ai",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L164",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "ai-ethics-and-implications"
+      }
+    },
+    {
+      "source": "content_topic_ai_recycling_bin",
+      "target": "content_ai_ethics_and_implications",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L164",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "ai-ethics-and-implications"
       }
     },
     {
@@ -31632,6 +31689,58 @@
       "metadata": {
         "conditionKind": "puzzle-solved",
         "puzzleId": "puzzle-bale-the-archive"
+      }
+    },
+    {
+      "source": "content_topic_priya_default",
+      "target": "content_priya_choice_taken",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L153",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "priya-choice-taken"
+      }
+    },
+    {
+      "source": "content_topic_kofi_default",
+      "target": "content_kofi_base_on",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-base-on"
+      }
+    },
+    {
+      "source": "content_topic_ai_default",
+      "target": "content_room_arrival",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L168",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-arrival"
+      }
+    },
+    {
+      "source": "content_topic_ai_default",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L168",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
       }
     }
   ]

@@ -77,13 +77,15 @@ their counterplay are noted where they matter.
   in-world as the optional tutorial).
 - **B — Conversation with `npc-the-ai` in `room-arrival`.**
   `topic-ai-why-here` "(Why am I here?)", scoped to this room: sets
-  `npc-knows ai-ethics-and-implications`, enters `node-ai-verdict` (declares no
-  topics of its own). `topic-ai-ducks` "(Do you know anything about the
-  ducks?)": once-only, no effects, no coverage claim. `topic-ai-failure`
-  "(What happens if I fail?)": `/dev/null` account, no mechanic list, scoped
-  to this room. `topic-ai-default`: catch-all outside the ward and concourses
-  (which carry their own scoped defaults, T1); rotations give the arrival
-  route (`east` hub, `south` ward) and the hub's directions.
+  `npc-knows ai-ethics-and-implications`, which nests the three follow-up
+  questions below it (no conversation node). `topic-ai-ducks` "(Do you know
+  anything about the ducks?)": once-only, no effects, no coverage claim.
+  `topic-ai-failure` "(What happens if I fail?)": `/dev/null` account, no
+  mechanic list, scoped to this room. `topic-ai-recycling-bin` and the other
+  follow-ups are active only after why-here. `topic-ai-default`: catch-all
+  outside the ward and concourses (which carry their own scoped defaults, T1);
+  its arrival route (`east` hub, `south` ward) speaks only in the arrival and
+  its hub directions only in the hub, with neutral lines elsewhere.
 
 - **B2 — The recycling-bin question and the fatal answer.**
   `topic-ai-recycling-bin` "Why is there no recycling bin?", scoped to
