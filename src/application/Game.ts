@@ -435,9 +435,11 @@ export function createGame(dependencies: GameDependencies): Game {
     applyAll(dispatch(command, context), events);
 
     // Phase 4: one reaction pass, plus one extra when a reaction produces a
-    // state-changing event that can enable another rule. A third pass is never
-    // allowed (shared-rules.md §2). Systems return events; Game owns the
-    // buffer and the single publication.
+    // state-changing event that can enable another rule. The extra pass
+    // receives only the events the previous pass produced, never the original
+    // dispatch batch, so a rule that matched the command's own events cannot
+    // match them again. A third pass is never allowed (shared-rules.md §2).
+    // Systems return events; Game owns the buffer and the single publication.
     // Compose the five phase-4 systems once per turn: both allowed passes must
     // reuse the same instances so once-per-turn guards stay intact. The
     // injected seam remains a single supplied function.
@@ -445,7 +447,7 @@ export function createGame(dependencies: GameDependencies): Game {
     const firstPass = react(context, events);
     events.push(...firstPass);
     if (firstPass.some((event) => event.type !== 'message')) {
-      events.push(...react(context, events));
+      events.push(...react(context, firstPass));
     }
     return events;
   };

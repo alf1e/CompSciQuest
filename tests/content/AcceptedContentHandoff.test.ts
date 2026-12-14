@@ -34,11 +34,13 @@ describe('accepted content handoff (HANDOFF §3, §7)', () => {
   it('W6H-QUIZWIRE-01/BME-35/BME-36: every accepted quiz and hint ladder resolves by ID', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/assistance-ward/hints.yaml, the Boole Study quiz and hint
-    // cards under docs/content/1-6-logical-operators/ and walkthrough.md §8.
-    // BME-35/BME-36: the accepted cards carry 24 hints (was 22) and
-    // quiz-final-demonstration replaces quiz-final-press, quizzes stay 16.
+    // cards under docs/content/1-6-logical-operators/, the Relay Tower cards
+    // under docs/content/1-2-1-data-representation/ (11 ladders) and
+    // walkthrough.md §8. BME-35/BME-36: the accepted cards carry 26 hints
+    // (was 24) and quiz-final-demonstration replaces quiz-final-press,
+    // quizzes stay 16.
     expect(authoredBundle.quizzes.all).toHaveLength(16);
-    expect(authoredBundle.hints.all).toHaveLength(24);
+    expect(authoredBundle.hints.all).toHaveLength(26);
     expect(
       authoredBundle.quizzes.getById('quiz-final-demonstration'),
     ).toBeDefined();

@@ -26,7 +26,7 @@ export interface HintSystemDependencies {
 const NO_CONTEXT = 'No hints available here.';
 const EXHAUSTED = 'There is nothing more to suggest just now.';
 const NOT_YET =
-  'Not yet. The loom has not given you enough to offer a hint. Keep at your counts and ask again.';
+  'Not yet. Nothing here has given you enough to offer a hint. Keep at it and ask again.';
 
 export function hintCooldownMessage(remainingTurns: number): string {
   // `remainingTurns` is the true remaining cooldown window: cooldownTurns

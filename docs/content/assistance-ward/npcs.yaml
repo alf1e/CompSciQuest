@@ -9,10 +9,10 @@ authoring:
   conventions:
     - >-
       Every ID and alias comes from the brief and the approved cards (D2). The
-      four pupil actors start in the global actorstate-ready declared by the
-      relay card (1-2-1-data-representation/npcs.yaml), and npc-the-ai is
-      declared in the arrival card (entry-interface/npcs.yaml). This card owns
-      the ward's pupil states, its topics and its nodes.
+      four pupil actors start in the global actorstate-ready declared by this
+      card, and npc-the-ai is declared in the arrival card
+      (entry-interface/npcs.yaml). This card owns the ward's pupil states, its
+      topics and its nodes.
     - >-
       Each ward topic and node carries actorId. Locality appears only in
       isActive as in-room or in-area. The AI's ward catch-all is area-scoped,
@@ -327,6 +327,9 @@ actors:
         topic-kofi-default, topic-kofi-recovered-default.
 
 actorStates:
+  - id: actorstate-ready
+    stateDesc: >-
+      Hands idle, turning towards you. Ready to speak.
   - id: actorstate-ai-reluctant-guide
     stateDesc: >-
       The AI's indicator light burns a tired amber while its pointer rests on a

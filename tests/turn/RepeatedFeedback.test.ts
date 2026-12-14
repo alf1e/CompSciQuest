@@ -28,7 +28,7 @@ import { scopedAliases } from '../fixtures/aliases';
 
 const COUNTING_DONE = 'counting-done';
 const DECK = 'room-counting-deck';
-const TOKEN = 'item-carry-token';
+const ROD = 'item-tally-rod';
 const LAMP = 'item-carry-lamp';
 const DOCK = 'room-relay-dock';
 
@@ -67,16 +67,16 @@ function authoredSuccessText(
 
 describe('repeated interaction feedback (RT-07)', () => {
   it('RT-07: repeating a completed use gives new information without replaying the success line or changing state', () => {
-    const successText = authoredSuccessText(TOKEN, LAMP, DECK);
+    const successText = authoredSuccessText(ROD, LAMP, DECK);
     const fixture = authoredGame({
-      state: producerState(DECK, [TOKEN], {
+      state: producerState(DECK, [ROD], {
         targetPuzzleId: 'puzzle-tally-the-carries',
-        extraFlags: { 'integer-binary-linked': true },
+        extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
       }),
     });
 
     // Fixture guard: the first use really completes and speaks the authored line.
-    const first = fixture.game.submit('use carry token on carry lamp');
+    const first = fixture.game.submit('use tally rod on carry lamp');
     expect(messageTexts(first)).toContain(successText);
     expect(changedFlags(first)).toContain(COUNTING_DONE);
     const settled = gameplaySnapshot(
@@ -84,7 +84,7 @@ describe('repeated interaction feedback (RT-07)', () => {
     );
 
     fixture.bus.batches.length = 0;
-    const repeat = fixture.game.submit('use carry token on carry lamp');
+    const repeat = fixture.game.submit('use tally rod on carry lamp');
 
     expect(messageTexts(repeat).length).toBeGreaterThan(0);
     expect(messageTexts(repeat)).not.toContain(successText);
@@ -119,20 +119,20 @@ describe('repeated interaction feedback (RT-07)', () => {
 
   it('W7C-21: a repeated targeted use joins its clauses with full stops, not semicolons', () => {
     const fixture = authoredGame({
-      state: producerState(DECK, [TOKEN], {
+      state: producerState(DECK, [ROD], {
         targetPuzzleId: 'puzzle-tally-the-carries',
-        extraFlags: { 'integer-binary-linked': true },
+        extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
       }),
     });
 
     // Fixture guard: the first use completes and speaks the authored line.
-    const first = fixture.game.submit('use carry token on carry lamp');
+    const first = fixture.game.submit('use tally rod on carry lamp');
     expect(changedFlags(first)).toContain(COUNTING_DONE);
 
-    const repeat = fixture.game.submit('use carry token on carry lamp');
+    const repeat = fixture.game.submit('use tally rod on carry lamp');
 
     expect(messageTexts(repeat)).toEqual([
-      'The carry token has already been used on the carry lamp. Nothing changes. Try another action or look around.',
+      'The tally rod has already been used on the carry lamp. Nothing changes. Try another action or look around.',
     ]);
   });
 });

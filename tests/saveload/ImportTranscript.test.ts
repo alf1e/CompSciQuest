@@ -135,6 +135,10 @@ function resolvedDescriptionStart(room: {
   );
   const resolved = formatted
     .join('\n')
+    // Authored descriptions continue a line with a literal backslash and
+    // newline; the Markdown renderer drops both, so the expected prefix must
+    // drop them too before its own whitespace collapse runs.
+    .replaceAll('\\\n', '')
     .replaceAll(/\$\{entity-(?:npc|item|scenery):([^}]*)\}/gu, '$1');
   return plain(resolved).slice(0, 48);
 }
