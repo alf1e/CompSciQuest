@@ -359,16 +359,30 @@ definition, an empty ID or an empty list.
 #### Fixture visibility and contents
 
 An item whose declared `initialRoom` names a non-portable fixture stays hidden
-from name resolution and `take` until `open:<fixtureId>` is true: held-item
-visibility reads the `open:` flag for every fixture, door or container alike.
-Opening a `container` fixture emits one engine-generated line naming its
-contents, with each revealed handleable item name in bold Markdown through the
-existing Markdown-block `message` channel and no authored card prose for that
-reveal. A `door` fixture, or a contents-holding item that declares no
-`fixture`, speaks the plain open line instead. An item placed into a fixture
-during play stays nameable and retrievable while the fixture is closed: `put`
-transfers it without setting `open:<fixtureId>`. The unlock/open/close/put/take
-cycle keeps its flags and item transfers as described above.
+from name resolution and `take` until `open:<fixtureId>` is true, unless its
+holder declares `transparent: true`: authored contents of a visible transparent
+holder are nameable while it is closed. Held-item visibility reads the `open:`
+flag for every opaque fixture, door or container alike, through live ownership
+chains only, so a transparent holder inside a closed opaque holder stays hidden
+with its contents. Opening a `container` fixture emits one engine-generated
+line naming its contents, with each revealed handleable item name in bold
+Markdown through the existing Markdown-block `message` channel and no authored
+card prose for that reveal. A `door` fixture, or a contents-holding item that
+declares no `fixture`, speaks the plain open line instead. An item placed into
+a fixture during play stays nameable and retrievable while the fixture is
+closed: `put` transfers it without setting `open:<fixtureId>`. The
+unlock/open/close/put/take cycle keeps its flags and item transfers as
+described above.
+
+Authored contents live-owned by a closed transparent holder are sealed. They
+refuse as a `take`, `use` or `put` source with the holder's resolved
+`refusalText`; a holder with none speaks `It is locked.` while locked and
+`It is closed.` while unlocked but closed, with locked and unlocked carrying
+the meanings above. A sealed refusal transfers nothing, writes no flag and
+claims no take group, and the read-only put predicate `isPutAllowed()` refuses
+a sealed source as the `put` handler does. Examining sealed contents speaks
+the contents item's description; the container-owner suffix in §5.3 belongs to
+an open holder.
 
 #### Targeted use rows
 
@@ -622,7 +636,9 @@ take refusal (§5.4). The fallback is nullish: a resolved `''` is a present
 value. This is in-world feedback under
 [narrative-principles.md §2](../content/narrative-principles.md#2-register-and-voice), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
-by `portable`: it transfers from the player to the room.
+by `portable`: it transfers from the player to the room. A portable item sealed
+in a closed transparent holder refuses under §5.1 instead, after the
+already-carried check and before any group claim.
 
 Grouped take uses card `targetedTakes` rows on the taken item. A row carries
 `roomId` and `effects` with exactly one `set-flag` effect whose value is
@@ -640,7 +656,12 @@ the fixed scenery line (§5.4) with no transfer and no flag change.
 
 `use` and `put` accept a **visible source**: a carried item, a visible room item
 or a visible scenery ID. `use` has an optional target and `put` requires one;
-both targets must be visible. `put` derives `fromOwnerId` from live state —
+both targets must be visible. Sealed transparent contents are visible room
+items by that rule, but refuse as a source before any interaction runs (§5.1).
+The sealed refusal applies to the source only; a sealed item named as a target
+or companion, and `give` or `show` naming sealed contents, follow the
+handlers' ordinary visibility rules. `put` derives `fromOwnerId` from live
+state —
 `player` when the source is carried, otherwise the current room — and sends a
 scenery target's transfer to that room. An unreachable source keeps the source
 refusal (§5.4). This is the runtime allowance for the authored
@@ -1143,8 +1164,13 @@ Events are a stream. `Game.getViewData()` in
 [`src/application/Game.ts`](../../src/application/Game.ts) is the state channel
 for panels that need current aggregates. `GameViewData` and its member views
 are owned by [`src/application/GameViewData.ts`](../../src/application/GameViewData.ts);
-the builders are in [`src/application/game/viewBuilders.ts`](../../src/application/game/viewBuilders.ts).
-This section states only builder-derivation rules.
+the builders are in [`src/application/game/viewBuilders.ts`](../../src/application/game/viewBuilders.ts),
+except the command reference, whose availability builder is
+[`commandReferenceView.ts`](../../src/application/game/commandReferenceView.ts)
+and whose verb presentation is
+[`commandReferenceVerbs.ts`](../../src/application/game/commandReferenceVerbs.ts);
+`commandReferenceView` is re-exported from `viewBuilders.ts`. This section
+states only builder-derivation rules.
 
 - Transcript and transient panels read events. `ScorePanel` reads
   `GameViewData`. No panel computes scores, resolves aliases or decides game
@@ -1174,20 +1200,34 @@ This section states only builder-derivation rules.
   [storage-schema.md §10](storage-schema.md#10-api-contracts). An invalid
   summary carries `status` `invalid` only. The list is built on every call, so
   `SlotsPanel` reads no storage and derives no slot state.
-- `commandReference` is built from current state on every call through
-  `commandReferenceView(state, bundle, { conversationActorId?, quizActive })`.
-  The builder reads a read-only `neutralContext` and the single-owner
-  predicates the handlers use. It derives nothing from the event stream or the
-  last examined object. Item commands use the authored `name` verbatim and
-  actor commands the first alias. Descriptions use `withArticle` and
-  `displayNameOf` (§5.3). Candidate sets: while a quiz is active, only the
-  answer forms; in `won`/`lost` status, only `look` and `inventory`; otherwise
-  entries for the open conversation, visible actors, carried and visible room
-  items, examinable scenery and gated `put` rows. Candidates are deduplicated
-  by command string and capped at six in priority order Talking, puts,
-  open/close entries, carried items, remaining visible room items, then the
-  Here core. `truncated` is set when the deduplicated list exceeds six. Groups
-  stay Talking, Here and Carrying in the view model, with empty groups omitted.
+- `commandReference` is built on every `Game.getViewData()` call through
+  `commandReferenceView(state, bundle, { conversationActorId?, quizActive, world })`.
+  It derives nothing from the event stream or the last examined object, reads
+  a read-only `neutralContext` and the single-owner predicates the handlers
+  use, and mutates no state. Availability collapses the concrete candidate
+  pool by verb, plus unlock, show and `targetedUses` existence checks that
+  mirror the handler gates. No concrete entity command is offered: one
+  template per available verb, transitive verbs as the verb plus one
+  trailing space and intransitives (`look`, `inventory`, `bye`, directions,
+  select ranges) as exact words. Normal play follows the fixed order
+  talk-to, examine, take, use, put, unlock, open, close, show, drop,
+  directions, look, inventory, capped at six with `truncated` when more are
+  available; directions keep authored exit order and appear only when
+  `world.canTraverse` passes. One group per mode: `Talking` for conversation
+  (select range, only when topics exist, plus `bye`) and quiz (select range
+  plus the `answer` template, no group when there are no options),
+  `Here` otherwise, with won/lost showing only `look` and `inventory`.
+  Unlock needs a visible locked effectively lockable target and a carried
+  key accepted under `unlockedBy` (a declared list narrows; an omitted list
+  accepts any carried item), excluding the non-portable-key/portable-target
+  nudge pair. Show needs a carried item and an in-room aliased actor. A
+  `targetedUses` row feeds `use` by row matching alone (current room,
+  visible source with carried items counting as visible and, when present,
+  visible target or visible scenery; prerequisites unread,
+  `useInteraction` never called). Sealed contents of
+  a closed transparent holder feed no take, use or put template. `give`,
+  `hint`, `help` and `score` are deliberately not offered. Descriptions are
+  builder-owned per-verb glosses; the panel renders command strings only.
 - `QuizView.passMark` is the authored `quiz.passMark` count.
   `QuizView.remainingWrong` is `questionCount - quiz.passMark` minus the wrong
   answers in the live attempt, clamped at zero, where `questionCount` is

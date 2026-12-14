@@ -2408,6 +2408,7 @@ items:
     fixture: container
     lockable: true
     locked: true
+    transparent: true
     unlockedBy: []
     refusalText: >-
       The case is screwed fast to the wall, and its glass will not budge. AND
@@ -2442,7 +2443,8 @@ items:
         Locked container holding item-sigil-dot. puzzle-and-trial onSolve
         sets unlocked:item-sigil-case-and and open:item-sigil-case-and, then
         OPEN reveals the dot sigil for an ordinary take. No key item opens
-        it: unlockedBy is the empty list, so the lock accepts nothing.
+        it: unlockedBy is the empty list, so the lock accepts nothing, with
+        the contents nameable through the glass while sealed takes refuse.
       note: >-
         Case ID allocated by editor 2026-12-13 (display-case design, Option
         B). The case's refusalText carries AND's gating voice in place of
@@ -2455,6 +2457,7 @@ items:
     fixture: container
     lockable: true
     locked: true
+    transparent: true
     unlockedBy: []
     refusalText: >-
       The case is screwed fast beside the range, and its glass will not budge.
@@ -2489,7 +2492,8 @@ items:
         Locked container holding item-sigil-plus. puzzle-or-trial onSolve
         sets unlocked:item-sigil-case-or and open:item-sigil-case-or, then
         OPEN reveals the plus sigil for an ordinary take. No key item opens
-        it: unlockedBy is the empty list, so the lock accepts nothing.
+        it: unlockedBy is the empty list, so the lock accepts nothing, with
+        the contents nameable through the glass while sealed takes refuse.
       note: >-
         Case ID allocated by editor 2026-12-13 (display-case design, Option
         B). The case's refusalText carries OR's gating voice in place of
@@ -2502,6 +2506,7 @@ items:
     fixture: container
     lockable: true
     locked: true
+    transparent: true
     unlockedBy: []
     refusalText: >-
       The case is screwed fast beside the bolted door, and its glass will not
@@ -2537,7 +2542,8 @@ items:
         onSolve sets unlocked:item-sigil-case-not and
         open:item-sigil-case-not, then OPEN reveals the negation sigil for
         an ordinary take. No key item opens it: unlockedBy is the empty
-        list, so the lock accepts nothing.
+        list, so the lock accepts nothing, with the contents nameable
+        through the glass while sealed takes refuse.
       note: >-
         Case ID allocated by editor 2026-12-13 (display-case design, Option
         B). The case's refusalText carries NOT's gating voice in place of
@@ -2550,6 +2556,7 @@ items:
     fixture: container
     lockable: true
     locked: true
+    transparent: true
     unlockedBy: []
     refusalText: >-
       The case is screwed fast beside the tray, and its glass will not budge.
@@ -2583,7 +2590,8 @@ items:
         Locked container holding item-sigil-xor. puzzle-xor-trial onSolve
         sets unlocked:item-sigil-case-xor and open:item-sigil-case-xor, then
         OPEN reveals the xor sigil for an ordinary take. No key item opens
-        it: unlockedBy is the empty list, so the lock accepts nothing.
+        it: unlockedBy is the empty list, so the lock accepts nothing, with
+        the contents nameable through the glass while sealed takes refuse.
       note: >-
         Case ID allocated by editor 2026-12-13 (display-case design, Option
         B). The case's refusalText carries XOR's gating voice in place of

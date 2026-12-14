@@ -87,6 +87,10 @@ export interface ItemDefinition {
   // §5.1: default true when lockable; `locked: false` seeds `unlocked:<id>`
   // at new game. It never seeds `open:<id>`.
   readonly locked?: boolean;
+  // §5.1: a `container` fixture whose authored contents stay nameable while
+  // closed; sealed contents refuse as a take/use/put source until opened.
+  // Omit when opaque; valid only on a non-portable `container`.
+  readonly transparent?: boolean;
   // §5.1/§5.2: carried items the lock accepts; omit to accept any carried item
   // and declare [] to accept none (areas.md §7).
   readonly unlockedBy?: readonly string[];

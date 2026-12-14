@@ -26,10 +26,14 @@ const ARRIVAL_TITLE = 'The Arrival Bay';
 // message, so the assertions below stay phrase-based rather than line-exact.
 const ARRIVAL_DESCRIPTION = 'The attendance record lies open';
 
-// Exit labels name their destination room (E-GLO-20..26), so a mention of the
-// arrival room is not arrival text. Only the standalone heading is the room.
+// Arrival text is the arrival room block, never a mere mention of the room:
+// exit lines name their destination after a direction prefix, for example
+// "🔓West: The Arrival Bay". The room block's title is the bare title line, so
+// the title only counts when it is the whole line; the description phrase stays
+// a substring match because it can share a line with other prose.
 function isArrivalText(line: string): boolean {
-  return line.trim() === ARRIVAL_TITLE || line.includes(ARRIVAL_DESCRIPTION);
+  const trimmed = line.trim();
+  return trimmed === ARRIVAL_TITLE || trimmed.includes(ARRIVAL_DESCRIPTION);
 }
 
 async function openImport(page: Page): Promise<FileChooser> {

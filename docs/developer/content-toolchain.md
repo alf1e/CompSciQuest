@@ -93,6 +93,14 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   [application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)
   and [§5.2](application-and-ui.md#52-verb-table-and-handler-signature).
   Generation copies both fields verbatim (§5).
+- **Fixture lock fields.** An item may carry `fixture` (`door` or
+  `container`), boolean `lockable`, `locked` and `transparent`, an
+  `unlockedBy` list of item IDs and a plain-string `unlockNudge`
+  ([areas.md §7](areas.md#7-card-format) owns the meaning). The schema shape
+  (`itemShape` in `tools/content/schema/shapes.ts`) owns structure and types
+  only: every lock field is optional, `transparent` included. Validity
+  belongs to the lock-field checks in the `content-ids` gate (§4).
+  Generation copies a lock field only when the card supplies it (§5).
 - **Actor states.** A top-level `specialDesc` key on an `actorStates` entry
   is retired. `retiredSpecialDescFindings()` in
   `tools/content/schema/findings.ts` reports one `shape` finding per
@@ -274,12 +282,18 @@ gates are summarised here. The gate code in `tools/content/gates/` is the
 executable definition.
 
 - `content-ids` (`tools/content/gates/contentIds.ts`): unique artefact IDs
-  and the fixed prefix set; every reference resolves; an item declaring
-  `lockable`, `locked` or `unlockedBy`, or a non-portable item owning
-  contents, declares `fixture`; room references name rooms, never scenery;
+  and the fixed prefix set; every reference resolves; room references name
+  rooms, never scenery;
   room-description entity markers (`npc`, `item` and `scenery`) are valid,
   resolve to a declared entry and appear only in `rooms[].description`
   ([areas.md §6](areas.md#6-gates)).
+- **Lock fields within `content-ids`** (`tools/content/gates/lockFields.ts`):
+  an item declaring `lockable`, `locked` or `unlockedBy`, or a non-portable
+  item owning contents, declares `fixture`; `transparent: true` requires
+  `portable: false` with `fixture: container`, and `transparent` on a
+  non-item entry is an error-level finding on presence alone, a supplied
+  `transparent: false` included, while `transparent: false` on an item
+  carries no such finding.
 - `quiz-content`: see [combat.md §9](combat.md#9-gates).
 - `puzzle-graph`: see [puzzles.md §10](puzzles.md#10-gates).
 - `world-graph` (`tools/content/gates/world.ts`): exactly one `worlds`
@@ -345,7 +359,11 @@ Mapping is mechanical, not a second authoring pass. `normaliseExit()` renames
 exit `to` to `targetRoomId` before validation and generation;
 `tools/content/adapt.ts` derives `AreaDefinition.roomIds` from `rooms` order,
 renames exit `conditions` to `preconditions` and copies only fields the
-runtime types declare, verbatim, inventing nothing. The generator strips
+runtime types declare, verbatim, inventing nothing. Lock fields copy only
+when the card supplies them: `lockFieldsOf()` in
+`tools/content/adapt.ts` copies a boolean `transparent` verbatim, a supplied
+`false` included, and omits the key when the card supplies none. The
+generator strips
 `authoring:` from every entry, resolves a node's `topicIds` into embedded
 `topics` in declared order, and drops a node's authoring-only `actorId` while
 keeping a topic's optional binding.
