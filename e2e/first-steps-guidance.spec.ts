@@ -236,10 +236,16 @@ test.describe('first-steps guidance surfaces', () => {
     // FS8-46/E2E-57-07 (S6/S8): in conversation the sidebar shows only
     // the select range and `bye`; clicking `bye` fills exactly `bye` —
     // the conversation stays open and nothing is submitted until the
-    // player submits the fill.
+    // player submits the fill. The range reflects the rendered menu, so
+    // derive it from the option count instead of pinning a content count
+    // (on the first Arrival conversation the follow-ups are still gated
+    // on why-here's learn-topic effect).
+    const optionCount = await page
+      .locator('.conversation-options button')
+      .count();
     await expect
       .poll(() => panel.locator('button code').allTextContents())
-      .toEqual(['1-5', 'bye']);
+      .toEqual([`1-${optionCount}`, 'bye']);
     const beforeBye = await transcriptCount(page);
     const byeEntry = await commandReferenceEntry(page, 'bye');
     await byeEntry.click();
@@ -304,7 +310,7 @@ test.describe('first-steps guidance surfaces', () => {
     expect(transcriptLines.join('\n')).not.toContain(CHROME_HINT);
 
     // Derive the printed index from the rendered order (S4/S7: the
-    // "Why am I here?" pick echoes > 1 and loses that line).
+    // "Why am I here?" pick echoes > 1 and retires that `once` line).
     const labels = await page
       .locator('.conversation-options button')
       .allTextContents();
@@ -321,9 +327,22 @@ test.describe('first-steps guidance surfaces', () => {
     await expect(
       page.getByRole('button', { name: 'Why am I here?', exact: true }),
     ).toHaveCount(0);
+    // why-here is `once`, and its learn-topic effect activates the three
+    // nested follow-ups, so the menu keeps the other standing options and
+    // adds those three.
+    const followUps = [
+      'Do you know anything about the ducks?',
+      'What happens if I fail?',
+      'Why is there no recycling bin?',
+    ];
     await expect(page.locator('.conversation-options button')).toHaveCount(
-      labels.length - 1,
+      labels.length - 1 + followUps.length,
     );
+    for (const label of followUps) {
+      await expect(
+        page.getByRole('button', { name: label, exact: true }),
+      ).toBeVisible();
+    }
     // FS8-50 focus return (playtest Finding 2, fixed in fs8-playtest-fixes):
     // after a menu click the command input owns focus again.
     await expect(commandInput(page)).toBeFocused();

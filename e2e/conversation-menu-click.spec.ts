@@ -39,10 +39,11 @@ const REMAINING_OPTION_LABELS = OPTION_LABELS.filter(
   (label) => label !== ROUTE_LABEL,
 );
 
-// Verbatim transcript replies observed in the running app on port 5174. The
-// default topic rotates, so its first reply is the one pinned here.
+// Verbatim transcript replies observed in the running app. The default topic
+// rotates and its route line is room-conditional, so this is the hub variant:
+// openHubConversation runs in the Network Hub, not the arrival bay.
 const DEFAULT_REPLY =
-  'From the arrival bay, east leads to the Network Hub, where the lessons begin. South leads to the Assistance Ward and the controls tutorial, if you want it. I have every confidence in you.';
+  'From the hub, west takes you back to the Arrival Bay, and south to the Assistance Ward and its tutorial. I keep both routes open, in case you change your mind.';
 const ROUTE_REPLY =
   'A very sensible question. The south route leads to the optional Assistance Ward tutorial. East and north reach teaching areas. The in route leads through the Garden Gate to the Boole Study. You may start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
 const UNKNOWN_REPLY =

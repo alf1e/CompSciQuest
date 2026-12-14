@@ -155,7 +155,7 @@ test.describe('import transcript', () => {
     await startNewGame(page);
     await submit(page, 'look');
     const before = await transcript(page);
-    expect(before.some((line) => line.includes(ARRIVAL_TITLE))).toBe(true);
+    expect(before.some((line) => isArrivalText(line))).toBe(true);
 
     await importInvalid(page);
 

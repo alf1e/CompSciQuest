@@ -101,10 +101,14 @@ iterates `bundle.hazards.all` in declaration order:
 
 1. Skip a hazard whose `once` is set and whose `timesFired` is above zero.
 2. Skip a hazard whose `cooldownTurns` has not elapsed since `lastFiredTurn`.
-3. Match the `trigger` against the turn's command and buffered events, then
+3. Match the `trigger` against the turn's command and that pass's events, then
    evaluate `when` against the state as earlier hazards left it. Effects are
    applied before the next hazard's `when` is evaluated, so hazards in one turn
-   see each other's changes. A hazard ID fires at most once per turn.
+   see each other's changes. A hazard ID fires at most once per turn. In the
+   extra reaction pass ([shared-rules.md §2](shared-rules.md#2-turn-pipeline))
+   hazards match that pass's events, including any scheduler tick events the
+   pass produces, never the turn's dispatch batch, so an `on-room-enter` hazard
+   cannot re-match the `room-entered` event the command produced.
 4. Record `timesFired` and `lastFiredTurn`, then apply an `announce-hazard`
    effect and the definition's `effects` in order through the injected
    `EffectApplier`

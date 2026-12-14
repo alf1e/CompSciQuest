@@ -59,7 +59,10 @@ Notes:
   `QuizSystem` has no reactive step beyond auto-hints.
 - A reaction effect can enable another rule. Each rule ID may fire **at most once
   per turn**; a repeat is skipped **silently**. One extra reaction pass is
-  allowed; a third is not.
+  allowed; a third is not. That pass receives only the events the first pass
+  produced: the turn's dispatch batch is not supplied again, so a rule a
+  reaction has just armed can fire on the effect that enabled it but not on an
+  event the command delivered before that reaction ran.
 
 ## 3. Condition
 
@@ -135,8 +138,9 @@ The union is pinned in [`src/core/rules/Trigger.ts`](../../src/core/rules/Trigge
 phase 4. `on-room-enter` also matches the area start room on turn 1 only, with
 no buffered `room-entered` event ([hazards.md §3](hazards.md#3-execution)).
 
-Triggers are checked in phase 4 against the turn's buffered events, final state
-and the command being handled. The command carrier is `TurnContext.command`,
+Triggers are checked in each reaction pass against that pass's events, the state
+as earlier phase-4 rules left it and the command being handled
+([§2](#2-turn-pipeline)). The command carrier is `TurnContext.command`,
 pinned in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures):
 `on-verb` matches `command.kind === trigger.verb`, and `on-item-used` matches a
 `use` command whose `itemId` equals `trigger.itemId`. `Command` is the single

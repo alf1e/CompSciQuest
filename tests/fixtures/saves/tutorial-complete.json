@@ -24,49 +24,35 @@
       },
       "room-relay-hall": {
         "inventory": [
-          "item-comic-sans-cartridge",
-          "item-compliance-notice",
-          "item-boolean-type-tag",
-          "item-switch-housing",
           "item-bin-rack",
           "item-type-legend",
-          "item-carry-token",
-          "item-superposition-duck"
+          "item-compliance-notice",
+          "item-comic-sans-cartridge",
+          "item-bit-pocket"
         ]
       },
       "room-counting-deck": {
-        "inventory": [
-          "item-integer-type-tag",
-          "item-carry-lamp",
-          "item-tally-rod"
-        ]
+        "inventory": ["item-carry-lamp", "item-tally-rod"]
       },
       "room-mark-racks": {
         "inventory": [
-          "item-character-code-slip",
-          "item-colour-code-chip",
-          "item-glyph-tile",
           "item-stamp-pad",
+          "item-glyph-tile",
           "item-mosaic-frame",
-          "item-mark-file",
+          "item-capacity-rule",
           "item-ascii-sheet",
-          "item-spare-tile",
-          "item-capacity-rule"
+          "item-spare-tile"
         ]
       },
       "room-signal-vault": {
         "inventory": [
-          "item-capacity-comparison-slip",
-          "item-depth-comparison-card",
           "item-tone-wedge",
           "item-sound-bench",
-          "item-capacity-ladder",
-          "item-signal-ledger"
+          "item-capacity-ladder"
         ]
       },
       "room-archive-loft": {
         "inventory": [
-          "item-ratio-measure",
           "item-bale-cord",
           "item-bale-press",
           "item-rejected-bales"
@@ -225,6 +211,9 @@
           "item-swatch-book",
           "item-tenancy-agreement"
         ]
+      },
+      "item-bit-pocket": {
+        "inventory": ["item-superposition-duck"]
       },
       "item-ornament-box": {
         "inventory": ["item-wooden-goose"]

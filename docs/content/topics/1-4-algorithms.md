@@ -48,7 +48,7 @@ must be re-allocated before reuse on whichever later card it appears in, with
   references as joke targets.
 - **Arc shape (no new spine key nodes — N2):** each zone ends with one mended
   artefact; the per-zone mending mirrors the spec verbs "write, correct, test and
-  interpret" (L1169). Region synthesis lands in the existing Attention Audit and
+  interpret" (L1169). Region synthesis lands in the existing File Check and
   Final Demonstration nodes, not in a new regional gate.
 - **Comeuppance (Resolution-flavoured, bounded):** reassigned to write the
   machine's documentation; it manages one comment. Dry, in-world.

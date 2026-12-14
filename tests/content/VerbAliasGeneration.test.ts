@@ -353,7 +353,7 @@ describe('VA-GEN verb-alias generation and shape', () => {
     ).not.toMatch(/verb ?aliases?/iu);
   });
 
-  it('VA-GEN-05: the real generated Boole bundle carries the exact section 5.2 declarations plus snuff', () => {
+  it('VA-GEN-05: the real generated bundle carries the exact section 5.2 declarations, plus snuff, plus the four 1-2-1 declarations', () => {
     const both = (
       entry: Record<string, unknown>,
     ): readonly Record<string, unknown>[] => [entry];
@@ -409,6 +409,26 @@ describe('VA-GEN verb-alias generation and shape', () => {
         verb: 'pull',
         pattern: 'impliedTarget',
         targetId: 'item-prompt-press',
+      }),
+      'item-clock-key': both({
+        verb: 'wind',
+        pattern: 'impliedTarget',
+        targetId: 'item-master-switch-lever',
+      }),
+      'item-glyph-tile': both({
+        verb: 'stamp',
+        pattern: 'impliedItem',
+        itemId: 'item-stamp-pad',
+      }),
+      'item-sound-bench': both({
+        verb: 'sample',
+        pattern: 'impliedItem',
+        itemId: 'item-tone-wedge',
+      }),
+      'item-capacity-ladder': both({
+        verb: 'seal',
+        pattern: 'impliedItem',
+        itemId: 'item-capacity-rule',
       }),
     };
     for (const nn of ['00', '01', '10', '11']) {

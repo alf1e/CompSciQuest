@@ -39,12 +39,12 @@ source on the path in §2, from a quiz `onPass` or a puzzle `onSolve`.
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `switch-to-bit`                  | `quiz-relay-prologue` onPass after the engineer lesson (step 2), unscored and harmless                                                          |
 | `data-types`                     | `quiz-relay-types` onPass and `puzzle-bin-the-values` onSolve (steps 4 and 5)                                                                   |
-| `number-conversion`              | `quiz-relay-conversion` onPass and `puzzle-tally-the-carries` onSolve (steps 6 and 7)                                                           |
-| `character-representation`       | `quiz-relay-characters` onPass, `puzzle-verify-the-glyphs` and the `puzzle-file-the-marks` sign off (steps 7 to 9)                              |
-| `graphics-representation`        | `quiz-relay-graphics` onPass and `puzzle-frame-the-mosaic` onSolve (steps 7 and 8)                                                              |
-| `sound-representation`           | `quiz-relay-sound` onPass, `puzzle-sample-the-wave` and the `puzzle-sign-the-signals` sign off (steps 10 to 12)                                 |
-| `data-storage-units`             | `quiz-relay-capacity` onPass and `puzzle-climb-the-ladder` onSolve (steps 10 and 11)                                                            |
-| `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 13 to 15)                                                          |
+| `number-conversion`              | `quiz-relay-conversion` onPass and `puzzle-tally-the-carries` onSolve (steps 7 and 8)                                                           |
+| `character-representation`       | `quiz-relay-characters` onPass and `puzzle-verify-the-glyphs` onSolve (steps 9 and 10)                                                          |
+| `graphics-representation`        | `quiz-relay-graphics` onPass and `puzzle-frame-the-mosaic` onSolve (steps 11 and 12)                                                            |
+| `sound-representation`           | `quiz-relay-sound` onPass and `puzzle-sample-the-wave` onSolve (step 13)                                                                        |
+| `data-storage-units`             | `quiz-relay-capacity` onPass and `puzzle-climb-the-ladder` onSolve (steps 14 and 16)                                                            |
+| `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 17 and 19)                                                         |
 | `logical-operators` (Zone B, W5) | quiz passes and puzzle solves complete the topic; `quiz-final-demonstration` pass (§6 step 34) is the last win-gating quiz and fires `game-won` |
 
 Where both a quiz `onPass` and a puzzle `onSolve` carry `complete-topic` for the
@@ -55,7 +55,7 @@ the puzzle awards its point at completion, with no second completion notice.
 The gate flags are unaffected by that ordering.
 
 The end state is §6 step 34, because the win check also requires every
-covered-topic quiz with questions to have been passed. Step 17 below is the
+covered-topic quiz with questions to have been passed. Step 20 below is the
 Relay Tower milestone. `tutorial-mechanics` and the duck are outside the win
 set and are not completion sources; their status is recorded in
 [`spec-topics.yaml`](spec-topics.yaml).
@@ -269,113 +269,28 @@ cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
   to `room-relay-dock`; on return, the loft's gated `west` lands here, then
   `west` again to the hub.
 
-1. **`room-relay-dock`.** Enter from the Lexicon Dome's ungated east port. The
-   dome is reached from the hub east port (C2.12 and C2.13). The tape carries the heat-haze telegraph `Heat haze off the racks and
-faster clicks.` Read it, then take `item-clock-key`. `west` returns to the
-   Lexicon Dome and `up` leads to the gallery.
-2. **Up → `room-switch-gallery` (first entry).** Carrying the clock key prevents
-   `hazard-relay-overheat`, whose `when` requires both no `gallery-cooled` and no
-   carried key. No life is lost. Talk to `npc-relay-engineer`:
-   `topic-engineer-switch-lesson` starts `quiz-relay-prologue`, which passes 2 of
-   2, scores 0, costs no life and returns here, with `complete-topic
-switch-to-bit`. `topic-engineer-lever-clue` carries the stamped line. The
-   training switch is a fixed fixture, not a gate.
-3. **USE the clock key on the operating lever here.** The matched `targetedUses`
-   row writes `master-set` and `gallery-cooled` in one unscored rehearsal with an
-   in-world message. This opens the gallery's `up` arch to the hall.
-4. **Up → `room-relay-hall`** (gate `master-set`). Read the floor diagram
-   showing five ways out. Take `item-type-legend`, `item-carry-token` and
-   `item-boolean-type-tag`. Ask `npc-predecessor` for
-   `topic-predecessor-duck-handover`, transferring `item-superposition-duck` as a
-   delighted comic beat with no lesson, score or gate. Talk to
-   `npc-bin-warden`: `topic-warden-types-lesson` starts `quiz-relay-types` with
-   `complete-topic data-types`; `topic-warden-legend-clue` and
-   `topic-warden-quest-c1` explain the Boolean link. USE `item-type-legend` on
-   `item-bin-rack` → `type-sorted`.
-5. **Down → gallery. USE `item-boolean-type-tag` on `item-training-bit-switch`**
-   → `boolean-bit-linked`, the C1 quest action in the ancestor room. Solve
-   `puzzle-bin-the-values`, which requires both `type-sorted` and
-   `boolean-bit-linked`, with `complete-topic data-types`. Return `up` to the
-   hall.
-6. **North → `room-counting-deck`** (ungated). Carrying the carry token taken in
-   the hall prevents `hazard-carry-surge`, whose hall tape telegraph is `A stuck
-lamp drips carried ones into a tray.` No life is lost. Talk to
-   `npc-carry-surveyor`: `topic-surveyor-conversion-lesson` starts
-   `quiz-relay-conversion` with `complete-topic number-conversion`;
-   `topic-surveyor-lamp-clue` and `topic-surveyor-quest-c2` explain the integer
-   link. Take `item-integer-type-tag`. USE `item-carry-token` on
-   `item-carry-lamp` → `counting-done`. The surveyor's C2 quest sends the tag
-   back to the hall bins, so the tally sum waits for that link on the way out.
-7. **South → hall. East → `room-mark-racks`** (gate `counting-done`). First USE
-   `item-integer-type-tag` on `item-bin-rack` in the hall →
-   `integer-binary-linked`, which completes `puzzle-tally-the-carries` with
-   `complete-topic number-conversion`. Then go east. Take `item-stamp-pad`,
-   `item-glyph-tile`, `item-character-code-slip`, `item-colour-code-chip` and the
-   capacity rule, which is taken here specifically as the pre-entry
-   countermeasure for the vault. Talk to `npc-character-registrar` and
-   `npc-mosaic-framer`: their teaching topics start `quiz-relay-characters` and
-   `quiz-relay-graphics`, and their clue and quest topics carry the pinned lines.
-   USE `item-stamp-pad` on `item-glyph-tile` → `glyphs-verified`; the flag is
-   written in the execute phase before the glyph-flake hazard is evaluated, so
-   that hazard does not fire. USE `item-glyph-tile` on `item-mosaic-frame` →
-   `mosaic-framed`.
-8. **West → hall. North → deck.** USE `item-character-code-slip` on
-   `item-tally-rod` → C3's `character-code-binary`, and `item-colour-code-chip`
-   on `item-tally-rod` → C4's `pixel-colour-binary`, both in the ancestor deck.
-   Solve `puzzle-verify-the-glyphs` (`glyphs-verified` plus
-   `character-code-binary`) with `complete-topic character-representation`, then
-   `puzzle-frame-the-mosaic` (`mosaic-framed` plus `pixel-colour-binary`) with
-   `complete-topic graphics-representation`. If the tile was framed at step 7,
-   the colour
-   chip action here completes the frame puzzle and the file-marks puzzle in the
-   same turn, awarding the two puzzles' points together.
-9. **South → hall. East → racks.** Solve `puzzle-file-the-marks`, which requires
-   `glyphs-verified`, `mosaic-framed` and `pixel-colour-binary`, so all three
-   mark-racks actions are done, writing `marks-done`. This
-   opens the hall's south arch.
-10. **South → `room-signal-vault`** (gate `marks-done`). Carrying the capacity
-    rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Labels
- flake. Shelf labels must be sealed with the capacity rule.` No life is lost. Take `item-tone-wedge`,
-    `item-depth-comparison-card` and `item-capacity-comparison-slip`. Talk to
-    `npc-wave-sampler` and `npc-capacity-auditor`: their teaching topics start
-    `quiz-relay-sound` and `quiz-relay-capacity`, and their clue topics send the
-    two comparison tools back to the ancestor racks. USE `item-tone-wedge` on
-    `item-sound-bench` → `wave-sampled`. USE `item-capacity-rule` on
-    `item-capacity-ladder` → `capacity-sealed`, the lasting disarm for later
-    vault visits.
-11. **North → hall. East → racks.** USE `item-depth-comparison-card` on
-    `item-glyph-tile` → C5's `bit-depth-sound-image`, and
-    `item-capacity-comparison-slip` on `item-mosaic-frame` → C6's
-    `storage-units-image`, both in the ancestor racks. With those links set,
-    `puzzle-sample-the-wave` (`wave-sampled` plus `bit-depth-sound-image`)
-    completes with `complete-topic sound-representation`, and
-    `puzzle-climb-the-ladder` (`capacity-sealed` plus `storage-units-image`)
-    completes with `complete-topic data-storage-units`. The lift door gate needs
-    only `wave-sampled` and
-    `capacity-sealed` from step 10, so it can open before these comparison
-    actions. The byte-upward multiplier is taught before either is attempted.
-    Return west to the hall.
-12. **`puzzle-sign-the-signals`** (`wave-sampled` plus `capacity-sealed`) writes
-    `signals-done` when a clean sample has been taken and the shelves are
-    sealed, and a player who stalls is missing one of those two actions. This
-    opens the hall's `in` arch.
-13. **In → `room-archive-loft`** (gate `signals-done`). Take `item-bale-cord` and
-    `item-ratio-measure`. Talk to `npc-archive-packer`:
-    `topic-packer-compression-lesson` starts `quiz-relay-compression` with
-    `complete-topic data-compression`, and `topic-packer-press-clue` carries the
-    pinned line. USE `item-bale-cord` on `item-bale-press` → `archive-packed`,
-    which opens the loft's west port.
-14. **Out → hall. South → vault.** USE `item-ratio-measure` on
-    `item-capacity-ladder` → C7's `ratio-size-units`, the ratio link to the
-    taught capacity chain. Return `north` to the hall and `in` to the loft.
-15. **Solve `puzzle-bale-the-archive`** (`archive-packed` plus
-    `ratio-size-units`) with `complete-topic data-compression`. The west exit
-    itself opened at step 13 when the cord was tied.
-16. **West → `room-1-2-concourse`** (gate `archive-packed`), then **west →
-    `room-network-hub`** (ungated dome exit). Every Relay Tower topic has a
-    completion source and the zone can be left cleanly.
-17. **Relay Tower topics complete.** The whole-game win is §6 step 34;
-    continue at §6 step 19.
+Player-facing scenes for these steps: `npm run content:render -- 1-2-1-data-representation --step <step-id> --player-facing`. The step IDs below are the quest's.
+
+1. **`room-relay-dock`** (`step-relay-dock-tape`). Enter from the Lexicon Dome's ungated east port. Read `item-paper-tape` for the heat-haze telegraph and the garbled name. Take `item-clock-key`; note `item-assistance-interface-plaque`. `west` returns to the dome, `up` climbs to the gallery.
+2. **Up to `room-switch-gallery`** (`step-relay-gallery-lesson`). Carrying the clock key skips `hazard-relay-overheat`. Talk to `npc-relay-engineer`: `topic-engineer-switch-lesson` starts `quiz-relay-prologue` (2 of 2, score 0, no life, returns to the gallery) and completes `switch-to-bit`. The training switch is a fixture, not a gate.
+3. **USE the clock key on `item-master-switch-lever`** (`step-relay-gallery-lever`). The matched row writes `master-set` and `gallery-cooled`. The gallery's `up` arch opens to the hall.
+4. **Up to `room-relay-hall`** (gate `master-set`) (`step-relay-hall-types-lesson`). Talk to `npc-bin-warden`: `topic-warden-types-lesson` starts `quiz-relay-types` and completes `data-types`.
+5. **USE `item-type-legend` on `item-bin-rack`** (`step-relay-hall-bins`). After the types quiz the row writes `type-sorted`; `puzzle-bin-the-values` solves. The hall diagram and the room prose together name the ways out.
+6. **Bit and the pocket** (`step-relay-hall-bit`). Ask `npc-predecessor` for `topic-predecessor-duck-handover`: it opens and unlocks `item-bit-pocket` and grants `item-superposition-duck`. Read `item-comic-sans-cartridge` and `item-compliance-notice`; do not use the cartridge (detention bell).
+7. **North to `room-counting-deck`** (`step-relay-deck-lesson`). `hazard-carry-surge-warning` fires in place on first entry: no life, no move. Talk to `npc-carry-surveyor`: `topic-surveyor-conversion-lesson` starts `quiz-relay-conversion` and completes `number-conversion`.
+8. **Prove the carry, then move the marker** (`step-relay-deck-carry`). USE `item-tally-rod` on `item-carry-lamp` to write `counting-done`; USE `item-tally-rod` bare to write `shift-demonstrated`. `puzzle-tally-the-carries` and `puzzle-shift-the-tally` solve. The hall's `east` arch now opens on both flags.
+9. **South to the hall, east to `room-mark-racks`** (`step-relay-racks-stamp`). Take `item-stamp-pad`, `item-glyph-tile`, `item-spare-tile` and `item-capacity-rule`; examine `item-ascii-sheet` (it is pinned, not takeable). Talk to `npc-character-registrar`: `topic-registrar-characters-lesson` starts `quiz-relay-characters`. USE `item-stamp-pad` on `item-glyph-tile` to write `glyphs-verified`; the stamp is applied before the glyph-flake hazard is evaluated, so it does not fire.
+10. **West to the hall, north to the deck** (`step-relay-deck-link`). USE `item-glyph-tile` on `item-tally-rod` to write `character-code-binary`. `puzzle-verify-the-glyphs` solves with `glyphs-verified` and `character-code-binary`.
+11. **South to the hall, east to the racks** (`step-relay-racks-framer`). Talk to `npc-mosaic-framer`: `topic-framer-graphics-lesson` starts `quiz-relay-graphics`.
+12. **Set the frame** (`step-relay-racks-frame`). USE `item-glyph-tile` on `item-mosaic-frame` to write `mosaic-framed`; `puzzle-frame-the-mosaic` solves and writes `marks-done`. The hall's `south` arch opens. The spare tile on the frame is refused with a message and no flag.
+13. **West to the hall, south to `room-signal-vault`** (gate `marks-done`) (`step-relay-vault-lesson`, then `step-relay-vault-sample`). Carrying the capacity rule skips `hazard-bit-rot`. Talk to `npc-wave-sampler`: `topic-sampler-sound-lesson` starts `quiz-relay-sound`. USE `item-tone-wedge` on `item-sound-bench` to write `wave-sampled`; `puzzle-sample-the-wave` solves.
+14. **The auditor's lesson** (`step-relay-vault-capacity-lesson`). Talk to `npc-capacity-auditor`: `topic-auditor-capacity-lesson` starts `quiz-relay-capacity`.
+15. **North to the hall, east to the racks** (`step-relay-racks-picture-size`). USE `item-mosaic-frame` bare to write `storage-units-image`.
+16. **West to the hall, south to the vault** (`step-relay-vault-seal`). USE `item-capacity-rule` on `item-capacity-ladder` to write `capacity-sealed`; `puzzle-climb-the-ladder` solves and writes `signals-done`. The hall's `in` lift opens.
+17. **North to the hall, in to `room-archive-loft`** (gate `signals-done`) (`step-relay-loft-lesson`). Talk to `npc-archive-packer`: `topic-packer-compression-lesson` starts `quiz-relay-compression`.
+18. **Out to the hall, south to the vault** (`step-relay-vault-sizes`). USE `item-capacity-ladder` bare to write `ratio-size-units`.
+19. **North to the hall, in to the loft** (`step-relay-loft-bale`). USE `item-bale-cord` on `item-bale-press` to write `archive-packed`; `puzzle-bale-the-archive` solves and awards its point. The `data-compression` completion notice already fired at the packer's quiz in step 17, so the bale adds no second notice. The cord on `item-rejected-bales` is refused with a message and no flag. The loft's `west` port opens.
+20. **The payoff walk** (`step-relay-loft-bale`, same final step). The trace records the walk `out` to `room-relay-hall` for Bit's restored default, then `down` twice to `room-relay-dock` for the finished tape, then `west` through the Lexicon Dome to `room-network-hub`, then `in` to `room-1-6-concourse`. The loft's gated `west` port is the alternate exit. Relay Tower topics are complete; the whole-game win is §6 step 34, continue at §6 step 19.
 
 ## 3. Gate conditions and their in-world satisfaction
 
@@ -387,44 +302,44 @@ driving `ward complete` but gating nothing
 ([storage-schema.md §3.3](../developer/storage-schema.md#33-invariants)). None of
 the opening AI topics sets a gate flag.
 
-| Room exit / gate            | Condition        | Satisfied by               | Two discoverable clues (N6)                |
-| --------------------------- | ---------------- | -------------------------- | ------------------------------------------ |
-| Arrival south → Intake      | none             | C2.1                       | Arrival prose; `topic-ai-why-here` reply   |
-| Hub south → Intake          | none             | C2.1                       | Hub prose; `topic-ai-escape`               |
-| Hub east → Lexicon Dome     | none             | C2.12                      | Hub prose; `item-port-label`               |
-| Hub north → Concourse       | none             | C2.12                      | Hub prose; THE RULE MACHINE label          |
-| Dome `west` → Hub           | none             | C2.13                      | Dome prose; _West_ way-through             |
-| Dome `east` → Relay dock    | none             | C2.13                      | Dome prose; slate by the east arch         |
-| Gallery `up` → Hall         | `master-set`     | step 3 clock key on lever  | Stamped housing line; engineer lever clue  |
-| Hall `east` → Mark racks    | `counting-done`  | step 6 carry token on lamp | Painted route diagram; surveyor lamp line  |
-| Hall `south` → Signal vault | `marks-done`     | step 9 sign off            | Painted route diagram; framer file clue    |
-| Hall `in` → Archive loft    | `signals-done`   | step 12 sign off           | Painted route diagram; auditor ledger clue |
-| Loft `west` → Lexicon Dome  | `archive-packed` | step 13 bale cord on press | Loft press notice; packer press clue       |
+| Room exit / gate            | Condition                              | Satisfied by                      | Two discoverable clues (N6)                                |
+| --------------------------- | -------------------------------------- | --------------------------------- | ---------------------------------------------------------- |
+| Arrival south → Intake      | none                                   | C2.1                              | Arrival prose; `topic-ai-why-here` reply                   |
+| Hub south → Intake          | none                                   | C2.1                              | Hub prose; `topic-ai-escape`                               |
+| Hub east → Lexicon Dome     | none                                   | C2.12                             | Hub prose; `item-port-label`                               |
+| Hub north → Concourse       | none                                   | C2.12                             | Hub prose; THE RULE MACHINE label                          |
+| Dome `west` → Hub           | none                                   | C2.13                             | Dome prose; _West_ way-through                             |
+| Dome `east` → Relay dock    | none                                   | C2.13                             | Dome prose; slate by the east arch                         |
+| Gallery `up` → Hall         | `master-set`                           | step 3 clock key on lever         | Key tag "For the master switch above"; engineer lever clue |
+| Hall `east` → Mark racks    | `counting-done` + `shift-demonstrated` | step 8 rod on lamp, then bare rod | Floor diagram; hall tape and rod card                      |
+| Hall `south` → Signal vault | `marks-done`                           | step 12 frame puzzle              | Floor diagram; glyph tile and frame description            |
+| Hall `in` → Archive loft    | `signals-done`                         | step 16 climb puzzle              | Floor diagram; notice and ladder                           |
+| Loft `west` → Lexicon Dome  | `archive-packed`                       | step 19 cord on press             | Press plate; packer press clue                             |
 
 ## 4. Reachability table (opening areas, Assistance Ward, concourses and Relay Tower)
 
 Declarations are in the cards named in §2; this table records where each kind
 is reached.
 
-| Kind               | Declarations                                                                                         | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rooms              | arrival, network hub, ward rooms and Relay Tower rooms from dock to loft, as declared in their cards | `room-arrival` is the world boot start; hub via its east exit or ward via `room-arrival` south; ward rooms via C2.1 to C2.5; `room-relay-dock` via hub east to the dome, then dome east; gallery via dock `up`; hall via gallery `up` after `master-set`; deck, racks, vault and loft via the four hall arches; each spoke returns to the hall and the loft's gated west port enters the Lexicon Dome (§4.1), whose ungated west port returns to the hub                                                                                                                                      |
-| Exits              | all declared in the in-scope area cards                                                              | opening and ward gates in §3; the hub's five live exits (`west`, `south`, `east`, `north`, `in`); dock `west` and `up`; gallery `down` and gated `up`; hall `down` plus four arches (three gated); each spoke's return; loft `out` and gated `west`                                                                                                                                                                                                                                                                                                                                           |
-| Items              | items declared in the Relay Tower, opening and ward cards                                            | each `initialRoom` is on the path. `item-clock-key` is in the dock, `item-carry-token` in the hall and `item-capacity-rule` in the mark racks so each is takeable before its hazard room. The quest tools start with their asking resident and are used in an ancestor room. `item-superposition-duck` starts in the hall and is granted by the predecessor on the duck topic, so the handover and the collection tally agree. `item-paper-tape` is a fixed fixture in the dock so the printed warning can be examined. Fixed fixtures have in-voice refusals and cannot be taken (P-TAKE-01) |
-| Collectables       | `item-duck-clive` in the ward and `item-superposition-duck` in the hall                              | CLIVE is hidden until the practice cabinet opens and counts permanently. The Super(position) Duck is granted by the predecessor as a comedy beat, is collected with `collection: duck`, and carries no course fact, gate, score, quiz or hint target                                                                                                                                                                                                                                                                                                                                          |
-| NPC topics         | Relay Tower actor topics declared in the card                                                        | every teaching resident owns one live quiz handoff and one quest invitation; clue topics reach the byte identical lines; the predecessor owns the duck handover and the comic sans beat; catch-alls carry their actor's room scope and the predecessor's is global (T2, T5). Once-only, no-effect, in-room confirmations are among them, owned by the relevant actor, selected from the numbered menu after their task is complete and gated only by that task's flag, quiz pass or puzzle solve                                                                                              |
-| Quizzes            | Relay Tower quizzes plus the ward orientation quiz                                                   | each has a live teaching owner on the path. The prologue is unscored and harmless on pass; the scored quizzes score 1 on pass and stay with the quiz owner. On fail, a scored quiz loses a life and returns to the hall; a prologue fail returns to the gallery and loses no life                                                                                                                                                                                                                                                                                                             |
-| Puzzles            | Relay Tower puzzles plus the ward root                                                               | bin, tally, the verify and frame siblings, the file marks sign off, the sample and climb siblings, the sign signals sign off and the bale archive. Every requirement flag has a producing `targetedUses` row or a puzzle onSolve; the graph is acyclic and fully reachable                                                                                                                                                                                                                                                                                                                    |
-| Hazard triggers    | Relay Tower hazards; none in the ward                                                                | the three entry traps are prevented on the accepted path by carrying the clock key, carry token and capacity rule. Glyph flake is disarmed in the execute phase before it is evaluated and the cartridge is left unused. Each remains triggerable in an alternate careless state, with one life loss and a return to the hall                                                                                                                                                                                                                                                                 |
-| Hint targets       | Relay Tower and ward ladders                                                                         | every hint target topic, quiz and puzzle exists on the path. Quest ladders open on an `any` of `turns-since` and two failed quiz attempts; later rungs use incrementing `hints-shown:<sequenceId>` values; cooldown 2, no penalty                                                                                                                                                                                                                                                                                                                                                             |
-| Conversation nodes | the opening and ward nodes                                                                           | the Relay Tower uses `actorstate-ready` with no conversation nodes, so no node gates a teaching beat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Kind               | Declarations                                                                                         | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rooms              | arrival, network hub, ward rooms and Relay Tower rooms from dock to loft, as declared in their cards | `room-arrival` is the world boot start; hub via its east exit or ward via `room-arrival` south; ward rooms via C2.1 to C2.5; `room-relay-dock` via hub east to the dome, then dome east; gallery via dock `up`; hall via gallery `up` after `master-set`; deck, racks, vault and loft via the four hall arches; each spoke returns to the hall and the loft's gated west port enters the Lexicon Dome (§4.1), whose ungated west port returns to the hub                                                                                                                                                                                                                   |
+| Exits              | all declared in the in-scope area cards                                                              | opening and ward gates in §3; the hub's five live exits (`west`, `south`, `east`, `north`, `in`); dock `west` and `up`; gallery `down` and gated `up`; hall `down` plus four arches (three gated); each spoke's return; loft `out` and gated `west`                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Items              | items declared in the Relay Tower, opening and ward cards                                            | each `initialRoom` is on the path. `item-clock-key` in the dock and `item-capacity-rule` in the mark racks are takeable before their hazard rooms; the other tools sit with their puzzle. The quest tools sit in the rooms where their puzzles live, and the asking resident points to them. `item-superposition-duck` starts inside `item-bit-pocket` in the hall and is granted when the predecessor's duck topic opens the pocket, so the handover and the collection tally agree. `item-paper-tape` is a fixed fixture in the dock so the printed warning and the finished line can be examined. Fixed fixtures have in-voice refusals and cannot be taken (P-TAKE-01) |
+| Collectables       | `item-duck-clive` in the ward and `item-superposition-duck` in the hall                              | CLIVE is hidden until the practice cabinet opens and counts permanently. The Super(position) Duck is granted by the predecessor as a comedy beat, is collected with `collection: duck`, and carries no course fact, gate, score, quiz or hint target                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| NPC topics         | Relay Tower actor topics declared in the card                                                        | every teaching resident owns one live quiz handoff and one quest invitation; clue topics reach the byte identical lines; the predecessor owns the duck handover and the comic sans beat; catch-alls carry their actor's room scope, including the predecessor's hall scope (T2, T5). Once-only, no-effect, in-room confirmations are among them, owned by the relevant actor, selected from the numbered menu after their task is complete and gated only by that task's flag, quiz pass or puzzle solve                                                                                                                                                                   |
+| Quizzes            | Relay Tower quizzes plus the ward orientation quiz                                                   | each has a live teaching owner on the path. The prologue is unscored and harmless on pass; the scored quizzes score 1 on pass and stay with the quiz owner. On fail, a scored quiz loses a life and returns to the hall; a prologue fail returns to the gallery and loses no life                                                                                                                                                                                                                                                                                                                                                                                          |
+| Puzzles            | Relay Tower puzzles plus the ward root                                                               | bin, tally, shift, verify, frame, sample, climb and bale. Every requirement flag has a producing `targetedUses` row or a puzzle `onSolve`; the graph is acyclic and fully reachable                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Hazard triggers    | Relay Tower hazards; none in the ward                                                                | the three entry traps are avoided on the accepted path by carrying the clock key, proving the carry before leaving the deck, and carrying the capacity rule. The gallery warning and penalty stay in the gallery; the deck warning stays in place and its penalty returns to the hall; the vault warning and penalty return to the hall. Glyph flake is room-gated and disarmed by the correct stamp before it is evaluated; the detention bell is room-gated and the cartridge is left unused. Each remains triggerable in a careless state, with one life loss, and no gate is bypassed                                                                                  |
+| Hint targets       | Relay Tower and ward ladders                                                                         | every hint target topic, quiz and puzzle exists on the path. Eight puzzle ladders open on `turns-since`; bin, verify, climb and bale also accept two failed quiz attempts; the three quiz ladders open on two failed attempts. Later rungs use incrementing `hints-shown:<sequenceId>`; cooldown 2, no penalty                                                                                                                                                                                                                                                                                                                                                             |
+| Conversation nodes | the opening and ward nodes                                                                           | the Relay Tower declares no conversation nodes; actor states gate topic availability, and no node gates a teaching beat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ### 4.1 Reachability proof for the Lexicon Dome (`area-1-2-concourse`)
 
 | Kind            | Declarations                                                                                                                                                        | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                  |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rooms           | one, `room-1-2-concourse`, the starting room of its own area                                                                                                        | entered east from `room-network-hub`, east from it into `room-relay-dock`, and west from `room-archive-loft` after `archive-packed`                                                                                                                                                                                                                                                     |
-| Exits           | `west → room-network-hub`, `east → room-relay-dock`, both ungated                                                                                                   | C2.13 on the outward path; step 16 on the return. Both are open on first entry and on every return, so neither direction can soft-lock. The two dark sockets declare no exit and reach no unbuilt zone                                                                                                                                                                                  |
+| Exits           | `west → room-network-hub`, `east → room-relay-dock`, both ungated                                                                                                   | C2.13 on the outward path; step 20 on the return. Both are open on first entry and on every return, so neither direction can soft-lock. The two dark sockets declare no exit and reach no unbuilt zone                                                                                                                                                                                  |
 | Items           | fixed items declared in the card: `item-token-note`, `item-neighbour-note`, `item-learned-link-note`, `item-follow-note`, `item-section-slate`, `item-dark-sockets` | all start in `room-1-2-concourse` (the four notes on the desk in one pile) and are examinable via their ratified aliases. The top sheet is named **token note** in the room prose, giving the player a discoverable noun, since `look` prints no item list. None is portable, none carries a flag, `useText`, `targetedUses`, score or collection, so none can be lost or block a route |
 | NPC topics      | `topic-ai-lexicon-greeting` and `topic-ai-lexicon-default`, bound to `npc-the-ai`                                                                                   | selected from the numbered menu by the prompt "What do you think of the lower storeys?" (match kind `ask`, empty `objectIds`, not keyword matching). Active only in `room-1-2-concourse`. `once` stops replay on later transits. Other menu picks reach the dome scoped `topic-ai-lexicon-default`. It owns no quiz, puzzle, flag, gate or teaching beat                                |
 | Quizzes         | none                                                                                                                                                                | no question ID or assessment object exists here; the Relay Tower quizzes are unchanged and their scored-quiz failures still return to `room-relay-hall`                                                                                                                                                                                                                                 |

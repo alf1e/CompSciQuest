@@ -5,6 +5,7 @@ areaId: 1-2-1-data-representation
 status: approved
 topicIds:
   [
+    switch-to-bit,
     data-types,
     number-conversion,
     character-representation,
@@ -14,61 +15,73 @@ topicIds:
     data-compression,
   ]
 
+authoring:
+  notes: >-
+    Eleven ladders: eight puzzle ladders and three quiz ladders. Two automatic
+    ladders that only confirmed a gate were deleted with the confirmation
+    puzzles they served, and the counters they read died with them. The quiz
+    ladders are separate because their misconceptions are not the puzzle
+    action: the slip sits in the question evidence, so the ladder resolves
+    mid-quiz through the active quiz and stops mattering once the quiz is
+    passed. Quiz ladders carry no `autoOfferAfter`, since the player asks during
+    the quiz and two wrong answers is the only stuck evidence they read. Every
+    ladder carries `cooldownTurns` 2, and puzzle ladders add `autoOfferAfter`
+    12. Level 1 uses the pinned stuck evidence and every later level unlocks on
+    the ladder's own `hints-shown` counter. The final rung of every ladder names
+    the place, the fixture and the principle, and withholds the exact command
+    and every worked figure. Rungs for a link action are phrased as where the
+    action happens, so a trip made unaided never makes a rung false. No level
+    sets a score penalty.
+
 hintSequences:
   - id: hint-bin-values
     targets: [data-types, puzzle-bin-the-values, room-relay-hall]
     levels:
       - level: 1
-        text: |-
-          Bore da. The warden stands beside the five bins in the relay hall. Read the legend card she holds and the bin labels on the five bins together. Match each sample to a kind word before you choose a bin. Right bin, right sample.
+        text: >-
+          The warden stands by the five open bins, one thumb holding a flaking
+          label flat. Read the legend and the bin labels together. A value
+          needs its type before the machine trusts it.
         unlock:
           kind: any
           of:
             - kind: counter-at-least
-              key: turns-since:puzzle-bin-the-values
-              value: 0
-            - kind: counter-at-least
               key: failed-attempts:quiz-relay-types
               value: 2
+            - kind: counter-at-least
+              key: turns-since:puzzle-bin-the-values
+              value: 8
       - level: 2
-        text: |-
-          The warden taps the legend card. Her lesson words name the five kinds. A switch sample belongs with the Boolean kind line on the legend card. Read the matching kind line on the legend card for each sample.
+        text: >-
+          Match the kind word, not the look. A switch and a letter can share a
+          tray and still belong to different kinds. Read one legend line, then
+          find that same word on a bin.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 1 }
       - level: 3
-        text: |-
-          The warden glances down the stair towards the switch gallery. Ask her about the boolean type tag here in the hall. She gives you the tag then. Take it down to the training bit switch in the switch gallery and use it on that switch.
+        text: >-
+          Take one sample at a time. Read its kind on the legend, find the bin
+          whose label carries the same word, and let the warden check it. Right
+          bin, right sample.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 2 }
-      - level: 4
-        text: |-
-          The warden waits beside the bins. Take one sample at a time. Read its kind line on the legend card and put it in the bin whose label carries that kind word. Use the type legend on the type bins when the samples sit with their labels. Right bin, right sample.
-        unlock:
-          { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 3 }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: sort five samples into the five type bins. Obstacle: the bins carry no
-        useful labels until the legend is read. Misconception: a sample looks as if
-        it belongs somewhere by its appearance alone, without matching the kind a
+        Goal: sort the five samples into the five type bins. Obstacle: the bins
+        and the samples look alike until the legend is read. Misconception: a
+        sample can be filed by its appearance, without matching the kind word a
         bin accepts.
       deliverer: npc-bin-warden
       fairness: >-
-        The legend text and the warden line are the two discoverable N6 clue objects and
-        neither is quoted. The any unlock helps a player stalled before the puzzle
-        activates, and wrong answers on quiz-relay-types feed the second branch.
-        Level 2 connects the switch to the Boolean kind. Level 3 names only the
-        ancestor gallery and the switch to bin link. Level 4 gives a procedure and
-        leaves every choice to the player. W7 must record whether a wrong answer
-        changes the next attempt, as the difficulty and fairness guidance requires.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The legend card and the warden's types lesson are the two pinned clue
+        surfaces, and neither is quoted here. Level 1 unlocks on two wrong
+        answers on the types quiz or eight active turns on the bin puzzle,
+        which is genuine stuck evidence (H3). The final rung names the hall
+        bins, the legend and the kind-word match, and still withholds the action
+        and every sample's kind. `autoOfferAfter` 12 is genuine stuck evidence
+        under difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-bin-the-values': PuzzleSystem
         'failed-attempts:quiz-relay-types': wrong quiz answers
@@ -78,20 +91,22 @@ hintSequences:
     targets: [number-conversion, puzzle-tally-the-carries, room-counting-deck]
     levels:
       - level: 1
-        text: |-
-          The surveyor taps the carry lamp and looks at the tray. Read the tally rod card wired to the tally rod by his elbow. Listen to the surveyor's words about the lamp. Both objects describe what happens to a carried one.
+        text: >-
+          The surveyor crouches by the bench with the tally rod, and the lamp
+          drips into its tray, each drop ringing the tin. Watch where the
+          carried ones land. The card wired to the rod says what a carry does
+          next.
         unlock:
-          kind: any
-          of:
-            - kind: counter-at-least
-              key: turns-since:puzzle-tally-the-carries
-              value: 0
-            - kind: counter-at-least
-              key: failed-attempts:quiz-relay-conversion
-              value: 2
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-tally-the-carries,
+            value: 8,
+          }
       - level: 2
-        text: |-
-          The surveyor straightens and points at the rod marks. His lesson words cover binary addition and the carry to the next column. A carried one is added to the next column, so work from the rightmost column. Keep that next column in mind as you add.
+        text: >-
+          A carried one does not vanish. It moves into the next column, so the
+          columns are worked from the right. Settle each carry before you move
+          left.
         unlock:
           {
             kind: counter-at-least,
@@ -99,70 +114,121 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: |-
-          The surveyor taps his sleeve. The integer type tag is clipped to the surveyor's sleeve here. Take it to the type bins in the hall. Use the integer type tag on the type bins there.
+        text: >-
+          The counting deck, the lamp and the rod all work one column at a
+          time. A carried one belongs to the next place, not the tray, and the
+          rod card says which place that is. When the tray and the rod agree,
+          the deck's count is ready for the surveyor.
         unlock:
           {
             kind: counter-at-least,
             key: hints-shown:hint-tally-carries,
             value: 2,
           }
-      - level: 4
-        text: |-
-          The surveyor grins at the lamp. It is just a carry. Take the carry token from the bench in the relay hall. Bring it to the carry lamp on the counting deck and use it on the lamp. Then work the columns from right to left with each carried one in the next column.
+    autoOfferAfter: 12
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: prove the carry and settle the deck tally. Obstacle: the lamp
+        drips spare ones into the tray while the surveyor talks over it.
+        Misconception: the columns can be added without giving the extra value
+        somewhere to go.
+      deliverer: npc-carry-surveyor
+      fairness: >-
+        The deck line about the dripping lamp and the tally rod card are the two
+        pinned clue surfaces, and neither is quoted here. Level 1 unlocks on
+        eight active turns on the tally puzzle only, because the conversion quiz
+        stall is owned by its quiz ladder. The final rung names the deck, the
+        lamp, the rod and the tray, and withholds the action and every worked
+        sum. `autoOfferAfter` 12 is genuine stuck evidence under
+        difficulty-and-fairness.md §2.4 and H3.
+      counterProducers:
+        'turns-since:puzzle-tally-the-carries': PuzzleSystem
+        'hints-shown:hint-tally-carries': show-hint
+
+  - id: hint-shift-the-tally
+    targets:
+      [
+        number-conversion,
+        puzzle-shift-the-tally,
+        room-counting-deck,
+        room-relay-hall,
+      ]
+    levels:
+      - level: 1
+        text: >-
+          The surveyor's rod carries a marker, and the tray sits under the lamp
+          with its rim standing a finger higher than the rest. Look at the
+          grooves the marker can take. Each groove is a larger place than the
+          one before.
         unlock:
           {
             kind: counter-at-least,
-            key: hints-shown:hint-tally-carries,
-            value: 3,
+            key: turns-since:puzzle-shift-the-tally,
+            value: 8,
+          }
+      - level: 2
+        text: >-
+          On the counting deck, moving the marker one groove changes the value
+          by place, not by one. The tray gives a dry tick when the bits outgrow
+          the places they have. With that warning in mind, let the tray speak
+          before you trust the new place.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-shift-the-tally,
+            value: 1,
           }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: work the addition and clear the stray carry so the lamp stops.
-        Obstacle: the lamp drips spare ones into the tray while the surveyor talks
-        over it. Misconception: the columns can be added without giving the extra
-        value somewhere to go.
+        Goal: show what moving the tally does and where its places stop.
+        Obstacle: the marker has grooves but no labels, and the tray only
+        complains. Misconception: a shift changes the value by one, or the tray
+        warning is decoration.
       deliverer: npc-carry-surveyor
       fairness: >-
-        The tally rod marks and the surveyor line are the two N6 clue objects. The any
-        unlock covers a player stalled before activation and the conversion quiz
-        branch covers wrong answers. Level 2 joins the mark pattern to the carry.
-        Level 3 names only the ancestor hall and the integer to binary link. No
-        shift or overflow number appears. W7 must check that the next attempt
-        changes after a wrong answer.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The surveyor's shift lesson and his overflow lesson are the two pinned
+        clue surfaces, and neither is quoted here. Level 1 unlocks on eight
+        active turns on the shift puzzle only, which is genuine stuck evidence
+        (H3). The final rung names the deck, the rod marker and the tray, and
+        withholds the action, every number and any overflow limit. The rung
+        stays qualitative, so no shifted result is claimed. `autoOfferAfter` 12
+        is genuine stuck evidence under difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
-        'turns-since:puzzle-tally-the-carries': PuzzleSystem
-        'failed-attempts:quiz-relay-conversion': wrong quiz answers
-        'hints-shown:hint-tally-carries': show-hint
+        'turns-since:puzzle-shift-the-tally': PuzzleSystem
+        'hints-shown:hint-shift-the-tally': show-hint
 
   - id: hint-verify-glyphs
     targets:
-      [character-representation, puzzle-verify-the-glyphs, room-mark-racks]
+      [
+        character-representation,
+        puzzle-verify-the-glyphs,
+        room-mark-racks,
+        room-counting-deck,
+      ]
     levels:
       - level: 1
-        text: |-
-          The registrar lines tiles up at the rack. Look at the chipped corner on the glyph tile. The chipped corner is the part the stamp pad must cover. Listen to the registrar's words about the stamp pad covering the chipped corner.
+        text: >-
+          The registrar lines tiles up at the rack, and her ruler taps the tray
+          edge. The glyph tile's corner is filmed with grey dust, and the ruler
+          has not numbered it yet. Look at the tile and the registrar's words
+          together.
         unlock:
           kind: any
           of:
             - kind: counter-at-least
-              key: turns-since:puzzle-verify-the-glyphs
-              value: 0
-            - kind: counter-at-least
               key: failed-attempts:quiz-relay-characters
               value: 2
+            - kind: counter-at-least
+              key: turns-since:puzzle-verify-the-glyphs
+              value: 8
       - level: 2
-        text: |-
-          The registrar taps the tile tray. Her lesson words say each character is stored as a number. That lesson point sits behind the stamp pad step here. The stamp pad covers the chipped corner on the glyph tile.
+        text: >-
+          The stamp settles the dust, and the number is tied where the tally rod
+          lies. The stamp pad's felt is dark and soft. The corner can be pressed
+          clean here in the racks before the tile travels.
         unlock:
           {
             kind: counter-at-least,
@@ -170,8 +236,10 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: |-
-          The registrar points towards the counting deck. The character code slip belongs to the mark racks work. Take the slip to the tally rod on the counting deck. Use the character code slip on the tally rod there.
+        text: >-
+          The number is tied beside the rod marks on the counting deck, where
+          the grooves are worn bright and the tile's character stands as a
+          binary pattern. The registrar's number travels with the mark.
         unlock:
           {
             kind: counter-at-least,
@@ -179,8 +247,11 @@ hintSequences:
             value: 2,
           }
       - level: 4
-        text: |-
-          Lovely. Take the character code slip to the tally rod on the counting deck and use it there. Then use the stamp pad on the glyph tile first. The stamp pad covers the chipped corner and the grey dust.
+        text: >-
+          Back in the racks, the stamped and numbered tile is ready to be filed.
+          The registrar checks the corner and the code together, her row
+          already straight, and the file takes the tile whole. Stamp, tie, file,
+          and never the other way round.
         unlock:
           {
             kind: counter-at-least,
@@ -191,26 +262,21 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: stamp the glyph tile before a mark tool is lifted. Obstacle: a chipped
-        corner and grey dust cover the tile corner. Misconception: the tile can be
-        lifted before the stamp pad covers the chipped corner and the grey dust.
+        Goal: stamp the chipped corner, tie the mark's number on the deck and
+        file the tile. Obstacle: the corner is dusty and the mark has no number
+        yet. Misconception: the stamp waits for the deck, or the tile can be
+        filed on the corner alone.
       deliverer: npc-character-registrar
       fairness: >-
-        The glyph tile with its chipped corner and grey dust and the registrar's
-        words about the stamp pad are the two N6 clue objects. The any unlock
-        covers pre activation stalling and the characters quiz branch. Level 2
-        points back to the registrar lesson words. Level 3 names the character
-        code slip as belonging to the mark racks work and the tally rod on the
-        counting deck. No set membership and
-        no particular character key is fixed. W7 must confirm the next attempt
-        changes after a wrong answer.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The glyph tile text and the registrar's glyph clue are the two pinned
+        clue surfaces, and neither is quoted here. Level 1 unlocks on two wrong
+        answers on the characters quiz or eight active turns on the verify
+        puzzle, which is genuine stuck evidence (H3). The final rung names the
+        racks, the tile, the registrar and the stamp-tie-file order, and
+        withholds the action and every code. The deck rung says where the tie
+        happens, so a trip made unaided leaves it true, and no rung claims the
+        stamp needs the deck first. `autoOfferAfter` 12 is genuine stuck
+        evidence under difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-verify-the-glyphs': PuzzleSystem
         'failed-attempts:quiz-relay-characters': wrong quiz answers
@@ -220,20 +286,22 @@ hintSequences:
     targets: [graphics-representation, puzzle-frame-the-mosaic, room-mark-racks]
     levels:
       - level: 1
-        text: |-
-          The framer kneels beside the mosaic frame in the mark racks. Forgive the frame. Read the mark file chained here. Listen to the framer's words beside the frame. Both explain what the frame needs from a tile.
+        text: >-
+          The framer kneels by the leaning frame, wiping its glass until the
+          cloth squeaks. Listen for her words about pixels and channels. The
+          frame wants a tile that is stamped and numbered.
         unlock:
-          kind: any
-          of:
-            - kind: counter-at-least
-              key: turns-since:puzzle-frame-the-mosaic
-              value: 0
-            - kind: counter-at-least
-              key: failed-attempts:quiz-relay-graphics
-              value: 2
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-frame-the-mosaic,
+            value: 8,
+          }
       - level: 2
-        text: |-
-          The framer wipes the frame glass with her sleeve. A raster image stores a colour value in each pixel, so the frame needs the stamped tile. The framer's words beside the frame point to that raster point. Keep the stamped tile in mind when you choose a tile.
+        text: >-
+          A raster keeps a colour value in every pixel, so the grid is only as
+          clear as the bits kept for each square. The frame's lower rail is
+          still dusty. The frame wants the tile that already carries both
+          marks.
         unlock:
           {
             kind: counter-at-least,
@@ -241,123 +309,58 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: |-
-          The framer looks towards the counting deck. The colour code chip belongs to the mark racks work. Take the chip to the tally rod on the counting deck. Use the colour code chip on the tally rod there.
+        text: >-
+          The mark racks, the framer and the leaning frame all judge a tile by
+          two marks. A raster keeps a colour value in every pixel, so the glass
+          grid is only as clear as the bits kept for each square. The tile's
+          marks and the frame's grid must agree before the picture settles.
         unlock:
           {
             kind: counter-at-least,
             key: hints-shown:hint-frame-mosaic,
             value: 2,
           }
-      - level: 4
-        text: |-
-          Forgive the frame. Use the stamp pad on the glyph tile here first. Use the glyph tile on the mosaic frame here next. Take the colour code chip to the tally rod on the counting deck and use it there.
-        unlock:
-          {
-            kind: counter-at-least,
-            key: hints-shown:hint-frame-mosaic,
-            value: 3,
-          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: set verified tiles in the frame and name the storage model.
-        Obstacle: the frame takes two marks. Misconception: any tile that
-        looks right can be set, and image storage needs no reason.
+        Goal: set the stamped and numbered tile in the mosaic frame. Obstacle:
+        the frame will not take a dusty or unnumbered tile, and its grid is
+        coarse. Misconception: any tile that looks right will set, or the frame
+        needs no code from the deck.
       deliverer: npc-mosaic-framer
       fairness: >-
-        The mark file and the framer line are the two N6 clue objects. The any
-        unlock covers pre activation stalling and the graphics quiz branch. Level
-        2 gives one raster reminder tied to the stamped tile. Level 3 names only the
-        ancestor deck and the binary to pixel colour link. No bits per pixel figure
-        is stated. W7 must confirm that wrong answers change the next attempt.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The framer's frame clue and the frame description are the two pinned
+        clue surfaces, and neither is quoted here. Level 1 unlocks on eight
+        active turns on the frame puzzle only, because the graphics quiz stall
+        is owned by its quiz ladder. The final rung names the racks, the
+        framer, the frame and the glass grid, and withholds the action and
+        every figure.
+        `autoOfferAfter` 12 is genuine stuck evidence under
+        difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-frame-the-mosaic': PuzzleSystem
-        'failed-attempts:quiz-relay-graphics': wrong quiz answers
         'hints-shown:hint-frame-mosaic': show-hint
-
-  - id: hint-file-marks
-    targets: [character-representation, puzzle-file-the-marks, room-mark-racks]
-    levels:
-      - level: 1
-        text: |-
-          The framer kneels beside the mark file in the mark racks. Forgive the frame. Read the mark file chained here. Listen to the framer's words beside the frame here. The south arch in the relay hall to the signal vault opens when the stamp pad has been used on the glyph tile, the glyph tile has been used on the mosaic frame and the colour code chip has been used on the tally rod on the counting deck. The first two actions happen here in the mark racks. The third action happens on the counting deck.
-        unlock:
-          {
-            kind: counter-at-least,
-            key: turns-since:puzzle-file-the-marks,
-            value: 0,
-          }
-      - level: 2
-        text: |-
-          The framer points to the mark file between the framer and the registrar here. The cover line on the mark file names three actions. Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. The first two actions happen here in the mark racks. The third action happens on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens. Work out which action has not happened yet.
-        unlock:
-          { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
-      - level: 3
-        text: |-
-          Forgive the frame. Do the missing action at its place here in the mark racks or on the counting deck. Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. The first two actions happen here in the mark racks. The third action happens on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.
-        unlock:
-          { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
-    autoOfferAfter: 10
-    cooldownTurns: 2
-    authoring:
-      stalledStep: >-
-        Goal: open the south arch in the relay hall when all three actions are
-        done. Obstacle: one of the three actions is still missing, so the arch
-        stays shut. Misconception: all three actions are already done. The player
-        must work out whether the stamp pad was used on the glyph tile, whether
-        the glyph tile was used on the mosaic frame and whether the colour code
-        chip was used on the tally rod on the counting deck.
-      deliverer: npc-mosaic-framer
-      fairness: >-
-        The mark file chained here and the framer's words beside the
-        frame here are the two N6 clue objects. Every rung names the same three
-        supported use actions and their places, here in the mark racks for the
-        first two actions and on the counting deck for the third action,
-        and names the south arch in the relay hall in every rung. Level 1 names
-        the three actions without assuming any action is done. Level
-        2 joins the three actions without assuming any is done. Level 1 uses
-        turns-since alone and its autoOfferAfter of 10 is genuine stuck evidence.
-        The rungs add no paperwork step and state no course fact. The colour
-        code chip action is named as being on the counting deck, never as a
-        later storey.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
-      counterProducers:
-        'turns-since:puzzle-file-the-marks': PuzzleSystem
-        'hints-shown:hint-file-marks': show-hint
 
   - id: hint-sample-wave
     targets: [sound-representation, puzzle-sample-the-wave, room-signal-vault]
     levels:
       - level: 1
-        text: |-
-          Noted. The sampler sits at the sound bench and barely moves. Look at the sound bench. Listen to the sampler's short words about the wedge. Those words name the sampling wedge for the sound bench.
+        text: >-
+          The sampler sits at the sound bench and barely moves, her pen still.
+          Look at the row of slots along the bench edge. The label on the wedge
+          names what happens without it.
         unlock:
-          kind: any
-          of:
-            - kind: counter-at-least
-              key: turns-since:puzzle-sample-the-wave
-              value: 0
-            - kind: counter-at-least
-              key: failed-attempts:quiz-relay-sound
-              value: 2
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-sample-the-wave,
+            value: 8,
+          }
       - level: 2
-        text: |-
-          The sampler nudges the wedge towards its slot. Her lesson words cover sample rate and bit depth. A sample is one measurement at a point in time, so seating the wedge gives one clean measurement. Seat the wedge in the slot on the sound bench.
+        text: >-
+          One sample is one measurement at a point in time. Without the wedge
+          the measurement drifts, so no reading is trusted. The wedge's label is
+          tied with waxed thread, and the bench metal is warm.
         unlock:
           {
             kind: counter-at-least,
@@ -365,68 +368,66 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: |-
-          The depth comparison card lies on the bench in the signal vault. The card places bits for each pixel beside bits for each sample. Take the card to the glyph tile in the mark racks. Use the depth comparison card on the glyph tile there.
+        text: >-
+          The vault bench, the wedge and its label, and the sampler's clue all
+          point at the same trouble. An unheld measurement drifts, so a clean
+          sample is one measurement taken with the drift held out. The sampler
+          notes only what the bench can trust.
         unlock:
           {
             kind: counter-at-least,
             key: hints-shown:hint-sample-wave,
             value: 2,
           }
-      - level: 4
-        text: |-
-          Noted. Take the depth comparison card from the bench here to the glyph tile in the mark racks and use it there. Then use the sampling wedge on the sound bench here. Seating the wedge takes a clean sample now.
-        unlock:
-          {
-            kind: counter-at-least,
-            key: hints-shown:hint-sample-wave,
-            value: 3,
-          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: take a clean sample with the wedge seated. Obstacle: the wedge is
-        not seated and an unseated sample drifts. Misconception: the wedge can be
-        skipped, or the bit rate and the bit depth are the same thing.
+        Goal: take one clean sample at the bench. Obstacle: an unseated wedge
+        lets the measurement drift. Misconception: the wedge can be skipped, or
+        the rate and the bits kept per sample are one setting.
       deliverer: npc-wave-sampler
       fairness: >-
-        The bench notice and the sampler line are the two N6 clue objects. The any
-        unlock covers pre activation stalling and the sound quiz branch. Level 2
-        gives one sample reminder tied to seating the wedge. Level 3 names
-        only the ancestor racks and the pixel to sound bit depth link. No higher
-        rate is called free and no wedge is called optional. W7 must record whether
-        a wrong answer changes the next attempt.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The wedge label and the sampler's bench clue are the two pinned clue
+        surfaces, and neither is quoted here. Level 1 unlocks on eight active
+        turns on the sample puzzle only, because the sound quiz stall is owned
+        by its quiz ladder. The final rung names the vault, the bench, the
+        wedge, its label and the sampler's clue, and withholds the action and
+        every figure.
+        `autoOfferAfter` 12 is genuine stuck evidence under
+        difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-sample-the-wave': PuzzleSystem
-        'failed-attempts:quiz-relay-sound': wrong quiz answers
         'hints-shown:hint-sample-wave': show-hint
 
   - id: hint-climb-ladder
-    targets: [data-storage-units, puzzle-climb-the-ladder, room-signal-vault]
+    targets:
+      [
+        data-storage-units,
+        puzzle-climb-the-ladder,
+        room-signal-vault,
+        room-mark-racks,
+      ]
     levels:
       - level: 1
-        text: |-
-          The auditor looks along the capacity ladder in the signal vault. Read the ladder labels on the rungs. Listen to the auditor's words about sealing the shelves. An unsealed label leaves a gap in the chain.
+        text: >-
+          The auditor walks his pencil along the ladder rungs, and the ladder
+          creaks. Several upper labels are flaking away. Read the labels that
+          remain and the card wired at the foot.
         unlock:
           kind: any
           of:
             - kind: counter-at-least
-              key: turns-since:puzzle-climb-the-ladder
-              value: 0
-            - kind: counter-at-least
               key: failed-attempts:quiz-relay-capacity
               value: 2
+            - kind: counter-at-least
+              key: turns-since:puzzle-climb-the-ladder
+              value: 8
       - level: 2
-        text: |-
-          The auditor taps a ladder label. His lesson words cover the 1024 chain from the byte upward. Moving up the chain multiplies by 1024, and moving down divides by 1024. Keep that chain point in mind at the ladder labels.
+        text: >-
+          From the byte upward each rung holds 1,024 of the one below. A
+          flaking label still reads off its neighbours, because the chain takes
+          the same step every time and the brass clips hold what remains.
         unlock:
           {
             kind: counter-at-least,
@@ -434,8 +435,10 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: |-
-          The capacity comparison slip lies on the bench in the signal vault. An image storage total climbs the same 1024 chain as the ladder. Take the slip to the mosaic frame in the mark racks. Use the capacity comparison slip on the mosaic frame there.
+        text: >-
+          The framed picture in the racks reads its size on that same chain,
+          where the ladder's step is the only rule and the frame's lower rail is
+          still dusty. The frame and the ladder are two readings of one step.
         unlock:
           {
             kind: counter-at-least,
@@ -443,8 +446,12 @@ hintSequences:
             value: 2,
           }
       - level: 4
-        text: |-
-          I already checked. Take the capacity comparison slip from the bench here to the mosaic frame in the mark racks and use it there. Take the capacity rule from the rack end in the mark racks. Bring the rule to the capacity ladder in the signal vault. Use the capacity rule on the capacity ladder here.
+        text: >-
+          The vault ladder and its flaking labels are two views of one chain,
+          and the capacity rule is the strip that makes each step hold, its
+          lower notches worn smooth. From the byte upward every rung is 1,024
+          of the one below. The chain is the principle, and the rule is what
+          keeps each label in its place.
         unlock:
           {
             kind: counter-at-least,
@@ -455,110 +462,54 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: climb the base two chain and seal the shelves. Obstacle: upper labels
-        flake, so the multipliers have to be recovered from the chain itself.
-        Misconception: a decimal step will serve, or a label is decoration only.
+        Goal: read the base two chain and seal the flaking labels. Obstacle: the
+        upper labels flake, so the steps have to be recovered from the chain.
+        Misconception: a decimal step will serve, or a missing label means the
+        chain is broken.
       deliverer: npc-capacity-auditor
       fairness: >-
-        The ladder line and the auditor line are the two N6 clue objects. The any unlock
-        covers pre activation stalling and the capacity quiz branch. Level 2 states
-        the base two multiplier from the byte upward without a 1000 based unit.
-        Level 3 names only the ancestor racks and the image to capacity link. No
-        numeric value is fixed. W7 must record whether a wrong answer changes the
-        next attempt.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The vault line about flaking labels and the capacity ladder text are the
+        two pinned clue surfaces, and neither is quoted here. Level 1 unlocks on
+        two wrong answers on the capacity quiz or eight active turns on the
+        climb puzzle, which is genuine stuck evidence (H3). The final rung names
+        the vault, the ladder and the capacity rule, and withholds the action
+        and every figure beyond the 1,024 step. The racks rung says where the
+        image size reads, so a trip made unaided leaves it true. `autoOfferAfter`
+        12 is genuine stuck evidence under difficulty-and-fairness.md §2.4 and
+        H3.
       counterProducers:
         'turns-since:puzzle-climb-the-ladder': PuzzleSystem
         'failed-attempts:quiz-relay-capacity': wrong quiz answers
         'hints-shown:hint-climb-ladder': show-hint
 
-  - id: hint-sign-signals
-    targets: [sound-representation, puzzle-sign-the-signals, room-signal-vault]
-    levels:
-      - level: 1
-        text: |-
-          The auditor stands beside the signal ledger in the signal vault. The open signal ledger lies chained between the sound bench and the capacity ladder. It has a column for the sound reading and a column for the capacity total. Listen to the auditor's words beside the ledger. A clean sample must be taken at the sound bench with the wedge seated. The shelves must be sealed with the capacity rule at the capacity ladder. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens.
-        unlock:
-          {
-            kind: counter-at-least,
-            key: turns-since:puzzle-sign-the-signals,
-            value: 0,
-          }
-      - level: 2
-        text: |-
-          The auditor taps the sound bench and then the capacity ladder. Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now. Use the capacity rule on the capacity ladder. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens. I already checked. Work out which of those two actions is still missing.
-        unlock:
-          {
-            kind: counter-at-least,
-            key: hints-shown:hint-sign-signals,
-            value: 1,
-          }
-      - level: 3
-        text: |-
-          I already checked. Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now. Use the capacity rule on the capacity ladder. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens.
-        unlock:
-          {
-            kind: counter-at-least,
-            key: hints-shown:hint-sign-signals,
-            value: 2,
-          }
-    autoOfferAfter: 10
-    cooldownTurns: 2
-    authoring:
-      stalledStep: >-
-        Goal: open the lift door in the relay hall when a clean sample has been
-        taken and the shelves are sealed. Obstacle: one of the two actions is
-        still missing, so the lift door in the relay hall stays shut.
-        Misconception: both actions are already done. The player must work out
-        whether the wedge is seated on the sound bench for a clean sample and
-        whether the shelves are sealed with the capacity rule at the capacity
-        ladder.
-      deliverer: npc-capacity-auditor
-      fairness: >-
-        The signal ledger lying open between the sound bench and the capacity
-        ladder and the auditor's words beside the ledger are the two N6 clue
-        objects. Every rung names the two supported actions, a clean sample
-        taken at the sound bench with the wedge seated and the shelves sealed
-        with the capacity rule at the capacity ladder, and names the lift door
-        in the relay hall in every rung. Level 2 joins the two actions without
-        assuming either is done. Level 1 uses turns-since alone and
-        autoOfferAfter 10 is genuine stuck evidence. The rungs add no paperwork
-        step and give no course fact beyond the taught actions.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
-      counterProducers:
-        'turns-since:puzzle-sign-the-signals': PuzzleSystem
-        'hints-shown:hint-sign-signals': show-hint
-
   - id: hint-bale-archive
-    targets: [data-compression, puzzle-bale-the-archive, room-archive-loft]
+    targets:
+      [
+        data-compression,
+        puzzle-bale-the-archive,
+        room-archive-loft,
+        room-signal-vault,
+      ]
     levels:
       - level: 1
-        text: |-
-          The packer waits beside the bale press in the archive loft. It will never fit. Read the press plate on the front of the press. Listen to the packer's words beside the press. The ratio measure holds the original and compressed scales.
+        text: >-
+          The packer waits by the press in the loft, one hand on the cold plate.
+          Read the plate on its front. Listen to their words about a file that
+          still opens whole.
         unlock:
           kind: any
           of:
             - kind: counter-at-least
-              key: turns-since:puzzle-bale-the-archive
-              value: 0
-            - kind: counter-at-least
               key: failed-attempts:quiz-relay-compression
               value: 2
+            - kind: counter-at-least
+              key: turns-since:puzzle-bale-the-archive
+              value: 8
       - level: 2
-        text: |-
-          The packer taps the press plate. His lesson words cover lossless and lossy compression and the ratio. The ratio is the original size divided by the compressed size. Keep the original size first when you read the ratio measure beside the press.
+        text: >-
+          The ratio is original size over compressed size. This archive packs
+          losslessly, so every entry returns whole. A smaller file that will not
+          open is no saving, and the cord smells of tar.
         unlock:
           {
             kind: counter-at-least,
@@ -566,8 +517,10 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: |-
-          The ratio measure holds the original and compressed scales. Take the ratio measure to the capacity ladder in the signal vault. Use the ratio measure on the capacity ladder in the signal vault.
+        text: >-
+          The ladder in the vault gives the size side, both figures in the same
+          units, before the ratio is worked. Its rungs are worn bright and hold
+          the step that keeps the two sizes comparable.
         unlock:
           {
             kind: counter-at-least,
@@ -575,8 +528,11 @@ hintSequences:
             value: 2,
           }
       - level: 4
-        text: |-
-          It will never fit. Take the ratio measure from beside the press to the capacity ladder in the signal vault and use it there. Return to the press here in the archive loft. The press rejects loose files. Use the cord on it first.
+        text: >-
+          The loft press and the packer's clue both judge a bale by whether it
+          opens whole, and the press handle is worn bright. The cord is the
+          means, and a tight bale that still unpacks is the only fit. A smaller
+          file that cannot open is no saving.
         unlock:
           {
             kind: counter-at-least,
@@ -587,27 +543,155 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: use the ratio measure on the capacity ladder and use the cord on the press. Obstacle: the press
-        rejects loose files and will not choose a method. Misconception: a smaller
-        file is always a better one, or the ratio takes the compressed size first.
+        Goal: tie the archive bale so the press takes it whole. Obstacle: the
+        press rejects loose files and the ratio needs both sizes in one unit.
+        Misconception: a smaller file is always better, or the ratio is
+        compressed size over original size.
       deliverer: npc-archive-packer
       fairness: >-
-        The press notice and the packer line are the two N6 clue objects. The any unlock
-        covers pre activation stalling and the compression quiz branch. Level 2
-        points back to the packer lesson words and states the ratio in the right
-        order. Level 3 names the ratio measure and its use on
-        the capacity ladder in the signal vault. Level 4 names only the honoured
-        actions, the ratio measure on the capacity ladder and the cord on the
-        press. W7 must
-        record whether a wrong answer changes the next attempt.
-        The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
-        this ladder to its room under the restrictive rule in hints.md §3: while a
-        puzzle is active the candidate loop takes precedence, so a sibling ladder
-        only shadows another when no puzzle in the room is active, and the direct
-        fallback returns the first declared ladder naming the room, whose
-        declaration order matches progression order.
+        The bale press text and the packer's press clue are the two pinned clue
+        surfaces, and neither is quoted here. Level 1 unlocks on two wrong
+        answers on the compression quiz or eight active turns on the bale
+        puzzle, which is genuine stuck evidence (H3). The final rung names the
+        loft, the press, the cord and the bale, and withholds the action and
+        every ratio figure. The vault rung says where the size side comes from,
+        so a trip made unaided leaves it true. `autoOfferAfter` 12 is genuine
+        stuck evidence under difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-bale-the-archive': PuzzleSystem
         'failed-attempts:quiz-relay-compression': wrong quiz answers
         'hints-shown:hint-bale-archive': show-hint
+
+  - id: hint-quiz-relay-conversion
+    targets: [number-conversion, quiz-relay-conversion]
+    levels:
+      - level: 1
+        text: >-
+          Before you judge an option, name the column each digit sits in.
+          Hexadecimal digits count in sixteens as well as ones, so a letter
+          stands for a value of its own.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: failed-attempts:quiz-relay-conversion,
+            value: 2,
+          }
+      - level: 2
+        text: >-
+          Work the columns from the right, carry where a sum reaches the base,
+          and check any shift direction before you choose. The surveyor's worked
+          sheets on the counting deck keep the pattern.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-quiz-relay-conversion,
+            value: 1,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: choose the option that matches the surveyor's method. Obstacle:
+        several options are one reversal or one column slip away.
+        Misconception: a pattern can be judged by its first digits, or a hex
+        letter can be read as a denary digit.
+      deliverer: npc-carry-surveyor
+      fairness: >-
+        The surveyor's conversion lesson and the worked sheets are the two
+        pinned clue surfaces, and neither is quoted here. Level 1 unlocks on two
+        wrong answers on this quiz, which is genuine stuck evidence (H3), and
+        level 2 follows on the ladder's own shown counter. The final rung names
+        the columns, the carry and the shift check, and withholds every value
+        and the option to choose. No `autoOfferAfter` is set, because the player
+        asks during the quiz and the failed-attempt counter is the ladder's only
+        evidence.
+      counterProducers:
+        'failed-attempts:quiz-relay-conversion': wrong quiz answers
+        'hints-shown:hint-quiz-relay-conversion': show-hint
+
+  - id: hint-quiz-relay-graphics
+    targets: [graphics-representation, quiz-relay-graphics]
+    levels:
+      - level: 1
+        text: >-
+          Start with pixels and channels. Colour depth counts the bits in each
+          channel, not the whole pixel.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: failed-attempts:quiz-relay-graphics,
+            value: 2,
+          }
+      - level: 2
+        text: >-
+          Work the pixel total from the resolution, then bits to bytes and bytes
+          to kilobytes, and keep each step in its own units. The frame in the
+          racks keeps the same chain.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-quiz-relay-graphics,
+            value: 1,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: choose the option that follows the image storage chain. Obstacle:
+        the options stop at different steps of one chain. Misconception: colour
+        depth is bits per pixel, or the chain ends at bits.
+      deliverer: npc-mosaic-framer
+      fairness: >-
+        The framer's lesson on pixels and channels and the frame's glass grid
+        are the two pinned clue surfaces, and neither is quoted here. Level 1
+        unlocks on two wrong answers on this quiz, which is genuine stuck
+        evidence (H3), and level 2 follows on the ladder's own shown counter.
+        The final rung names pixels, channels, bits, bytes and kilobytes, and
+        withholds every figure and the option to choose. No `autoOfferAfter` is
+        set, because the player asks during the quiz and the failed-attempt
+        counter is the ladder's only evidence.
+      counterProducers:
+        'failed-attempts:quiz-relay-graphics': wrong quiz answers
+        'hints-shown:hint-quiz-relay-graphics': show-hint
+
+  - id: hint-quiz-relay-sound
+    targets: [sound-representation, quiz-relay-sound]
+    levels:
+      - level: 1
+        text: >-
+          Say what a sample is before you read the options. Then say what the
+          rate counts each second.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: failed-attempts:quiz-relay-sound,
+            value: 2,
+          }
+      - level: 2
+        text: >-
+          Stored size grows with the rate and with the bits kept for each
+          measurement, together. The bench in the vault keeps both factors, the
+          dial for the rate and the wedge for the measurement.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-quiz-relay-sound,
+            value: 1,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: choose the option that follows the sound storage method. Obstacle:
+        rate, bit depth and channel count are easy to swap. Misconception: bit
+        rate and bit depth are one setting, or a higher rate is free.
+      deliverer: npc-wave-sampler
+      fairness: >-
+        The sampler's lesson on samples and the bench dial are the two pinned
+        clue surfaces, and neither is quoted here. Level 1 unlocks on two wrong
+        answers on this quiz, which is genuine stuck evidence (H3), and level 2
+        follows on the ladder's own shown counter. The final rung names samples,
+        the rate and the bits per measurement, and withholds every figure and
+        the option to choose. No `autoOfferAfter` is set, because the player asks
+        during the quiz and the failed-attempt counter is the ladder's only
+        evidence.
+      counterProducers:
+        'failed-attempts:quiz-relay-sound': wrong quiz answers
+        'hints-shown:hint-quiz-relay-sound': show-hint

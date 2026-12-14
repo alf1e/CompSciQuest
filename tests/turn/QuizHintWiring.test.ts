@@ -30,10 +30,10 @@ describe('production quiz and hint wiring', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/1-2-1-data-representation/hints.yaml, the Boole Study quiz
     // and hint cards under docs/content/1-6-logical-operators/ and
-    // walkthrough.md. BME-35/BME-36: 24 hints (was 22),
+    // walkthrough.md. BME-35/BME-36: 26 hints (was 24),
     // quiz-final-demonstration present, quiz-final-press absent, quizzes 16.
     expect(authoredBundle.quizzes.all).toHaveLength(16);
-    expect(authoredBundle.hints.all).toHaveLength(24);
+    expect(authoredBundle.hints.all).toHaveLength(26);
     expect(
       authoredBundle.quizzes.getById('quiz-final-demonstration'),
     ).toBeDefined();
@@ -45,14 +45,14 @@ describe('production quiz and hint wiring', () => {
       expect(authoredBundle.hints.getById(hint.id)).toBe(hint);
     }
 
-    // The retired rehearsal puzzle has no accepted equivalent. The accepted
-    // producer is the clock key targeted use, which writes master-set and
-    // gallery-cooled. The phase-4 solve contract is re-anchored to the accepted
-    // puzzle-pinning fixture whose two flags are satisfied by its producer.
+    // The accepted producer is the type legend targeted use on the bin rack in
+    // room-relay-hall, which requires quiz-passed:quiz-relay-types and writes
+    // type-sorted. That single flag is the only requirement of
+    // puzzle-bin-the-values, so setting it here solves the puzzle in phase 3.
     const hintState = authoredState({
       roomId: 'room-relay-hall',
-      flags: { 'type-sorted': true, 'boolean-bit-linked': true },
-      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      flags: { 'type-sorted': true },
+      counters: { 'turns-since:puzzle-bin-the-values': 8 },
       puzzles: { 'puzzle-bin-the-values': { phase: 'unsolved' } },
       progress: [switchyardProgress()],
     });
@@ -60,9 +60,11 @@ describe('production quiz and hint wiring', () => {
     const hintBatch = hintFixture.game.submit('hint');
     const types = eventTypes(hintBatch);
     expect(types).toContain('puzzle-solved');
-    // The flags solve the puzzle in phase 3, so phase 4 skips its ladder under
-    // the approved solved-puzzle skip. The phase-4 reply is still appended
-    // after the solve, which preserves the phase-ordering contract.
+    // Eight stuck turns unlock level 1 on their own, as the control below
+    // shows, and the flag solves the puzzle in phase 3. Phase 4 skips the
+    // bound ladder under the approved solved-puzzle skip, so a broken skip
+    // would surface level 1 here. The phase-4 reply is still appended after
+    // the solve, which preserves the phase-ordering contract.
     expect(hintBatch).not.toContainEqual(
       expect.objectContaining({
         type: 'hint-shown',
@@ -86,11 +88,12 @@ describe('production quiz and hint wiring', () => {
     expect(phase4Index).toBeGreaterThan(types.indexOf('puzzle-solved'));
     expect(hintFixture.bus.batches).toEqual([hintBatch]);
 
-    // Positive control: same room and counter without the flags that solve the
-    // puzzle, so the ladder still resolves and its wiring is proven.
+    // Positive control: same room and the same eight stuck turns without the
+    // flag that solves the puzzle, so level 1 unlocks and the ladder still
+    // resolves, which proves the wiring.
     const controlState = authoredState({
       roomId: 'room-relay-hall',
-      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      counters: { 'turns-since:puzzle-bin-the-values': 8 },
       puzzles: { 'puzzle-bin-the-values': { phase: 'unsolved' } },
       progress: [switchyardProgress()],
     });
