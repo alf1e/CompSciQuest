@@ -66,3 +66,9 @@ requests, from forks and the same repository alike, run the gates but never
 deploy. `actions/configure-pages`, `actions/upload-pages-artifact` and
 `actions/deploy-pages` publish the staged tree, and the `github-pages`
 environment records the published URL.
+
+The Pages artifact is named for the run attempt (`github-pages-<attempt>`) and
+`actions/deploy-pages` is pointed at that name. Re-running only the failed
+`deploy` job therefore deploys its own upload instead of colliding with the
+artifact left by the previous attempt, which `actions/deploy-pages` refuses to
+choose between.
