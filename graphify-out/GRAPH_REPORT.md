@@ -1,33 +1,33 @@
-# Graph Report - location-exit-labels  (2026-12-13)
+# Graph Report - happy-otter  (2026-12-13)
 
 ## Corpus Check
-- 1405 files · ~751,822 words
+- 1406 files · ~754,294 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .toml 13, (none) 9, .jsonc 1)
 
 ## Summary
-- 10432 nodes · 26504 edges · 884 communities (870 shown, 14 thin omitted)
+- 10446 nodes · 26554 edges · 876 communities (865 shown, 11 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1016 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f111c484`
+- Built from commit: `31f11949`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- GameState.ts
-- mechanics.ts
+- LoadResult
+- FakeRandom
 - asText
 - ContentBundle
 - questContentGate.ts
-- Effect
-- PlacedBlockClosure.test.ts
-- makeBundle
-- EffectApplier.ts
+- Command
+- parser.ts
+- roomProse.ts
+- GameState.ts
 - rooms-items.ts
 - questRenderR2Cards.ts
-- vitest
+- content.ts
 - questRenderPlayerFacingSceneQuests.ts
 - contentToolchain.ts
 - facts.ts
@@ -35,157 +35,153 @@
 - authored.ts
 - questRenderRoomProseQuests.ts
 - variantText.ts
-- asText
+- VariantTextValidation.ts
 - booleProducers.ts
 - quest.ts
 - QuestRenderArtefacts.test.ts
-- GameViewData.ts
+- GameWindow.ts
 - cli.ts
-- scopedAliases
+- targetedPuts.ts
 - commandReference.ts
-- ui.ts
+- FakeElement
 - render/document.ts
 - QuestRenderPlayerFacingCli.test.ts
 - questRender.ts
 - loadValidation
 - transportNames.ts
 - nameScoping.ts
-- roomProse.ts
+- entityMarkers.test.ts
 - targetedPuts
-- itemHandlers.ts
-- TurnTextIndex
-- slotGame.ts
+- viewBuilders.ts
+- ReadAloud
+- application-and-ui.md
+- ui.ts
 - ducks.ts
 - QuestRenderActions.test.ts
 - PlainUseSeam.test.ts
 - GameWindow
 - helpers.ts
-- VerbAliasResolution.test.ts
-- content.ts
+- rubbishChute.ts
+- ContentBundle.ts
 - QuestRenderTopicAttribution.test.ts
 - TopicResponse.ts
 - package.json
 - HintSystem.ts
 - questPins.ts
-- conversationSession.ts
-- npcs.ts
+- SuccessSignalling.test.ts
+- submit
 - steps
 - zone1.ts
 - validateContent.ts
 - SaveManager.ts
-- commandResolution.ts
+- agents/test-planner.md
 - QuestRenderEntryState.test.ts
 - QuestRenderPlayerFacingSceneSpeech.test.ts
 - prompts/content-editor.md
+- topicOverlap.ts
+- NameScoping.ts
 - asRecord
-- ContentBundle.ts
-- BooleRoomScoping.test.ts
 - conditionalItems.ts
 - unlockedBy.ts
 - model.ts
-- AreaChangeLifeGate.test.ts
-- locations/index.ts
-- content/index.ts
+- readStorage
+- WardItemShowGive.test.ts
+- life-gate.spec.ts
 - terminal-theme.spec.ts
 - renderMarkdown.ts
-- Puzzles
+- markdownTranscript.test.ts
 - protectionClosure.ts
 - interactionGraph.ts
-- guardIo
+- questRenderPlayerFacingStripGuard.ts
 - shapes.ts
-- verbAliasResolution.ts
+- questRenderPlayerFacingStripData.ts
 - VariantTextValidation.ts
-- makeStateDto
+- makeBundle
 - InteractionRules.ts
+- FakeElement
 - SourceHygiene.test.ts
-- UnifiedLockingConditions.test.ts
 - Checkpoint results
-- FakeRandom
-- SpeechStub
+- BooleRoomScoping.test.ts
+- NameMatching.ts
 - BooleDishesPress.test.ts
 - read-aloud.spec.ts
 - PuzzleItemProtection.ts
-- TopicSelection.ts
-- questRenderPlayerFacingStripData.ts
+- worldHandlers.ts
+- QuestRenderPlayerFacingStrip.test.ts
 - conditionalRooms.ts
 - 7. Checks
 - 7. Checks
 - opencode.json
-- ShowDisplayContract.test.ts
+- LockAndTargetedProtection.test.ts
 - compilerOptions
 - agents/content-editor.md
 - isActive
-- graph/nodes.ts
-- Hints
-- NameMatching.ts
-- stdoutOf
-- QuizOptionNormalisation.test.ts
-- UnifiedLockingContentMigration.test.ts
+- adapt.ts
+- Puzzles
+- doesEntail
+- QuestRenderDedupe.test.ts
+- TargetedPutProtection.test.ts
+- OutputLog
 - questRenderR2Output.ts
-- Area writing
-- questRenderPlayerFacingStripMalformed.ts
+- lockFields.ts
+- questRenderPlayerFacingStripNotice.ts
 - prompts/pck-reviewer.md
 - scripts
 - ResponseVariantSelection.test.ts
-- viewBuilders.ts
-- WardItemShowGive.test.ts
-- topicOverlap.ts
-- Hazard writing
+- fixtureHandlers.ts
+- ConditionalText
+- logscroll.spec.ts
+- ConditionValidation.ts
 - sync-vibe.ts
-- Puzzle writing
+- TargetedPutRepeat.test.ts
 - AuthoringKeyCoverage.test.ts
 - Finding
 - ScopedAliasShadows.test.ts
 - Content: tutorial interaction map
 - Areas, rooms and items
 - Documentation style guide
-- doesEntail
-- loadSeam
-- SeededRandom
+- Restrictive room targets for hint ladders
+- runCli
+- OutputLog
 - BrowserSpeech.ts
 - markdownRendering.test.ts
 - The House of Wisdom and the Pattern Mill
-- MemoryContentIo
-- Q: location-exit-labels destinationName buildLocationOptions consumers area-name exit pins
-- SuccessSignalling.test.ts
+- sequenceForRoom
+- putSeam.ts
+- content-generated.spec.ts
 - Unified locking for doors and containers
-- AskTellAliases.test.ts
-- ContentIdsScenery.test.ts
-- TargetedPutGraph.test.ts
-- InteractionGraphProducers.test.ts
-- ConditionalUseSeam.test.ts
-- agents/play-tester.md
-- persistence.ts
-- Q: location exit name destination room title buildLocationOptions destinationName authoredBundle
-- prompts/play-tester.md
+- CommandTable.ts
+- onboarding.spec.ts
+- TurnTextBuilder
 - NpcGates.test.ts
-- ConditionValidation.ts
-- UnifiedLockingGraph.test.ts
+- Storage schema
+- agents/play-tester.md
+- Game
+- DuckPanel.test.ts
+- prompts/play-tester.md
+- prompts/code-reviewer.md
+- ScoreCoverageValidation.ts
+- areaDefinition
 - agents/code-lead.md
-- The content pipeline (W3–W7)
+- Q: issue-64 transparent containers sealed owners
 - Documentation agent instructions
 - agents/pck-reviewer.md
 - Quiz combat
-- Hazards
+- prompts/test-planner.md
 - prompts/code-lead.md
 - Documentation agent instructions
-- InteractionGraph.test.ts
-- InteractionGraphScenery.test.ts
-- PlayerFacingPunctuation.test.ts
+- contextFor
 - CliModule
-- Content toolchain
+- PlayerFacingPunctuation.test.ts
+- DuckGameHarness
+- ItemVisibilityLike
 - markdown.spec.ts
 - Favicon.test.ts
 - Devcontainer environment
 - Writer skill and contract document pattern
-- CalibrationReplyMarkdown.test.ts
 - PuzzleGraph.ts
 - agents/code-reviewer.md
-- Hint writing
-- Quiz writing
 - Agent and config sync between OpenCode and Vibe
-- prompts/code-reviewer.md
-- ScoreCoverageValidation.ts
 - agents/writer.md
 - Q: Where are the ESLint flat config, NPM scripts, strict compilerOptions and Vite base configured?
 - Q: Did adding typescript-eslint introduce duplicate canonical configs or cross-layer edges?
@@ -862,7 +858,6 @@
 - Q: TP-REP-01 TP-REP-02 putHandler guard at putEffects seam CT-ITEM-19 bare guard second use refusal post-effect variant fresh state
 - prompts/writer.md
 - .prettierrc.json
-- ContentIoLike
 - Q: Where is P-TAKE-01 takeHandler and what governs portable items?
 - Q: Find a document heading node named Room entry text
 - Q: graphify section '6.1' — which document owns the event to view mapping?
@@ -894,85 +889,83 @@
 - node-shims.d.ts
 - lint-staged.sh
 - ValidationModule
-- EmitSeam
-- GenerateSeam
 
 ## God Nodes (most connected - your core abstractions)
-1. `vitest` - 319 edges
-2. `asText()` - 211 edges
-3. `ContentBundle` - 207 edges
-4. `GameState` - 167 edges
+1. `vitest` - 321 edges
+2. `ContentBundle` - 207 edges
+3. `asText()` - 205 edges
+4. `GameState` - 168 edges
 5. `GameEvent` - 150 edges
 6. `makeBundle()` - 129 edges
 7. `catalogueOf()` - 126 edges
-8. `finding()` - 119 edges
-9. `Effect` - 118 edges
+8. `Effect` - 119 edges
+9. `finding()` - 113 edges
 10. `makeStateDto()` - 111 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `4. Failure consequences` --references--> `AreaDefinition`  [INFERRED]
-  docs/developer/hazards.md → src/content/AreaDefinition.ts
-- `4. Reading and scoring` --references--> `RoomDefinition`  [INFERRED]
-  docs/developer/areas.md → src/content/RoomDefinition.ts
-- `Verification` --references--> `validateContent()`  [INFERRED]
-  docs/feature-plans/conditional-text.md → src/content/validateContent.ts
+- `Locked-container portable items` --references--> `takeGate()`  [INFERRED]
+  docs/developer/areas.md → src/core/commands/verbs/itemHandlers.ts
+- `UI: menu chrome` --references--> `ConversationPanel`  [INFERRED]
+  docs/feature-plans/first-steps-guidance.md → src/ui/ConversationPanel.ts
+- `8.1 Design standards` --references--> `SaveManager`  [INFERRED]
+  docs/developer/architecture.md → src/application/SaveManager.ts
 - `8. Persisted-shape constraints for rule-spine state` --references--> `GameStateDto`  [INFERRED]
   docs/developer/shared-rules.md → src/core/GameState.ts
-- `6. Link to quiz combat` --references--> `NpcStateDto`  [INFERRED]
-  docs/developer/npcs.md → src/core/NpcStateDto.ts
+- `6. Integration points` --references--> `Command`  [INFERRED]
+  docs/developer/puzzles.md → src/core/commands/Command.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (884 total, 14 thin omitted)
+## Communities (876 total, 11 thin omitted)
 
-### Community 0 - "GameState.ts"
-Cohesion: 0.03
-Nodes (75): Authority and scope, Constraints and escalation, Definition of done, Required coverage, Your only output, 6.1 Bootstrap (`src/main.ts`), 6.2 One command turn, 6.4 Save, load, download and import (+67 more)
-
-### Community 1 - "mechanics.ts"
+### Community 0 - "LoadResult"
 Cohesion: 0.07
-Nodes (58): CompletionEvent, gameFor(), ScoreEvent, puzzleDefinition(), ComposedReaction, ComposedReactionDependencies, ComposedReactionFactory, ConditionEvaluatorFactory (+50 more)
+Nodes (16): Verified flows, Constraints and escalation, Definition of done, Explore first, then codify, Inputs and outputs, Verified flows, LoadResult, SlotBank (+8 more)
+
+### Community 1 - "FakeRandom"
+Cohesion: 0.04
+Nodes (99): createEffectApplier(), createHintSystem(), createScoreTracker(), CompletionEvent, gameFor(), ScoreEvent, applierFor(), puzzleDefinition() (+91 more)
 
 ### Community 2 - "asText"
 Cohesion: 0.05
-Nodes (156): 4.1 Field registry, 6. Toolchain and gates, aliasOwners(), aliasProblems(), variantConditionProblems(), hasLeadingArticle(), scopedAliasProblems(), sharedFindings() (+148 more)
+Nodes (142): 6. Toolchain and gates, findingsFor(), CardSet, Finding, GeneratedFile, GenerationResult, ParsedCardSet, ParseResult (+134 more)
 
 ### Community 3 - "ContentBundle"
-Cohesion: 0.04
-Nodes (78): 8. Behavioural signatures, 6.3 Room entry, score and spec-topic mapping, 3. Flow, 1. Scope, 2. Model, 3. Execution, 1. Scope, 3. Commands and topic resolution (+70 more)
+Cohesion: 0.03
+Nodes (145): Acceptance, Authority, Constraints, Done, Graphify, Findings, Graphify as the map, 10. Scoring with many puzzles per topic (+137 more)
 
 ### Community 4 - "questContentGate.ts"
 Cohesion: 0.07
-Nodes (124): commandFindings(), questWithoutFinalPuzzle(), candidateStep(), declaringItem(), heldMutate(), producerStep(), TOKENS, useRow() (+116 more)
+Nodes (121): commandFindings(), questWithoutFinalPuzzle(), candidateStep(), declaringItem(), heldMutate(), producerStep(), TOKENS, useRow() (+113 more)
 
-### Community 5 - "Effect"
-Cohesion: 0.07
-Nodes (70): TargetedTake, Command, CommandHandler, Effect, NEUTRAL_COMMAND, NEVER_DRAWN_RANDOM, TurnContext, BooleStateOptions (+62 more)
+### Community 5 - "Command"
+Cohesion: 0.04
+Nodes (119): Required coverage, 1. Purpose and authority, Targeted use rows, 7. Core contracts, 1. Scope, 2. Model, 4. Trigger, 3.2 Entity and system state (+111 more)
 
-### Community 6 - "PlacedBlockClosure.test.ts"
-Cohesion: 0.06
-Nodes (49): DOOR_ID, KEY_B, makeParserBundle(), makeParserState(), makeTurnContext(), START_ROOM, EffectApplierLike, loadEffectApplier() (+41 more)
-
-### Community 7 - "makeBundle"
+### Community 6 - "parser.ts"
 Cohesion: 0.05
-Nodes (65): makeLocationBundle(), makeRoomBundle(), duckFreeBundle(), catalogueOf(), makeBundle(), makeTopic(), sceneryBundle(), itemsBundle() (+57 more)
+Nodes (66): OUT_OF_RANGE, loadDialogueSystemFactory(), loadTopicResolverFactory(), CHEST_ID, DOOR_ID, KEY_A, KEY_B, loadNameMatching() (+58 more)
 
-### Community 8 - "EffectApplier.ts"
-Cohesion: 0.08
-Nodes (44): areaPairForRoom(), areaPairForTopic(), ensureProgressRow(), maxScoreOf(), MutableAreaProgress, acquisitionEvents(), applyBookkeepingEffect(), applyEffect() (+36 more)
+### Community 7 - "roomProse.ts"
+Cohesion: 0.09
+Nodes (60): TextVariant, visibleName(), annotationFacts(), atomsAfter(), FactsWalk, blockLabel(), wrapLabelledLeadIn(), wrapProse() (+52 more)
+
+### Community 8 - "GameState.ts"
+Cohesion: 0.03
+Nodes (93): 2. Model, 2. Model, Committed save fixtures, areaPairForRoom(), areaPairForTopic(), ensureProgressRow(), maxScoreOf(), MutableAreaProgress (+85 more)
 
 ### Community 9 - "rooms-items.ts"
 Cohesion: 0.06
-Nodes (103): variantsOf(), fieldValue(), isPutDestructive(), actionEntries(), ActionEntry, DeclaredRow, declaredRows(), effectSummary() (+95 more)
+Nodes (100): C6 — Data correctness, C6 — Data correctness, UnprovableContext, actionEntries(), ActionEntry, DeclaredRow, declaredRows(), effectSummary() (+92 more)
 
 ### Community 10 - "questRenderR2Cards.ts"
 Cohesion: 0.05
-Nodes (84): loadResolveOutPath(), QUESTS_PATH, QUIZ, ROOM_BAY, SPEC_TOPIC, TOPIC_TOKEN, TOPIC_TYPES, EXACT_WIDTH_TEXT (+76 more)
+Nodes (85): render(), render(), render(), render(), HINTS_PATH, loadResolveOutPath(), QUESTS_PATH, QUIZZES_PATH (+77 more)
 
-### Community 11 - "vitest"
-Cohesion: 0.04
-Nodes (61): vitest, source, aliasPair(), CreateInitial, bootProblems(), cardSet(), ERROR_YAML, LevelledFinding (+53 more)
+### Community 11 - "content.ts"
+Cohesion: 0.05
+Nodes (63): CreateInitial, bootProblems(), cardSet(), ERROR_YAML, LevelledFinding, parsedOf(), hasShapeFinding(), NO_OPTIONS (+55 more)
 
 ### Community 12 - "questRenderPlayerFacingSceneQuests.ts"
 Cohesion: 0.05
@@ -980,111 +973,115 @@ Nodes (95): ACTOR_CLERK, ACTOR_COMPOSITOR, ACTOR_WARDEN, FLAG_ACTIVE, FLAG_ANNEX
 
 ### Community 13 - "contentToolchain.ts"
 Cohesion: 0.05
-Nodes (60): Data, CardData, expectScaffoldKind(), PER_AREA_PATHS, cardsWithRefusalText(), cardsWithRetiredKey(), expectOneShapeFinding(), ParsedRoom (+52 more)
+Nodes (68): vitest, Data, gateFindings(), CardData, expectScaffoldKind(), PER_AREA_PATHS, cardsWithRefusalText(), cardsWithRetiredKey() (+60 more)
 
 ### Community 14 - "facts.ts"
-Cohesion: 0.07
-Nodes (69): VariantOwnerKind, questPinFindings(), additionsOf(), addProducer(), clueRouteFindings(), consumedOf(), contradictionFindings(), counterFinding() (+61 more)
+Cohesion: 0.05
+Nodes (94): isPutDestructive(), StepWithParent, additionsOf(), addProducer(), clueRouteFindings(), ConsumedAtomAtSite, consumedOf(), contradictionFindings() (+86 more)
 
 ### Community 15 - "parsedCard"
 Cohesion: 0.04
-Nodes (60): ACCEPTED_ALIASES, actorCard(), itemCard(), MALFORMED_ALIASES, MALFORMED_CASES, MalformedCase, OwnerCase, OWNERS (+52 more)
+Nodes (75): ACCEPTED_ALIASES, actorCard(), itemCard(), MALFORMED_ALIASES, MALFORMED_CASES, MalformedCase, OwnerCase, OWNERS (+67 more)
 
 ### Community 16 - "authored.ts"
-Cohesion: 0.04
-Nodes (78): 2. Model, catalogueOf(), createQuizSystem(), HintLevel, HintSequence, unreachableAttempt(), activeQuiz(), answerCorrectly() (+70 more)
+Cohesion: 0.03
+Nodes (107): 6.2 Authored Markdown affordances (N10), 6. Canonical event union and rendering, createQuizSystem(), GameEvent, RoomSummary, RuntimeGameState, HintLevel, unreachableAttempt() (+99 more)
 
 ### Community 17 - "questRenderRoomProseQuests.ts"
 Cohesion: 0.07
-Nodes (72): render(), expectBareEntry(), NO_ROOM_DISPLAY_LABELS, render(), collapse(), entryOf(), expectBareEntry(), mustSection() (+64 more)
+Nodes (75): render(), expectBareEntry(), NO_ROOM_DISPLAY_LABELS, render(), collapse(), entryOf(), expectBareEntry(), mustSection() (+67 more)
 
 ### Community 18 - "variantText.ts"
-Cohesion: 0.07
-Nodes (66): ADAPTED_PLAQUE, ADAPTED_RAIL, asRecord(), cardsWithScenery(), Data, RAIL_DESCRIPTION, VARIANT_PROSE_FIELDS, linkBetween() (+58 more)
+Cohesion: 0.06
+Nodes (66): ADAPTED_PLAQUE, ADAPTED_RAIL, Data, RAIL_DESCRIPTION, VARIANT_PROSE_FIELDS, linkBetween(), nodeOf(), missingItemWhen (+58 more)
 
-### Community 19 - "asText"
-Cohesion: 0.18
-Nodes (44): BuiltCatalogues, LineIndex, addItemEffectLink(), addLink(), addRoomConditionLink(), linksForCondition(), linksForEffect(), visitCondition() (+36 more)
+### Community 19 - "VariantTextValidation.ts"
+Cohesion: 0.13
+Nodes (62): 8. Interaction graph, LineIndex, addItemEffectLink(), addLink(), addRoomConditionLink(), linksForCondition(), linksForEffect(), registerConditionFlags() (+54 more)
 
 ### Community 20 - "booleProducers.ts"
 Cohesion: 0.08
-Nodes (45): PRESS_REQUIREMENTS, AND_FRAME_ID, AND_LEFT, AND_PORTRAIT_ID, AND_RIGHT, BooleItemKey, FIXED_USE_REFUSAL, FixtureItemSpec (+37 more)
+Nodes (45): PRESS_REQUIREMENTS, AND_FRAME_ID, AND_LEFT, AND_PORTRAIT_ID, AND_RIGHT, BooleItemKey, GENERIC_PUT, KETTLE_ID (+37 more)
 
 ### Community 21 - "quest.ts"
-Cohesion: 0.06
-Nodes (67): 5.2 Input assembly, assembleCatalogues(), AssembledCatalogues, cardPathsOf(), CatalogueName, CatalogueOutput, collectCard(), collectIds() (+59 more)
+Cohesion: 0.09
+Nodes (48): directoryOf(), ParsedCard, absentFindings(), addEffectiveRooms(), addHome(), addQuestHomes(), addRefedId(), addStepHomes() (+40 more)
 
 ### Community 22 - "QuestRenderArtefacts.test.ts"
-Cohesion: 0.09
-Nodes (60): strayActorStateIo(), renderR2b(), DUP_FIRST_POINTER, renderR2b(), renderR2b(), renderR2b(), ACTOR, AREA_ID (+52 more)
+Cohesion: 0.13
+Nodes (44): ACTOR, HAZARD, HINT, ITEM_CACHE, NODE_TYPES, PUZZLE, QUESTION_ONE, QUESTION_TWO (+36 more)
 
-### Community 23 - "GameViewData.ts"
+### Community 23 - "GameWindow.ts"
 Cohesion: 0.04
-Nodes (69): Constraints and escalation, Definition of done, Explore first, then codify, Graphify as the map, Inputs and outputs, Verified flows, 7.1 DOM layout, 7.2 View data (+61 more)
+Nodes (48): 6.1 Event to view mapping, 7.2 View data, 7. UI structure and view-model, Persistence and UI, 4. Conversation flow, 7. State, events and UI, Ownership, Graphify as the map (+40 more)
 
 ### Community 24 - "cli.ts"
-Cohesion: 0.05
-Nodes (74): 10. Open points for the implementing slices, 11. Documentation, 12. Verification, 1. Context, 2. Ratified decisions, 3. Architecture, 4. Prerequisite slice R0: `quest` kind registration, 5.1 CLI contract (+66 more)
+Cohesion: 0.03
+Nodes (110): 1. Purpose, 2. Authoring format, 3. Scaffolds, 5. Generation, 6. Ownership, 7. Coverage-graph extraction, 9. Quest render, Authoring rules (+102 more)
 
-### Community 25 - "scopedAliases"
-Cohesion: 0.04
-Nodes (118): TargetedPut, PROTECTED_ITEM_REFUSAL, CARRYING_PUT_REFUSAL, getCommandHandler, scopedAliases(), applyEffects(), chuteLine(), contextFor() (+110 more)
+### Community 25 - "targetedPuts.ts"
+Cohesion: 0.14
+Nodes (23): CARD_FLAG, CARD_TEXT, OTHER_ITEM_ID, OTHER_TARGET_ID, otherItem(), PROTECTED_ITEM_ID, PUT_CARD_LINE, PUT_DESCRIPTION (+15 more)
 
 ### Community 26 - "commandReference.ts"
 Cohesion: 0.08
-Nodes (64): CommandReferenceView, expectNotOffered(), expectOffered(), putCommands(), View, actorHeavyCabinetBundle(), actorHeavyCabinetState(), expectNotOffered() (+56 more)
+Nodes (63): CommandReferenceView, expectNotOffered(), expectOffered(), putCommands(), View, actorHeavyCabinetBundle(), actorHeavyCabinetState(), expectNotOffered() (+55 more)
 
-### Community 27 - "ui.ts"
-Cohesion: 0.03
-Nodes (97): ContentProblem, makeEnvelope(), QUARANTINE_KEY, SAVE_KEY, absentElement(), allText(), Bootstrap, BootstrapDependencies (+89 more)
+### Community 27 - "FakeElement"
+Cohesion: 0.06
+Nodes (66): QuarantineDto, LoadFailureReason, ContentProblem, loadFailureMessage(), MESSAGES, ValidateContent, makeEnvelope(), allText() (+58 more)
 
 ### Community 28 - "render/document.ts"
-Cohesion: 0.07
-Nodes (73): hazardPlacementLines(), artefactBlock(), chainHeadingLines(), contextFor(), dedupeContextFor(), DocumentSelection, expandedStepLines(), groupHazardLines() (+65 more)
+Cohesion: 0.09
+Nodes (56): hazardPlacementLines(), artefactBlock(), chainHeadingLines(), contextFor(), dedupeContextFor(), DocumentResult, DocumentSelection, expandedStepLines() (+48 more)
 
 ### Community 29 - "QuestRenderPlayerFacingCli.test.ts"
 Cohesion: 0.05
 Nodes (54): CliRun, DEFAULT_RENDER, expectFailure(), expectQuestContent(), expectUsage(), isData(), questWithBlankTitle(), questWithStepOneReferences() (+46 more)
 
 ### Community 30 - "questRender.ts"
-Cohesion: 0.09
-Nodes (33): render(), render(), baseCardFiles(), baseQuest(), chainOf(), groupOf(), HAZARDS_PATH, hazardsCard() (+25 more)
+Cohesion: 0.08
+Nodes (34): strayActorStateIo(), render(), MemoryContentIo, baseCardFiles(), baseQuest(), chainOf(), Data, groupOf() (+26 more)
 
 ### Community 31 - "loadValidation"
 Cohesion: 0.05
-Nodes (45): gateFindings(), contentIdsFindings(), cardWithStrategy(), topicCard(), parsedSetOf(), findingsOf(), flagFindings(), findingsOf() (+37 more)
+Nodes (43): contentIdsFindings(), cardWithStrategy(), topicCard(), findingsOf(), flagFindings(), Data, actor(), Data (+35 more)
 
 ### Community 32 - "transportNames.ts"
 Cohesion: 0.08
-Nodes (47): AI_FALLBACK_ID, AI_ID, BLOCK_ID, BLOCK_NAME, CABINET_ID, CABINET_NAME, CAPS_ID, CHROME_AI_LINE (+39 more)
+Nodes (47): AliasInput, revealLine(), AI_FALLBACK_ID, AI_ID, BLOCK_ID, BLOCK_NAME, CABINET_ID, CABINET_NAME (+39 more)
 
 ### Community 33 - "nameScoping.ts"
 Cohesion: 0.10
 Nodes (37): NameCandidate, ActorFixture, AreaFixture, areaScope(), BuildNameIndex, CandidatesInTier, catalogueBundle(), ItemFixture (+29 more)
 
-### Community 34 - "roomProse.ts"
-Cohesion: 0.08
-Nodes (70): StepWithParent, ConsumedAtomAtSite, visibleName(), QuestRenderContext, atomOfCondition(), ConditionOccurrence, ConsumedAtom, Atom (+62 more)
+### Community 34 - "entityMarkers.test.ts"
+Cohesion: 0.07
+Nodes (30): Constraints and escalation, Definition of done, Explore first, then codify, Graphify as the map, Inputs and outputs, entityMarkerName(), capitaliseDirection(), locationLine() (+22 more)
 
 ### Community 35 - "targetedPuts"
+Cohesion: 0.08
+Nodes (23): 5.1 Door and container verbs, 5.3 Display names in generated lines, 5.4 Fixed replies for the item verbs, 5. Canonical command union and verbs, Bare unlock nudge, Compound-half refusal, Fixture visibility and contents, Protected items (+15 more)
+
+### Community 36 - "viewBuilders.ts"
+Cohesion: 0.10
+Nodes (51): Per-item verb aliases, Data, cappedReferenceView(), carriedReferenceEntries(), commandReferenceView(), hereCoreEntries(), itemReferenceEntries(), openCloseEntry() (+43 more)
+
+### Community 37 - "ReadAloud"
+Cohesion: 0.11
+Nodes (7): ReadAloud, BLOCK_TAGS, CELL_TAGS, DomPosition, isWhitespace(), TextSegment, TurnTextIndex
+
+### Community 38 - "application-and-ui.md"
+Cohesion: 0.05
+Nodes (45): Area writing, Checklist, Definition of done, Graph check, Mandatory reading, Passes, Checklist, Definition of done (+37 more)
+
+### Community 39 - "ui.ts"
 Cohesion: 0.04
-Nodes (62): 5.1 Door and container verbs, 5.3 Display names in generated lines, 5.4 Fixed replies for the item verbs, 5. Canonical command union and verbs, Bare unlock nudge, Compound-half refusal, Fixture visibility and contents, Protected items (+54 more)
-
-### Community 36 - "itemHandlers.ts"
-Cohesion: 0.13
-Nodes (46): Per-item verb aliases, Read sites, Data, 3. Code design, isSceneryVisible(), putInteraction(), putReplyText(), takeInteraction() (+38 more)
-
-### Community 37 - "TurnTextIndex"
-Cohesion: 0.13
-Nodes (7): BLOCK_TAGS, CELL_TAGS, DomPosition, isWhitespace(), TextSegment, TurnTextBuilder, TurnTextIndex
-
-### Community 39 - "slotGame.ts"
-Cohesion: 0.06
-Nodes (46): SlotSummary, MovePlayerResult, Position, Serialisable, danglingStateDtos(), EMPTY_SLOT_SUMMARIES, envelopeText(), FAILED_SLOT_LOAD (+38 more)
+Nodes (74): Graphify as the map, 6.4 Save, load, download and import, 2. Envelope, keys and file format, Graphify as the map, SaveDto, SaveManager, GameStateDto, Position (+66 more)
 
 ### Community 40 - "ducks.ts"
-Cohesion: 0.10
-Nodes (41): collectionBundle(), flagEvents(), BLOCK_ITEM_ID, collectedFlag(), CreateInitial, DUCK_ALIASES, DUCK_ITEM_ID, DUCK_NAME (+33 more)
+Cohesion: 0.11
+Nodes (37): collectionBundle(), flagEvents(), applyEffects(), BLOCK_ITEM_ID, collectedFlag(), CreateInitial, DUCK_ALIASES, DUCK_ITEM_ID (+29 more)
 
 ### Community 41 - "QuestRenderActions.test.ts"
 Cohesion: 0.08
@@ -1092,75 +1089,75 @@ Nodes (48): expectBlockOrder(), expectOk(), labelIndex(), render(), renderPlayer
 
 ### Community 42 - "PlainUseSeam.test.ts"
 Cohesion: 0.08
-Nodes (48): BELL_DESCRIPTION, BELL_ID, BELL_ROOM_ID, bellItem(), CRYSTAL_ID, CRYSTAL_SUCCESS, crystalItem(), DIAL_BLOCKED (+40 more)
+Nodes (50): BELL_DESCRIPTION, BELL_ID, BELL_ROOM_ID, bellItem(), CRYSTAL_ID, CRYSTAL_SUCCESS, crystalItem(), DIAL_BLOCKED (+42 more)
 
 ### Community 43 - "GameWindow"
-Cohesion: 0.05
-Nodes (18): 6. Events and UI, UI: command bar Enter button, Wiring, loadSlotOf(), MetaAction, metaActionOf(), saveSlotOf(), slotOf() (+10 more)
+Cohesion: 0.06
+Nodes (22): 7.1 DOM layout, Placement, Browser support and limitations, Controls and accessibility, Documentation, Persistence, Player-facing behaviour, Read aloud with auto-read and word highlighting (+14 more)
 
 ### Community 44 - "helpers.ts"
+Cohesion: 0.08
+Nodes (27): authoredArea, authoredStartRoom, authoredWorld, AUTO_CURSOR_KEY, clickEnterButton(), commandInput(), commandReferenceCodes(), commandReferenceEntry() (+19 more)
+
+### Community 45 - "rubbishChute.ts"
+Cohesion: 0.08
+Nodes (38): CARRYING_PUT_REFUSAL, BASE_ROOM_INVENTORY, BELL_BOARD_ID, bellBoardItem(), CARTRIDGE_CARD_LINE, CARTRIDGE_USE_LINE, cartridgeItem(), CHUTE_CARD_LINE (+30 more)
+
+### Community 46 - "ContentBundle.ts"
 Cohesion: 0.04
-Nodes (104): LiveEnvelope, liveEnvelope(), seedCompoundQuiz(), act(), expectReply(), LiveState, muffleBell(), replySince() (+96 more)
-
-### Community 45 - "VerbAliasResolution.test.ts"
-Cohesion: 0.06
-Nodes (35): ParsedCommand, booleSnapshot(), changedFlags(), runBooleCommand(), runResolvedCommand(), CommandSpec, CommandTableModule, DirectionSpec (+27 more)
-
-### Community 46 - "content.ts"
-Cohesion: 0.05
-Nodes (64): 3.2 World, area, room and item definitions, Content definitions, Authoring rules, Authority and evidence, Coverage rules, Evidence before covered, P1: topic registration, P2: three beats (+56 more)
+Nodes (94): 3.1 Catalogue shape, 3.2 World, area, room and item definitions, 3. Content bundle and registration, 1. Scope, 2. Model, 2. Model, 8. NPC card format, 9. Validation (+86 more)
 
 ### Community 47 - "QuestRenderTopicAttribution.test.ts"
 Cohesion: 0.07
 Nodes (48): actionLine(), BLOCK_OR_SLOT, expectActionAbove(), EXPECTED_REPLY_TEXT, expectOk(), linesOf(), PROMPTS, render() (+40 more)
 
 ### Community 48 - "TopicResponse.ts"
-Cohesion: 0.11
-Nodes (46): 4.2 Runtime wiring, createTopicResolver(), TopicResolver, isInConversation(), endQuiz(), resetQuiz(), ConversationSession, activeNode() (+38 more)
+Cohesion: 0.12
+Nodes (45): Stale block after a flag change (2026-12-09), W7 result for the two-step chain (2026-12-09), 4.2 Runtime wiring, endQuiz(), resetQuiz(), activeNode(), endConversation(), expireNode() (+37 more)
 
 ### Community 49 - "package.json"
 Cohesion: 0.07
 Nodes (39): description, devDependencies, eslint@^10.15.0, @eslint/js@^10.0.1, eslint-plugin-sonarjs@^4.2.2, eslint-plugin-unicorn@^80.0.0, globals@^17.14.0, husky@^9.1.7 (+31 more)
 
 ### Community 50 - "HintSystem.ts"
-Cohesion: 0.09
-Nodes (39): 1. Context, 2.1 Room targets are restrictive, 2.2 Scope of the content change, 2.3 Not-started local puzzle: the room ladder still answers (Option A), 2.4 Alternatives rejected, 2. Decisions, 3. Code design, 4. Content design (+31 more)
+Cohesion: 0.20
+Nodes (13): activeCooldown(), applyLevel(), applyMessage(), automaticHints(), explicitHint(), hintCooldownMessage(), levelReply(), nextLevel() (+5 more)
 
 ### Community 51 - "questPins.ts"
 Cohesion: 0.10
-Nodes (37): defaultTopicId(), firstStepFindings(), firstWordToken(), glueFindings(), hasMenuChoiceWording(), hasMovementAccount(), hasShowHandling(), isMenuStep() (+29 more)
+Nodes (38): firstStepFindings(), firstWordToken(), glueFindings(), hasMenuChoiceWording(), hasMovementAccount(), hasShowHandling(), isMenuStep(), isTypedBeginning() (+30 more)
 
-### Community 52 - "conversationSession.ts"
-Cohesion: 0.09
-Nodes (35): conversationOf(), ConversationSlot, FIRST_ACTOR_ID, INITIAL_STATE_ID, NODE_ID, NODE_PROMPT, NODE_REPLY, NODE_TOPIC_ID (+27 more)
-
-### Community 53 - "npcs.ts"
+### Community 52 - "SuccessSignalling.test.ts"
 Cohesion: 0.06
-Nodes (36): SessionState, ACTOR_ALIAS, ACTOR_ID, always, byeCommand, ConditionEvaluatorCondition, CountingRandom, DEFAULT_REPLY (+28 more)
+Nodes (48): COMMAND_TABLE, viewBundle(), conversationTopic(), AFTER_PROMPT, AFTER_REPLY, AFTER_TOPIC_ID, COMPLETE_FLAG, COMPLETING_TOPIC_ID (+40 more)
+
+### Community 53 - "submit"
+Cohesion: 0.10
+Nodes (34): seedCompoundQuiz(), act(), expectReply(), LiveState, muffleBell(), replySince(), SIGIL_IDS, startInPantry() (+26 more)
 
 ### Community 54 - "steps"
 Cohesion: 0.06
 Nodes (38): runs-on, steps, concurrency, cancel-in-progress, group, environment, if, needs (+30 more)
 
 ### Community 55 - "zone1.ts"
-Cohesion: 0.12
-Nodes (26): Finding, generatedRoomIds(), zone1Cards(), zone1Cards(), zone1Generation(), parsedZone1(), rawCard(), acceptedEmittedDates() (+18 more)
+Cohesion: 0.11
+Nodes (30): Finding, generatedRoomIds(), zone1Cards(), zone1Cards(), zone1Generation(), Data, isRecord(), itemOf() (+22 more)
 
 ### Community 56 - "validateContent.ts"
 Cohesion: 0.10
-Nodes (36): 6. Gates, aliasEntriesOf(), aliasEntryProblems(), aliasProblemsOf(), asRecord(), catalogueIds(), declaredDirectionsOf(), DEFERRED_GATES (+28 more)
+Nodes (37): 4. Validation, Gate definitions, aliasEntriesOf(), aliasEntryProblems(), aliasOwners(), aliasProblemsOf(), asRecord(), catalogueIds() (+29 more)
 
 ### Community 57 - "SaveManager.ts"
-Cohesion: 0.05
-Nodes (63): 2. Boot, title screen and session start, Browser support and limitations, Controls and accessibility, Documentation, Module layout, Persistence, Player-facing behaviour, Read aloud with auto-read and word highlighting (+55 more)
-
-### Community 58 - "commandResolution.ts"
 Cohesion: 0.13
-Nodes (29): actorAndRemainder(), answerCommand(), bareAnswerCommand(), barePanelCommand(), conversationCommand(), DIRECTION_BY_TOKEN, directionCommand(), exactOptionAnswerCommand() (+21 more)
+Nodes (34): createSaveManager(), ENTITY_RECORD_KEYS, hasOptionalNumber(), hasUniqueItemOwnership(), hasUniqueProgress(), hasValidEntityRecordReferences(), hasValidFlagReferences(), hasValidHazards() (+26 more)
+
+### Community 58 - "agents/test-planner.md"
+Cohesion: 0.40
+Nodes (4): Authority and scope, Constraints and escalation, Definition of done, Your only output
 
 ### Community 59 - "QuestRenderEntryState.test.ts"
 Cohesion: 0.10
-Nodes (31): cabinetQuest(), expectOk(), quest(), renderEntry(), step(), STATE_RECRUITED, ENTRY_DIAL_FLAG, ENTRY_MIXED_FLAG (+23 more)
+Nodes (33): cabinetQuest(), expectOk(), quest(), renderEntry(), renderR2(), step(), ROOM_HALL, STATE_RECRUITED (+25 more)
 
 ### Community 60 - "QuestRenderPlayerFacingSceneSpeech.test.ts"
 Cohesion: 0.12
@@ -1170,189 +1167,193 @@ Nodes (32): linesOf(), previousNonEmpty(), renderPlayerFacing(), requireLine(), 
 Cohesion: 0.06
 Nodes (35): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+27 more)
 
-### Community 62 - "asRecord"
-Cohesion: 0.07
-Nodes (60): 2. Authoring format, Review labels, hasShapeFinding(), loadRoomExitProblems(), NO_OPTIONS, shapeFindings(), aliasEntries(), bundleOf() (+52 more)
+### Community 62 - "topicOverlap.ts"
+Cohesion: 0.16
+Nodes (21): ALWAYS_TRUE, ASK_TELL_KINDS, checkTopicOverlap(), conditionOf(), DataRecord, declarationRank(), earlierOf(), GIVE_SHOW_KINDS (+13 more)
 
-### Community 63 - "ContentBundle.ts"
-Cohesion: 0.05
-Nodes (65): 3.1 Catalogue shape, 3.3 Loading and validation, 3. Content bundle and registration, 10. Documentation, 11. Verification, 2. Ratified decisions, 7. Content migration, 8. Slice sequence (+57 more)
+### Community 63 - "NameScoping.ts"
+Cohesion: 0.11
+Nodes (30): NameScope, aliasProblems(), NameKind, AliasEntry, aliasEntryOf(), AliasOwner, AREA_SCOPE, asRecord() (+22 more)
 
-### Community 64 - "BooleRoomScoping.test.ts"
-Cohesion: 0.14
-Nodes (20): litCandles(), CANDLE_00, CANDLE_01, CANDLE_10, CANDLE_11, CHECK_DIAL_ID, CHECK_PLATE_ID, DIAL_BLOCKED (+12 more)
+### Community 64 - "asRecord"
+Cohesion: 0.12
+Nodes (34): asArray(), asRecord(), checkFlagGraph(), collectRecord(), isEngineProduced(), lockFlagOf(), pushConditionFlagUsages(), pushStringFlagUsages() (+26 more)
 
 ### Community 65 - "conditionalItems.ts"
 Cohesion: 0.16
-Nodes (27): block(), canonicalAliases(), CT_ITEM_ID, CT_ROOM, ctBundle(), ctContext(), ctItem(), ctState() (+19 more)
+Nodes (24): block(), canonicalAliases(), CT_ROOM, ctBundle(), ctContext(), ctItem(), ctState(), handleWith() (+16 more)
 
 ### Community 66 - "unlockedBy.ts"
 Cohesion: 0.13
-Nodes (26): FixtureFields, fixtureItem(), flagEffectsOf(), handleCommand(), makeUnlockCommand(), messageTextsOf(), SceneOptions, sceneState() (+18 more)
+Nodes (27): FixtureFields, fixtureItem(), flagEffectsOf(), handleCommand(), itemsBundle(), makeUnlockCommand(), messageTextsOf(), SceneOptions (+19 more)
 
 ### Community 67 - "model.ts"
-Cohesion: 0.26
-Nodes (25): checkBlankId(), checkBlankTitle(), checkSpecTopics(), completesWithOf(), Context, hasAnyProofReference(), hasProofReference(), hazardsOf() (+17 more)
-
-### Community 68 - "AreaChangeLifeGate.test.ts"
 Cohesion: 0.18
-Nodes (9): applyCompletionSequence(), areaOf(), BundleOptions, completeTopic(), completionBundle(), passQuiz(), roomOf(), StateOptions (+1 more)
+Nodes (32): ReferenceSlot, checkBlankId(), checkBlankTitle(), checkSpecTopics(), completesWithOf(), Context, hasAnyProofReference(), hasProofReference() (+24 more)
 
-### Community 69 - "locations/index.ts"
+### Community 68 - "readStorage"
+Cohesion: 0.09
+Nodes (21): LiveEnvelope, liveEnvelope(), continueSavedGame(), liveTurn(), DOWNLOAD_NAME, makeQuarantine(), makeSave(), makeState() (+13 more)
+
+### Community 69 - "WardItemShowGive.test.ts"
 Cohesion: 0.08
-Nodes (27): Authoring shape, Conditional text variants, Content pipeline, Relationship to exit `stateText`, Runtime contract, Selection, Sequence, Verification (+19 more)
+Nodes (30): eventTypesOf(), messagesOf(), seedConversation(), sessionState(), handLines(), quizState(), catchAllTopic(), handLines() (+22 more)
 
-### Community 70 - "content/index.ts"
-Cohesion: 0.04
-Nodes (41): 1. Scope, 2. Model, area, bundle, renderedDescription(), START_POSITION, startRoom, chooseQuizLesson() (+33 more)
+### Community 70 - "life-gate.spec.ts"
+Cohesion: 0.06
+Nodes (27): chooseQuizLesson(), command(), continueFrom(), Craft, finalQuiz, liveSave(), relayArea, relayGatingQuizzes (+19 more)
 
 ### Community 71 - "terminal-theme.spec.ts"
-Cohesion: 0.08
-Nodes (21): EntityMarkerStyle, entityMarkerStyles(), HelpStyles, helpStyles(), ReadingStyles, readingStyles(), seedTheme(), THEME_KEY (+13 more)
+Cohesion: 0.10
+Nodes (15): EntityMarkerStyle, entityMarkerStyles(), HelpStyles, helpStyles(), ReadingStyles, readingStyles(), watchConsole(), FocusRing (+7 more)
 
 ### Community 72 - "renderMarkdown.ts"
 Cohesion: 0.25
 Nodes (23): isAllowedLink(), ALIGNMENTS, boldItalicMarker(), childTokens(), collapseNewlines(), elementOfNodes(), ENTITY_CLASSES, inlineElement() (+15 more)
 
-### Community 73 - "Puzzles"
+### Community 73 - "markdownTranscript.test.ts"
 Cohesion: 0.20
 Nodes (10): 10. Gates, 4. Puzzle Dependency Graph, 6. Integration points, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation, 9. Agent acceptance (+2 more)
 
 ### Community 74 - "protectionClosure.ts"
-Cohesion: 0.14
-Nodes (30): booleBundle(), CANDLE_FLAGS, COMPOUND_ROWS, LEVER_A, PANTRY_ROW, CLOSURE_FLAG, flagUseItem(), NEVER_FLAG (+22 more)
+Cohesion: 0.12
+Nodes (25): booleBundle(), booleItem(), booleItems(), CANDLE_FLAGS, fixtureItem(), LEVER_B, PANTRY_ROW, CLOSURE_FLAG (+17 more)
 
 ### Community 75 - "interactionGraph.ts"
-Cohesion: 0.09
-Nodes (28): buildGraphWithIndex(), BuiltCatalogues, CardSet, CatalogueEmission, CatalogueEmit, CatalogueName, CatalogueOutput, CliRun (+20 more)
+Cohesion: 0.03
+Nodes (90): EXPECTED_ITEMS_TEXT, EXPECTED_ROOMS_TEXT, Graph, linksFrom(), nodeMap(), nodeOf(), targetLabels(), edgeBetween() (+82 more)
 
-### Community 76 - "guardIo"
-Cohesion: 0.29
-Nodes (7): guardHazardsCard(), guardHintsCard(), guardIo(), guardNpcsCard(), guardPuzzlesCard(), guardQuest(), guardQuizzesCard()
+### Community 76 - "questRenderPlayerFacingStripGuard.ts"
+Cohesion: 0.08
+Nodes (30): ACTOR_KEEPER, FLAG_ROSTER_READ, GUARD_ACTOR_NAME, GUARD_HINT_LATER_TEXT, GUARD_HINT_TEXT, GUARD_PUZZLE_MESSAGE, GUARD_TOPIC_MESSAGE, GUARD_TRACE_TEXT (+22 more)
 
 ### Community 77 - "shapes.ts"
 Cohesion: 0.06
 Nodes (30): actorShape, actorsShape, aliasEntryShape, aliasesShape, aliasScopeShape, cardShape, conversationTopicShape, entriesShape (+22 more)
 
-### Community 78 - "verbAliasResolution.ts"
-Cohesion: 0.24
-Nodes (14): bareCommand(), Candidate, candidateCommand(), candidatesFor(), hasVerbPrefix(), impliedItemCommand(), impliedTargetCommand(), onTargetCommand() (+6 more)
+### Community 78 - "questRenderPlayerFacingStripData.ts"
+Cohesion: 0.13
+Nodes (27): AREA_DEFINITION_ID, MALFORMED_ACTOR_CLERK, MALFORMED_ACTOR_NAMELESS, MALFORMED_CLERK_NAME, MALFORMED_FORM_TEXT, MALFORMED_ITEM_NAMED, MALFORMED_ITEM_NAMELESS, MALFORMED_ITEM_TEXT (+19 more)
 
 ### Community 79 - "VariantTextValidation.ts"
-Cohesion: 0.16
-Nodes (22): asRecord(), collectSelfVisit(), selfVisitProblems(), asRecord(), blankTextProblems(), collectField(), collectNestedOwners(), collectOne() (+14 more)
+Cohesion: 0.12
+Nodes (31): Validation, 4.1 Field registry, asRecord(), collectSelfVisit(), selfVisitProblems(), asRecord(), blankTextProblems(), collectField() (+23 more)
 
-### Community 80 - "makeStateDto"
-Cohesion: 0.07
-Nodes (40): createScoreTracker(), totalOf(), staleDto(), BuildLocationOptions, LocationOptionShape, makeState(), makeState(), completionState() (+32 more)
+### Community 80 - "makeBundle"
+Cohesion: 0.02
+Nodes (145): getCommandHandler, BuildLocationOptions, LocationOptionShape, makeLocationBundle(), makeState(), makeState(), completionState(), collectionState() (+137 more)
 
 ### Community 81 - "InteractionRules.ts"
-Cohesion: 0.13
-Nodes (34): 5. Scenery in YAML, bareCardUseEffects(), bareConditionUseEffects(), bareNoTextUseEffects(), barePlainUseEffects(), bareRepeatRefusal(), bareRepeatReply(), bareSpokenKey() (+26 more)
+Cohesion: 0.16
+Nodes (28): bareCardUseEffects(), bareConditionUseEffects(), bareNoTextUseEffects(), barePlainUseEffects(), bareRepeatRefusal(), bareRepeatReply(), bareSpokenKey(), bareUseEffects() (+20 more)
 
-### Community 82 - "SourceHygiene.test.ts"
+### Community 82 - "FakeElement"
+Cohesion: 0.04
+Nodes (33): Sequence, Terminal, absentElement(), FakeDocument, FakeElement, hasMatchingAncestors(), installFakeDocument(), isTokenMatch() (+25 more)
+
+### Community 83 - "SourceHygiene.test.ts"
 Cohesion: 0.07
 Nodes (26): BARE_SECTION_11, BARE_SECTION_13, COLLECTION_TALLY_SOURCE, CONTENT_SOURCES, DUCK_OLD_ANCHOR, EFFECT_APPLIER_SOURCE, HAZARD_SECTION_8, HAZARD_STEP_5 (+18 more)
-
-### Community 83 - "UnifiedLockingConditions.test.ts"
-Cohesion: 0.24
-Nodes (8): neutralContext(), InteractionGraph, contextOf(), isRecord(), itemOpen, itemUnlocked, stateWithFlags(), withExitConditions()
 
 ### Community 84 - "Checkpoint results"
 Cohesion: 0.07
 Nodes (28): 1. Ring is not an accepted verb for the hand bell, 2. Bell still described as muffled with the tea towel after the towel is lashed to the chute, 3. Static fixture lines still claim taken items are in place, 4. Both-burners-lit LOOK keeps the exactly-one wording, 5. OR's examine text says the kettle is cold while burners are lit, 6. Several nouns named in room prose are not recognised, 7. Safe description unchanged after the safe opens, 8. “Name its maker with the black seal” does not work on the sheet itself (+20 more)
 
-### Community 85 - "FakeRandom"
-Cohesion: 0.06
-Nodes (49): createGame(), recordSeed(), describeRoom(), createEffectApplier(), RoomSummary, createHintSystem(), buildRoomSummary(), createPuzzleSystem() (+41 more)
+### Community 85 - "BooleRoomScoping.test.ts"
+Cohesion: 0.14
+Nodes (21): litCandles(), runBooleCommand(), CANDLE_00, CANDLE_01, CANDLE_10, CANDLE_11, CHECK_DIAL_ID, CHECK_PLATE_ID (+13 more)
+
+### Community 86 - "NameMatching.ts"
+Cohesion: 0.19
+Nodes (18): 3.3 One candidate index, one tiered resolver, hasLeadingArticle(), isEquivalentName(), isPluralEquivalent(), MatchStrength, NameResolution, normalise(), phaseOf() (+10 more)
 
 ### Community 87 - "BooleDishesPress.test.ts"
-Cohesion: 0.08
-Nodes (27): booleState(), ownerOf(), pressRequirementFlags(), booleItem(), booleItems(), fixtureItem(), GENERIC_TAKE_REFUSAL, PRESS_ANVIL_ID (+19 more)
+Cohesion: 0.10
+Nodes (22): booleState(), ownerOf(), pressRequirementFlags(), FIXED_USE_REFUSAL, GENERIC_TAKE_REFUSAL, PRESS_BLOCKED, PRESS_HANDLE_ID, PRESS_SUCCESS (+14 more)
 
 ### Community 88 - "read-aloud.spec.ts"
-Cohesion: 0.20
-Nodes (14): AUTO_READ_KEY, autoReadToggle(), emitBoundary(), endUtterance(), highlightedText(), installSpeechStub(), installUnsupportedSpeech(), playButton() (+6 more)
+Cohesion: 0.11
+Nodes (15): AUTO_READ_KEY, autoReadToggle(), emitBoundary(), endUtterance(), highlightedText(), installSpeechStub(), installUnsupportedSpeech(), playButton() (+7 more)
 
 ### Community 89 - "PuzzleItemProtection.ts"
-Cohesion: 0.20
-Nodes (20): interactionFlagsForItem(), closeOverProducers(), FlagProducer, flagProducers(), hasPendingRowFlag(), hasRoomProducer(), isExitReleased(), isIntendedPut() (+12 more)
+Cohesion: 0.19
+Nodes (20): Open issues for the deferred code session, interactionFlagsForItem(), closeOverProducers(), FlagProducer, flagProducers(), hasPendingRowFlag(), hasRoomProducer(), isExitReleased() (+12 more)
 
-### Community 90 - "TopicSelection.ts"
-Cohesion: 0.13
-Nodes (20): 5.2 Verb table and handler signature, unseenActorHandler(), ResolvedTopic, collectMatches(), DeclaredObjectPhrase, findDeclaredObjectPhrase(), isBoundToActor(), isObjectName() (+12 more)
+### Community 90 - "worldHandlers.ts"
+Cohesion: 0.19
+Nodes (19): 5.2 Verb table and handler signature, 3. Exits and items, Locked-container portable items, The duck collectible, CommandHandler, isInConversation(), npcHandler(), HANDLERS (+11 more)
 
-### Community 91 - "questRenderPlayerFacingStripData.ts"
+### Community 91 - "QuestRenderPlayerFacingStrip.test.ts"
 Cohesion: 0.07
-Nodes (59): GUARD_TOKENS, ACTOR_KEEPER, AREA_DEFINITION_ID, FLAG_ROSTER_READ, GUARD_ACTOR_NAME, GUARD_CARD_IDS, GUARD_EXIT_BLOCKED, GUARD_EXIT_STATE (+51 more)
+Nodes (26): GUARD_TOKENS, renderPlayerFacing(), GUARD_CARD_IDS, GUARD_EXIT_BLOCKED, GUARD_EXIT_STATE, GUARD_HAZARD_REASON, GUARD_ITEM_NAME, GUARD_ITEM_TEXT (+18 more)
 
 ### Community 92 - "conditionalRooms.ts"
-Cohesion: 0.14
-Nodes (23): GetRoomAbsent, ALL_ROOM_IDS, AREA_A, AREA_B, AREA_OF_ROOM, CROSSED_ID, ctBundle(), ctRooms() (+15 more)
+Cohesion: 0.08
+Nodes (43): buildLocationOptions(), buildRoomSummary(), destinationName(), DISPLAY_DIRECTION_INDEX, DISPLAY_DIRECTION_ORDER, noteForState(), classifyLocationState(), LOCATION_STATE_BY_ID (+35 more)
 
 ### Community 93 - "7. Checks"
 Cohesion: 0.08
-Nodes (25): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+17 more)
+Nodes (24): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+16 more)
 
 ### Community 94 - "7. Checks"
 Cohesion: 0.08
-Nodes (25): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+17 more)
+Nodes (24): 10. Out of scope and escalation, 1. Scope and boundary, 2. Inputs and preconditions, 3. Read first, 4. Severity, 5. Procedure, 6. Graphify checks, 7. Checks (+16 more)
 
 ### Community 95 - "opencode.json"
 Cohesion: 0.08
 Nodes (25): agents, compaction, model, command, cwd, type, default_agent, experimental (+17 more)
 
-### Community 96 - "ShowDisplayContract.test.ts"
-Cohesion: 0.15
-Nodes (13): eventTypesOf(), messagesOf(), handLines(), catchAllTopic(), handLines(), LAMP, objectTopic(), protectedBundle() (+5 more)
+### Community 96 - "LockAndTargetedProtection.test.ts"
+Cohesion: 0.18
+Nodes (18): TargetedPut, ENTRANCE_HALL_ID, SERVANTS_HALL_ID, flagEffect(), protectedItem(), putItem(), putRow(), putScene() (+10 more)
 
 ### Community 97 - "compilerOptions"
 Cohesion: 0.07
 Nodes (28): compilerOptions, allowImportingTsExtensions, allowUnreachableCode, allowUnusedLabels, erasableSyntaxOnly, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules (+20 more)
 
 ### Community 98 - "agents/content-editor.md"
-Cohesion: 0.08
-Nodes (24): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+16 more)
+Cohesion: 0.06
+Nodes (35): Approval gate, Batching, Briefing the writer, Card prose, Completion, Deletion test, Depth floors, Design stages (W1–W2) (+27 more)
 
 ### Community 99 - "isActive"
 Cohesion: 0.10
-Nodes (23): Checklist, Definition of done, Graph check, Mandatory reading, NPC writing, Passes, 10. Structural validation gates, 11.1 Definition of done (+15 more)
+Nodes (24): Checklist, Definition of done, Graph check, Mandatory reading, NPC writing, Passes, 10. Structural validation gates, 11.1 Definition of done (+16 more)
 
-### Community 100 - "graph/nodes.ts"
-Cohesion: 0.24
-Nodes (19): Validation, registerConditionFlags(), registerEffectFlags(), registerFlag(), collectFlagsFromConversations(), collectFlagsFromItems(), collectFlagsFromVariants(), collectPutFlags() (+11 more)
+### Community 100 - "adapt.ts"
+Cohesion: 0.23
+Nodes (18): aliasEntries(), bundleOf(), declarationAreaIdOf(), descriptionOf(), entriesOf(), isTrue(), lockFieldsOf(), number() (+10 more)
 
-### Community 101 - "Hints"
-Cohesion: 0.15
+### Community 101 - "Puzzles"
+Cohesion: 0.16
 Nodes (14): 1. Scope, 3. Commands and delivery, 4. Adaptive behaviour, 5. Score interaction, 6. Card format, 7. Reviewer and playtest checks, 8.1 Definition of done, 8.2 Hard constraints and escalation (+6 more)
 
-### Community 102 - "NameMatching.ts"
-Cohesion: 0.14
-Nodes (22): 3.3 One candidate index, one tiered resolver, isEquivalentName(), isPluralEquivalent(), MatchStrength, NameResolution, normalise(), phaseOf(), PHASES (+14 more)
+### Community 102 - "doesEntail"
+Cohesion: 0.40
+Nodes (16): 10.1 Free-text topic-overlap proof, groupExclusivityProblems(), areLiteralsExclusive(), asRecord(), childrenOf(), doesEntail(), isAlwaysFalse(), isAlwaysTrue() (+8 more)
 
-### Community 103 - "stdoutOf"
-Cohesion: 0.22
-Nodes (9): expectOk(), expectOk(), expectOk(), expectOk(), expectOk(), expectOk(), expectOk(), expectOk() (+1 more)
+### Community 103 - "QuestRenderDedupe.test.ts"
+Cohesion: 0.10
+Nodes (21): expectOk(), expectOk(), DUP_FIRST_POINTER, expectOk(), pointerTo(), expectOk(), expectOk(), expectOk() (+13 more)
 
-### Community 104 - "QuizOptionNormalisation.test.ts"
-Cohesion: 0.36
-Nodes (5): ao2Question(), emittedQuestion(), emittedQuestions(), isRecord(), probeCards()
+### Community 104 - "TargetedPutProtection.test.ts"
+Cohesion: 0.20
+Nodes (14): protectionContext(), protectionExit(), protectionRoom(), flagPuzzle(), GATE_FLAG, GATE_ITEM_ID, itemPuzzle(), PROTECTED_FLAG (+6 more)
 
-### Community 105 - "UnifiedLockingContentMigration.test.ts"
-Cohesion: 0.32
-Nodes (6): Data, isRecord(), itemOf(), recordsOf(), applyEffects(), revealLine()
+### Community 105 - "OutputLog"
+Cohesion: 0.06
+Nodes (34): 10. Gates, 4. Failure consequences, 5. Content, 6. Events and UI, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation (+26 more)
 
 ### Community 106 - "questRenderR2Output.ts"
-Cohesion: 0.14
-Nodes (22): pointerTo(), entryOf(), LABELS, pointerTo(), anchorOfHeading(), artefactSectionEnd(), BLOCK_OR_SLOT_LABELS, blockUnder() (+14 more)
+Cohesion: 0.17
+Nodes (18): entryOf(), LABELS, artefactSectionEnd(), BLOCK_OR_SLOT_LABELS, boldArtefactIdOf(), boldInner(), FIELD_LABELS, headingBareIdOf() (+10 more)
 
-### Community 107 - "Area writing"
-Cohesion: 0.33
-Nodes (6): Area writing, Checklist, Definition of done, Graph check, Mandatory reading, Passes
+### Community 107 - "lockFields.ts"
+Cohesion: 0.18
+Nodes (7): itemLockEntryFindings(), LOCK_FIELDS, lockFieldEntryFindings(), lockFieldFindings(), nonItemLockFindings(), transparentFindings(), unlockNudgeFindings()
 
-### Community 108 - "questRenderPlayerFacingStripMalformed.ts"
-Cohesion: 0.07
-Nodes (42): areaDefinition(), ioOf(), MALFORMED_ACTOR_CLERK, MALFORMED_ACTOR_NAMELESS, MALFORMED_FORM_TEXT, MALFORMED_ITEM_NAMED, MALFORMED_ITEM_NAMELESS, MALFORMED_ITEM_TEXT (+34 more)
+### Community 108 - "questRenderPlayerFacingStripNotice.ts"
+Cohesion: 0.12
+Nodes (21): ioOf(), PUZZLES_PATH, QUESTS_PATH, questsCard(), serialise(), specTopicsCard(), STRIP_AREA_ID, STRIP_FORM_TEXT (+13 more)
 
 ### Community 109 - "prompts/pck-reviewer.md"
 Cohesion: 0.09
@@ -1363,64 +1364,64 @@ Cohesion: 0.09
 Nodes (22): scripts, build, content:generate, content:graph, content:render, content:scaffold, content:validate, content:verify (+14 more)
 
 ### Community 111 - "ResponseVariantSelection.test.ts"
-Cohesion: 0.18
-Nodes (17): DEFAULT_TOPIC_ID, FIRST_ALIAS, spokenOf(), flagVariant(), responseBlock(), topicWithMalformedResponses(), topicWithResponses(), defaultTopic() (+9 more)
+Cohesion: 0.23
+Nodes (13): FIRST_ALIAS, flagVariant(), responseBlock(), topicWithMalformedResponses(), topicWithResponses(), defaultTopic(), giveLamp(), LAMP (+5 more)
 
-### Community 112 - "viewBuilders.ts"
-Cohesion: 0.19
-Nodes (22): areaViews(), cappedReferenceView(), carriedReferenceEntries(), commandReferenceView(), hereCoreEntries(), initialBatch(), itemReferenceEntries(), openCloseEntry() (+14 more)
+### Community 112 - "fixtureHandlers.ts"
+Cohesion: 0.22
+Nodes (18): 5. Scenery in YAML, 3. Code design, describeScenery(), isSceneryVisible(), resolveScenery(), sceneryCandidates(), sceneryDisplayName(), sceneryInRoom() (+10 more)
 
-### Community 113 - "WardItemShowGive.test.ts"
-Cohesion: 0.16
-Nodes (16): sessionGame(), sessionState(), FIXTURE_GIVE_ORDERS, FIXTURE_LAMP, FIXTURE_SHOW_ORDERS, fixtureBundle(), fixtureGame(), GIVE_ORDERS (+8 more)
+### Community 113 - "ConditionalText"
+Cohesion: 0.07
+Nodes (36): Content definitions, Authoring shape, Conditional text variants, Content pipeline, Documentation, Relationship to exit `stateText`, Runtime contract, Selection (+28 more)
 
-### Community 114 - "topicOverlap.ts"
-Cohesion: 0.18
-Nodes (20): ALWAYS_TRUE, ASK_TELL_KINDS, checkTopicOverlap(), conditionOf(), DataRecord, declarationRank(), earlierOf(), GIVE_SHOW_KINDS (+12 more)
+### Community 114 - "logscroll.spec.ts"
+Cohesion: 0.15
+Nodes (19): scorePanel(), expectNoStaleArrival(), expectRestoredHub(), FIXTURE, importFixture(), importInvalid(), openImport(), expectLogSemantics() (+11 more)
 
-### Community 115 - "Hazard writing"
-Cohesion: 0.33
-Nodes (6): Checklist, Definition of done, Graph check, Hazard writing, Mandatory reading, Passes
+### Community 115 - "ConditionValidation.ts"
+Cohesion: 0.36
+Nodes (13): asRecord(), checkComposite(), checkCondition(), checkCounterAtLeast(), checkInArea(), checkNot(), checkTopicComplete(), conditionTargetsOf() (+5 more)
 
 ### Community 116 - "sync-vibe.ts"
 Cohesion: 0.13
 Nodes (17): CANONICAL_DIRECTORY, checkSharedSkills(), checkSkill(), GENERATED_AGENTS_DIRECTORY, OPENCODE_CONFIG_PATH, OpencodeConfig, OpencodeServer, renderVibeConfig() (+9 more)
 
-### Community 117 - "Puzzle writing"
-Cohesion: 0.33
-Nodes (6): Checklist, Definition of done, Graph check, Mandatory reading, Passes, Puzzle writing
+### Community 117 - "TargetedPutRepeat.test.ts"
+Cohesion: 0.16
+Nodes (11): isMessage(), putEffects(), messageEffect(), REWARD_TEXT, messageTexts(), runPut(), messageTexts(), runPut() (+3 more)
 
 ### Community 118 - "AuthoringKeyCoverage.test.ts"
 Cohesion: 0.18
 Nodes (18): AuthoringPair, CardRecord, collectAuthoringNames(), deriveAuthoringPairs(), DerivedAuthoring, enforcementFailure(), expectOneStrayKeyFinding(), Finding (+10 more)
 
 ### Community 119 - "Finding"
-Cohesion: 0.15
-Nodes (14): asCardSet(), cardText(), Data, RETIRED_ALIASES, roomEntry(), scopedRooms(), Finding, Data (+6 more)
+Cohesion: 0.31
+Nodes (7): Data, definition(), GENERATION_OPTIONS, roomData(), SPECIAL_KEYWORDS, specialKeywordCards(), withOverlappingAskTell()
 
 ### Community 120 - "ScopedAliasShadows.test.ts"
-Cohesion: 0.15
-Nodes (15): bootItem(), gateFindings(), isErrorMentioning(), isErrorProblemMentioning(), isWarning(), isWarningProblem(), itemCard(), levelOf() (+7 more)
+Cohesion: 0.14
+Nodes (16): bootItem(), bootProblems(), gateFindings(), isErrorMentioning(), isErrorProblemMentioning(), isWarning(), isWarningProblem(), itemCard() (+8 more)
 
 ### Community 121 - "Content: tutorial interaction map"
 Cohesion: 0.11
 Nodes (18): Arrival, Content: tutorial interaction map, Coverage of the command surface, Decided: saves are not taught, Demonstration Ward, Designed: the Priya poster beat for `use <item> on <target>`, Designed: the pupil task refresh, Hints (+10 more)
 
 ### Community 122 - "Areas, rooms and items"
-Cohesion: 0.12
-Nodes (16): 2. Ownership and worlds, 3. Exits and items, 4. Reading and scoring, 5. Integration points, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation (+8 more)
+Cohesion: 0.14
+Nodes (14): 2. Ownership and worlds, 4. Reading and scoring, 5. Integration points, 6. Gates, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation (+6 more)
 
 ### Community 123 - "Documentation style guide"
 Cohesion: 0.12
 Nodes (17): Audience and writing style, Choose where a doc lives, Decisions, Documentation style guide, Don't duplicate the code, Formatting, Keep changes proportional, Naming (+9 more)
 
-### Community 124 - "doesEntail"
-Cohesion: 0.40
-Nodes (16): 10.1 Free-text topic-overlap proof, groupExclusivityProblems(), areLiteralsExclusive(), asRecord(), childrenOf(), doesEntail(), isAlwaysFalse(), isAlwaysTrue() (+8 more)
+### Community 124 - "Restrictive room targets for hint ladders"
+Cohesion: 0.14
+Nodes (14): 1. Context, 2.1 Room targets are restrictive, 2.2 Scope of the content change, 2.3 Not-started local puzzle: the room ladder still answers (Option A), 2.4 Alternatives rejected, 2. Decisions, 4. Content design, 5. Documentation (+6 more)
 
-### Community 125 - "loadSeam"
-Cohesion: 0.07
-Nodes (24): NO_QUESTION_MESSAGE, OUT_OF_RANGE, QuizSystemDependencies, loadNameMatching(), NameCandidate, sceneryContext(), expectSeamDeleted(), loadSeam() (+16 more)
+### Community 125 - "runCli"
+Cohesion: 0.23
+Nodes (13): renderR2b(), render(), renderR2b(), renderR2b(), render(), renderR2b(), extendHazards(), extendNpcs() (+5 more)
 
 ### Community 127 - "BrowserSpeech.ts"
 Cohesion: 0.22
@@ -1434,73 +1435,73 @@ Nodes (15): dependencies, marked@^18, marked, allNodes(), assertClean(), declare
 Cohesion: 0.12
 Nodes (15): 4. The mill's repairs are hard to discover and the prose names unregistered nouns, 5. The Pattern Mill needs knowledge and reasoning well beyond a typical 12-year-old, 6. `put condition plate in exit frame` reports success but the frame stays empty, 7. All four section lights stay dark after several completed repairs, 8. Hints sometimes describe another room's puzzle, 9. Internal identifiers are visible in the Saves panel, Blind playtest report - 2026-12-07, Entry and tutorial (The Arrival Bay -> Assistance Ward) (+7 more)
 
-### Community 131 - "Q: location-exit-labels destinationName buildLocationOptions consumers area-name exit pins"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: location-exit-labels destinationName buildLocationOptions consumers area-name exit pins, Source Nodes
+### Community 130 - "sequenceForRoom"
+Cohesion: 0.30
+Nodes (14): 3. Code design, autoCandidates(), HintCandidate, isBoundToSolvedPuzzle(), isReachableFromRoom(), NextLevel, ReplyMarks, resolveContext() (+6 more)
 
-### Community 132 - "SuccessSignalling.test.ts"
-Cohesion: 0.10
-Nodes (23): viewBundle(), AFTER_PROMPT, AFTER_REPLY, AFTER_TOPIC_ID, COMPLETE_FLAG, COMPLETING_TOPIC_ID, DEFAULT_PROMPT, DEFAULT_REPLY (+15 more)
+### Community 131 - "putSeam.ts"
+Cohesion: 0.25
+Nodes (9): LOCAL_AREA_ID, LOCAL_WORLD_ID, applyEffects(), chuteLine(), interactionLine(), plainTextOf(), CARTRIDGE_ID, expectDestroyedByWildcard() (+1 more)
+
+### Community 132 - "content-generated.spec.ts"
+Cohesion: 0.18
+Nodes (6): area, bundle, renderedDescription(), START_POSITION, startRoom, rooms
 
 ### Community 133 - "Unified locking for doors and containers"
 Cohesion: 0.13
 Nodes (14): 1. Context, 2.1 One flag namespace per item, 2.2 Explicit card fields replace the name heuristic, 2.3 Scenery stays out of the lock system, 2.4 Exits can follow a fixture, 2.5 Alternatives rejected, 2. Decisions, 4. Content design (+6 more)
 
-### Community 134 - "AskTellAliases.test.ts"
-Cohesion: 0.09
-Nodes (27): aliasSuffix(), COMMAND_TABLE, commandLine(), CommandSpec, detailSuffix(), DIRECTIONS, DirectionSpec, GROUP_ORDER (+19 more)
+### Community 134 - "CommandTable.ts"
+Cohesion: 0.07
+Nodes (39): bareCommand(), Candidate, candidateCommand(), candidatesFor(), hasVerbPrefix(), impliedItemCommand(), impliedTargetCommand(), onTargetCommand() (+31 more)
 
-### Community 135 - "ContentIdsScenery.test.ts"
-Cohesion: 0.18
-Nodes (4): Data, room(), secondRoom(), validate()
+### Community 135 - "onboarding.spec.ts"
+Cohesion: 0.20
+Nodes (9): seedTheme(), THEME_KEY, boot(), CHROME_SELECTORS, describeFocus(), expectFirstRoomLine(), expectFocusContainedInOverlay(), FocusState (+1 more)
 
-### Community 136 - "TargetedPutGraph.test.ts"
+### Community 137 - "NpcGates.test.ts"
 Cohesion: 0.21
-Nodes (14): addExitCondition(), addTargetedUse(), areaCard(), CardSet, Data, edgeBetween(), Graph, isRecord() (+6 more)
+Nodes (9): actor(), Data, EmittedNode, EmittedTopic, node(), NOT_KNOWN, npcData(), npcFindings() (+1 more)
 
-### Community 137 - "InteractionGraphProducers.test.ts"
-Cohesion: 0.19
-Nodes (10): edgeBetween(), Graph, graphCardSetWithBarePlateRow(), graphCardSetWithTargetedTake(), ItemRecord, nodeOf(), withItemFields(), compactCardFiles() (+2 more)
-
-### Community 138 - "ConditionalUseSeam.test.ts"
-Cohesion: 0.16
-Nodes (7): AuthoredDialUseText, authoredDialUseText(), authoredItem(), BELL_COMMANDS, REQUIRED_FLAGS, useTextOf(), WardUseText
+### Community 138 - "Storage schema"
+Cohesion: 0.18
+Nodes (11): 11. Flow, 12. Out of scope, 1. Scope and authority, 4. Counters and stuckness, 5. Quiz attempts, 6. Content dependencies, 8.1 Strictness, 8.2 Result type (+3 more)
 
 ### Community 139 - "agents/play-tester.md"
 Cohesion: 0.15
 Nodes (12): Content playability and effectiveness review, Definition of done, Focus, Functional verification, Getting the browser, Golden rule, How to play, Purpose marker (+4 more)
 
-### Community 140 - "persistence.ts"
-Cohesion: 0.03
-Nodes (111): Acceptance, Authority, Constraints, Done, Graphify, Findings, Graphify as the map, Constraints and escalation (+103 more)
+### Community 140 - "Game"
+Cohesion: 0.04
+Nodes (60): Constraints and escalation, Definition of done, Inputs and outputs, Test-first rules, 2. Boot, title screen and session start, 3.3 Loading and validation, 4.1 Meta actions, 4. Game façade and meta actions (+52 more)
 
-### Community 141 - "Q: location exit name destination room title buildLocationOptions destinationName authoredBundle"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: location exit name destination room title buildLocationOptions destinationName authoredBundle, Source Nodes
+### Community 141 - "DuckPanel.test.ts"
+Cohesion: 0.29
+Nodes (6): ducksLine(), DuckViewData, duckViewData(), markedItem(), transportItems(), viewWith()
 
 ### Community 142 - "prompts/play-tester.md"
 Cohesion: 0.15
 Nodes (12): Content playability and effectiveness review, Definition of done, Focus, Functional verification, Getting the browser, Golden rule, How to play, Purpose marker (+4 more)
 
-### Community 143 - "NpcGates.test.ts"
-Cohesion: 0.19
-Nodes (10): actor(), Data, EmittedNode, EmittedTopic, node(), NOT_KNOWN, npcCards(), npcData() (+2 more)
-
-### Community 144 - "ConditionValidation.ts"
+### Community 143 - "prompts/code-reviewer.md"
 Cohesion: 0.33
-Nodes (14): asRecord(), checkComposite(), checkCondition(), checkCounterAtLeast(), checkInArea(), checkNot(), checkTopicComplete(), conditionProblems() (+6 more)
+Nodes (5): Constraints and escalation, Definition of done, Graph audit (mandatory), Key documentation references, Vacuous tests (mandatory)
 
-### Community 145 - "UnifiedLockingGraph.test.ts"
-Cohesion: 0.19
-Nodes (13): areaCard(), CardSet, Data, edgeBetween(), isRecord(), nodeOf(), recordsOf(), compactCardSet() (+5 more)
+### Community 144 - "ScoreCoverageValidation.ts"
+Cohesion: 0.60
+Nodes (5): budgetProblems(), coverageProblems(), scoreAndCoverageProblems(), scoreValidityProblems(), specTopicsOf()
+
+### Community 145 - "areaDefinition"
+Cohesion: 0.60
+Nodes (5): areaDefinition(), worldsCard(), guardRoomsCard(), malformedRoomsCard(), stripRoomsCard()
 
 ### Community 146 - "agents/code-lead.md"
-Cohesion: 0.09
-Nodes (20): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+12 more)
-
-### Community 147 - "The content pipeline (W3–W7)"
 Cohesion: 0.18
-Nodes (11): Full review, Handoff, Pass 1 — area structure, Pass 2 — thin cards, Pass 3 — design review, Pass 4 — playable, Pass 5 — full review, trace and handoff (W4–W7), Pass 6 — enrichment (+3 more)
+Nodes (10): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+2 more)
+
+### Community 147 - "Q: issue-64 transparent containers sealed owners"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: issue-64 transparent containers sealed owners, Source Nodes
 
 ### Community 148 - "Documentation agent instructions"
 Cohesion: 0.18
@@ -1514,9 +1515,9 @@ Nodes (21): 10. Definition of done, 11. Out of scope and escalation, 1. Scope an
 Cohesion: 0.18
 Nodes (11): 1. Scope, 4. Commands and events, 5. Hints, 6. Card format, 7. Reviewer and playtest checks, 8.1 Definition of done, 8.2 Hard constraints and escalation, 8. Agent acceptance (+3 more)
 
-### Community 151 - "Hazards"
-Cohesion: 0.18
-Nodes (11): 10. Gates, 4. Failure consequences, 5. Content, 7. Card format, 8. Reviewer and playtest checks, 9.1 Definition of done, 9.2 Hard constraints and escalation, 9. Agent acceptance (+3 more)
+### Community 151 - "prompts/test-planner.md"
+Cohesion: 0.40
+Nodes (4): Authority and scope, Constraints and escalation, Definition of done, Your only output
 
 ### Community 152 - "prompts/code-lead.md"
 Cohesion: 0.18
@@ -1526,21 +1527,13 @@ Nodes (10): Build, Close, Done, Findings, Graph, Limits, Plan, Quality bar (+2 m
 Cohesion: 0.18
 Nodes (10): 0. Mandatory first step, 1. Primary responsibilities, 2. Documentation decision rules, 3. AGENTS and component-doc update rules, 4. Validation workflow, 5. Reporting back, 6. Guardrails, 7. Documentation Landscape (+2 more)
 
-### Community 154 - "InteractionGraph.test.ts"
-Cohesion: 0.24
-Nodes (8): EXPECTED_ITEMS_TEXT, EXPECTED_ROOMS_TEXT, Graph, linksFrom(), nodeMap(), nodeOf(), targetLabels(), AREA_ID
-
-### Community 155 - "InteractionGraphScenery.test.ts"
-Cohesion: 0.29
-Nodes (9): actsOnLinksTo(), cardsWithScenery(), cardsWithSceneryMarker(), cardsWithTargetedRow(), Data, nodeOf(), SCENERY, withTargetedRow() (+1 more)
+### Community 154 - "contextFor"
+Cohesion: 0.40
+Nodes (5): contextFor(), isRequired(), contextForPut(), resolveOutcome(), resolveOutcome()
 
 ### Community 156 - "PlayerFacingPunctuation.test.ts"
 Cohesion: 0.29
 Nodes (10): charsIn(), describeChar(), FORBIDDEN, isLiteralNode(), lineAt(), LiteralHit, offenders(), scanLiteralText() (+2 more)
-
-### Community 158 - "Content toolchain"
-Cohesion: 0.20
-Nodes (10): 1. Purpose, 3. Scaffolds, 4. Validation, 5. Generation, 6. Ownership, 7. Coverage-graph extraction, 8. Interaction graph, 9. Quest render (+2 more)
 
 ### Community 159 - "markdown.spec.ts"
 Cohesion: 0.28
@@ -1558,10 +1551,6 @@ Nodes (7): Checking a change, Container setup, Devcontainer environment, Environ
 Cohesion: 0.25
 Nodes (8): Contract document template, Ideation briefs, Keep one owner per rule, Mandatory reading, The three layers, The three passes, Writer skill and contract document pattern, Writer skill template
 
-### Community 164 - "CalibrationReplyMarkdown.test.ts"
-Cohesion: 0.32
-Nodes (5): fakeNode(), loadRenderer(), renderedElements(), Renderer, tree()
-
 ### Community 167 - "PuzzleGraph.ts"
 Cohesion: 0.48
 Nodes (6): cycleIds(), firstReady(), puzzleGraphFindings(), repeatedIds(), solveOrder(), unreachableIds()
@@ -1570,25 +1559,9 @@ Nodes (6): cycleIds(), firstReady(), puzzleGraphFindings(), repeatedIds(), solve
 Cohesion: 0.33
 Nodes (5): Constraints and escalation, Definition of done, Graph audit (mandatory), Key documentation references, Vacuous tests (mandatory)
 
-### Community 169 - "Hint writing"
-Cohesion: 0.33
-Nodes (6): Checklist, Definition of done, Graph check, Hint writing, Mandatory reading, Passes
-
-### Community 170 - "Quiz writing"
-Cohesion: 0.33
-Nodes (6): Checklist, Definition of done, Graph check, Mandatory reading, Passes, Quiz writing
-
 ### Community 171 - "Agent and config sync between OpenCode and Vibe"
 Cohesion: 0.33
 Nodes (5): Agent and config sync between OpenCode and Vibe, Boundaries, How a change flows, Layout, What each CLI reads
-
-### Community 172 - "prompts/code-reviewer.md"
-Cohesion: 0.33
-Nodes (5): Constraints and escalation, Definition of done, Graph audit (mandatory), Key documentation references, Vacuous tests (mandatory)
-
-### Community 173 - "ScoreCoverageValidation.ts"
-Cohesion: 0.60
-Nodes (5): budgetProblems(), coverageProblems(), scoreAndCoverageProblems(), scoreValidityProblems(), specTopicsOf()
 
 ### Community 176 - "agents/writer.md"
 Cohesion: 0.40
@@ -4407,21 +4380,21 @@ Cohesion: 0.50
 Nodes (3): Answer, Outcome, Q: issue-63 step 3a visibleName consolidation entityMarkerName displayNames labels slotLabel
 
 ## Knowledge Gaps
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
 **Preferred sources** — corroborated by past sessions; start here.
-- `EffectApplier` (15× useful, score=11.094263016)
-- `ContentBundle` (14× useful, score=10.189646389)
-- `describeScenery()` (11× useful, score=9.384790475)
-- `AUTHORING_KEYS` (11× useful, score=8.562137484)
-- `resolveGameCommand()` (11× useful, score=7.823692288)
-- `transferItem()` (11× useful, score=7.768605973)
-- `ConversationTopic` (10× useful, score=8.005000817)
-- `COMMAND_TABLE` (10× useful, score=7.255588619)
-- `targetedUseShape` (9× useful, score=8.56511605)
-- `COLLECTION_KEYS` (9× useful, score=6.916073394)
+- `EffectApplier` (15× useful, score=11.083340423)
+- `ContentBundle` (14× useful, score=10.179614415)
+- `describeScenery()` (11× useful, score=9.375550903)
+- `AUTHORING_KEYS` (11× useful, score=8.553707835)
+- `resolveGameCommand()` (11× useful, score=7.815989659)
+- `transferItem()` (11× useful, score=7.760957577)
+- `ConversationTopic` (10× useful, score=7.997119684)
+- `COMMAND_TABLE` (10× useful, score=7.248445302)
+- `targetedUseShape` (9× useful, score=8.556683469)
+- `COLLECTION_KEYS` (9× useful, score=6.909264338)
 
 **Known dead ends** — questions that led nowhere; don't re-derive.
 - "Find a document heading node named Room entry text"
@@ -4447,17 +4420,17 @@ Nodes (3): Answer, Outcome, Q: issue-63 step 3a visibleName consolidation entity
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `GameState.ts`, `mechanics.ts`, `questContentGate.ts`, `Effect`, `PlacedBlockClosure.test.ts`, `makeBundle`, `EffectApplier.ts`, `questRenderR2Cards.ts`, `contentToolchain.ts`, `parsedCard`, `authored.ts`, `questRenderRoomProseQuests.ts`, `variantText.ts`, `booleProducers.ts`, `QuestRenderArtefacts.test.ts`, `GameViewData.ts`, `scopedAliases`, `commandReference.ts`, `ui.ts`, `QuestRenderPlayerFacingCli.test.ts`, `questRender.ts`, `loadValidation`, `transportNames.ts`, `nameScoping.ts`, `slotGame.ts`, `ducks.ts`, `QuestRenderActions.test.ts`, `PlainUseSeam.test.ts`, `VerbAliasResolution.test.ts`, `content.ts`, `QuestRenderTopicAttribution.test.ts`, `package.json`, `conversationSession.ts`, `npcs.ts`, `zone1.ts`, `validateContent.ts`, `QuestRenderEntryState.test.ts`, `QuestRenderPlayerFacingSceneSpeech.test.ts`, `asRecord`, `ContentBundle.ts`, `BooleRoomScoping.test.ts`, `conditionalItems.ts`, `unlockedBy.ts`, `AreaChangeLifeGate.test.ts`, `protectionClosure.ts`, `interactionGraph.ts`, `makeStateDto`, `InteractionRules.ts`, `SourceHygiene.test.ts`, `UnifiedLockingConditions.test.ts`, `FakeRandom`, `BooleDishesPress.test.ts`, `questRenderPlayerFacingStripData.ts`, `conditionalRooms.ts`, `ShowDisplayContract.test.ts`, `QuizOptionNormalisation.test.ts`, `UnifiedLockingContentMigration.test.ts`, `questRenderR2Output.ts`, `ResponseVariantSelection.test.ts`, `WardItemShowGive.test.ts`, `AuthoringKeyCoverage.test.ts`, `Finding`, `ScopedAliasShadows.test.ts`, `loadSeam`, `markdownRendering.test.ts`, `SuccessSignalling.test.ts`, `AskTellAliases.test.ts`, `ContentIdsScenery.test.ts`, `TargetedPutGraph.test.ts`, `InteractionGraphProducers.test.ts`, `ConditionalUseSeam.test.ts`, `persistence.ts`, `NpcGates.test.ts`, `UnifiedLockingGraph.test.ts`, `InteractionGraph.test.ts`, `InteractionGraphScenery.test.ts`, `PlayerFacingPunctuation.test.ts`, `Favicon.test.ts`, `CalibrationReplyMarkdown.test.ts`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Why does `vitest` connect `contentToolchain.ts` to `markdownRendering.test.ts`, `FakeRandom`, `ContentBundle`, `questContentGate.ts`, `Command`, `parser.ts`, `CommandTable.ts`, `GameState.ts`, `NpcGates.test.ts`, `questRenderR2Cards.ts`, `content.ts`, `putSeam.ts`, `DuckPanel.test.ts`, `parsedCard`, `authored.ts`, `questRenderRoomProseQuests.ts`, `variantText.ts`, `booleProducers.ts`, `QuestRenderArtefacts.test.ts`, `GameWindow.ts`, `targetedPuts.ts`, `commandReference.ts`, `FakeElement`, `PlayerFacingPunctuation.test.ts`, `QuestRenderPlayerFacingCli.test.ts`, `questRender.ts`, `loadValidation`, `Favicon.test.ts`, `nameScoping.ts`, `transportNames.ts`, `entityMarkers.test.ts`, `viewBuilders.ts`, `ui.ts`, `ducks.ts`, `QuestRenderActions.test.ts`, `PlainUseSeam.test.ts`, `rubbishChute.ts`, `ContentBundle.ts`, `QuestRenderTopicAttribution.test.ts`, `package.json`, `SuccessSignalling.test.ts`, `zone1.ts`, `validateContent.ts`, `QuestRenderEntryState.test.ts`, `QuestRenderPlayerFacingSceneSpeech.test.ts`, `conditionalItems.ts`, `unlockedBy.ts`, `readStorage`, `WardItemShowGive.test.ts`, `protectionClosure.ts`, `interactionGraph.ts`, `makeBundle`, `FakeElement`, `SourceHygiene.test.ts`, `BooleRoomScoping.test.ts`, `BooleDishesPress.test.ts`, `QuestRenderPlayerFacingStrip.test.ts`, `conditionalRooms.ts`, `LockAndTargetedProtection.test.ts`, `QuestRenderDedupe.test.ts`, `TargetedPutProtection.test.ts`, `questRenderR2Output.ts`, `ResponseVariantSelection.test.ts`, `fixtureHandlers.ts`, `ConditionalText`, `TargetedPutRepeat.test.ts`, `AuthoringKeyCoverage.test.ts`, `Finding`, `ScopedAliasShadows.test.ts`?**
+  _High betweenness centrality (0.150) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `ContentBundle` (e.g. with `11. Win check owner` and `3.1 Catalogue shape`) actually correct?**
   _`ContentBundle` has 9 INFERRED edges - model-reasoned connections that need verification._
-- **Should `GameState.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.027942863100823688 - nodes in this community are weakly interconnected._
-- **Why does `ContentBundle` connect `ContentBundle` to `GameState.ts`, `mechanics.ts`, `SuccessSignalling.test.ts`, `Effect`, `PlacedBlockClosure.test.ts`, `makeBundle`, `EffectApplier.ts`, `vitest`, `persistence.ts`, `contentToolchain.ts`, `authored.ts`, `ConditionValidation.ts`, `quest.ts`, `GameViewData.ts`, `scopedAliases`, `commandReference.ts`, `ui.ts`, `Content toolchain`, `transportNames.ts`, `nameScoping.ts`, `itemHandlers.ts`, `slotGame.ts`, `PuzzleGraph.ts`, `ducks.ts`, `PlainUseSeam.test.ts`, `GameWindow`, `ScoreCoverageValidation.ts`, `content.ts`, `VerbAliasResolution.test.ts`, `TopicResponse.ts`, `HintSystem.ts`, `conversationSession.ts`, `npcs.ts`, `validateContent.ts`, `SaveManager.ts`, `commandResolution.ts`, `asRecord`, `ContentBundle.ts`, `conditionalItems.ts`, `unlockedBy.ts`, `AreaChangeLifeGate.test.ts`, `locations/index.ts`, `content/index.ts`, `protectionClosure.ts`, `verbAliasResolution.ts`, `makeStateDto`, `InteractionRules.ts`, `FakeRandom`, `TopicSelection.ts`, `conditionalRooms.ts`, `ShowDisplayContract.test.ts`, `graph/nodes.ts`, `NameMatching.ts`, `QuizOptionNormalisation.test.ts`, `viewBuilders.ts`, `ScopedAliasShadows.test.ts`, `loadSeam`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Should `LoadResult` be split into smaller, more focused modules?**
+  _Cohesion score 0.06565656565656566 - nodes in this community are weakly interconnected._
+- **Why does `ContentBundle` connect `ContentBundle` to `FakeRandom`, `sequenceForRoom`, `putSeam.ts`, `Command`, `CommandTable.ts`, `parser.ts`, `GameState.ts`, `content.ts`, `Game`, `contentToolchain.ts`, `parsedCard`, `ScoreCoverageValidation.ts`, `authored.ts`, `GameWindow.ts`, `cli.ts`, `targetedPuts.ts`, `commandReference.ts`, `FakeElement`, `transportNames.ts`, `nameScoping.ts`, `entityMarkers.test.ts`, `viewBuilders.ts`, `PuzzleGraph.ts`, `ducks.ts`, `ui.ts`, `PlainUseSeam.test.ts`, `GameWindow`, `rubbishChute.ts`, `ContentBundle.ts`, `SuccessSignalling.test.ts`, `validateContent.ts`, `SaveManager.ts`, `NameScoping.ts`, `unlockedBy.ts`, `WardItemShowGive.test.ts`, `VariantTextValidation.ts`, `makeBundle`, `InteractionRules.ts`, `conditionalRooms.ts`, `adapt.ts`, `ConditionValidation.ts`, `ScopedAliasShadows.test.ts`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `GameState` (e.g. with `4.1 Meta actions` and `4. Game façade and meta actions`) actually correct?**
   _`GameState` has 9 INFERRED edges - model-reasoned connections that need verification._
-- **Should `mechanics.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07324244854317027 - nodes in this community are weakly interconnected._
-- **Why does `SpecTopic` connect `content.ts` to `GameState.ts`, `ContentBundle`, `AreaChangeLifeGate.test.ts`, `content/index.ts`, `EffectApplier.ts`, `persistence.ts`, `ScoreCoverageValidation.ts`, `makeStateDto`, `The content pipeline (W3–W7)`, `Content toolchain`, `prompts/content-editor.md`, `asRecord`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Should `FakeRandom` be split into smaller, more focused modules?**
+  _Cohesion score 0.04156954156954157 - nodes in this community are weakly interconnected._
+- **Why does `SpecTopic` connect `ContentBundle.ts` to `agents/content-editor.md`, `ContentBundle`, `adapt.ts`, `Command`, `application-and-ui.md`, `life-gate.spec.ts`, `GameState.ts`, `ui.ts`, `content.ts`, `ScoreCoverageValidation.ts`, `makeBundle`, `cli.ts`, `validateContent.ts`, `prompts/content-editor.md`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
