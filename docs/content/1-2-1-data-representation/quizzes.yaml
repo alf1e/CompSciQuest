@@ -100,8 +100,8 @@ quizzes:
       - kind: message
         text: >-
           The bin warden checks each sample and pats the right bin. Bore da.
-          Right bin, right sample. The legend is yours to carry, and its five
-          lines read the same in your hand as by the bins.
+          Right bin, right sample. Take the type legend card, then use the
+          type legend on the bin rack so each sample settles into its kind.
     onFail:
       - kind: change-lives
         delta: -1
@@ -114,9 +114,8 @@ quizzes:
       - kind: message
         text: >-
           The bin warden sets the wrong sample back on the bench. Right bin,
-          right sample. Nothing in the hall has moved, and the legend reads
-          the same in your hand as by the bins. Try the bins again when you
-          are ready.
+          right sample. The samples have not moved. The legend card names each
+          kind. Take it and try the bins again when you are ready.
     hintSequenceId: hint-bin-values
     authoring:
       teachingIntent: >-
@@ -476,9 +475,10 @@ quizzes:
           The archive loft is reached through the relay hall.
       - kind: message
         text: >-
-          The loose file stays loose. It will never fit. The press rejects
-          loose files, so tie the bale first with the cord on the press. You
-          can learn the ratio wording from his lesson.
+          This attempt costs you one life and sends you back to the Relay
+          Hall. The loose file stays loose. It will never fit. The press
+          rejects loose files, so tie the bale first with the cord on the
+          press. You can learn the ratio wording from his lesson.
     hintSequenceId: hint-bale-archive
     authoring:
       teachingIntent: >-

@@ -18,11 +18,13 @@ topicIds:
 authoring:
   conventions:
     - >-
-      This card carries 38 conversation topics in total. Every actor, actor
+      This card carries 39 conversation topics in total. Every actor, actor
       state, conversation topic, quiz, item and spec topic ID in this card is
-      reused from the accepted cards. No new ID is proposed. The only new
-      aliases are the D2-approved `bit` on npc-predecessor and `archive packer`
-      on npc-archive-packer.
+      reused from the accepted cards, save for the one editor-approved
+      signpost topic, topic-warden-bin-values-next, which points to the bin
+      step after the types quiz. That is the only new ID in this card. The
+      only new aliases are the D2-approved `bit` on npc-predecessor and
+      `archive packer` on npc-archive-packer.
     - >-
       The short alias warden is declared here at room scope
       (`{ name: warden, scope: room-relay-hall }`), so it answers inside the
@@ -509,6 +511,27 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (What does the legend name?)
+  - id: topic-warden-bin-values-next
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: quiz-passed, quizId: quiz-relay-types }
+        - {
+            kind: not,
+            of: { kind: puzzle-solved, puzzleId: puzzle-bin-the-values },
+          }
+    responses:
+      - >-
+        She pats a bin rim and straightens a sample that has slipped. 'Come
+        here, cariad. The samples still wait. Take type legend card first.
+        Then use type legend on bin rack in the hall. Each sample settles
+        into its kind there. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (The samples still wait. What now?)
   - id: topic-warden-default
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
@@ -661,10 +684,11 @@ conversationTopics:
     responses:
       - >-
         She squares her ruler against a tile, and the brass edge catches the
-        light. 'Lovely. Take the glyph tile to the tally rod on the counting
-        deck and put the tile on the rod. Its character number stands there as
-        a binary pattern, and the code means the character only inside its own
-        set. The record likes a clean journey.'
+        light. 'Lovely. Take the glyph tile to the counting deck and use the
+        glyph tile on the tally rod on the counting deck. Its character
+        number stands there as a binary pattern, and the code means the
+        character only inside its own set. The record likes a clean
+        journey.'
     strategy: { kind: once }
     effects: []
     prompt: (Where do I prove a glyph tile's number?)
@@ -727,8 +751,10 @@ conversationTopics:
     responses:
       - >-
         She opens the frame catch, and the hinge gives a dry click. 'Forgive
-        the frame. A stamped tile sits surer in this frame than a dusty one.
-        The leaning glass waits for the tile with its grey corner covered.'
+        the frame. A stamped tile, ideally also numbered, sits surer in this
+        frame than a dusty one. Use the glyph tile on the mosaic frame in the
+        mark racks to set it. The leaning glass waits for the tile with its
+        grey corner covered.'
     strategy: { kind: once }
     effects: []
     prompt: (What does the frame need first?)
@@ -908,7 +934,9 @@ conversationTopics:
         never fit otherwise. The compressed size is the original size divided
         by the ratio value, and the original size is the compressed size
         multiplied by the ratio value. This archive packs losslessly, so pupil
-        entries return whole.'
+        entries return whole. Wel, a figure that does not balance costs a life
+        and sends you back to the Relay Hall, and you can hear this lesson
+        again.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -1097,8 +1125,9 @@ conversationTopics:
     responses:
       - >-
         She dusts her hands on her apron over the stamped tiles, and a little
-        chalk dust hangs in the air. 'Lovely. The tiles are stamped and safe to
-        lift. Every mark is filed.'
+        chalk dust hangs in the air. 'Lovely. The tile is stamped and numbered
+        and safe to lift. The framer's frame in the racks files it. After that
+        is done, every mark is filed and the south arch opens.'
     strategy: { kind: once }
     effects: []
     prompt: (Has the stamp pad been used on the glyph tile?)

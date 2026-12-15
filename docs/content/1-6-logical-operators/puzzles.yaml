@@ -39,10 +39,12 @@ authoring:
       puzzle-settle-the-study keeps its explicit effect even though the topic
       will normally already be complete by then. That is intended.
     - >-
-      Cross-card press order: press-warmed, boole-unmasked, the grant of
-      item-boole-system-prompt and npc-boole's move to actorstate-boole-caught
-      are now set by the rooms card's press-handle targetedUses row, which
-      prints the prompt. That row requires the five records
+      Cross-card press order: press-warmed, boole-unmasked,
+      unlocked:item-prompt-press and open:item-prompt-press, freeing the
+      portable item-boole-system-prompt inside for an ordinary take, and
+      npc-boole's move to actorstate-boole-caught are now set by the rooms
+      card's press-handle targetedUses row, which prints the prompt. That
+      row requires the five records
       notation-mastered, dinner-settled, pantry-open, portraits-matched and
       table-tested, plus quiz-passed:quiz-testimony and
       quiz-passed:quiz-compound-rows. confession-heard is set by npc-boole's
@@ -684,10 +686,14 @@ puzzles:
       - { kind: set-flag, flag: study-settled, value: true }
       - kind: message
         text: >-
-          The sheet stays printed on the bed. The confession is over, and the
-          study does not answer it with anything grand. Somewhere in the house
-          a clock ticks once, and then the house holds still. The press has
-          stopped. The chair by it is empty.
+          The printed prompt is done. The sheet can be read and carried.
+          The confession is over, and the study does not answer it with
+          anything grand. Somewhere in the house a clock ticks once, and then
+          the house holds still. The press has stopped. The chair by it is
+          empty. The study is not settled yet. You still have to hear out
+          AND, OR, XOR and NOT. AND and OR are in the servants' hall. XOR and
+          NOT are on the back stairs. Choose the line about the house seeming
+          different with each of them.
     topicId: logical-operators
     score: 2
     dependsOn:
@@ -721,7 +727,9 @@ puzzles:
         pantry-open, portraits-matched and table-tested, plus
         quiz-passed:quiz-testimony and quiz-passed:quiz-compound-rows, and its
         effects set press-warmed and boole-unmasked, set npc-boole to
-        actorstate-boole-caught, grant item-boole-system-prompt and print the
+        actorstate-boole-caught, set unlocked:item-prompt-press and
+        open:item-prompt-press, freeing the portable
+        item-boole-system-prompt inside for an ordinary take, and print the
         sheet. notation-mastered is set by puzzle-stamp-notation's onSolve in
         this card, dinner-settled by puzzle-testimony-table's, pantry-open by
         puzzle-pantry-row's, portraits-matched by
@@ -738,7 +746,8 @@ puzzles:
         Puzzle ID, requirement flags and onSolve effects are pinned in the
         brief. This puzzle completes at the confession's end, not when the
         sheet lifts from the press, so its onSolve must not set
-        actorstate-boole-caught again or grant the prompt here. The printing
+        actorstate-boole-caught again or unlock and open
+        item-prompt-press here. The printing
         beat and the printed prompt artifact now live on the rooms card, on the
         press-handle targetedUses row and on item-boole-system-prompt's
         description, and the system prompt definition is taught in the
@@ -782,7 +791,9 @@ puzzles:
           it. AND has both hands free. OR keeps the kettle on. XOR has put the
           rota down. NOT has no further objections, and he is keeping the last
           one to himself. The study is settled. The household holds in the
-          shape it chose.
+          shape it chose. The AI waits in the prompt press room with the
+          costume off. It offers one final demonstration there. Passing that
+          demonstration opens the way out.
     topicId: logical-operators
     score: 1
     dependsOn: [puzzle-press-system-prompt]

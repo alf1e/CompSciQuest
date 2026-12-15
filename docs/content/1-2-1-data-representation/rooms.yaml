@@ -291,6 +291,32 @@ rooms:
         right sample.' The stair down to the switch gallery stands open behind \
         you.
       variants:
+        - when:
+            kind: all
+            of:
+              - { kind: has-item, itemId: item-comic-sans-cartridge }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+          text: |-
+            An old stencilled word on the \
+            ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five \
+            ${item:item-bin-rack} stand open in a row under the shaft, each bin \
+            labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every \
+            label has lifted at one corner. The bins smell of ink and warm dust. \
+            A draft moves the flaking labels. A \
+            ${item:item-compliance-notice} on the wall calls unauthorised font \
+            use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the \
+            floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow \
+            ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It \
+            reads A stuck lamp drips carried ones into a tray. Beside the south \
+            arch a notice reads Labels flake. Shelf labels must be sealed with \
+            the capacity rule. ${npc:npc-predecessor} stands by the \
+            ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the \
+            bins the ${npc:npc-bin-warden} watches the samples and says, 'Right \
+            bin, right sample.' The stair down to the switch gallery stands open \
+            behind you.
         - when: { kind: flag-set, flag: type-sorted }
           text: |-
             An old stencilled word on the \
@@ -512,13 +538,37 @@ rooms:
         coarse however carefully it is framed. The way west returns to the \
         hall.
       variants:
+        - when:
+            kind: all
+            of:
+              - { kind: has-item, itemId: item-glyph-tile }
+              - kind: not
+                of: { kind: flag-set, flag: marks-done }
+          text: |-
+            The ${scenery:scenery-mark-racks-racks} hold a shallow \
+            ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the \
+            corners. The air smells of ink and dry dust. The racks run from the \
+            type side to the frame side, their wood worn pale where hands pull \
+            out the trays. The trays are shallow, and their felt lining is thin \
+            at the corners. The felt shows a pale empty patch. The \
+            ${item:item-ascii-sheet} is pinned flat at the type end of the \
+            tray. The registrar's ruler taps the tray edge, and the frame glass \
+            catches the light. At the type side the \
+            ${npc:npc-character-registrar} lines tiles up with a neat little \
+            ruler and says, 'Lovely. Every mark gets a number before it can \
+            travel.' At the frame side the ${npc:npc-mosaic-framer} kneels by a \
+            ${item:item-mosaic-frame} leaning against the wall, wiping its \
+            glass and apologising to it under her breath. She says a vector \
+            outline scales, while a raster grid holds its pixels, and a coarse \
+            grid stays coarse however carefully it is framed. The way west \
+            returns to the hall.
         - when: { kind: flag-set, flag: marks-done }
           text: |-
             The ${scenery:scenery-mark-racks-racks} hold a shallow \
             ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the \
-            corners. The air smells of ink and dry dust. The tray edge is bare \
-            where the rule lay, and the shelf wood shows pale where tiles have \
-            been lifted. The frame's lower rail is dusted clean, and its glass \
+            corners. The air smells of ink and dry dust. The shelf wood shows \
+            pale where tiles have been lifted. The frame's lower rail is \
+            dusted clean, and its glass \
             catches the room's light. At the type side the \
             ${npc:npc-character-registrar} stands with her ruler at rest, every \
             mark filed in its row. The registrar's row runs straight to the \
@@ -526,9 +576,8 @@ rooms:
             ${item:item-mosaic-frame} stands set, its glass bright and the \
             stamped tile held in the completed grid. The frame glass holds a \
             faint handprint near the lower rail, and the dust there has been \
-            wiped away. The trays are tidy, the shelves straight, and no loose \
-            tile waits in the felt. The room is settled and still, and the way \
-            west returns to the hall.
+            wiped away. The trays are tidy, and the shelves are straight. The \
+            room is settled and still, and the way west returns to the hall.
     topicIds: [character-representation, graphics-representation]
     exits:
       - { direction: west, to: room-relay-hall }
@@ -665,7 +714,9 @@ rooms:
         to: room-1-2-concourse
         conditions: [{ kind: flag-set, flag: archive-packed }]
         blockedText: The west port stays dark. The archive is not packed.
-        stateText: { shut: Shut until the archive is packed }
+        stateText:
+          open: West port open to the concourse
+          shut: Shut until the archive is packed
     score: 0
     authoring:
       interesting: >-
@@ -872,7 +923,8 @@ items:
 
   - id: item-type-legend
     name: type legend
-    aliases: [type legend, bin legend]
+    aliases:
+      [type legend, bin legend, legend card, type legend card, folded card]
     portable: true
     description: |-
       A folded card, soft at the creases and marked with a thumbprint in the \
@@ -920,7 +972,7 @@ items:
 
   - id: item-compliance-notice
     name: notice
-    aliases: [notice, compliance notice]
+    aliases: [{ name: notice, scope: room-relay-hall }, compliance notice]
     portable: false
     refusalText: >-
       The notice is fixed to the hall wall with four nails, and its curled
@@ -1070,6 +1122,8 @@ items:
         marked rod,
         tally rod card,
         { name: card, scope: room-counting-deck },
+        { name: marker, scope: room-counting-deck },
+        { name: carry marker, scope: room-counting-deck },
       ]
     portable: false
     refusalText: >-

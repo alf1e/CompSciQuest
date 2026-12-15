@@ -69,7 +69,7 @@ const RESOLVED_ROOM_PROSE: Readonly<Record<string, ResolvedRoomProse>> = {
   'room-1-2-concourse': {
     prose: [
       'Words crowd the inside of the dome',
-      'The mind map has no centre and no bottom',
+      'The ${entity-scenery:mind map} has no centre and no bottom',
       'The AI waits at the thickest part of the web',
     ],
     names: ['The AI', 'token note', 'section slate', 'dark sockets'],

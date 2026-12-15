@@ -514,11 +514,39 @@ rooms:
 
         For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. A blank sheet waits under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
       variants:
-        - when: { kind: flag-set, flag: study-settled }
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: study-settled }
+              - { kind: has-item, itemId: item-boole-system-prompt }
           text: |-
             The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
 
             For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. The printed sheet has been lifted from under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, one beat at a time. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: study-settled }
+              - kind: not
+                of: { kind: has-item, itemId: item-boole-system-prompt }
+          text: |-
+            The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
+
+            For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. A printed sheet lies on the bed under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, one beat at a time. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: press-warmed }
+              - { kind: has-item, itemId: item-boole-system-prompt }
+          text: |-
+            The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
+
+            For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. The bed under the platen, the plate that presses the sheet, stands empty where the printed sheet lay, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
+        - when: { kind: flag-set, flag: press-warmed }
+          text: |-
+            The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
+
+            For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. A printed sheet lies on the bed under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-notation-cabinet }
@@ -548,9 +576,15 @@ rooms:
       note: >-
         The system prompt beat is a framing beat for ai-ethics-and-implications
         and claims no coverage. The definition lives in the system prompt item,
-        not in this room. Variant when study-settled: the base blank sheet
-        waiting under the platen becomes false once the printed sheet is
-        lifted.
+        not in this room. Variants when study-settled with the sheet carried
+        and when study-settled without the sheet: the base blank sheet
+        waiting under the platen becomes false once the press has printed,
+        the carried-sheet variant reads the printed sheet as lifted, and the
+        sheet-left variant reads the printed sheet as still lying on the bed
+        under the platen. Variants in order: study-settled with the sheet
+        carried, then study-settled without the sheet, then press-warmed
+        with the sheet carried, then press-warmed alone, then the blank
+        sheet default, so each sheet state reads true in its turn.
       readability: >-
         Two paragraphs of about 210 words. British English. The technical
         definition is in the item, where it can be read at length.
@@ -2192,6 +2226,12 @@ items:
     aliases: [prompt press, printing press]
     portable: false
     fixture: container
+    lockable: true
+    locked: true
+    unlockedBy: []
+    refusalText: >-
+      The platen holds the sheet fast in the press. The press will not lift
+      until the handle is turned and the press is warmed.
     description:
       default: >-
         An iron printing press, taller than you, with a platen that lowers like a
@@ -2199,23 +2239,66 @@ items:
         a plate is bolted to the frame. The iron is painted black, and the paint is
         worn to silver where hands have braced against it.
       variants:
-        - when: { kind: flag-set, flag: study-settled }
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: study-settled }
+              - { kind: has-item, itemId: item-boole-system-prompt }
           text: >-
             An iron printing press, taller than you, with a platen that lowers like
             a verdict and a wheel at its side. The bed stands empty where the
             printed sheet lay. Above it, a plate is bolted to the frame. The iron
             is painted black, and the paint is worn to silver where hands have
             braced against it.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: study-settled }
+              - kind: not
+                of: { kind: has-item, itemId: item-boole-system-prompt }
+          text: >-
+            An iron printing press, taller than you, with a platen that lowers like
+            a verdict and a wheel at its side. The bed holds the printed sheet.
+            Above it, a plate is bolted to the frame. The iron is painted black,
+            and the paint is worn to silver where hands have braced against it.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: open:item-prompt-press }
+              - { kind: has-item, itemId: item-boole-system-prompt }
+          text: >-
+            An iron printing press, taller than you, with a platen that lowers like
+            a verdict and a wheel at its side. The press stands open now, and the
+            bed is empty where the printed sheet lay. Above it, a plate is bolted
+            to the frame. The iron is painted black, and the paint is worn to silver
+            where hands have braced against it. The printed sheet has been taken
+            from the bed.
+        - when: { kind: flag-set, flag: open:item-prompt-press }
+          text: >-
+            An iron printing press, taller than you, with a platen that lowers like
+            a verdict and a wheel at its side. The press is unlocked and stands
+            open. The bed holds the printed sheet, still warm from the press.
+            Above it, a plate is bolted to the frame. The iron is painted black,
+            and the paint is worn to silver where hands have braced against it.
     initialRoom: room-prompt-press
     authoring:
       useNotes: >-
-        The final puzzle's fixture. USE press handle on prompt press requires
+        The final puzzle's fixture and a locked container holding
+        item-boole-system-prompt. USE press handle on prompt press requires
         the five household records (notation-mastered, dinner-settled,
         pantry-open, portraits-matched and table-tested) and
-        quiz-passed:quiz-testimony and quiz-passed:quiz-compound-rows, and
-        sets press-warmed. The press sets no flag itself. Variant when
-        study-settled: the base blank sheet on the bed becomes false once the
-        printed sheet is lifted.
+        quiz-passed:quiz-testimony and quiz-passed:quiz-compound-rows. Its
+        effects set press-warmed and boole-unmasked, set npc-boole to
+        actorstate-boole-caught, and set unlocked:item-prompt-press and
+        open:item-prompt-press, freeing the sheet for an ordinary take. No
+        key opens the press: unlockedBy is the empty list, so the lock
+        accepts nothing, and the opaque press hides its contents until it
+        opens. The press sets no flag itself. The study-settled variants
+        split on whether the sheet is carried, so the carried-sheet variant
+        reads the bed as empty and the sheet-left variant reads the printed
+        sheet as still on the bed. Variants in order: study-settled with the
+        sheet carried, then study-settled without the sheet, then open with
+        the sheet carried, then open alone, then the blank sheet default.
 
   - id: item-iron-plate
     name: iron plate
@@ -2299,7 +2382,8 @@ items:
           - kind: set-actor-state
             actorId: npc-boole
             stateId: actorstate-boole-caught
-          - { kind: grant-item, itemId: item-boole-system-prompt }
+          - { kind: set-flag, flag: unlocked:item-prompt-press, value: true }
+          - { kind: set-flag, flag: open:item-prompt-press, value: true }
           - kind: message
             text: >-
               The handle comes round, the platen comes down, and the sheet
@@ -2324,7 +2408,8 @@ items:
           - kind: set-actor-state
             actorId: npc-boole
             stateId: actorstate-boole-caught
-          - { kind: grant-item, itemId: item-boole-system-prompt }
+          - { kind: set-flag, flag: unlocked:item-prompt-press, value: true }
+          - { kind: set-flag, flag: open:item-prompt-press, value: true }
           - kind: message
             text: >-
               The handle comes round, the platen comes down, and the sheet
@@ -2347,10 +2432,12 @@ items:
         (set by quiz-testimony's onPass) and quiz-passed:quiz-compound-rows
         (set by quiz-compound-rows' onPass). Its effects in order set
         press-warmed and boole-unmasked, set npc-boole
-        to actorstate-boole-caught, grant item-boole-system-prompt and speak
-        the press printing beat. The pull verb alias, with pattern
-        impliedTarget and targetId item-prompt-press, rewrites pull press
-        handle to that targeted form, with the command defaulting to use.
+        to actorstate-boole-caught, set unlocked:item-prompt-press and
+        open:item-prompt-press so the printed sheet inside the press becomes
+        takeable, and speak the press printing beat. The pull verb alias,
+        with pattern impliedTarget and targetId item-prompt-press, rewrites
+        pull press handle to that targeted form, with the command defaulting
+        to use.
         A bare targetedUses row with no targetId serves bare use press
         handle in room-prompt-press, with the same requires and the same
         effects in the same order, including the same message effect text.
@@ -2371,10 +2458,7 @@ items:
       - printed sheet
       - prompt sheet
       - { name: sheet, scope: room-prompt-press }
-    portable: false
-    refusalText: >-
-      The platen holds the sheet fast. The press will not lift until it is
-      warmed.
+    portable: true
     description: |-
       A printed sheet, still warm, headed SYSTEM PROMPT. The lines below it are the instructions the AI reads before it answers:
 
@@ -2392,10 +2476,12 @@ items:
     initialRoom: item-prompt-press
     authoring:
       useNotes: >-
-        Granted by the press handle's card-owned targetedUses row and by
-        puzzle-press-system-prompt onSolve (puzzles card), and TAKE is
-        refused until then. It carries the printed prompt artifact and the
-        system prompt definition. It adds no score and completes no spec topic.
+        Locked inside item-prompt-press until the press handle's card-owned
+        targetedUses row sets unlocked:item-prompt-press and
+        open:item-prompt-press, then an ordinary portable item the player
+        takes, drops and retakes. It carries the printed prompt artifact and
+        the system prompt definition. It adds no score and completes no spec
+        topic.
       accuracy: >-
         The prompt's claim that Boole was professor of mathematics at Queen's
         College Cork is accurate. The beat is a framing beat for

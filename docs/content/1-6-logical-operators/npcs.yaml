@@ -91,8 +91,10 @@ authoring:
       press. This scoping is a card-time choice, not a stage pin.
     - >-
       Cross-card references: press-warmed and boole-unmasked are set by the
-      rooms card's press-handle targetedUses, which also grants the prompt
-      sheet and sets npc-boole to actorstate-boole-caught. study-settled is
+      rooms card's press-handle targetedUses, which also set
+      unlocked:item-prompt-press and open:item-prompt-press, freeing
+      item-boole-system-prompt for an ordinary take, and set npc-boole
+      to actorstate-boole-caught. study-settled is
       set by puzzle-press-system-prompt's onSolve (puzzles card) when
       confession-heard lands from topic-boole-what-now in this card.
       quiz-compound-rows is taken before the press, given by NOT at the back
@@ -536,7 +538,13 @@ conversationTopics:
         whatever the pendulum does, and I'll say so plainly before the door
         shuts: thank you. You did the work, and I've been a poor host, and a
         good house is better than an interesting one. I'll take my waistcoat
-        and my lists and leave you the better table.
+        and my lists and leave you the better table. The house is not settled
+        until you've heard out each of the four operators after I leave. AND
+        and OR are in the servants' hall. XOR and NOT are on the back stairs.
+        When you speak to each of them, choose the line about the house
+        seeming different. When the house is settled, the AI will be waiting
+        in the prompt press room. It'll offer you one final demonstration
+        there, and passing it opens the way out.
     strategy: { kind: once }
     effects:
       - {
@@ -880,10 +888,30 @@ conversationTopics:
     isActive:
       { kind: actor-state, actorId: npc-boole, stateId: actorstate-boole-gone }
     responses:
-      - >-
-        The chair is empty, and the cushion holds the shape of someone who
-        meant to stay. Nobody in this house is pretending to be anything. The
-        gas jets are low and steady, and the fire has stopped muttering.
+      - default: >-
+          The chair is empty, and the cushion holds the shape of someone who
+          meant to stay. Nobody in this house is pretending to be anything. The
+          gas jets are low and steady, and the fire has stopped muttering.
+        variants:
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: study-settled }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: puzzle-solved,
+                        puzzleId: puzzle-settle-the-study,
+                      },
+                  }
+            text: >-
+              The chair is empty, and the cushion still holds his shape. If
+              the house still feels unsettled, go and hear out AND, OR, XOR
+              and NOT. Each of them is waiting with a settled line. AND and
+              OR are in the servants' hall, and XOR and NOT are on the back
+              stairs. Choose the line about the house seeming different with
+              each of them.
       - >-
         The household bells ring on their own, and every one of them means
         exactly one thing. The operators are about the house, being relieved in

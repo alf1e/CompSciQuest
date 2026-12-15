@@ -15,7 +15,7 @@ rooms:
   - id: room-1-2-concourse
     title: The Lexicon Dome
     description: |-
-      Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by a thread to others that mean nearly the same thing. The mind map has no centre and no bottom. A knot of synonyms sits above your head, three words arriving at the same meaning. A strand runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
+      Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by ${scenery:scenery-lexicon-threads} to others that mean nearly the same thing. The ${scenery:scenery-lexicon-mind-map} has no centre and no bottom. A ${scenery:scenery-lexicon-knot} of synonyms sits above your head, three words arriving at the same meaning. A ${scenery:scenery-lexicon-strand} runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
 
       The AI waits at the thickest part of the web. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. It calls the storeys beyond the east arch quaint, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened. Covered here: 1.2.1 Data types, including representation, storage and compression.
     topicIds: []
@@ -23,6 +23,28 @@ rooms:
       - { direction: west, to: room-network-hub }
       - { direction: east, to: room-relay-dock }
     score: 0
+    scenery:
+      - id: scenery-lexicon-mind-map
+        aliases: [mind map]
+        description: >-
+          The mind map covers the inside of the dome from floor to crown. Its
+          inked words crowd the curve with no centre and no bottom in sight.
+      - id: scenery-lexicon-knot
+        aliases: [knot, knot of synonyms]
+        description: >-
+          A knot of synonyms sits above your head, where three inked words
+          meet at one meaning. Threads hold the three words close together.
+      - id: scenery-lexicon-strand
+        aliases: [strand]
+        description: >-
+          A strand runs from 'near' to 'far' across the dome and doubles back
+          on itself. One inked word sits at each end of the line.
+      - id: scenery-lexicon-threads
+        aliases: [threads, thread, web]
+        description: >-
+          Threads tie each inked word to others that mean nearly the same
+          thing. The threads thicken where words sit close in sense and thin
+          out where they drift apart.
     authoring:
       interesting: >-
         Words inked large on a curved wall and threads that thicken where sense

@@ -7,7 +7,6 @@ import { resolveGameCommand } from '../../src/application/commandResolution';
 import { authoredBundle, authoredState } from '../fixtures/authored';
 import { loadVerbTable } from '../fixtures/parser';
 import {
-  ownerOf,
   PRESS_HANDLE_ID,
   PRESS_WARMED,
   PROMPT_PRESS_ID,
@@ -97,12 +96,23 @@ describe('authored press bundle (BME-17, PRESS66-05, REP66-27/31)', () => {
     const grants = row.effects.flatMap((effect) =>
       effect.kind === 'grant-item' ? [effect] : [],
     );
+    const unlockOpenFlags = setFlags.filter(
+      (effect) =>
+        effect.flag === `unlocked:${PROMPT_PRESS_ID}` ||
+        effect.flag === `open:${PROMPT_PRESS_ID}`,
+    );
     const messages = row.effects.flatMap((effect) =>
       effect.kind === 'message' ? [effect.text] : [],
     );
     expect(setFlags.length).toBeGreaterThan(0);
     expect(actorStates.length).toBeGreaterThan(0);
-    expect(grants.length).toBeGreaterThan(0);
+    expect(grants).toEqual([]);
+    expect(unlockOpenFlags.map((effect) => effect.flag)).toEqual(
+      expect.arrayContaining([
+        `unlocked:${PROMPT_PRESS_ID}`,
+        `open:${PROMPT_PRESS_ID}`,
+      ]),
+    );
     expect(messages.length).toBeGreaterThan(0);
 
     const state = authoredState({
@@ -138,17 +148,21 @@ describe('authored press bundle (BME-17, PRESS66-05, REP66-27/31)', () => {
         effect.stateId,
       );
     }
-    for (const effect of grants) {
-      expect(state.player.inventory, effect.itemId).toContain(effect.itemId);
-      expect(ownerOf(state, effect.itemId), effect.itemId).toBe('player');
+    for (const effect of unlockOpenFlags) {
+      expect(run.effects, effect.flag).toContainEqual(effect);
+      expect(run.changedFlags, effect.flag).toContain(effect.flag);
     }
     expect(run.messages).toEqual(messages);
     // Named pins for the current card: press-warmed and boole-unmasked
-    // set, npc-boole caught, system prompt granted (derived above).
+    // set, prompt press unlocked and open, npc-boole caught, and the
+    // system prompt not granted by this command (derived above); it
+    // stays inside the press for an ordinary take after opening.
     expect(state.flags[PRESS_WARMED]).toBe(true);
     expect(state.flags['boole-unmasked']).toBe(true);
+    expect(state.flags[`unlocked:${PROMPT_PRESS_ID}`]).toBe(true);
+    expect(state.flags[`open:${PROMPT_PRESS_ID}`]).toBe(true);
     expect(state.npcs['npc-boole']?.stateId).toBe('actorstate-boole-caught');
-    expect(state.player.inventory).toContain('item-boole-system-prompt');
+    expect(state.player.inventory).not.toContain('item-boole-system-prompt');
     expect(run.changedFlags).toEqual(
       expect.arrayContaining(setFlags.map((effect) => effect.flag)),
     );

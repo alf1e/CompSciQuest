@@ -510,8 +510,10 @@ summary beat.
   five records `notation-mastered`, `dinner-settled`, `pantry-open`,
   `portraits-matched`, `table-tested` plus `quiz-passed:quiz-testimony` and
   `quiz-passed:quiz-compound-rows`) → `press-warmed`, `boole-unmasked`,
-  `actorstate-boole-caught`, `item-boole-system-prompt` granted and the
-  prompt printed (step scene in the player-facing render). Bare `use press
+  `actorstate-boole-caught`, `unlocked:item-prompt-press` and
+  `open:item-prompt-press` set so the portable `item-boole-system-prompt`
+  inside the press can be read and taken, and the prompt printed (step scene
+  in the player-facing render). Bare `use press
 handle` matches the bare card `targetedUses` row with the same requirements
   and effects, and `pull press handle` rewrites to the targeted form through
   the handle's verb alias.
