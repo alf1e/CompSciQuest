@@ -7478,6 +7478,19 @@
       }
     },
     {
+      "id": "content_scenery_lexicon_web",
+      "label": "scenery-lexicon-web",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L12",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-concourse/rooms.yaml",
+        "area_id": "1-2-concourse"
+      }
+    },
+    {
       "id": "content_scenery_study_candles",
       "label": "scenery-study-candles",
       "source_file": "src/content/authored/rooms.ts",
@@ -29319,6 +29332,19 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "type-sorted"
+      }
+    },
+    {
+      "source": "content_room_counting_deck",
+      "target": "content_shift_demonstrated",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "shift-demonstrated"
       }
     },
     {

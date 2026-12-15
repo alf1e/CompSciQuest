@@ -17,7 +17,7 @@ rooms:
     description: |-
       Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by ${scenery:scenery-lexicon-threads} to others that mean nearly the same thing. The ${scenery:scenery-lexicon-mind-map} has no centre and no bottom. A ${scenery:scenery-lexicon-knot} of synonyms sits above your head, three words arriving at the same meaning. A ${scenery:scenery-lexicon-strand} runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
 
-      The AI waits at the thickest part of the web. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. It calls the storeys beyond the east arch quaint, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened. Covered here: 1.2.1 Data types, including representation, storage and compression.
+      The AI waits at the thickest part of the ${scenery:scenery-lexicon-web}. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. It calls the storeys beyond the east arch quaint, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened. Covered here: 1.2.1 Data types, including representation, storage and compression.
     topicIds: []
     exits:
       - { direction: west, to: room-network-hub }
@@ -40,11 +40,17 @@ rooms:
           A strand runs from 'near' to 'far' across the dome and doubles back
           on itself. One inked word sits at each end of the line.
       - id: scenery-lexicon-threads
-        aliases: [threads, thread, web]
+        aliases: [threads, thread]
         description: >-
           Threads tie each inked word to others that mean nearly the same
           thing. The threads thicken where words sit close in sense and thin
           out where they drift apart.
+      - id: scenery-lexicon-web
+        aliases: [web]
+        description: >-
+          The web is the whole pattern spread over the inside of the dome.
+          Crossing lines join word to word across the curve, with the densest
+          part gathered at the desk.
     authoring:
       interesting: >-
         Words inked large on a curved wall and threads that thicken where sense

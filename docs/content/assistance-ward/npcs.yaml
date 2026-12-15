@@ -945,12 +945,11 @@ conversationTopics:
     responses:
       - >-
         Mateo holds one finger under the refresh words on the screen. He has
-        only read as far as 'Something went wrong.' He stops there, waiting
-        for the AI or for you to finish the sentence and pick a reply.
+        only read as far as 'Something went wrong.' He stops there and looks
+        to the AI for the next words.
       - >-
-        Mateo stops before the refresh wording and looks to the AI, then to
-        you. The AI will not finish his sentence or pick a reply for him. He
-        waits for his pause to be filled.
+        Mateo stops before the refresh wording. He waits for the AI to tell
+        him what to say next. The AI will not say it for him.
     strategy: { kind: sequence }
     effects: []
     prompt: >-
@@ -967,15 +966,16 @@ conversationTopics:
     responses:
       - >-
         Mateo reads the first line aloud. 'Something went wrong.' He stops
-        and waits for the AI or for you to finish his reading for him.
+        and waits for the AI to tell him what the screen says next.
       - >-
         Mateo keeps one finger under the refresh words and reads the first
-        line again. He stalls before the second line and looks up. 'I am
-        waiting for someone to pick the reply for me.'
+        line again. He stalls before the second line and looks to the AI. 'I
+        am waiting for the AI to tell me what to do.'
       - >-
         Mateo squares the screen with the desk and starts the message again.
         He stops at the same pause before the refresh wording. 'I want the
-        line finished,' he says, 'and I keep hoping the AI will finish it.'
+        line finished,' he says, 'and I keep hoping the AI will tell me the
+        words.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-

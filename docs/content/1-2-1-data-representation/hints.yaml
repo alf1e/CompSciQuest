@@ -436,9 +436,10 @@ hintSequences:
           }
       - level: 3
         text: >-
-          The framed picture in the racks reads its size on that same chain,
-          where the ladder's step is the only rule and the frame's lower rail is
-          still dusty. The frame and the ladder are two readings of one step.
+          In the mark racks, after the auditor's lesson, use the mosaic frame
+          to read the framed picture's size against that same chain. The
+          ladder's step is the only rule there. The frame and the ladder are
+          two readings of one step.
         unlock:
           {
             kind: counter-at-least,
@@ -450,8 +451,10 @@ hintSequences:
           The vault ladder and its flaking labels are two views of one chain,
           and the capacity rule is the strip that makes each step hold, its
           lower notches worn smooth. From the byte upward every rung is 1,024
-          of the one below. The chain is the principle, and the rule is what
-          keeps each label in its place.
+          of the one below. In the vault, use the capacity rule on the capacity
+          ladder to seal each label once the picture size and a clean sample
+          stand. The chain is the principle, and the rule is what keeps each
+          label in its place.
         unlock:
           {
             kind: counter-at-least,
@@ -471,10 +474,13 @@ hintSequences:
         The vault line about flaking labels and the capacity ladder text are the
         two pinned clue surfaces, and neither is quoted here. Level 1 unlocks on
         two wrong answers on the capacity quiz or eight active turns on the
-        climb puzzle, which is genuine stuck evidence (H3). The final rung names
-        the vault, the ladder and the capacity rule, and withholds the action
-        and every figure beyond the 1,024 step. The racks rung says where the
-        image size reads, so a trip made unaided leaves it true. `autoOfferAfter`
+        climb puzzle, which is genuine stuck evidence (H3). The final rungs name
+        the vault, the ladder and the capacity rule, and they also name the
+        command forms for reading the picture size in the racks and sealing
+        the labels in the vault. Those command forms are interface steps only.
+        Every figure beyond the 1,024 step and the chain reasoning stay
+        withheld. The racks rung names where and how the image size reads.
+        `autoOfferAfter`
         12 is genuine stuck evidence under difficulty-and-fairness.md §2.4 and
         H3.
       counterProducers:

@@ -447,11 +447,30 @@ rooms:
         in fours as A5.
 
         The surveyor says, 'It is just a carry,' each time a drop lands in the \
-        tray. He wants the carry proved rather than guessed, and the marker \
-        moved along the rod before the east arch in the hall opens. The marker \
-        rests one groove short of the tray rim. The way south returns to the \
-        hall.
+        tray. He wants the carry proved rather than guessed. Turn the tally \
+        rod to move the marker one groove before the east arch in the hall \
+        opens. The marker rests one groove short of the tray rim. The way \
+        south returns to the hall.
       variants:
+        - when: { kind: flag-set, flag: shift-demonstrated }
+          text: |-
+            The lamp hangs still above the dry catch tray, its valve closed. A \
+            carried one is the extra one that moves into the next column. The \
+            tray's rim is worn bright, and no drop rings the tin. The deck \
+            smells of cool oil and chalk. The bench wood is warm under his \
+            hand, and chalk dust hangs in the air. The tray's damp rings are \
+            fading. A thin draught crosses the deck. The deck is still. The \
+            ${npc:npc-carry-surveyor} stands at the bench beside the \
+            ${item:item-tally-rod}, chalk in hand, each mark twice the one \
+            before. On the ${scenery:scenery-counting-deck-bench}, the \
+            surveyor's ${scenery:scenery-counting-deck-sheets} show denary 37 \
+            as binary 100101, denary 213 as hexadecimal D5, and the pattern \
+            10100101 grouped in fours as A5.
+
+            The surveyor says, 'It is just a carry,' and the dry tray does not \
+            answer. The marker now sits moved one groove along the rod. The \
+            tray rim stands clear. The east arch from the hall stands open, \
+            and the way south returns to the hall.
         - when: { kind: flag-set, flag: counting-done }
           text: |-
             The lamp hangs still above the dry catch tray, its valve closed. A \
@@ -468,8 +487,9 @@ rooms:
             10100101 grouped in fours as A5.
 
             The surveyor says, 'It is just a carry,' and the dry tray does not \
-            answer. The marker sits where he left it, and the way south returns \
-            to the hall.
+            answer. Turn the tally rod to move the marker one groove along \
+            the rod. The marker sits where he left it, and the way south \
+            returns to the hall.
     topicIds: [number-conversion]
     exits:
       - { direction: south, to: room-relay-hall }
@@ -1328,7 +1348,9 @@ items:
           text: >-
             A deep frame propped against the wall, its glass bright and its
             lower rail dusted clean. Behind the glass the coarse grid is
-            complete, the stamped tile held in its square.
+            complete, the stamped tile held in its square. After the
+            auditor's lesson, `use mosaic frame` reads the picture's size
+            against the ladder chain.
     useText:
       success: >-
         The frame stands steady, its glass bright under the framer's cloth.
@@ -1375,7 +1397,8 @@ items:
               of: { kind: flag-set, flag: storage-units-image }
             text: >-
               The framed picture in the racks has not given up its size. The
-              frame waits against the wall there.
+              frame waits against the wall there. Use the mosaic frame in the
+              mark racks to read its picture size against the chain.
           - when:
               kind: not
               of: { kind: flag-set, flag: wave-sampled }

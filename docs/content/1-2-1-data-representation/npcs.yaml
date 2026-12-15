@@ -613,7 +613,7 @@ conversationTopics:
             text: >-
               He sets a thumb on the rod and points past his last chalk tick.
               'The marker has one more place to travel. The tray will complain
-              first.'
+              first. Turn the tally rod here to move the marker one groove.'
       - default: >-
           He steadies the dripping lamp. 'Prove the carry on the rod first.
           Guessing never proved a sum in this room.'
@@ -621,7 +621,8 @@ conversationTopics:
           - when: { kind: flag-set, flag: counting-done }
             text: >-
               He steadies the lamp and looks along the rod. 'The carry is
-              proved. The marker's last place is the one the tray watches.'
+              proved. The marker's last place is the one the tray watches.
+              Turn the tally rod here to move the marker one groove.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What do the marks on the tally rod mean?)
@@ -872,7 +873,8 @@ conversationTopics:
       - >-
         He pinches a flaking label between two fingers. 'I already checked.
         Labels flake on the upper shelves, and bit rot gets in where a label is
-        missing. The capacity rule seals labels like these.'
+        missing. The capacity rule seals labels like these. Use the capacity
+        rule on the capacity ladder here in the vault to seal the labels.'
     strategy: { kind: once }
     effects: []
     prompt: (How do I seal the shelf labels?)
@@ -887,9 +889,8 @@ conversationTopics:
     responses:
       - >-
         He points along the ladder, his pencil tapping a rung. 'I already
-        checked. Go to the mark racks and read the mosaic frame there, with
-        nothing else in your hand. Read the picture storage against the same
-        1024 chain as this ladder, from the byte upward.'
+        checked. Go to the mark racks and use the mosaic frame there to read
+        its picture size against the same 1024 chain from the byte upward.'
     strategy: { kind: once }
     effects: []
     prompt: (Where do I read a picture's size?)
