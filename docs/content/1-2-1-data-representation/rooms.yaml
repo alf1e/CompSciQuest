@@ -1651,7 +1651,7 @@ items:
               of: { kind: flag-set, flag: ratio-size-units }
             text: >-
               The ladder in the vault has not given up the size side. Its rungs
-              wait under the flaking labels. Use the capacity ladder in the
+              wait for the size reading. Use the capacity ladder in the
               signal vault after the compression lesson to read the sizes.
     initialRoom: room-archive-loft
     targetedUses:
@@ -1700,10 +1700,21 @@ items:
       with old rust. A plate on its front reads The press rejects loose files. A
       shelf of rejected bales leans beside it.
     initialRoom: room-archive-loft
+    targetedUses:
+      - roomId: room-archive-loft
+        condition:
+          none: [archive-packed]
+        effects:
+          - kind: message
+            text: >-
+              The press rejects loose files. Tie the bale tight first: use the
+              baling cord on the bale press.
     authoring:
       useNotes: >-
         Fixed target of the bale cord row, which sets `archive-packed`.
-        Examining it sets no flag.
+        Examining it sets no flag. Bare use of the bale press in
+        `room-archive-loft` before `archive-packed` is set answers with
+        guidance to use the baling cord on the bale press and sets no flag.
       clues:
         - The press rejects loose files.
         - The ratio is the original size divided by the compressed size.

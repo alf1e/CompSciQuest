@@ -11612,6 +11612,19 @@
       }
     },
     {
+      "source": "content_item_bale_press",
+      "target": "content_archive_packed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L28",
+      "_origin": "derived",
+      "metadata": {
+        "flag": "archive-packed",
+        "roomId": "room-archive-loft"
+      }
+    },
+    {
       "source": "content_room_archive_loft",
       "target": "content_item_rejected_bales",
       "relation": "holds",
