@@ -929,7 +929,9 @@ conversationTopics:
         can restore the original form, as in WAV, PNG, BMP and FLAC. Lossy
         compression removes less important data and lowers the quality, as in
         MP3, JPEG and MPEG. The compression ratio is the original size divided
-        by the compressed size.'
+        by the compressed size. Wel, a figure that does not balance costs a
+        life and sends you back to the Relay Hall, and you can hear this
+        lesson again.'
       - >-
         He tests the knot again, and the cord rasps against the press. 'It will
         never fit otherwise. The compressed size is the original size divided
@@ -969,9 +971,9 @@ conversationTopics:
     responses:
       - >-
         He nods towards the vault ladder with a sigh, and the tape festoons
-        stir overhead. 'Wel. Go to the signal vault and read the capacity
-        ladder there, with nothing else in your hand. Match the original and
-        packed sizes in the same units before you divide for the ratio.'
+        stir overhead. 'Wel. Go to the signal vault and use the capacity
+        ladder there to match the original and packed sizes in the same
+        units before dividing for the ratio.'
     strategy: { kind: once }
     effects: []
     prompt: (Where do I match sizes for a ratio?)

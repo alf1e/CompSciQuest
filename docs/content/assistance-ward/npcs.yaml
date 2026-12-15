@@ -18,9 +18,11 @@ authoring:
       isActive as in-room or in-area. The AI's ward catch-all is area-scoped,
       and each pupil's catch-all is scoped to that pupil's home room (T2).
     - >-
-      No beat uses npc-knows or learn-topic. Progression is gated by the
-      recovery flags, the quiz-pass flag and the puzzle-solved condition, so the
-      evidence stays independently examinable (T2).
+      No progression beat uses npc-knows or learn-topic. Progression is gated by
+      the recovery flags, the quiz-pass flag and the puzzle-solved condition,
+      so the evidence stays independently examinable (T2). The one memory record
+      is topic-mateo-block-shown, which teaches npc-the-ai its topic so the
+      bench lesson can signpost past the presentation step.
     - >-
       Every actor has a catch-all topic surfaced in the numbered menu. Pre- and
       post-recovery defaults are complementary on their recovery flags. Each
@@ -542,11 +544,23 @@ conversationTopics:
       objectIds: []
     isActive: { kind: in-room, roomId: room-assistance-demonstration }
     responses:
-      - |-
-        The AI spreads the lesson sheet on the bench. 'A container lesson, with the closet cat as your tutor. The cat has no hat, the hat hangs behind it, and `put hat on cat` is all it wants. The key it coughs up is the cabinet's. Then the cabinet takes the key, the door and the block, in that order. Follow the sheet. The presentation step is complete once the block has been shown: `show` presents it and leaves it in your hand.'
+      - default: |-
+          The AI spreads the lesson sheet on the bench. 'A container lesson, with the closet cat as your tutor. The cat has no hat, the hat hangs behind it, and `put hat on cat` is all it wants. The key it coughs up is the cabinet's. Then the cabinet takes the key, the door and the block, in that order. Follow the sheet. The presentation step is complete once the block has been shown: `show` presents it and leaves it in your hand.'
 
-        - Type `examine cat`.
-        - Then type `take hat`, then `put hat on cat`.
+          - Type `examine cat`.
+          - Then type `take hat`, then `put hat on cat`.
+        variants:
+          - when:
+              {
+                kind: npc-knows,
+                actorId: npc-the-ai,
+                topicId: topic-mateo-block-shown,
+              }
+            text: |-
+              The AI sets the lesson sheet aside. 'The presentation step is complete. You have shown the practice block to Mateo. Next, examine the computer screen and talk to Mateo about what it says. Kofi and the desktop come after that.'
+
+              - Type `examine computer screen`.
+              - Then type `talk-to Mateo`.
       - |-
         'The short form,' the AI says, turning the sheet over. 'The cat gives up
         the key. The lock and the door are separate jobs.'
@@ -1039,7 +1053,12 @@ conversationTopics:
         nothing for it.' He turns back to the screen. 'Go on with the bench
         when you are ready.'
     strategy: { kind: rotating }
-    effects: []
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-the-ai,
+          topicId: topic-mateo-block-shown,
+        }
     prompt: >-
       (Here is the practice block, Mateo.)
 

@@ -29400,6 +29400,19 @@
       }
     },
     {
+      "source": "content_room_archive_loft",
+      "target": "content_item_bale_cord",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-bale-cord"
+      }
+    },
+    {
       "source": "content_room_1_6_concourse",
       "target": "content_study_settled",
       "relation": "requires-flag",
@@ -30180,6 +30193,58 @@
       }
     },
     {
+      "source": "content_item_study_bell_pulls",
+      "target": "content_item_sigil_dot",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L59",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-dot"
+      }
+    },
+    {
+      "source": "content_item_study_bell_pulls",
+      "target": "content_item_sigil_plus",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L59",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-plus"
+      }
+    },
+    {
+      "source": "content_item_study_bell_pulls",
+      "target": "content_item_sigil_negation",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L59",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-negation"
+      }
+    },
+    {
+      "source": "content_item_study_bell_pulls",
+      "target": "content_item_sigil_xor",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L59",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-xor"
+      }
+    },
+    {
       "source": "content_item_left_burner",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
@@ -30671,6 +30736,34 @@
       "metadata": {
         "conditionKind": "puzzle-solved",
         "puzzleId": "puzzle-settle-the-study"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_demonstration",
+      "target": "content_npc_the_ai",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L110",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "topic-mateo-block-shown"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_demonstration",
+      "target": "content_topic_mateo_block_shown",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L110",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-ai",
+        "topicId": "topic-mateo-block-shown"
       }
     },
     {

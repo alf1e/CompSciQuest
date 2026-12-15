@@ -710,6 +710,28 @@ rooms:
         size. West stands the dark port to the concourse. The way out returns \
         to the hall.
       variants:
+        - when:
+            kind: all
+            of:
+              - { kind: has-item, itemId: item-bale-cord }
+              - kind: not
+                of: { kind: flag-set, flag: archive-packed }
+          text: |-
+            In the gloom a ${item:item-bale-press} stands bolted to the floor, \
+            its flywheel greasy and its handle worn bright. Paper tape hangs in \
+            festoons from the rafters, every strip stamped the same, and the \
+            loops stir in the draught from the west port. The loft smells of \
+            hemp, dust and cold iron. A plate on the press reads The press \
+            rejects loose files. The press plate is cold to the touch.
+
+            The ${npc:npc-archive-packer} waits by the press, one hand on the \
+            plate, and mutters, 'It will never fit.' A shelf of \
+            ${item:item-rejected-bales} leans sideways in the gloom, every bale \
+            tagged with a ratio the press refused and every tag curling at the \
+            corner. The packer says a smaller file helps only if it still opens \
+            whole, and the ratio is the original size divided by the compressed \
+            size. West stands the dark port to the concourse. The way out \
+            returns to the hall.
         - when: { kind: flag-set, flag: archive-packed }
           text: |-
             The bale sits tied beneath the ${item:item-bale-press}, and the \
@@ -821,6 +843,7 @@ items:
       [
         clock key,
         winding key,
+        brass winding key,
         { name: tag, scope: room-relay-dock },
         { name: taped tag, scope: room-relay-dock },
         { name: key tag, scope: room-relay-dock },
@@ -1177,8 +1200,8 @@ items:
         variants:
           - when: { kind: quiz-passed, quizId: quiz-relay-conversion }
             text: >-
-              The rod is for the carry lamp on the deck. Lay it against the
-              valve there.
+              The rod is for the carry lamp on the deck. Use the tally rod on
+              the carry lamp here.
     initialRoom: room-counting-deck
     targetedUses:
       - targetId: item-carry-lamp
@@ -1628,7 +1651,8 @@ items:
               of: { kind: flag-set, flag: ratio-size-units }
             text: >-
               The ladder in the vault has not given up the size side. Its rungs
-              wait under the flaking labels.
+              wait under the flaking labels. Use the capacity ladder in the
+              signal vault after the compression lesson to read the sizes.
     initialRoom: room-archive-loft
     targetedUses:
       - targetId: item-bale-press
