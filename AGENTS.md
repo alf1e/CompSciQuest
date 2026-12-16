@@ -46,20 +46,21 @@ must apply while acting.
 
 ### Agents and ownership
 
-| Agent              | Owns                                                                                                                                                                                                                                           | Scratchpad output                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `code-lead`        | Slice order, dispatch, acceptance and commit; trivial `src/**` edit (≤5 lines)                                                                                                                                                                 | —                                                   |
-| `content-editor`   | Content facts in `spec-topics.yaml`, `walkthrough.md`, `topics/`, `world-design.md` and `pattern-log.md`; content workflow                                                                                                                     | `content/<area-id>/<kind>-status.md`                |
-| `test-planner`     | `branch-matrix.md` only                                                                                                                                                                                                                        | `branch-matrix.md`                                  |
-| `test-writer`      | `tests/**` (deterministic-core slices)                                                                                                                                                                                                         | `slices/<id>/red-report.md`                         |
-| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`, `tools/content/**`                                                                                                                                                                   | `slices/<id>/implementation.md`                     |
-| `code-reviewer`    | None; read-only                                                                                                                                                                                                                                | `slices/<id>/review.md`                             |
-| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                                                                                                                                               | `slices/<id>/qa-report.md` and screenshots          |
-| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                                                                                                                | playtest findings and screenshots                   |
-| `writer`           | Brief-named `docs/content/**/*.yaml` only                                                                                                                                                                                                      | —                                                   |
-| `content-critic`   | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
-| `pck-reviewer`     | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
-| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, root `README.md`, `AGENTS.md`, agent instruction files; except coverage facts in `docs/content/spec-topics.yaml` (content-editor's decision) and design decisions in cards (user's) | `docs-audit/` findings and reviews (reconcile only) |
+| Agent                | Owns                                                                                                                                                                                                                                           | Scratchpad output                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `code-lead`          | Slice order, dispatch, acceptance and commit; trivial `src/**` edit (≤5 lines)                                                                                                                                                                 | —                                                   |
+| `content-editor`     | Content facts in `spec-topics.yaml`, `walkthrough.md`, `topics/`, `world-design.md` and `pattern-log.md`; content workflow                                                                                                                     | `content/<area-id>/<kind>-status.md`                |
+| `test-planner`       | `branch-matrix.md` only                                                                                                                                                                                                                        | `branch-matrix.md`                                  |
+| `test-writer`        | `tests/**` (deterministic-core slices)                                                                                                                                                                                                         | `slices/<id>/red-report.md`                         |
+| `code-implementer`   | `src/**`, `index.html`, `package.json`, `vite.config.ts`, `tools/content/**`                                                                                                                                                                   | `slices/<id>/implementation.md`                     |
+| `code-reviewer`      | None; read-only                                                                                                                                                                                                                                | `slices/<id>/review.md`                             |
+| `browser-tester`     | `e2e/**`, `playwright.config.ts`                                                                                                                                                                                                               | `slices/<id>/qa-report.md` and screenshots          |
+| `play-tester`        | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                                                                                                                | playtest findings and screenshots                   |
+| `writer`             | Brief-named `docs/content/**/*.yaml` only                                                                                                                                                                                                      | —                                                   |
+| `content-critic`     | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
+| `pck-reviewer`       | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
+| `narrative-reviewer` | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
+| `docs`               | All documentation: `docs/developer/**`, `docs/content/**`, root `README.md`, `AGENTS.md`, agent instruction files; except coverage facts in `docs/content/spec-topics.yaml` (content-editor's decision) and design decisions in cards (user's) | `docs-audit/` findings and reviews (reconcile only) |
 
 Agent instructions are single-sourced in `agents/<name>.md`; shared config in
 `opencode.json`, which is user-owned: propose changes, never apply them.
@@ -141,8 +142,8 @@ without opening the file, `graphify affected` for change impact and
 
 Start with `graphify reflect --if-stale` and read
 `graphify-out/reflections/LESSONS.md` when present, except read-only reviewers
-(`code-reviewer`, `content-critic`, `pck-reviewer`), who read `LESSONS.md` if
-present and run neither `reflect` nor `save-result`. Expand the question into
+(`code-reviewer`, `content-critic`, `pck-reviewer`, `narrative-reviewer`), who
+read `LESSONS.md` if present and run neither `reflect` nor `save-result`. Expand the question into
 tokens taken literally from node labels of the relevant graph (there is no
 guaranteed root `.vocab.txt`), print the expansion, then query. A query returns
 a scoped subgraph, usually smaller than raw grep output.
@@ -164,7 +165,7 @@ path and explain do not surface enough context; if
 `graphify-out/wiki/index.md` exists, use it for broad navigation. Use
 `graphify save-result --outcome useful|dead_end|corrected` to feed lessons back,
 except from read-only reviewers (`code-reviewer`, `content-critic`,
-`pck-reviewer`).
+`pck-reviewer`, `narrative-reviewer`).
 
 A committed `graphify-out/graph.json` is rewritten whole on every build; never
 flag the diff as churn or suggest skipping the rebuild or its hooks.
@@ -233,7 +234,7 @@ flag the diff as churn or suggest skipping the rebuild or its hooks.
   authored by `content-editor`).
 - `docs` must keep `agents/code-reviewer.md`'s "Key documentation references",
   every agent file's documentation-reference list (content-editor Rule owners,
-  critics' Read first, writer Mandatory reading, test-planner,
+  reviewers' Read first, writer Mandatory reading, test-planner,
   code-implementer and browser-tester authority lists), the Documentation
   Landscape in `agents/docs.md` and `docs/developer/README.md` synchronised
   with the documentation `docs` maintains.

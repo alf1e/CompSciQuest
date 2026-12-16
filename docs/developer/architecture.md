@@ -147,7 +147,7 @@ their documents.
 | `CommandReferencePanel`              | Renders command buttons; fills terminal without submitting.         | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
 | `QuizPanel`                          | Renders question and numbered options as text.                      | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
 | `HintPanel`                          | Renders hint text and cooldown message.                             | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
-| `HelpPanel`                          | Read-only help tab from `helpText()`.                               | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
+| `HelpPanel`                          | Read-only illustrated help tab from the `helpCopy` sections.        | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
 | `TabBar`                             | Tab strip, panel visibility and roving focus.                       | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
 | `ThemeToggle`                        | Light/dark preference toggle outside saves.                         | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |
 | `SaveControls`                       | Save/load/download/import controls and error messages.              | [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)                       |

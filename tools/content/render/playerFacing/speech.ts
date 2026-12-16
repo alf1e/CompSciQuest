@@ -18,6 +18,7 @@ import {
 } from '../producers.ts';
 import { topicAttribution, type TopicAttribution } from '../topics.ts';
 import { messageTexts, setStateEffects } from './effects.ts';
+import { playerQuizLines, startQuizIds } from './quizzes.ts';
 import {
   actorStateBlock,
   advanceRoomProse,
@@ -103,6 +104,13 @@ function actionProse(prompt: string): string {
     : `(${prompt})`;
 }
 
+interface TopicBlock {
+  readonly lines: readonly string[];
+  // The quizzes this topic starts, in effect order, so the speech block prints
+  // each one straight after its starting topic and at most once per scene.
+  readonly quizIds: readonly string[];
+}
+
 function topicBlockLines(
   topicId: string,
   step: StepNode,
@@ -110,9 +118,9 @@ function topicBlockLines(
   sources: readonly FactSource[],
   tracker: RoomTracker,
   atoms: ReadonlyMap<string, Atom>,
-): readonly string[] {
+): TopicBlock | undefined {
   const topic = printingTopic(index, topicId);
-  if (topic === undefined) return [];
+  if (topic === undefined) return undefined;
   const { entry, attribution } = topic;
   const lines: string[] = [];
   const speakerId = asText(entry.data['actorId']);
@@ -157,7 +165,14 @@ function topicBlockLines(
     const block = actorStateBlock(index, effect.actorId, effect.stateId);
     if (block.length > 0) lines.push('', ...block);
   }
-  return lines;
+  return { lines, quizIds: startQuizIds(entry.data['effects']) };
+}
+
+export interface PlayerSpeech {
+  readonly lines: readonly string[];
+  // Every quiz a printing topic started, so the scene prints the remaining
+  // refed quizzes only.
+  readonly startedQuizzes: ReadonlySet<string>;
 }
 
 export function speechLines(
@@ -166,9 +181,10 @@ export function speechLines(
   walk: FactsWalk,
   tracker: RoomTracker,
   atoms: ReadonlyMap<string, Atom>,
-): readonly string[] {
+): PlayerSpeech {
   const lines: string[] = [];
   const printed = new Set<string>();
+  const startedQuizzes = new Set<string>();
   const sources = stepFactSources(step, index, walk.rowCredits);
   const topicIds = menuTopicIds(step, index);
   for (const topicId of topicIds) {
@@ -181,9 +197,14 @@ export function speechLines(
       tracker,
       atoms,
     );
-    if (block.length === 0) continue;
+    if (block === undefined) continue;
     printed.add(topicId);
-    lines.push(...block);
+    lines.push(...block.lines);
+    for (const quizId of block.quizIds) {
+      if (startedQuizzes.has(quizId)) continue;
+      startedQuizzes.add(quizId);
+      lines.push(...playerQuizLines(quizId, index));
+    }
   }
-  return lines;
+  return { lines, startedQuizzes };
 }

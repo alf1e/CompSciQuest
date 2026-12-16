@@ -179,9 +179,9 @@ Check:
 
 Presence of the card's evidence note and whether it names the claim are `content-critic`'s C7 check; you check that the mapped `specReference` supports the claim, that the topic entry agrees, and that any required correction is recorded. Do not propose a status change. Report the evidence gap and let `content-editor` decide.
 
-## 8. Boundary with `content-critic`
+## 8. Boundary with `content-critic` and `narrative-reviewer`
 
-| Question | `content-critic` | `pck-reviewer` |
+| Question | `content-critic` or `narrative-reviewer` | `pck-reviewer` |
 | --- | --- | --- |
 | Is the sentence clear? | Yes (N9, prime directive) | Only if teaching is garbled or truncated (`PCK-TEACH`) |
 | Is the subject fact correct? | No, refer to PCK | Yes (`PCK-ACC`) |
@@ -197,12 +197,13 @@ Presence of the card's evidence note and whether it names the claim are `content
 | Is the hint ladder escalating? | Yes (H2) | No |
 | Does the hint teach a wrong fact? | No | Yes (`PCK-TEACH`) |
 | Is the NPC reply in voice and one takeaway? | Yes (A3/A4/N4) | No |
-| Can a reader tell what the scene asks and why? | Yes (cold read) | Referral only |
+| Can a reader tell what the scene asks and why? | Yes (NR2/NR3) | Referral only |
+| Is the player prose faithful to an `authoring:` intent or step outline? | Yes (NR1/NR4) | Referral only |
 | Can a reader restate the subject content? | No | Yes (`PCK-DIALOGUE`, cold read) |
 | Is the prerequisite introduced before use? | No | Yes (`PCK-LOAD`) |
 | Is the data shape valid? | Yes (D3) | No |
 
-If you see a `content-critic` issue, record a referral rather than a finding. Do not ignore it because it is out of scope.
+If you see a `content-critic` or `narrative-reviewer` issue, record a referral rather than a finding. Do not ignore it because it is out of scope. Scene comprehension, causal and character logic, premise and goal clarity, arc coherence and intent fidelity belong to `narrative-reviewer`; prose craft and kind rules belong to `content-critic`.
 
 ## 9. Output
 
@@ -231,7 +232,7 @@ The source column is tag-dependent:
 Record out-of-scope issues as referrals:
 
 ```text
-[referral] <content-critic rule or N/A> <card-path or batch>[#<entry-id>] — <issue> — <why content-critic owns it>
+[referral] <content-critic rule, NR-tag or N/A> <card-path or batch>[#<entry-id>] — <issue> — <why that reviewer owns it>
 ```
 
 The suggested fix states the required change. For accuracy, depth, terminology, AO, distractor or teaching findings, it points to the spec section and the correct claim or appropriate depth. It is not a full rewrite of the card.

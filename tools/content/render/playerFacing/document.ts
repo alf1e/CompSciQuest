@@ -1,21 +1,31 @@
 // The player-facing document (quests.md §8 `Player-facing mode`, `Flag
 // grammar`). It emits scenes only: no quest, group, chain or step heading, no
-// root field, no trace line and no spec-topic, status or teaching line.
+// root field, no trace line and no spec-topic, status or teaching line. A
+// multi-chain group gains one plain reading note before its first scene, and
+// the hazard plan is computed over the rendered scenes alone.
 
 import type { Finding } from '../../contracts.ts';
-import { buildFactsWalk } from '../facts.ts';
+import { actionEntries } from '../actions.ts';
+import { buildFactsWalk, type FactsWalk } from '../facts.ts';
 import type { RenderIndex } from '../index.ts';
-import type { QuestNode } from '../modelTypes.ts';
+import type { GroupNode, QuestNode, StepNode } from '../modelTypes.ts';
 import {
   findGroup,
   findStep,
   unknownSlice,
   type SliceSelection,
 } from '../slices.ts';
+import {
+  playerHazardPlan,
+  type PlayerHazardPlan,
+  type RenderedPlayerStep,
+} from './hazards.ts';
 import { sceneLines } from './scene.ts';
 
 export const NO_PLAYER_FACING_SCENES =
   'No player-facing scenes authored for this area.';
+
+const ANY_ORDER_NOTE = 'Chains may be completed in any order.';
 
 export interface PlayerFacingSelection extends SliceSelection {
   readonly playerFacing?: boolean;
@@ -26,31 +36,108 @@ export interface PlayerFacingDocument {
   readonly findings: readonly Finding[];
 }
 
-function scenesOfQuest(
+interface SceneRequest {
+  readonly step: StepNode;
+  readonly quest: QuestNode;
+  readonly group?: GroupNode;
+  readonly walk: FactsWalk;
+}
+
+type PlayerBlock =
+  | { readonly kind: 'note' }
+  | { readonly kind: 'scene'; readonly scene: SceneRequest };
+
+function sceneBlock(
+  step: StepNode,
+  quest: QuestNode,
+  walk: FactsWalk,
+  group?: GroupNode,
+): PlayerBlock {
+  return {
+    kind: 'scene',
+    scene: { step, quest, walk, ...(group !== undefined && { group }) },
+  };
+}
+
+// A multi-chain group is readable in any order, so its first scene gains one
+// plain reading line. A single-chain group and a step render never print it.
+function noteBlocks(chains: number): readonly PlayerBlock[] {
+  return chains > 1 ? [{ kind: 'note' }] : [];
+}
+
+function questBlocks(
   quest: QuestNode,
   index: RenderIndex,
-): readonly (readonly string[])[] {
+): readonly PlayerBlock[] {
   const walk = buildFactsWalk(quest, index);
-  const scenes: (readonly string[])[] = [];
+  const blocks: PlayerBlock[] = [];
   for (const entry of quest.entries) {
     if (entry.kind === 'step') {
-      scenes.push(sceneLines(entry, index, walk));
+      blocks.push(sceneBlock(entry, quest, walk));
       continue;
     }
+    blocks.push(...noteBlocks(entry.chains.length));
     for (const chain of entry.chains) {
       for (const step of chain.steps) {
-        scenes.push(sceneLines(step, index, walk));
+        blocks.push(sceneBlock(step, quest, walk, entry));
       }
     }
   }
-  return scenes;
+  return blocks;
 }
 
-function separateScenes(
-  scenes: readonly (readonly string[])[],
+function groupBlocks(
+  quest: QuestNode,
+  group: GroupNode,
+  index: RenderIndex,
+): readonly PlayerBlock[] {
+  const walk = buildFactsWalk(quest, index);
+  const blocks: PlayerBlock[] = [...noteBlocks(group.chains.length)];
+  for (const chain of group.chains) {
+    for (const step of chain.steps) {
+      blocks.push(sceneBlock(step, quest, walk, group));
+    }
+  }
+  return blocks;
+}
+
+function renderedStepOf(
+  request: SceneRequest,
+  index: RenderIndex,
+): RenderedPlayerStep {
+  return {
+    step: request.step,
+    quest: request.quest,
+    ...(request.group !== undefined && { group: request.group }),
+    entries: actionEntries(request.step, index, request.walk.rowCredits),
+  };
+}
+
+function separateBlocks(
+  blocks: readonly (readonly string[])[],
 ): readonly string[] {
-  return scenes.flatMap((scene, position) =>
-    position === 0 ? scene : ['', ...scene],
+  return blocks.flatMap((block, position) =>
+    position === 0 ? block : ['', ...block],
+  );
+}
+
+function renderBlocks(
+  blocks: readonly PlayerBlock[],
+  index: RenderIndex,
+): readonly string[] {
+  const requests = blocks.flatMap((block) =>
+    block.kind === 'scene' ? [block.scene] : [],
+  );
+  const plan: PlayerHazardPlan = playerHazardPlan(
+    requests.map((request) => renderedStepOf(request, index)),
+    index,
+  );
+  return separateBlocks(
+    blocks.map((block) =>
+      block.kind === 'note'
+        ? [ANY_ORDER_NOTE]
+        : sceneLines(block.scene.step, index, block.scene.walk, plan),
+    ),
   );
 }
 
@@ -66,35 +153,38 @@ export function renderPlayerFacingDocument(
   }
   if (selection.step !== undefined) {
     const found = findStep(quests, selection.step);
-    return found === undefined
-      ? { lines: [], findings: [unknownSlice(selection)] }
-      : {
-          lines: sceneLines(
+    if (found === undefined) {
+      return { lines: [], findings: [unknownSlice(selection)] };
+    }
+    return {
+      lines: renderBlocks(
+        [
+          sceneBlock(
             found.step,
-            index,
+            found.quest,
             buildFactsWalk(found.quest, index),
+            found.group,
           ),
-          findings: [],
-        };
+        ],
+        index,
+      ),
+      findings: [],
+    };
   }
   if (selection.group !== undefined) {
     const found = findGroup(quests, selection.group);
     if (found === undefined) {
       return { lines: [], findings: [unknownSlice(selection)] };
     }
-    const walk = buildFactsWalk(found.quest, index);
     return {
-      lines: separateScenes(
-        found.group.chains.flatMap((chain) =>
-          chain.steps.map((step) => sceneLines(step, index, walk)),
-        ),
-      ),
+      lines: renderBlocks(groupBlocks(found.quest, found.group, index), index),
       findings: [],
     };
   }
   return {
-    lines: separateScenes(
-      quests.flatMap((quest) => scenesOfQuest(quest, index)),
+    lines: renderBlocks(
+      quests.flatMap((quest) => questBlocks(quest, index)),
+      index,
     ),
     findings: [],
   };

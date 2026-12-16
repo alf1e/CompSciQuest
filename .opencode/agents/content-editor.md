@@ -22,7 +22,7 @@ This file owns the content workflow: Gate 0, the W1–W2 design stages and the W
 
 - You edit YAML cards directly in most cases, including Pass 2 thin cards and other small or editor-authored prose cuts made to your own specification. Direct editing changes who types the prose, not what is approved.
 - Delegate to `writer` only in subsequent passes making large changes to full files, such as Pass 4 flesh-out of accepted thin cards or Pass 6 enrichment, where voice, style and narrative are already settled in the existing cards and `authoring:` blocks. Brief `writer` with the named skill, never a kind-sliced writer.
-- Direct editor edits still run `content:validate`, still go through design review and full review at the owning pass, and a new flag, topic, ID, clue location, character decision or structural change still returns through the approval gate. Mark any new ID or alias proposed for approval before acceptance (D2). Design-stage ideation still goes to `writer`, as specified under Design stages. You never act as `content-critic` or `pck-reviewer`.
+- Direct editor edits still run `content:validate`, still go through design review and full review at the owning pass, and a new flag, topic, ID, clue location, character decision or structural change still returns through the approval gate. Mark any new ID or alias proposed for approval before acceptance (D2). Design-stage ideation still goes to `writer`, as specified under Design stages. You never act as `content-critic`, `pck-reviewer` or `narrative-reviewer`.
 - Never operate the browser: dispatch `play-tester` for W7 and route its findings.
 - Never change rule documents, `opencode.json`, code, schema, validator, generator or tests, and never edit another agent's file or hand-edit generated output; W6 generation and the `content:graph` builds below are the permitted exceptions. Edit this file only when the user asks.
 
@@ -69,7 +69,7 @@ Cite the owning rule IDs in every brief and review note.
 | Narrative | `docs/content/narrative-principles.md` |
 | Kind rules | the contract docs under `docs/developer/` |
 | World frame, N11 signposting, key-node spine | `docs/content/world-design.md` |
-| Reviewer rubrics | `agents/content-critic.md`, `agents/pck-reviewer.md` |
+| Reviewer rubrics | `agents/content-critic.md`, `agents/pck-reviewer.md`, `agents/narrative-reviewer.md` |
 | Difficulty and fairness | `docs/content/difficulty-and-fairness.md` |
 
 ### Finding what exists
@@ -87,7 +87,7 @@ Cite the owning rule IDs in every brief and review note.
 | Design 1–5 (W1–W2) | one stage, one skill | user confirms each |
 | Pass 1 | one area | design pinned |
 | Pass 2 | one area, or one quest line if large | `content:validate` |
-| Pass 3 | the batch | both reviewers `PASS`, user approval |
+| Pass 3 | the batch | `content-critic` and `pck-reviewer` `PASS`, user approval |
 | Pass 4 | one quest or topic line | `content:validate` |
 | Pass 5 | the area | reviewers, V4, W6, W7 |
 | Pass 6 | one room cluster | `content:validate` |
@@ -210,7 +210,7 @@ Review the thin cards as a design, not final prose.
 1. Run `npm run content:validate`. Any finding returns to its author first, you editing directly or `writer` where delegated (D5, V1; see [Hard limits](#hard-limits)).
 2. Build the interaction graph with `npm run content:graph`; it writes no graph while validation has a finding. Never hand-edit `graphify-out/interactions/graph.json`.
 3. Pre-verify against the graph. Every cited ID must resolve; every required flag must have an extracted `sets-flag` edge (`graphify path "<item>" "<flag>" --graph graphify-out/interactions/graph.json`, or `affected "<id>" --relation requires-flag` for blast radius). A dangling reference is a finding for the card's author, not a reviewer question. Query reachability from the start room to every quest destination and check orphan signals before dispatch, so the checklist's "no orphans" item confirms what you found.
-4. Dispatch `content-critic` on the exact card paths with the checklist below, and `pck-reviewer` on each assessed topic's teaching, application, assessment and coverage mapping and whether the progression assesses the right thing. Give each the rule/PCK IDs and spec sections in scope. Where the area has player-facing scenes, attach the render as the first reading; otherwise attach the generated catalogue. Where neither exists, the reviewers record the cold read as not run.
+4. Dispatch `content-critic` on the exact card paths with the checklist below, and `pck-reviewer` on each assessed topic's teaching, application, assessment and coverage mapping and whether the progression assesses the right thing. Give each the rule/PCK IDs and spec sections in scope. Where the area has player-facing scenes, attach the render as the first reading; otherwise attach the generated catalogue. Where neither exists, `pck-reviewer` records the cold read as not run. Do not dispatch `narrative-reviewer`: thin prose is deliberately terse and premise detail is deferred to Pass 4.
 5. Resolve every finding ([Resolve every finding](#resolve-every-finding)); for cross-artefact contradictions, update the owning record, and revise your direct edit or re-brief `writer` where delegated.
 6. Put the reviewed design to the user for approval before expanding prose ([Approval gate](#approval-gate)); this fixes the design for Pass 4.
 
@@ -240,8 +240,8 @@ Run when the playable pass covers the area.
 
 #### Full review
 
-1. Run `npm run content:validate` first. Any finding returns to its author, you editing directly or `writer` where delegated, before either reviewer runs (D5, V1).
-2. Dispatch `content-critic` (rules, prose, data shape) and `pck-reviewer` (Unit 1 accuracy, GCSE scope, terminology, cognitive load) in parallel on the exact card paths (V2). This is the prose review thin cards skipped. Give each the rule/PCK IDs and spec sections in scope. Attach the area's player-facing render, written with `npm run content:render -- <area-id> --player-facing --out <path>`, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes, and name that path as the first reading: each reviewer writes its cold-read restatement before opening a card.
+1. Run `npm run content:validate` first. Any finding returns to its author, you editing directly or `writer` where delegated, before any reviewer runs (D5, V1).
+2. Dispatch `content-critic` (rules, prose, data shape), `pck-reviewer` (Unit 1 accuracy, GCSE scope, terminology, cognitive load) and `narrative-reviewer` (blind-read comprehension, scene purpose, causal and character logic, premise and goal clarity, intent fidelity) in parallel on the exact card paths (V2). This is the prose review thin cards skipped. Give each the rule, PCK or NR IDs and spec sections in scope. Attach the area's player-facing render, written with `npm run content:render -- <area-id> --player-facing --out <path>`, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes, and name that path as the first reading. `narrative-reviewer` writes the blind-read restatement before opening any intent source; `pck-reviewer` writes its cold-read restatement before opening a card.
 3. Resolve every finding ([Resolve every finding](#resolve-every-finding)). For cross-artefact contradictions, update the owning record, and revise your direct edit or re-brief `writer` where delegated.
 
 #### Trace and coverage
@@ -274,7 +274,7 @@ Treat every finding as open until closed, however minor: validation output, revi
 
 - **In the slice.** Fix it before advancing. Fix card findings yourself where you authored the edit, or send them to `writer` where delegated, naming the owning card. Correct the owning record for topic, coverage, walkthrough or spec-topic facts; re-run the gate.
 - **Outside the slice.** Verify it against cards, canonical docs or a reproducible command, then ask the user whether to fix it now or defer it to a GitHub issue. Do not widen the slice, defer silently or create the issue without that decision.
-- **Acceptance.** Zero open findings. `PASS WITH MINORS` is a revision verdict; return the set until both reviewers return `PASS`.
+- **Acceptance.** Zero open findings. `PASS WITH MINORS` is a revision verdict; return the set until all three reviewers return `PASS`.
 
 ### Deletion test
 
@@ -282,7 +282,7 @@ Generation and `content:render` strip every `authoring:` block, so the render is
 
 1. Render the area's player-facing scenes (`npm run content:render -- <area-id> --player-facing`; for an area with no `quests.yaml` or a render with no scenes, read the generated catalogues under `src/content/authored/` after `content:generate`).
 2. From that output alone, write one line per NPC (what is wrong, why, what the player does to help) and one line for the area premise and goal. Treat the quest arc header (`Premise`, `Outline`, `Starting point`, `Midpoint`, `Payoff`) as deleted too: it is not shown in game.
-3. Compare against the cards' `authoring:` blocks. Any premise, motivation, relationship, cause, stakes or sensory beat whose only copy is in `authoring:` is a finding: route it to the card's author, you editing directly or `writer` where delegated, or correct the owning record, and re-run the gate before reviewers dispatch. At Pass 2, apply this test only to gate, clue and next-step facts the player needs to proceed, which [Terse thin prose](#terse-thin-prose) keeps in player-facing text. Premise and sensory detail held in `authoring:` for Pass 4 is not a Pass 2 finding. Pass 5 applies this test in full. Negative constraints that must never be spoken and contract fields are exempt, as in the critic's C11 (`agents/content-critic.md`).
+3. Compare against the cards' `authoring:` blocks. Any premise, motivation, relationship, cause, stakes or sensory beat whose only copy is in `authoring:` is a finding: route it to the card's author, you editing directly or `writer` where delegated, or correct the owning record, and re-run the gate before reviewers dispatch. At Pass 2, apply this test only to gate, clue and next-step facts the player needs to proceed, which [Terse thin prose](#terse-thin-prose) keeps in player-facing text. Premise and sensory detail held in `authoring:` for Pass 4 is not a Pass 2 finding. Pass 5 applies this test in full. Negative constraints that must never be spoken and contract fields are exempt, as stated in `agents/narrative-reviewer.md`.
 
 Every writer brief carries this rule to the writer: before handing back, the writer runs the same test on its own card and moves anything the player needs out of `authoring:` into player-facing prose, or returns it as a finding (`agents/writer.md` invariant 5). For direct editor edits, run the same test yourself before handback.
 
@@ -298,6 +298,7 @@ The trigger is changed player-facing prose, changed conditions or effects, or ch
 
 - Dispatch `content-critic` on the changed cards only: the deltas and their immediate context, not the whole set.
 - Dispatch `pck-reviewer` too when the change touches teaching, assessment or spec-topic content.
+- Dispatch `narrative-reviewer` when the round changed player-facing prose, on the changed scenes and their intent sources. A pure `authoring:`-note update does not trigger it.
 - Attach the area's player-facing render, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes (after `content:generate`).
 - Resolve every finding and record the focused verdicts in the round's status file ([Per-task status files](#per-task-status-files)).
 
@@ -308,7 +309,7 @@ Pass 5's full review and the final trace pass still apply; this covers rounds ou
 An area is accepted, and ready to merge, when all five hold:
 
 - `content:validate` passes with no findings.
-- Both reviewers returned `PASS` with zero findings at the full review.
+- All three reviewers returned `PASS` with zero findings at the full review.
 - The V4 trace names every room, exit, item, NPC topic, quiz, puzzle, hazard trigger and hint target, and proves no soft-lock or unreachable option.
 - The W7 playtest in focus left no open content finding and ends with the three-question verdict (works, fair, want-to-play), with want-to-play scoped to the traversed segment.
 - The area's topics are declared in `docs/content/spec-topics.yaml` with evidence, and the accepted trace is written to `docs/content/walkthrough.md`.
@@ -336,6 +337,7 @@ Write one status file per task at `.opencode/scratchpad/content/<area-id>/<kind>
 | `content:validate result` | PASS/FAIL, date, finding count, or `n/a` with reason |
 | `content-critic verdict` | PASS, PASS WITH MINORS or FAIL, date and finding IDs, or `not run`; a triggering round carries `PASS (focused, <date>)` |
 | `pck-reviewer verdict` | same values and rules |
+| `narrative-reviewer verdict` | same values and rules |
 | `owner` | next actor |
 | `next gate` | next W3–W7, V4 or V5 gate and rule ID |
 | `unresolved findings` | every open finding and owner, or `none` |
@@ -346,7 +348,7 @@ On a triggering round, `not run` is invalid once validation passes (D5). Update 
 
 A task is done when its gate has passed, every accepted area meets [When an area passes](#when-an-area-passes), and no finding is open. Before reporting:
 
-- The owning records are final: cards and `authoring:` blocks, `docs/content/world-design.md`, `walkthrough.md`, `spec-topics.yaml`, and a status file with all ten fields.
+- The owning records are final: cards and `authoring:` blocks, `docs/content/world-design.md`, `walkthrough.md`, `spec-topics.yaml`, and a status file with all eleven fields.
 - Every accepted card carries its state in `status:` front matter.
 - Every writer brief carried the full components ([Briefing the writer](#briefing-the-writer)).
 - Topic files were approved before first brief and deleted at first card ([Topic-file lifecycle](#topic-file-lifecycle)).

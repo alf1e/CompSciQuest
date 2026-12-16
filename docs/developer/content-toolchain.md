@@ -243,10 +243,11 @@ on warning lines. Only an error-level finding fails the command. An absent
 
 No card set is ready for review or generation until validation passes with no
 error-level findings (D5, V1). Validation is a structural gate before
-`content-critic` and `pck-reviewer`, never a replacement for either; their
-checks, finding formats and verdicts live in
-[`agents/content-critic.md`](../../agents/content-critic.md) and
-[`agents/pck-reviewer.md`](../../agents/pck-reviewer.md).
+`content-critic`, `pck-reviewer` and `narrative-reviewer`, never a replacement
+for any of them; their checks, finding formats and verdicts live in
+[`agents/content-critic.md`](../../agents/content-critic.md),
+[`agents/pck-reviewer.md`](../../agents/pck-reviewer.md) and
+[`agents/narrative-reviewer.md`](../../agents/narrative-reviewer.md).
 
 - **Runtime-mirrored** — `content-ids`, `puzzle-graph`, `hazard-content` and
   `score-content` are re-run against the generated `ContentBundle` at boot and
@@ -458,9 +459,16 @@ finding behaviour.
 - **Modes.** The default is a full render. `--refs-only` prints headings and
   refs without card prose, `--outline-only` prints the root arc and each
   node's outline, and `--step <id>` or `--group <id>` narrows a full render
-  to one slice. A mode flag ignores a slice flag. `--out <path>` writes the
-  document instead of printing it, creating parent directories, and a
-  relative path resolves against the working directory.
+  to one slice. `--refs-only` and `--outline-only` ignore a slice flag.
+  `--out <path>` writes the document instead of printing it, creating parent
+  directories, and a relative path resolves against the working directory.
+- **Player-facing.** `--player-facing` prints one scene per step as a complete
+  reading view of every authored player-facing prose surface, in the order a
+  player meets it. It composes with `--step` and `--group` and conflicts with
+  `--refs-only` and `--outline-only`. A slice places an inherited hazard over
+  its own rendered scenes, so the hazard can print at a different scene than
+  in the full-area render. [quests.md §8 Player-facing mode](quests.md#player-facing-mode)
+  owns the block order, reading labels, quiz order and stripping contract.
 - **Actions come from cards only.** The Actions block derives from a refed
   item's `targetedUses` rows, `targetedPuts` rows declared on a refed target
   or naming a refed put item, and refed topics' prompts. No code-owned

@@ -1,7 +1,10 @@
 // One player-facing scene (quests.md §8 `Player-facing mode`, `What a
-// player-facing render prints`). Blocks print in contract order: arriving-state
-// clue, opening scene text, speech, commands, step change, puzzle messages and
-// hint. Quizzes, hazards and exits are omitted by structure, never by keyword.
+// player-facing render prints`). Blocks print in contract order: the
+// arriving-state clue, the room prose, room entry effects, exits, entry
+// hazards, observations, speech with its embedded quizzes, fallback quizzes,
+// commands with their item-use hazards, the step change, puzzle prose,
+// remaining hazards and every hint level. Metadata is omitted by structure,
+// never by keyword.
 
 import { asNumber, asObjectArray, asText } from '../../gates/common.ts';
 import { visibleName } from '../artefacts/labels.ts';
@@ -14,11 +17,13 @@ import {
 import type { RenderIndex } from '../index.ts';
 import { blockLabel } from '../markdown.ts';
 import type { StepNode } from '../modelTypes.ts';
-import { effectRecords } from '../producers.ts';
 import { resolveConditionedText, stepFinalAtoms } from '../roomProse.ts';
 import { ITEM_FIELD_LABELS, coveredFields } from '../variants.ts';
 import { commandLines } from './commands.ts';
-import { messageTexts } from './effects.ts';
+import { playerEffectProse } from './effects.ts';
+import { playerEntryEffectLines, playerExitLines } from './exits.ts';
+import { playerHazardLines, type PlayerHazardPlan } from './hazards.ts';
+import { playerFallbackQuizLines } from './quizzes.ts';
 import { setStateIds, speechLines } from './speech.ts';
 import {
   actorStateBlock,
@@ -48,6 +53,18 @@ function itemLines(
       const text = resolvedTextLines(index, covered.value, atoms);
       if (label === undefined || text.length === 0) continue;
       lines.push('', blockLabel(label), '', ...text);
+    }
+    // The unlock nudge is plain authored prose, not a covered field: it prints
+    // after every covered field, resolved and wrapped, and never falls back to
+    // the item ID.
+    const nudge = asText(entry.data['unlockNudge']);
+    if (nudge.trim().length > 0) {
+      lines.push(
+        '',
+        blockLabel('Unlock nudge'),
+        '',
+        ...rawProseLines(index, nudge),
+      );
     }
   }
   return lines;
@@ -98,9 +115,10 @@ function arrivingStateLines(
   return lines;
 }
 
-// Only `message` effects print; requirements, scores, effects, topics and IDs
-// stay out.
-function puzzleMessageLines(
+// Every puzzle `onSolve` message and state description, in effect order, after
+// the command block and the step change. Requirements, scores and IDs never
+// print.
+function playerPuzzleLines(
   step: StepNode,
   index: RenderIndex,
 ): readonly string[] {
@@ -108,28 +126,33 @@ function puzzleMessageLines(
   for (const id of step.refs.puzzles) {
     const entry = index.puzzles.get(id);
     if (entry === undefined) continue;
-    const effects = effectRecords(entry.data['onSolve']);
-    for (const text of messageTexts(effects)) {
-      if (text.trim().length === 0) continue;
-      lines.push('', ...rawProseLines(index, text));
-    }
+    lines.push(...playerEffectProse(index, entry.data['onSolve']));
   }
   return lines;
 }
 
-// The bold label and level 1 text only: no later level, unlock condition,
-// targets, cooldown or ID.
-function hintLines(step: StepNode, index: RenderIndex): readonly string[] {
+// Every valid level with non-blank text, in authored order, under its numbered
+// label. Unlock conditions, targets, cooldowns and IDs never print.
+function playerHintLines(
+  step: StepNode,
+  index: RenderIndex,
+): readonly string[] {
   const lines: string[] = [];
   for (const id of step.refs.hints) {
     const entry = index.hints.get(id);
     if (entry === undefined) continue;
-    const levelOne = asObjectArray(entry.data['levels']).find(
-      (level) => asNumber(level['level']) === 1,
-    );
-    const text = asText(levelOne?.['text']);
-    if (text.trim().length === 0) continue;
-    lines.push('', blockLabel('Hint'), '', ...rawProseLines(index, text));
+    const levels = asObjectArray(entry.data['levels']);
+    for (const level of levels) {
+      const number = asNumber(level['level']);
+      const text = asText(level['text']);
+      if (!Number.isFinite(number) || text.trim().length === 0) continue;
+      lines.push(
+        '',
+        blockLabel(`Hint ${String(number)}`),
+        '',
+        ...rawProseLines(index, text),
+      );
+    }
   }
   return lines;
 }
@@ -138,6 +161,7 @@ export function sceneLines(
   step: StepNode,
   index: RenderIndex,
   walk: FactsWalk,
+  plan: PlayerHazardPlan,
 ): readonly string[] {
   const roomId = step.effectiveRoom;
   const atoms = annotationFacts(step, index, walk);
@@ -151,22 +175,35 @@ export function sceneLines(
     text: resolution.text,
     printed: new Set(resolution.text.length > 0 ? [resolution.text] : []),
   };
+  const speech = speechLines(step, index, walk, tracker, atoms);
   const lines: string[] = [arrivingClueLine(index, roomId, resolution)];
   if (opening.length > 0) lines.push('', ...opening);
   lines.push(
+    ...playerEntryEffectLines(step, index, walk),
+    ...playerExitLines(step, index, atoms),
+    ...playerHazardLines(index, plan.arrival.get(step.id)),
     ...itemLines(step, index, atoms),
     ...sceneryLines(step, index, atoms),
     ...arrivingStateLines(step, index, walk),
-    ...speechLines(step, index, walk, tracker, atoms),
-    ...commandLines(step, index, walk, tracker),
+    ...speech.lines,
+    ...playerFallbackQuizLines(step, index, speech.startedQuizzes),
+    ...commandLines(
+      step,
+      index,
+      walk,
+      tracker,
+      atoms,
+      plan.itemUse.get(step.id) ?? [],
+    ),
     ...advanceRoomProse(
       index,
       roomId,
       tracker,
       stepFinalAtoms(step, index, walk),
     ),
-    ...puzzleMessageLines(step, index),
-    ...hintLines(step, index),
+    ...playerPuzzleLines(step, index),
+    ...playerHazardLines(index, plan.remaining.get(step.id)),
+    ...playerHintLines(step, index),
   );
   return lines;
 }

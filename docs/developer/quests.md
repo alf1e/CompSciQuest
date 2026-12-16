@@ -574,15 +574,15 @@ step's effective room, as a `targetedUses` row does.
 npm run content:render -- <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]
 ```
 
-| Option            | Behaviour                                                                                                                                                                                |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Default           | Full render to stdout.                                                                                                                                                                   |
-| `--step <id>`     | Renders that step in full, headed by the quest root fields and, when grouped, its group and chain headings.                                                                              |
-| `--group <id>`    | Renders that group's slice in full: quest root fields, then the group, its chains and their steps.                                                                                       |
-| `--player-facing` | Prints quest scenes as a reading view: every scene in the selected slice or area, with design metadata stripped. See [Player-facing mode](#player-facing-mode).                          |
-| `--refs-only`     | Headings, effective room, narrative point and refs, with no card prose. The thin-card sequence review view.                                                                              |
-| `--outline-only`  | Root premise, goal and outline, then every group, chain and step outline with its effective room and narrative point. The whole-arc trace skim view.                                     |
-| `--out <path>`    | Writes the render to `path`, creating parent directories, and prints `wrote <resolved path>`. A relative path resolves against the working directory; without it, output goes to stdout. |
+| Option            | Behaviour                                                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default           | Full render to stdout.                                                                                                                                                                                                    |
+| `--step <id>`     | Renders that step in full, headed by the quest root fields and, when grouped, its group and chain headings.                                                                                                               |
+| `--group <id>`    | Renders that group's slice in full: quest root fields, then the group, its chains and their steps.                                                                                                                        |
+| `--player-facing` | Prints quest scenes as a complete reading view: every scene in the selected slice or area shows every authored player-facing prose surface, with design metadata stripped. See [Player-facing mode](#player-facing-mode). |
+| `--refs-only`     | Headings, effective room, narrative point and refs, with no card prose. The thin-card sequence review view.                                                                                                               |
+| `--outline-only`  | Root premise, goal and outline, then every group, chain and step outline with its effective room and narrative point. The whole-arc trace skim view.                                                                      |
+| `--out <path>`    | Writes the render to `path`, creating parent directories, and prints `wrote <resolved path>`. A relative path resolves against the working directory; without it, output goes to stdout.                                  |
 
 `--step` and `--group` are mutually exclusive, as are `--refs-only` and
 `--outline-only`. `--player-facing` composes with `--step` and `--group`, and
@@ -791,10 +791,12 @@ marker whose ID does not resolve stays as the raw `${...}` marker verbatim.
 
 ### Player-facing mode
 
-`--player-facing` prints quest scenes as a reading view, one scene per step,
-showing what a player sees and types with design metadata removed. A reviewer
-uses it to judge whether the dialogue explains itself without the authoring
-notes.
+`--player-facing` prints quest scenes as a complete reading view, one scene per
+step, showing every authored player-facing prose surface with design metadata
+removed. A reviewer uses it to judge whether the dialogue explains itself
+without the authoring notes. Every quiz pass and fail branch, hazard message,
+blocked exit denial and hint level prints. The cards remain the source for
+variant review.
 
 #### Flag grammar
 
@@ -818,9 +820,11 @@ no area ID, and exits 0.
 
 No quest root fields, group, chain or step headings, trace lines, narrative
 points, or spec-topic, status and teaching lines print. The output is a
-sequence of scenes, one per step. Each scene prints these blocks in order:
+sequence of scenes, one per step, separated by one blank line. Each scene
+prints these blocks in order:
 
-1. **Arriving-state clue.** Exactly one line, with no flags and no IDs:
+1. **Opening room block.** The arriving-state clue, exactly one line with no
+   flags and no IDs:
    - `Arriving state: <room display name>. Room text <n> of <m>.` when the
      resolved room description is the nth of m authored variants, 1-based in
      authored order.
@@ -831,92 +835,179 @@ sequence of scenes, one per step. Each scene prints these blocks in order:
    - `Arriving state: <room display name>. Room text: none.` when nothing
      resolves.
 
-   No condition syntax appears. This is the mode's only diagnostic line.
+   A room with no display name keeps the line and omits the name and its full
+   stop. No condition syntax appears. This is the mode's only diagnostic line.
+   The resolved room description then prints as bare prose under the closed
+   world rule in Text resolution. The room's `entryEffects` prose follows on
+   the scene that is the room's first entry in the facts walk, in effect order:
+   each non-blank `message` text and each `set-actor-state` description under
+   the owning actor's display name. A repeated visit prints no
+   entry-effect prose.
 
-2. **Opening scene text.** The state-resolved room description for the
-   arriving state, with entity markers (`npc`, `item` and `scenery`) replaced
-   by display name only and no ID in brackets, wrapped at 100 columns. Then
-   the player-facing texts of the step's refed artefacts in ref-slot order:
-   item display name and each
-   authored item text field under its existing bold label (Description,
-   Refusal, Unlock text, Use text (success), Use text (blocked), Interaction
-   text (success), Interaction text (blocked)); scenery display name and
-   description; and refed actor state descriptions under the owning actor's
-   display name. No aliases, item summaries (`portable`, `fixture`, `locked`,
-   `unlocked by`), targeted rows or initial-state lines print. An actor state
-   description prints where the player sees it in sequence: a state that
-   belongs to the arriving state, with no source in this step setting it,
-   prints here. A state set by a credited command or a topic in this step
-   prints after that command's messages or that topic's response messages
-   instead. A topic with no authored prompt or no responses prints no block
-   and claims no state, so a state it sets prints in the arriving-state block.
-   Only the arriving room supplies a description. A second room in
-   `refs.rooms` prints no description.
+   The authored exits then print, one block per exit that carries prose, in
+   declaration order: `**Exit <direction>**`, the non-blank `stateText` note
+   for the resolved state, then `**If blocked**` and the `blockedText` denial
+   whenever one exists. An exit is open when every precondition is true under
+   the arriving facts and shut when one is false or unknown; an exit with no
+   precondition is open. An exit whose `stateText` exists only for the other
+   state and which has no `blockedText` prints nothing. The denial prints even
+   on a scene where the exit stands open, because both authored branches are
+   visible. No destination, precondition, trigger or state metadata prints.
+   Every hazard that item 7 places at this scene's arrival prints next, under
+   `**Hazard**`.
 
-3. **Speech.** The actor menu in runtime order, node topics first in declared
-   order, then standing topics in authored order, skipping a topic already
-   printed in this scene. When a topic carries an actor binding, its block
-   prints the speaking actor's display name as a bold lead-in above
-   `**Action**`. A topic with no actor binding prints no speaker label. The
-   lead-in is the display name only, never an ID. Each topic with authored
-   responses prints `**Action** (<prompt>)`, then the player's selection as
-   `` `choose "<prompt>"` `` (a stable readable form of the menu pick, while
-   the live numbered menu also accepts the option number), then the room
-   description change caused by the topic as bare new prose with no label,
-   then each authored response under `**Reply**` for one entry or an absent
-   strategy, or `**Reply variant <n> of <m> · <kind>**` for several entries
-   under an authored strategy with the kind printed raw. The prompt sits in
-   one pair of parentheses, and an authored prompt that already carries its own
-   parentheses keeps that pair. Each response text resolves to one text. Each
-   `message` effect of the topic prints once per indexed response, in authored
-   order, after that response's prose. A topic that prints a block and sets an
-   actor state prints that state's description after the topic's replies and
-   messages. A topic with no responses prints no block. A topic with no authored
-   prompt prints no block at all, including its action and responses, because
-   the default render's topic ID fallback would print an ID.
+2. **Observations.** Refed items in ref order. Each prints the item display
+   name as a bold lead-in, then each authored item text field under its
+   existing bold label (Description, Refusal, Unlock text, Use text (success),
+   Use text (blocked), Interaction text (success), Interaction text
+   (blocked)), then `**Unlock nudge**` and its prose when `unlockNudge` is
+   non-blank. The nudge is plain authored prose, not a covered field: it
+   follows every covered field, wraps like other prose, and prints no ID when
+   the item has no name. No aliases, item summaries (`portable`, `fixture`,
+   `locked`, `unlocked by`), targeted rows or initial-state lines print. Refed
+   scenery follows, with its display name as a bold lead-in and its
+   description. Refed actor state descriptions then print under the owning
+   actor's display name, for each state that belongs to the arriving state and
+   is not set by a credited command or a printing topic in this step. A state
+   set by a credited command or a topic prints after that source's outputs
+   instead. A topic with no authored prompt or no responses prints no block and
+   claims no state, so a state it sets prints here. Only the arriving room
+   supplies a description; a second room in `refs.rooms` prints none.
 
-4. **Player commands.** Each targeted use, put or take row credited to the
+3. **Speech with embedded quizzes.** The actor menu in runtime order, node
+   topics first in declared order, then standing topics in authored order,
+   skipping a topic already printed in this scene. When a topic carries an
+   actor binding, its block prints the speaking actor's display name as a bold
+   lead-in above `**Action**`. A topic with no actor binding prints no speaker
+   label. The lead-in is the display name only, never an ID. Each topic with
+   authored responses prints `**Action** (<prompt>)`, then the player's
+   selection as `` `choose "<prompt>"` `` (a stable readable form of the menu
+   pick, while the live numbered menu also accepts the option number), then
+   the room description change caused by the topic as bare new prose with no
+   label, then each authored response under `**Reply**` for one entry or an
+   absent strategy, or `**Reply variant <n> of <m> · <kind>**` for several
+   entries under an authored strategy with the kind printed raw. The prompt
+   sits in one pair of parentheses, and an authored prompt that already
+   carries its own parentheses keeps that pair. Each response text resolves to
+   one text. Each `message` effect of the topic prints once per indexed
+   response, in authored order, after that response's prose. A topic that
+   prints a block and sets an actor state prints that state's description
+   after the topic's replies and messages. A topic with no responses prints no
+   block. A topic with no authored prompt prints no block at all, including
+   its action and responses, because the default render's topic ID fallback
+   would print an ID. When a printing topic carries a `start-quiz` effect, its
+   quiz block (item 4) prints straight after that topic's replies, messages and
+   state. A quiz prints at most once per scene, at the first topic that starts
+   it.
+
+4. **Remaining quizzes.** Every refed quiz that a printing topic did not
+   start, in step ref order. Each prints its resolved questions in authored
+   `questionIds` order. A question prints when it has a non-blank prompt and at
+   least one usable option; a missing or malformed question contributes no
+   block and no place in the total. Each resolved question prints `**Question
+<n> of <total>**`, numbered 1 to the resolved count, then the prompt, then
+   its authored options as a plain numbered list, unmarked. No correct-answer
+   annotation, `correctOptionIds`, pass mark or score prints. A non-blank
+   explanation prints under `**Explanation**`. After the questions, `**If
+passed**` and the `onPass` effect prose print, then `**If failed**` and the
+   `onFail` effect prose. Branch prose is each non-blank `message` text in
+   effect order and each `set-actor-state` description under the owning actor's
+   display name. A branch with no prose prints no label. A fail move's
+   destination room prose is not simulated; the fail message carries the
+   outcome. The reading view keeps authored question order while the runtime
+   shuffles `questionIds`.
+
+5. **Player commands.** Each targeted use, put or take row credited to the
    step prints as a literal command in backticks, in lower case throughout,
    display names included, such as `` `use gill sans font on poster` ``,
    `` `put <item> into <target>` `` or `` `take <item>` ``, with no effects, no
    `requires` and no flag names. A bare `targetedUses` row, with no
    `targetId`, prints as `` `use <item>` `` and names no target. Commands print
-   in the renderer's action
-   order: uses before puts, then takes, each in the order derived for the
-   step. After a command, its `message` effects
-   print in order, then any room description change as bare new prose, then any
-   actor state description the row sets. A step-level room change prints after
-   the commands and before puzzle messages and hints, as one block for the
-   arriving room only. A change to another room's prose does not print. The
-   block is suppressed when an earlier block already printed the final text.
+   in the renderer's action order: uses before puts, then takes, each in the
+   order derived for the step. After a command, its `message` effects print in
+   order, then a credited put row's reply, then any room description change as
+   bare new prose, then any actor state description the row sets. A put reply
+   follows runtime precedence: the row's literal `text`, else the target's
+   card line when `speaksTargetText` is true, else the put item's card line
+   when `speaksItemText` is true. The card line is the resolved
+   `interactionText.success`, then `useText.success`, then `description`. A row
+   with no reply source prints no reply. An `on-item-used` hazard prints once
+   after the first credited use command on its trigger item; a put or take
+   never matches. A step-level room change prints after the commands as one
+   block for the arriving room only. A change to another room's prose does not
+   print. The block is suppressed when an earlier block already printed the
+   final text.
 
-5. **Puzzle messages.** `message` effects from the step's refed puzzles'
-   `onSolve` print after the commands, in order. No puzzle requirements,
-   scores, effects or topic lines print.
-
-6. **Hint.** For each refed hint sequence, `**Hint**` then the level 1 text
-   only, wrapped. No levels 2 or 3, no unlock condition, targets or cooldown
+6. **Puzzle prose.** Each refed puzzle's `onSolve` effect prose prints after
+   the step change, in step ref order and effect order: each non-blank
+   `message` text and each `set-actor-state` description under the owning
+   actor's display name. No puzzle requirements, scores, effects or topic lines
    print.
+
+7. **Remaining hazards.** Every hazard placed at this scene's remaining
+   position, in gather order. Gather order is each rendered step's
+   `refs.hazards` in ref order, then the enclosing group's `hazards` in
+   declaration order, then the quest's `hazards` in declaration order, with the
+   first occurrence of a duplicate ID winning. Each hazard prints `**Hazard**`
+   then its effect prose: each non-blank `message` text and each
+   `set-actor-state` description under the owning actor's display name. A
+   hazard with no prose prints nothing. Conditions and effect metadata never
+   print. Placement is computed over the rendered scenes only, and the owner is
+   the step, enclosing group or quest that names the hazard:
+   - `on-room-enter` prints at the owner's first rendered step whose effective
+     room matches `trigger.roomId`, at its arrival block. If no rendered step
+     matches, it prints at the owner's first rendered scene, at that arrival
+     block.
+   - `on-item-used` prints after the owner's first credited matching use
+     command. If none matches, it prints at the owner's first rendered scene,
+     here.
+   - `on-verb`, `on-event`, `on-turn`, `on-schedule` and any unmatched trigger
+     print at the owner's first rendered scene, here.
+
+   A slice render is self-contained: a hazard whose match lies outside a
+   `--step` or `--group` slice prints at the owner's first rendered scene, so
+   the hazard can sit at a different scene than in the full-area render. A
+   hazard is never dropped or moved outside its owner.
+
+8. **Hints.** For each refed hint sequence, every valid level with non-blank
+   text prints in authored order under `**Hint <level>**`, wrapped. No unlock
+   conditions, targets or cooldowns print.
+
+9. **Any-order note.** A multi-chain group prints the plain line
+   `Chains may be completed in any order.` before its first scene, in full-area
+   and `--group` renders. A single-chain group and a `--step` render print no
+   note.
+
+Reading labels are bold lead-ins and reading aids, never card copy. The mode
+prints only the item field labels above, `**Action**`, `**Reply**`, `**Reply
+variant <n> of <m> · <kind>**`, `**Question <n> of <m>**`, `**Explanation**`,
+`**If passed**`, `**If failed**`, `**Hazard**`, `**Exit <direction>**`,
+`**If blocked**`, `**Unlock nudge**` and `**Hint <level>**`, plus the
+arriving-state line and the any-order note. Any other label is design metadata
+and never prints.
 
 #### What a player-facing render strips
 
 Stripping is structural, never keyword-based. In-game prose that merely looks
-meta, such as a notice, a printed form or a sign, is player-facing and stays,
-grouped at its correct point in the sequence, and a token such as `authoring`
-in player prose is not a reason to drop the prose.
+meta, such as a notice, a printed form or a sign, is player-facing and stays at
+its point in the sequence. A token such as `authoring`, `when:` or `correct` in
+authored prose prints unchanged. Only design metadata is removed:
 
 - `authoring:` blocks; all `When:` and `Active when:` conditions; flags and
   flag effects; entry state and exit state; trace lines; narrative points;
   spec-topic, status and teaching lines; artefact, flag, topic, node, room,
-  actor, actor-state, puzzle, quiz, hazard and hint IDs;
+  actor, actor-state, puzzle, quiz, hazard, hint and scenery IDs;
   `Other variants at first appearance` summaries; and variant and default
   headers.
-- **Quizzes entirely**: no questions, options, answers, explanations, pass or
-  fail text, effects or messages.
-- Hazards and exits do not print. The mode covers scene text, speech and
-  player commands.
-- The mode prints no `--ids` appendix and no context header naming the
-  preceding step. It prints no pointers to earlier appearances.
+- Metadata labels and values: `Trigger:`, `When:`, `Effects:`, `Once:`,
+  `Preconditions:`, `Blocked:`, `State ...:`, `Pass mark:`, `Score:`,
+  `On pass:`, `On fail:`, narrative-point labels and any text from an
+  `authoring:` block.
+- Generated quiz answer data: `correctOptionIds`, correct-answer annotations,
+  pass marks and scores.
+- No heading, no `--ids` appendix and no context header naming the preceding
+  step. A repeated artefact prints in full in every scene, with no pointer to
+  an earlier appearance.
 
 #### Text resolution
 
@@ -925,24 +1016,32 @@ arriving facts: the first authored variant whose condition is true, otherwise
 the authored default, otherwise nothing. This is the room description rule
 above extended to every conditioned field the mode prints. Entity markers
 (`npc`, `item` and `scenery`) in resolved text substitute the display name
-only. A marker whose referenced entry does not resolve prints nothing.
-Topic prompts and choose lines print as authored, mirroring the live menu,
-and are not marker-resolved. No raw
-`${...}` marker, ID or invented placeholder prints in resolved text, and the
-surrounding authored prose stays. No variant labels or condition lists print.
+only; a marker whose referenced entry does not resolve prints nothing. Topic
+prompts and choose lines print as authored, mirroring the live menu, and are
+not marker-resolved.
+
+Before marker substitution, a backslash immediately before a line break becomes
+one space, so hard-broken source lines reflow into one paragraph. A blank line
+still starts a new paragraph. Resolved prose wraps greedily at 100 columns, and
+a token longer than the width stays unsplit on its own line. No raw `${...}`
+marker, ID or invented placeholder prints in resolved text, and the surrounding
+authored prose stays. No variant labels, condition lists or Default labels
+print.
 
 #### Guard rule
 
 A guard test checks the renderer's structural output, case-insensitively, for
 the five tokens `authoring`, `when:`, `active when`, `sets flag` and
-`narrativePoint`, and for any card identifier: artefact, flag, topic, node,
-room, actor, actor-state, puzzle, quiz, hazard, hint or scenery ID. The test
-fixture's authored player prose must not contain those tokens. The
-structural-stripping rule above decides what happens to legitimate in-game
-prose that happens to contain one: that is content, not a renderer leak. A
-room, item, scenery, actor or actor state with no display name prints no name
-lead-in, and the arriving-state clue omits the room name. An ID never
-substitutes.
+`narrativePoint`, and for any card identifier: artefact, area, world,
+spec-topic, quest, step, question, flag, topic, node, room, actor, actor-state,
+puzzle, quiz, hazard, hint or scenery ID. The fixture that test reads authors
+player prose without those tokens. Elsewhere the strip stays structural, so
+authored prose that contains a guard token or the word `correct` prints
+unchanged. A quiz guard check asserts the absence of a generated correct-answer
+annotation and `correctOptionIds` data, never a blanket absence of the word
+`correct`. A room, item, scenery, actor or actor state with no display name
+prints no name lead-in, and the arriving-state clue omits the room name. An ID
+never substitutes.
 
 ## 9. Validation
 
@@ -1043,7 +1142,7 @@ Authoring runs outline-first, in three states matching the card `status`:
    `teaching` from the cards. The gate's reviewed-status errors apply.
    Briefs for kind writers carry the rendered sections for their steps
    plus the root fields, never the whole area render.
-3. **Approved (`approved`).** Both content reviewers pass on the rendered
+3. **Approved (`approved`).** All three content reviewers pass on the rendered
    trace and the cards. Any later change to a root field, a step outline or
    a ref reopens the affected node for focused review.
 

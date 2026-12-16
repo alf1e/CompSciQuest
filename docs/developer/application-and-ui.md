@@ -1047,7 +1047,10 @@ Where each format belongs:
 - **Help, title and credits:** paragraphs, group headings and the legend, inline
   code for syntax, lists and a directions table if useful; no fences. Links only
   to GitHub Pages when requested.
-- **Anywhere:** no raw HTML, images or decorative rules.
+- **Anywhere in authored text:** no raw HTML, images or decorative rules. The
+  Help tab's bundled screenshots sit outside this rule: `HelpPanel` builds them
+  as real DOM figures outside the Markdown boundary, not Markdown images.
+  Authored Markdown still permits no images.
 
 A **teachable reply** or **teaching item text** is one whose job is to teach or
 clarify a topic point ([teachable interactions](../content/teachable-interactions.md)).
@@ -1114,6 +1117,20 @@ and slot list. `ScorePanel` remains in the game view and does not move into the
 Saves tab. `GameWindow` tracks the active tab and reapplies the mask on every
 panel refresh, including when relocation has moved the panel into `main`, out
 of the hidden `aside`.
+
+The Help tab is read only. It is an illustrated manual built from the same
+legend and command reference as `helpText()`, with a primer, three figures and
+worked examples added. `HelpPanel` builds one section per heading: How to play,
+Reading the room, Moving and looking, Talking to people, Using things,
+Answering questions, Asking for help, Saving your work, Worked examples and
+Command reference. `src/ui/help/helpCopy.ts` owns the primer prose, the three
+bundled figures and the worked-examples table; the Reading the room legend
+imports `READING_THE_ROOM` from `CommandTable`. Each figure is real DOM with an
+intrinsic width and height, descriptive `alt` and a caption: the game screen,
+a conversation menu and the Commands panel. Prose and the reference pass
+through the allowlisted Markdown boundary described below; the reference
+section renders `commandReferenceText()`. The typed `help` command still emits
+the compact `helpText()` in the transcript.
 
 `CommandReferencePanel` is created once, with its fill callback wired to
 `Terminal.setText`. Clicking an entry only fills the terminal input; it submits

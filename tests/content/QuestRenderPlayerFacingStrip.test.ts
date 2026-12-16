@@ -13,6 +13,13 @@ import {
   GUARD_EXIT_BLOCKED,
   GUARD_EXIT_STATE,
   GUARD_HAZARD_REASON,
+  GUARD_HAZARD_TEXT,
+  GUARD_QUIZ_EXPLANATION_ONE,
+  GUARD_QUIZ_EXPLANATION_TWO,
+  GUARD_QUIZ_OPTIONS_ONE,
+  GUARD_QUIZ_OPTIONS_TWO,
+  GUARD_QUIZ_PROMPT_ONE,
+  GUARD_QUIZ_PROMPT_TWO,
   GUARD_ITEM_NAME,
   GUARD_ITEM_TEXT,
   GUARD_ITEM_VARIANT_TEXT,
@@ -20,12 +27,14 @@ import {
   GUARD_QUIZ_FAIL_TEXT,
   GUARD_QUIZ_PASS_TEXT,
   GUARD_TALLY_SLIP_TEXT,
+  GUARD_TRACE_TEXT,
   GUARD_REPLY,
   GUARD_ROOM_TEXT,
   GUARD_SCENERY_NAME,
   GUARD_SCENERY_TEXT,
   GUARD_SCENERY_VARIANT_TEXT,
   GUARD_STATE_TEXT,
+  FLAG_ROSTER_READ,
   MALFORMED_CARD_IDS,
   MALFORMED_CLERK_NAME,
   MALFORMED_FORM_TEXT,
@@ -66,38 +75,67 @@ function renderPlayerFacing(io: MemoryContentIo): RenderRun {
 }
 
 describe('player-facing strips (quests.md §8 Player-facing mode)', () => {
-  it('PF-16: a refed quiz contributes no player-facing output', () => {
+  it('PF-16: a refed quiz prints questions, unmarked options, explanations and both branches, with no generated answer data', () => {
     const output = stdoutOf(renderPlayerFacing(guardIo()));
 
     // The quiz-bearing scene prints its own player-facing item text, so the
     // negative assertions below cannot pass on an empty or missing scene.
     expect(output).toContain(GUARD_TALLY_SLIP_TEXT);
 
-    const quizTexts = [
-      'Which type holds a whole number?',
-      'Which type holds text?',
-      'integer',
-      'real',
-      'string',
-      'character',
-      'An integer is a whole number.',
-      'A string holds a sequence of characters.',
+    const lines = output.split('\n');
+    const marks = [
+      '**Question 1 of 2**',
+      GUARD_QUIZ_PROMPT_ONE,
+      `1. ${GUARD_QUIZ_OPTIONS_ONE[0] ?? ''}`,
+      `2. ${GUARD_QUIZ_OPTIONS_ONE[1] ?? ''}`,
+      GUARD_QUIZ_EXPLANATION_ONE,
+      '**Question 2 of 2**',
+      GUARD_QUIZ_PROMPT_TWO,
+      `1. ${GUARD_QUIZ_OPTIONS_TWO[0] ?? ''}`,
+      `2. ${GUARD_QUIZ_OPTIONS_TWO[1] ?? ''}`,
+      GUARD_QUIZ_EXPLANATION_TWO,
+      '**If passed**',
+      GUARD_QUIZ_PASS_TEXT,
+      '**If failed**',
+      GUARD_QUIZ_FAIL_TEXT,
+    ];
+    const positions = marks.map((line) => {
+      const index = lines.indexOf(line);
+      expect(
+        index,
+        `expected the line ${JSON.stringify(line)}`,
+      ).toBeGreaterThanOrEqual(0);
+      return index;
+    });
+    expect(positions).toEqual(
+      positions.toSorted((left, right) => left - right),
+    );
+
+    // Both authored explanations carry their own label.
+    expect(lines.filter((line) => line === '**Explanation**')).toHaveLength(2);
+
+    // Authored prose containing the word `correct` prints unchanged, so the
+    // strip is structural rather than a word ban.
+    expect(output).toContain(GUARD_QUIZ_EXPLANATION_TWO);
+    expect(GUARD_QUIZ_EXPLANATION_TWO).toMatch(/\bcorrect\b/u);
+
+    // No generated answer marker, answer data, pass mark, score, branch
+    // metadata or quiz and question ID prints.
+    for (const token of [
+      '- correct:',
+      'correctOptionIds',
       'Pass mark:',
       'Score:',
       'On pass:',
       'On fail:',
-      GUARD_QUIZ_PASS_TEXT,
-      GUARD_QUIZ_FAIL_TEXT,
       QUIZ_CHECK,
       QUESTION_ONE,
       QUESTION_TWO,
-    ];
-    for (const text of quizTexts) {
-      expect(output, `quiz text '${text}'`).not.toContain(text);
+    ]) {
+      expect(output, `quiz metadata '${token}'`).not.toContain(token);
     }
-    // No correct-answer marker and no quiz block or empty label.
-    expect(output).not.toMatch(/\bcorrect\b/iu);
-    expect(output.split('\n')).not.toContain('**Quizzes**');
+    expect(lines.some((line) => /^\s*[-*]\s*correct/iu.test(line))).toBe(false);
+    expect(lines).not.toContain('**Quizzes**');
   });
 
   it('PF-17: the complete player-facing render carries no metadata token or card ID', () => {
@@ -194,19 +232,34 @@ describe('player-facing strips (quests.md §8 Player-facing mode)', () => {
     expect(output).not.toContain(`**${MALFORMED_CLERK_NAME}**`);
   });
 
-  it('PF-24: hazards, exits and variant headers are stripped from the scene', () => {
+  it('PF-24: exit state and blocked prose and hazard messages print, while trigger, condition, effect and precondition metadata stay out', () => {
     const output = stdoutOf(renderPlayerFacing(guardIo()));
+    const lines = output.split('\n');
 
-    // The scene and the settled variant fields print, so the negative
+    // The scene and the settled variant fields print first, so the negative
     // assertions below cannot pass on an empty render.
-    expect(output).toContain(GUARD_ROOM_TEXT);
-    expect(output).toContain(GUARD_ITEM_TEXT);
-    expect(output).toContain(GUARD_SCENERY_TEXT);
-    expect(output).toContain(GUARD_STATE_TEXT);
-    // The hazard and exit step prints its own item, so the strip checks are
-    // not satisfied by the first scene alone.
-    expect(output).toContain(GUARD_TALLY_SLIP_TEXT);
+    for (const text of [
+      GUARD_ROOM_TEXT,
+      GUARD_ITEM_TEXT,
+      GUARD_SCENERY_TEXT,
+      GUARD_STATE_TEXT,
+      GUARD_TALLY_SLIP_TEXT,
+    ]) {
+      expect(output).toContain(text);
+    }
 
+    // The exit block prints once per scene in the guard room, with the state
+    // note and the authored denial under its own label.
+    expect(lines.filter((line) => line === '**Exit east**')).toHaveLength(2);
+    expect(output).toContain(GUARD_EXIT_STATE);
+    expect(output).toContain('**If blocked**');
+    expect(output).toContain(GUARD_EXIT_BLOCKED);
+
+    // The hazard message prints under its label.
+    expect(lines.filter((line) => line === '**Hazard**')).toHaveLength(1);
+    expect(output).toContain(GUARD_HAZARD_TEXT);
+
+    // Trigger, condition, effect, once and precondition metadata stay out.
     for (const label of [
       'Trigger:',
       'When:',
@@ -220,19 +273,24 @@ describe('player-facing strips (quests.md §8 Player-facing mode)', () => {
     ]) {
       expect(output, `stripped label '${label}'`).not.toContain(label);
     }
-    expect(output).not.toMatch(/^Exit\b/mu);
-    expect(output).not.toMatch(/^State [^:\n]+:/mu);
+    // The hazard reason, the authoring telegraph and the condition flag are
+    // metadata, not prose.
+    for (const text of [
+      GUARD_HAZARD_REASON,
+      GUARD_TRACE_TEXT,
+      FLAG_ROSTER_READ,
+    ]) {
+      expect(output, `metadata prose '${text}'`).not.toContain(text);
+    }
 
-    // The default variant is the one resolved text; the hidden variant, the
-    // exit prose and the hazard effects never print.
+    // The hidden variant and the default still never print.
     expect(output).not.toContain(GUARD_ITEM_VARIANT_TEXT);
     expect(output).not.toContain(GUARD_SCENERY_VARIANT_TEXT);
-    expect(output).not.toContain(GUARD_EXIT_BLOCKED);
-    expect(output).not.toContain(GUARD_EXIT_STATE);
-    expect(output).not.toContain(GUARD_HAZARD_REASON);
 
     expect(output).not.toContain('--ids');
     expect(output).not.toMatch(/^#{1,6} /mu);
+    expect(output).not.toMatch(/^Exit\b/mu);
+    expect(output).not.toMatch(/^State [^:\n]+:/mu);
   });
 
   it('PF-25: structural stripping keeps in-game prose containing authoring and when:', () => {

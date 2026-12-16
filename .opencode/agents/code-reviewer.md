@@ -79,7 +79,7 @@ an update here. Section-level ownership is in the owns lines in
 | Persistence                                   | `storage-schema.md`                                                           |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md`                                                             |
 | Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md`, `quests.md` (draft quest card contract) — each owns its kind's authoring rules |
-| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `agents/content-editor.md`, reviewer rubrics in `agents/content-critic.md` and `agents/pck-reviewer.md` |
+| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `agents/content-editor.md`, reviewer rubrics in `agents/content-critic.md`, `agents/pck-reviewer.md` and `agents/narrative-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
 | Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); coverage rules in `coverage-rules.md`                             |
 | Documentation writing rules                   | `docs/developer/documentation-style-guide.md`                                 |
@@ -174,8 +174,9 @@ The `Graph checks performed` line names the tokens, the cited nodes and the
 bypass leads.
 
 You do not adjudicate GCSE subject accuracy, game prose or content-card rules —
-`pck-reviewer` and `content-critic` own those. You do not redesign the fix: point
-to the document section and describe the required behaviour.
+`pck-reviewer`, `content-critic` and `narrative-reviewer` own those. You do not
+redesign the fix: point to the document section and describe the required
+behaviour.
 
 ## Vacuous tests (mandatory)
 

@@ -65,6 +65,17 @@ export const GUARD_TRACE_TEXT = 'The door rattles.';
 export const GUARD_HAZARD_REASON = 'A cold draught crosses the floor.';
 export const GUARD_EXIT_BLOCKED = 'The east door is barred.';
 export const GUARD_EXIT_STATE = 'Barred until the roster is read';
+export const GUARD_HAZARD_TEXT = 'A gust snuffs the desk lamp.';
+export const GUARD_QUIZ_PROMPT_ONE = 'Which type holds a whole number?';
+export const GUARD_QUIZ_PROMPT_TWO = 'Which type holds text?';
+export const GUARD_QUIZ_OPTIONS_ONE: readonly string[] = ['integer', 'real'];
+export const GUARD_QUIZ_OPTIONS_TWO: readonly string[] = [
+  'string',
+  'character',
+];
+export const GUARD_QUIZ_EXPLANATION_ONE = 'An integer is a whole number.';
+export const GUARD_QUIZ_EXPLANATION_TWO =
+  'The correct type for text is string.';
 export const GUARD_QUIZ_PASS_TEXT = 'The check is passed.';
 export const GUARD_QUIZ_FAIL_TEXT = 'The check is failed.';
 

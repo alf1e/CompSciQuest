@@ -6,7 +6,11 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from 'playwright/test';
 import { helpText } from '../src/core/commands/CommandTable';
-import { helpStyles, readingStyles } from './dark-emphasis-helpers';
+import {
+  expectBoldOnly,
+  helpStyles,
+  readingStyles,
+} from './dark-emphasis-helpers';
 import {
   readStorage,
   SAVE_KEY,
@@ -534,12 +538,6 @@ test.describe('terminal theme shell', () => {
       .first();
     await expect(scenery, 'scenery span').toContainText('attendance record');
     await expect(scenery, 'sole scenery class').toHaveClass('entity-scenery');
-    const expectBoldOnly = async (colour: string): Promise<void> => {
-      await expect(scenery).toHaveCSS('font-weight', '700');
-      await expect(scenery).toHaveCSS('font-style', 'normal');
-      await expect(scenery).toHaveCSS('text-decoration-line', 'none');
-      await expect(scenery).toHaveCSS('color', colour);
-    };
     // -03: light mode keeps normal and strong black, bold and un-underlined.
     const light = await readingStyles(page);
     expect(light.theme).toBe('light');
@@ -549,7 +547,7 @@ test.describe('terminal theme shell', () => {
     expect(light.line).toBe('none');
 
     // SM-RT-07/D3 (light): bold only, at the normal prose colour pinned above.
-    await expectBoldOnly('rgb(0, 0, 0)');
+    await expectBoldOnly(scenery, 'rgb(0, 0, 0)');
 
     await page.getByRole('button', { name: 'Dark mode' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -577,7 +575,7 @@ test.describe('terminal theme shell', () => {
     expect(dark.accent).toBe('#4ff0ff');
 
     // SM-RT-07/D3 (dark): bold only, at the normal prose colour pinned above.
-    await expectBoldOnly('rgb(217, 222, 247)');
+    await expectBoldOnly(scenery, 'rgb(217, 222, 247)');
 
     // -04: Help bold labels stay bold but gain no underline; its link keeps the
     // accent colour and underline.

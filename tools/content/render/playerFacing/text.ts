@@ -22,11 +22,16 @@ export function nameOfId(index: RenderIndex, id: string): string | undefined {
   return slot === undefined ? undefined : visibleName(index, slot, id);
 }
 
+// A backslash immediately before a line break is a source hard break, not
+// authored prose: it becomes one space so the paragraph reflows. Marker
+// substitution runs after this normalisation and before the wrap, so a marker
+// expands whole and never straddles a line break.
 export function rawProseLines(
   index: RenderIndex,
   text: string,
 ): readonly string[] {
-  const substituted = substituteMarkerNames(index, text);
+  const reflowed = text.replaceAll(/\\\r?\n/gu, ' ');
+  const substituted = substituteMarkerNames(index, reflowed);
   return substituted.trim().length === 0 ? [] : wrapProse(substituted);
 }
 

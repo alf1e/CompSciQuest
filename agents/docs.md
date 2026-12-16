@@ -71,7 +71,7 @@ before editing. Do not skip or shortcut this step.
    coverage graph built from `docs/` is derived evidence, not a record.
 6. **Agent guidance**: `docs` must keep the "Key documentation references"
    section in `code-reviewer.md`, every agent file's documentation-reference
-   list (content-editor Rule owners, critics' Read first, writer Mandatory
+   list (content-editor Rule owners, reviewers' Read first, writer Mandatory
    reading, test-planner, code-implementer and browser-tester authority lists)
    and this Landscape synchronised with the documentation `docs` maintains.
    Agent instruction bodies and shared config are single-sourced across
