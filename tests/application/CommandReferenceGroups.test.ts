@@ -1,11 +1,9 @@
-// Red tests for the FS8 command-reference builder, talking, put, grouping
-// and cap rows (branch matrix FS8-02, FS8-03, FS8-16..FS8-22, FS8-25,
-// FS8-27..FS8-33; docs/feature-plans/first-steps-guidance.md#data).
-// FS8-34 (panel hiding when the field is omitted) is Browser QA evidence,
-// not a Vitest row, so it has no test here.
-// Exact shared descriptions are pinned once here in FS8-28; the quiz-only
-// forms are pinned once in FS8-32. Other rows assert commands, derived
-// descriptions (withArticle/displayNameOf) or state purity.
+// Red tests for the FS8 command-reference builder, talking, put, grouping and
+// cap rows (FS8-02, FS8-03, FS8-16..FS8-22, FS8-25, FS8-27..FS8-33 and the
+// HELP-PRIMER-01-07 uncapped list; docs/feature-plans/first-steps-guidance.md#data).
+// FS8-34 is Browser QA evidence, not a Vitest row. Shared descriptions are
+// pinned once in FS8-28, quiz-only forms in FS8-32; other rows assert commands,
+// derived descriptions or state purity.
 import { describe, expect, it } from 'vitest';
 import { displayNameOf, withArticle } from '../../src/core/displayNames';
 import {
@@ -36,6 +34,7 @@ import {
   REF_QUESTION_OPTIONS,
   REF_ROOM,
   referenceBundle,
+  referenceItem,
   referenceNpc,
   referenceQuizState,
   referenceSnapshot,
@@ -292,6 +291,20 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     expectNotOffered(awayView, 'put striped hat on closet cat');
   });
 
+  it('HELP-PRIMER-01-07: a repeated command string is listed only once', async () => {
+    const secondLamp = referenceItem('item-ref-second-lamp', 'brass lamp');
+    const view = await buildReference(
+      referenceState({
+        npcs: {},
+        roomInventory: { [REF_ROOM]: [LAMP_ID, secondLamp.id] },
+      }),
+      referenceBundle({ items: [brassLamp(), secondLamp] }),
+    );
+    const commands = commandsOf(view);
+    expect(commands.filter((c) => c === 'examine brass lamp')).toHaveLength(1);
+    expect(commands).toHaveLength(new Set(commands).size);
+  });
+
   it('FS8-21: exactly six eligible entries are all listed with no truncation', async () => {
     const view = await buildReference(
       referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [LAMP_ID] } }),
@@ -299,7 +312,6 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
         items: [brassLamp({ useText: { success: 'The lamp lights.' } })],
       }),
     );
-    expect(view.truncated).toBe(false);
     expect(commandsOf(view)).toEqual([
       ...REF_CORE,
       'examine brass lamp',
@@ -308,7 +320,7 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     ]);
   });
 
-  it('FS8-22: more than six eligible entries are capped at six and truncated is set', async () => {
+  it('HELP-PRIMER-01-07 (FS8-22): more than six eligible entries are all listed, with no entry dropped', async () => {
     const view = await buildReference(
       referenceState({
         npcs: {},
@@ -324,24 +336,26 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
         ],
       }),
     );
-    expect(view.truncated).toBe(true);
-    // Priority v3: the visible open entry outranks carried items and the
-    // remaining visible entries, so `open wooden box` survives while the
-    // slab and box examines (the remaining-visible tail) and every Here
-    // core entry are displaced past the cap.
+    // Priority v3 still orders deduplication (Talking, puts, open/close,
+    // carried, remaining visible items, Here core), but the cap is gone, so
+    // every deduplicated entry is rendered.
     expectOffered(view, 'open wooden box');
     expect(commandsOf(view)).toEqual([
+      'look',
+      'inventory',
       'examine brass lamp',
       'take brass lamp',
       'use brass lamp',
+      'examine stone slab',
+      'examine wooden box',
       'open wooden box',
       'examine striped hat',
       'drop striped hat',
     ]);
-    expectNotOffered(view, 'examine stone slab');
-    expectNotOffered(view, 'examine wooden box');
-    expectNotOffered(view, 'look');
-    expectNotOffered(view, 'inventory');
+    expect(view.groups.map((group) => group.heading)).toEqual([
+      'Here',
+      'Carrying',
+    ]);
     expectNotOffered(view, 'help');
     expect(
       commandsOf(view).includes('Type help for more.'),
@@ -350,7 +364,7 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
   });
 
   it('FS8-28: groups are Talking, Here and Carrying with the pinned descriptions', async () => {
-    // Each scene stays within the six-entry cap, so every pinned group and
+    // Each scene lists every eligible entry, so every pinned group and
     // description is observable in one builder output.
     const talking = await buildReference(
       referenceState({
@@ -367,7 +381,6 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
       }),
       { conversationActorId: GUIDE_ID, quizActive: false },
     );
-    expect(talking.truncated).toBe(false);
     expect(talking.groups.map((g) => g.heading)).toEqual(['Talking', 'Here']);
     expect(talking.groups[0]?.entries).toEqual([
       { command: '1-2', description: 'select a line' },
@@ -428,9 +441,9 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
 
   // Priority v3 (playtest Finding 1 revision): open/close entries for
   // visible items sit above carried items, ahead of the remaining visible
-  // entries. Close survives and still renders in Here; the lamp take and
-  // the box examine are displaced, and every core entry falls away.
-  it('FS8-29: priority Talking, then put, then open/close, then carried, then remaining visible items, then Here core wins the cap', async () => {
+  // entries. With the cap removed (HELP-PRIMER-01-07) the tier order only
+  // deduplicates; every entry is listed and the groups keep their order.
+  it('FS8-29 / HELP-PRIMER-01-07: tier order deduplicates the uncapped list without dropping an entry', async () => {
     const state = referenceState({
       npcs: { [GUIDE_ID]: referenceNpc() },
       inventory: [HAT_ID],
@@ -446,8 +459,6 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
         topics: [guideInRoomTopic()],
       }),
     );
-    expect(view.truncated).toBe(true);
-    expect(commandsOf(view)).toHaveLength(6);
     expect(view.groups.map((group) => group.heading)).toEqual([
       'Talking',
       'Here',
@@ -456,25 +467,38 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     expectOffered(view, 'talk-to guide');
     expectOffered(view, 'put striped hat in wooden box');
     expectOffered(view, 'close wooden box');
+    expectOffered(view, 'examine brass lamp');
+    expectOffered(view, 'take brass lamp');
+    expectOffered(view, 'examine wooden box');
     expectOffered(view, 'examine striped hat');
     expectOffered(view, 'drop striped hat');
-    expectOffered(view, 'examine brass lamp');
-    expectNotOffered(view, 'take brass lamp');
-    expectNotOffered(view, 'examine wooden box');
-    expectNotOffered(view, 'look');
-    expectNotOffered(view, 'inventory');
+    expectOffered(view, 'look');
+    expectOffered(view, 'inventory');
     expectNotOffered(view, 'help');
     expect(commandsOf(view)).toEqual([
       'talk-to guide',
+      'look',
+      'inventory',
       'examine brass lamp',
+      'take brass lamp',
+      'examine wooden box',
       'close wooden box',
       'examine striped hat',
       'drop striped hat',
       'put striped hat in wooden box',
     ]);
     expect(groupCommands(view, 'Here')).toEqual([
+      'look',
+      'inventory',
       'examine brass lamp',
+      'take brass lamp',
+      'examine wooden box',
       'close wooden box',
+    ]);
+    expect(groupCommands(view, 'Carrying')).toEqual([
+      'examine striped hat',
+      'drop striped hat',
+      'put striped hat in wooden box',
     ]);
     expect(referenceSnapshot(state)).toBe(before);
   });
@@ -491,8 +515,8 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     );
     expect(quizView.groups.map((g) => g.heading)).toEqual(['Talking']);
 
-    // Small furnished scene (six candidates at most): guide conversation,
-    // one carried hat, no other actors, so all three groups survive the cap.
+    // Small furnished scene: guide conversation, one carried hat, no other
+    // actors, so all three groups are present.
     const conversationView = await buildReference(
       referenceState({
         npcs: { [GUIDE_ID]: referenceNpc() },
@@ -551,7 +575,6 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
         ],
       },
     ]);
-    expect(view.truncated).toBe(false);
   });
 
   it('FS8-33: won and lost sessions offer only the Here core', async () => {
@@ -571,7 +594,6 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
         status,
       ).toEqual(['Here']);
       expect(groupCommands(view, 'Here'), status).toEqual([...REF_CORE]);
-      expect(view.truncated, status).toBe(false);
     }
   });
 });

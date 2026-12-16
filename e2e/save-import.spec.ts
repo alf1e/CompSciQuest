@@ -186,10 +186,23 @@ test.describe('save, import and quarantine', () => {
 
     expect(await statusText(page)).toBe('Game imported.');
     await expect(scorePanel(page)).toContainText('Total score: 4');
-    // The titlebar logo is the only legitimate image. Imported text must not
-    // create any other image elements.
-    await expect(page.locator('#app img')).toHaveCount(1);
+    // The titlebar logo and the three bundled Help figures are the only
+    // legitimate images. Imported text must not create any other image.
     await expect(page.locator('#app img.app-logo')).toHaveCount(1);
+    await expect(
+      page.locator('#help-panel figure.help-figure img'),
+    ).toHaveCount(3);
+    const injectedImages = await page.evaluate(() =>
+      [...document.querySelectorAll('#app img')]
+        .filter(
+          (image) =>
+            !image.classList.contains('app-logo') &&
+            image.closest('#help-panel') === null,
+        )
+        .map((image) => image.outerHTML),
+    );
+    expect(injectedImages, 'no image from the imported markup').toEqual([]);
+    await expect(page.locator('#app img[src="x"]')).toHaveCount(0);
     // Vite injects its own module scripts, so scope the assertion to markup
     // mounted under #app and to script text derived from the imported string.
     await expect(page.locator('#app script')).toHaveCount(0);

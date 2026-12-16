@@ -1341,7 +1341,10 @@ Where each format belongs:
 - **Help, title and credits:** paragraphs, group headings and the legend, inline
   code for syntax, lists and a directions table if useful; no fences. Links only
   to GitHub Pages when requested.
-- **Anywhere:** no raw HTML, images or decorative rules.
+- **Anywhere in authored text:** no raw HTML, images or decorative rules. The
+  Help tab's bundled screenshots sit outside this rule: `HelpPanel` builds them
+  as real DOM figures outside the Markdown boundary, not Markdown images.
+  Authored Markdown still permits no images.
 
 A **teachable reply** or **teaching item text** is one whose job is to teach or
 clarify a topic point ([teachable interactions](../content/teachable-interactions.md)).
@@ -1387,8 +1390,9 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
 `OutputLog`, `ConversationPanel`, `QuizPanel`, `HintPanel` and `Terminal`. In
 the wide layout the `aside` holds `ScorePanel`, `CommandReferencePanel` below
 it and `#saves-panel`; at a narrow viewport the command reference sits in
-`main` after `Terminal` instead. `.title-overlay` offers Continue and New
-Game.
+`main` after `Terminal` instead. The Commands panel scrolls inside the wide
+`aside` when its uncapped list is taller than the space available; its narrow
+placement is unchanged. `.title-overlay` offers Continue and New Game.
 
 On desktop widths from 48.0625rem the `.window` fills the viewport height with
 `calc(100vh - 4rem)`, using the 2rem margin above and below set by `#app`. The
@@ -1430,11 +1434,21 @@ Saves tab also hides `CommandReferencePanel`, with the same mask as
 every panel refresh, including when relocation has moved the panel into
 `main`, out of the hidden `aside`.
 
-The Help tab is read only. It renders the output of `helpText()`, the same
-string the `help` command emits, through the allowlisted Markdown boundary
-described below. `#saves-panel` owns the five save controls, Save, Load,
-Download, Import and Restart, and the slot list. Those buttons produce the same
-meta actions as the typed aliases (§4.1).
+The Help tab is read only. It is an illustrated manual, not a copy of
+`helpText()`. `HelpPanel` builds one section per heading: How to play, Reading
+the room, Moving and looking, Talking to people, Using things, Answering
+questions, Asking for help, Saving your work, Worked examples and Command
+reference. `src/ui/help/helpCopy.ts` owns the primer prose, the three bundled
+figures and the worked-examples table. Each figure is real DOM with an
+intrinsic width and height, descriptive `alt` and a caption: the game screen,
+a conversation menu and the Commands panel. Prose and the reference pass
+through the allowlisted Markdown boundary described below; the reference
+section renders `commandReferenceText()`. The typed `help` command still emits
+the compact `helpText()` in the transcript.
+
+`#saves-panel` owns the five save controls, Save, Load, Download, Import and
+Restart, and the slot list. Those buttons produce the same meta actions as the
+typed aliases (§4.1).
 
 The titlebar's home link wraps the favicon and the `CompSciQuest` title. Its
 `href` is `./`, so either element returns to the title overlay. The title is
@@ -1509,8 +1523,8 @@ including while a quiz is active, and it carries no `aria-live`.
 `CommandReferencePanel` is a labelled region: `role="region"` with
 `aria-labelledby` naming its `Commands` `<h2>`. Each entry renders as one
 `<button type="button">` holding only its command in `<code>`. Group data stays
-in the view model, but group headings, bullets, descriptions and the truncation
-note are not rendered. The panel carries no `aria-live`.
+in the view model, but group headings, bullets and descriptions are not
+rendered. The panel carries no `aria-live`.
 
 Clicking an entry only fills the terminal input through
 `Terminal.setText(command)`; it submits nothing. The panel hides itself when
@@ -1666,7 +1680,6 @@ export interface CommandReferenceGroup {
 
 export interface CommandReferenceView {
   readonly groups: readonly CommandReferenceGroup[];
-  readonly truncated: boolean;
 }
 
 export interface GameViewData {
@@ -1798,14 +1811,14 @@ one-carried-item and one-open-container pair when that pair is unique. The
 `help` command and the Help tab own the full manual, so no `help` entry is
 offered here.
 
-Candidates are deduplicated by command string and capped at six in priority
-order Talking, puts, open/close entries, carried items, remaining visible
-room items, then the Here core (`inventory` plus `look` when no conversation is
-open), so the remaining visible-item entries outrank the
-core; `truncated` is set when the deduplicated list exceeds six. Groups stay
-Talking, Here and Carrying in the view model, with empty groups omitted, but
+Candidates are deduplicated by command string, and every eligible entry is
+rendered. The dedup order is Talking, puts, open/close entries, carried items,
+remaining visible room items, then the Here core (`inventory` plus `look` when
+no conversation is open). It only decides which copy of a repeated command is
+counted once; it does not limit the list. Groups stay Talking, Here and
+Carrying in the view model, with empty groups omitted, and
 `CommandReferencePanel` renders only their entries as buttons. It derives no
-entry, name or eligibility itself and renders no truncation note (§7.1).
+entry, name or eligibility itself (§7.1).
 
 `QuizView.passMark` is the authored `quiz.passMark` count.
 `QuizView.remainingWrong` is the wrong answers still affordable in the active

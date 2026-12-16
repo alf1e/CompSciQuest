@@ -309,8 +309,8 @@ test.describe('first-steps guidance surfaces', () => {
     await waitForLine(page, '> unlock practice key with practice cabinet');
 
     // Finding 1 regression (FS8-29 priority revision): after the unlock
-    // the sidebar must offer the guided `open practice cabinet` within
-    // the six-entry cap.
+    // the sidebar must offer the guided `open practice cabinet` in the
+    // uncapped, priority-ordered command list.
     await expect
       .poll(() => commandReferenceCodes(page), {
         message: 'sidebar offers open practice cabinet after unlock',

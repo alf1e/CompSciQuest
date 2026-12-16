@@ -472,10 +472,10 @@ function sceneryReferenceEntries(
   });
 }
 
-// The open/close entries of the visible room items, as their own cap
-// priority tier. The same entries also sit inside roomItemReferenceEntries()
-// so Here rendering keeps its original order; cappedReferenceView() counts
-// each command once, in this tier.
+// The open/close entries of the visible room items, as their own dedup tier.
+// The same entries also sit inside roomItemReferenceEntries() so Here
+// rendering keeps its original order; groupedReferenceView() counts each
+// command once, in this tier.
 function openCloseReferenceEntries(
   context: TurnContext,
   visible: ReadonlySet<string>,
@@ -500,17 +500,15 @@ interface ReferenceCandidateGroups {
   readonly scenery: readonly CommandReferenceEntry[];
 }
 
-// Cap priority v3: Talking, then put pairs, then open/close entries, then
-// carried items, then the remaining visible-item entries, then the Here
-// core. Dedup by command counts each entry once, in its earliest tier, so
-// the open/close tier takes precedence over the copies inside roomItems;
-// groups still render Talking, Here, Carrying, with open/close inside Here
-// as part of roomItems.
-function cappedReferenceView(
+// Dedup tier order: Talking, then put pairs, then open/close entries, then
+// carried items, then the remaining visible-item entries, then the Here core.
+// Every eligible command is listed; the tier order only decides which copy of
+// a repeated command is counted once. Groups still render Talking, Here,
+// Carrying, with open/close inside Here as part of roomItems.
+function groupedReferenceView(
   candidates: ReferenceCandidateGroups,
 ): CommandReferenceView {
-  const priority: CommandReferenceEntry[] = [];
-  const seenCommands = new Set<string>();
+  const chosen = new Map<string, CommandReferenceEntry>();
   for (const entry of [
     ...candidates.talking,
     ...candidates.puts,
@@ -520,15 +518,23 @@ function cappedReferenceView(
     ...candidates.scenery,
     ...candidates.core,
   ]) {
-    if (seenCommands.has(entry.command)) continue;
-    seenCommands.add(entry.command);
-    priority.push(entry);
+    if (!chosen.has(entry.command)) {
+      chosen.set(entry.command, entry);
+    }
   }
-  const selected = new Set(priority.slice(0, 6).map((entry) => entry.command));
   const keep = (
     entries: readonly CommandReferenceEntry[],
-  ): CommandReferenceEntry[] =>
-    entries.filter((entry) => selected.has(entry.command));
+  ): CommandReferenceEntry[] => {
+    const result: CommandReferenceEntry[] = [];
+    const used = new Set<string>();
+    for (const entry of entries) {
+      const first = chosen.get(entry.command);
+      if (first === undefined || used.has(entry.command)) continue;
+      used.add(entry.command);
+      result.push(first);
+    }
+    return result;
+  };
   const groups = [
     { heading: 'Talking', entries: keep(candidates.talking) },
     {
@@ -544,12 +550,12 @@ function cappedReferenceView(
       entries: keep([...candidates.carried, ...candidates.puts]),
     },
   ].filter((group) => group.entries.length > 0);
-  return { groups, truncated: priority.length > 6 };
+  return { groups };
 }
 
 // The command reference built from current state only: single-owner core
 // predicates decide visibility and eligibility, and the panel renders the
-// result verbatim. cappedReferenceView() applies the six-entry cap and
+// result verbatim. groupedReferenceView() applies the dedup tier order and the
 // group order.
 export function commandReferenceView(
   state: GameState,
@@ -562,20 +568,18 @@ export function commandReferenceView(
   if (state.status !== 'playing') {
     return {
       groups: [{ heading: 'Here', entries: hereCoreEntries(true) }],
-      truncated: false,
     };
   }
   if (options.quizActive) {
     const entries = quizReferenceEntries(state, bundle);
     return {
       groups: entries.length > 0 ? [{ heading: 'Talking', entries }] : [],
-      truncated: false,
     };
   }
   const context = neutralContext(bundle, state);
   const evaluator = createConditionEvaluator();
   const visible = itemVisibility.visibleInRoom(state, bundle);
-  return cappedReferenceView({
+  return groupedReferenceView({
     talking: talkingReferenceEntries(
       context,
       evaluator,
