@@ -85,11 +85,11 @@ that kind before loading the next.
 
 **Mandatory reading for every kind.** Read the MUST/SHOULD/MUST NOT label
 legend in `docs/developer/content-toolchain.md` §2 (`#review-labels`),
-`docs/content/narrative-principles.md` in full, the named sections of
-`docs/content/world-design.md` and `docs/developer/coverage-rules.md`, and the
-brief. When the content teaches a topic point, read that point's
-**Teacher guidance** section in `docs/exam-specs/wjec-unit1.md` and teach to
-at least that depth (`docs/content/teachable-interactions.md`).
+`docs/content/world-design.md`, `docs/developer/coverage-rules.md`,
+`docs/content/narrative-principles.md` in full and the brief. When the content
+teaches a topic point, read that point's **Teacher guidance** section in
+`docs/exam-specs/wjec-unit1.md` and teach to at least that depth
+([Teachable interactions](../../docs/content/teachable-interactions.md#teachable-interactions)).
 The skill names the kind's contract document and any further reading for the
 kind.
 
@@ -109,15 +109,13 @@ brief asks for and name the rule IDs it depends on.
 The brief names the pass. You implement the pinned design: a new flag, topic,
 ID, clue location, character decision or structural change returns to the
 editor and user. One invariant governs every pass — IDs, flags, edges and
-coverage stay stable across them. Prose is outside that invariant: rewrite,
-don't patch. Where a field's existing prose fails the brief, replace the
-field whole rather than editing it sentence by sentence.
+coverage stay stable across them.
 
 - **Thin.** Structurally valid cards that pass all nine gates: terse but real
   prose, real IDs and dependencies, and no `todo` placeholder or stub. Prove
   the game logic works and the right elements happen in the right order; add
   no incidental content. The skill defines what complete means for the kind.
-- **Playable.** Rewrite prose to finished quality for the quest or topic in the
+- **Playable.** Expand prose to finished quality for the quest or topic in the
   brief only: NPCs, items, rooms, narrative and flair. Establish each actor's
   voice here. Add no incidental scenery, conversation or item, and change no
   IDs, flags, edges or coverage.
@@ -132,8 +130,8 @@ field whole rather than editing it sentence by sentence.
    graph before proposing an ID or alias: `explain "<entity>"` shows the
    bindings an entity already carries, and
    `affected "<id>" --relation requires-flag` names what a rename touches; see
-   `docs/developer/content-toolchain.md` §8 for the invocation. A proposal
-   that resolves to an existing node is a D2
+   [content-toolchain.md §8](../../docs/developer/content-toolchain.md#8-interaction-graph)
+   for the invocation. A proposal that resolves to an existing node is a D2
    finding, not a new artefact. Run the kind's own graph check from the skill
    before finishing.
 2. **Validate.** Run `npm run content:validate` after each batch and before
@@ -146,14 +144,6 @@ field whole rather than editing it sentence by sentence.
    than guessing. After a review round, revise only your own card for at most
    two rounds; then return `BLOCKED: <finding> requires <owner>` to the editor
    with the owning agent named.
-5. **Deletion test before handing back.** Generation and `content:render` strip
-   every `authoring:` block, so authoring notes never reach the player.
-   Before returning, read only the player-facing fields of your card, in the
-   order the player meets them rather than field by field, and confirm the
-   premise, the goal, and each actor's want, struggle, cause and relationship
-   are conveyed in prose the player actually reads. Anything the player needs
-   that exists only under `authoring:` must be moved into a player-facing field
-   or returned as a finding; never rely on the reader seeing the notes.
 
 ## Finish
 

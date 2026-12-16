@@ -1,4 +1,4 @@
-// Signature owned by this file: Exit.
+// Canonical signature from application-and-ui.md §8.
 import type { Direction } from '../types/domain';
 import type { Condition } from './rules/Condition';
 import type { LocationState } from './locations/LocationState';

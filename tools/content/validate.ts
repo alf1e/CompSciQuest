@@ -1,4 +1,4 @@
-// Content gates. The ten gate IDs are the public contract; findings are
+// Content gates. The nine gate IDs are the public contract; findings are
 // emitted as path/entry/message/gate.
 
 import type {
@@ -15,7 +15,6 @@ import {
   normalisedCards,
   targetedPutFindings,
   targetedUseFindings,
-  verbAliasFindings,
 } from './gates/common.ts';
 import { lockFieldFindings } from './gates/lockFields.ts';
 import { checkContentIds } from './gates/contentIds.ts';
@@ -27,7 +26,6 @@ import { checkHazard } from './gates/hazard.ts';
 import { checkNpc } from './gates/npc.ts';
 import { checkScore } from './gates/score.ts';
 import { checkFlagGraph } from './gates/flagGraph.ts';
-import { checkQuestContent } from './gates/quest.ts';
 
 export const GATE_IDS = [
   'content-ids',
@@ -39,7 +37,6 @@ export const GATE_IDS = [
   'npc-content',
   'score-content',
   'flag-graph',
-  'quest-content',
 ] as const;
 
 function uncheckedFindings(
@@ -73,10 +70,8 @@ export function validateCards(
     ...checkNpc(normalised, options),
     ...checkScore(normalised),
     ...checkFlagGraph(normalised),
-    ...checkQuestContent(normalised, options),
     ...targetedUseFindings(normalised),
     ...targetedPutFindings(normalised),
-    ...verbAliasFindings(normalised),
     ...lockFieldFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),

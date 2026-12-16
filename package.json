@@ -1,6 +1,6 @@
 {
   "name": "compsciquest",
-  "version": "0.6.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Static Zork-style text adventure game for GitHub Pages",
@@ -25,7 +25,6 @@
     "content:scaffold": "node tools/content/cli.ts scaffold",
     "content:generate": "node tools/content/cli.ts generate",
     "content:graph": "node tools/content/cli.ts graph",
-    "content:render": "node tools/content/cli.ts render",
     "content:verify": "npm run content:generate && npm run typecheck && npm run lint && npx prettier --check \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.ts\" \"tools/**/*.ts\" \"e2e/**/*.ts\" \"index.html\" && npm test"
   },
   "devDependencies": {

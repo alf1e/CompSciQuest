@@ -3,9 +3,6 @@
 // silent. Exits and numbered options are still shown. FS5-01 supersedes the
 // old §6.1 topic-suggested row: the formatter returns no transcript line for
 // it (plan UI: bracketed prompt), while the event and Game bookkeeping stay.
-// UI-HINT-01 likewise removes hint-shown from the transcript: the formatter
-// returns no line for it and HintPanel (via GameViewData.hints) is the single
-// presentation, while the event and hint bookkeeping stay.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { makeBundle } from '../fixtures/persistence';
@@ -195,23 +192,6 @@ describe('formatEvent', () => {
     ).toEqual([]);
   });
 
-  it('UI-HINT-01: hint-shown returns no transcript line', async () => {
-    const formatEvent = await loadFormatEvent();
-    const bundle = makeBundle();
-
-    expect(
-      formatEvent(
-        {
-          type: 'hint-shown',
-          hintId: 'hint-1',
-          level: 1,
-          text: 'Try the door.',
-        },
-        bundle,
-      ),
-    ).toEqual([]);
-  });
-
   it('FS5-05: surrounding npc-spoke and message lines keep their order with no blank or placeholder for topic-suggested', async () => {
     const formatEvent = await loadFormatEvent();
     const bundle = makeBundle();
@@ -233,14 +213,11 @@ describe('formatEvent', () => {
 
     // FS5-01: topic-suggested is render-suppressed, so it is neither a
     // player-facing line here nor internal-state bookkeeping; FS5-01 and
-    // FS5-05 above own its silent result. UI-HINT-01: hint-shown is likewise
-    // render-suppressed (HintPanel is the single presentation); the
-    // UI-HINT-01 pin above owns its silent result.
+    // FS5-05 above own its silent result.
     const playerFacing = EVENTS.filter(
       (event) =>
         event.type !== 'score-changed' &&
         event.type !== 'topic-suggested' &&
-        event.type !== 'hint-shown' &&
         !INTERNAL_STATE_TYPES.has(event.type) &&
         !SIBLING_OWNED_TYPES.has(event.type),
     );

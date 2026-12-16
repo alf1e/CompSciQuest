@@ -91,7 +91,7 @@ describe('authored hint delivery', () => {
           counters: {
             'failed-attempts:quiz-relay-types': 2,
             'turns-since:puzzle-bin-the-values': 3,
-            'turns-since:puzzle-tally-the-carries': 8,
+            'turns-since:puzzle-tally-the-carries': 3,
           },
           quiz: activeQuiz('quiz-relay-prologue'),
           progress: [switchyardProgress()],
@@ -103,10 +103,7 @@ describe('authored hint delivery', () => {
         state: authoredState({
           roomId: 'room-relay-hall',
           flags: { 'master-set': true },
-          counters: {
-            'failed-attempts:quiz-relay-types': 2,
-            'turns-since:puzzle-bin-the-values': 3,
-          },
+          counters: { 'turns-since:puzzle-bin-the-values': 3 },
           quiz: activeQuiz('quiz-relay-types'),
           progress: [switchyardProgress()],
         }),
@@ -117,7 +114,7 @@ describe('authored hint delivery', () => {
         state: authoredState({
           roomId: 'room-counting-deck',
           flags: { 'counting-done': true },
-          counters: { 'turns-since:puzzle-tally-the-carries': 8 },
+          counters: { 'turns-since:puzzle-tally-the-carries': 3 },
           progress: [switchyardProgress()],
         }),
         hintId: 'hint-tally-carries',
@@ -164,7 +161,7 @@ describe('authored hint delivery', () => {
       flags: { 'master-set': true },
       counters: {
         'hints-shown:hint-bin-values': 1,
-        'turns-since:puzzle-bin-the-values': 8,
+        'turns-since:puzzle-bin-the-values': 3,
       },
       progress: [switchyardProgress()],
     });

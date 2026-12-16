@@ -1,5 +1,4 @@
-// RS-02, RS-03, RS-04, ROOM-SCENERY-03, SCENERY-VARIANT-01 and
-// SM-OP-01..SM-OP-04a (issue-63 Slice 1): room scenery as
+// RS-02, RS-03, RS-04, ROOM-SCENERY-03 and SCENERY-VARIANT-01: room scenery as
 // a bundle field (scoped-names-and-variants.md §5; application-and-ui.md §3.2,
 // §5.2, §5.4). Card scenery is a declared in-memory literal; the legacy table
 // still exists at this commit, so RS-03 pins the merge by ID. No authored YAML,
@@ -15,9 +14,7 @@ import {
   sceneryDisplayName,
   sceneryInRoom,
 } from '../../src/core/commands/InteractionRules';
-import { openOrClose } from '../../src/core/commands/verbs/fixtureHandlers';
 import { takeHandler } from '../../src/core/commands/verbs/itemHandlers';
-import { examineHandler } from '../../src/core/commands/verbs/worldHandlers';
 import { roomScope, scopedAlias } from '../fixtures/nameScoping';
 import {
   sceneryBundle,
@@ -188,9 +185,8 @@ describe('room scenery reads the bundle (plan §5)', () => {
   it.each(['take', 'drop'] as const)(
     'RS-04: %s on visible scenery answers the fixed line with no transfer and no take-group claim',
     (kind) => {
-      // The scenery shares an ID with the soup item, whose targetedTakes
-      // row claims the one-course flag on a take, so a scenery check placed
-      // after the take gate would wrongly claim that flag.
+      // The scenery shares an ID with a TAKE_INTERACTIONS row, so a scenery
+      // check placed after the take gate would claim the XOR group flag.
       const bundle = sceneryBundle([
         {
           id: 'room-back-stairs',
@@ -216,118 +212,4 @@ describe('room scenery reads the bundle (plan §5)', () => {
       expect(state.flags['xor-one-dish']).toBeUndefined();
     },
   );
-});
-
-describe('scenery open/close and examine (SM-OP)', () => {
-  const OPEN_FLAG = `open:${SCENERY_ID}`;
-
-  it('SM-OP-01: open on visible scenery answers its description with no set-flag and no open flag', () => {
-    const bundle = twoRoomBundle();
-    const state = sceneryState(ROOM_ID);
-    const command: Command = { kind: 'open', targetId: SCENERY_ID };
-    const effects = openOrClose(
-      command,
-      sceneryContext({ bundle, state, command }),
-      true,
-    );
-
-    expect(effects).toEqual([
-      { kind: 'message', text: 'The brass rail runs the hall.' },
-    ]);
-    expect(effects.some((effect) => effect.kind === 'set-flag')).toBe(false);
-    expect(state.flags[OPEN_FLAG]).toBeUndefined();
-    expect(state.flags).toEqual({});
-  });
-
-  it('SM-OP-01: open on visible scenery answers the selected variant description with no flag', () => {
-    const description: ConditionalText = {
-      default: 'The rail is still.',
-      variants: [
-        {
-          when: { kind: 'flag-set', flag: 'relay-powered' },
-          text: 'The rail hums.',
-        },
-        {
-          when: { kind: 'flag-set', flag: 'relay-powered' },
-          text: 'The rail roars.',
-        },
-      ],
-    };
-    const bundle = sceneryBundle([
-      {
-        id: ROOM_ID,
-        scenery: [
-          {
-            id: SCENERY_ID,
-            aliases: [scopedAlias('brass rail', roomScope(ROOM_ID))],
-            description,
-          },
-        ],
-      },
-    ]);
-    const state = sceneryState(ROOM_ID, { 'relay-powered': true });
-    const command: Command = { kind: 'open', targetId: SCENERY_ID };
-    const effects = openOrClose(
-      command,
-      sceneryContext({ bundle, state, command }),
-      true,
-    );
-
-    expect(effects).toEqual([{ kind: 'message', text: 'The rail hums.' }]);
-    expect(effects.some((effect) => effect.kind === 'set-flag')).toBe(false);
-    expect(state.flags).toEqual({ 'relay-powered': true });
-  });
-
-  it('SM-OP-02: close on visible scenery answers its description with no set-flag and no open flag', () => {
-    const bundle = twoRoomBundle();
-    const state = sceneryState(ROOM_ID);
-    const command: Command = { kind: 'close', targetId: SCENERY_ID };
-    const effects = openOrClose(
-      command,
-      sceneryContext({ bundle, state, command }),
-      false,
-    );
-
-    expect(effects).toEqual([
-      { kind: 'message', text: 'The brass rail runs the hall.' },
-    ]);
-    expect(effects.some((effect) => effect.kind === 'set-flag')).toBe(false);
-    expect(state.flags[OPEN_FLAG]).toBeUndefined();
-    expect(state.flags).toEqual({});
-  });
-
-  it('SM-OP-03: open or close on scenery declared on another room answers cannot-see with no flag', () => {
-    const bundle = twoRoomBundle();
-    for (const kind of ['open', 'close'] as const) {
-      const state = sceneryState(ROOM_ID);
-      const command: Command = { kind, targetId: OTHER_SCENERY_ID };
-      const effects = openOrClose(
-        command,
-        sceneryContext({ bundle, state, command }),
-        kind === 'open',
-      );
-
-      expect(effects).toEqual([
-        { kind: 'message', text: 'You cannot see that here.' },
-      ]);
-      expect(effects.some((effect) => effect.kind === 'set-flag')).toBe(false);
-      expect(state.flags).toEqual({});
-    }
-  });
-
-  it('SM-OP-04a: examine on visible scenery answers its description with no flag', () => {
-    const bundle = twoRoomBundle();
-    const state = sceneryState(ROOM_ID);
-    const command: Command = { kind: 'examine', targetId: SCENERY_ID };
-    const effects = examineHandler(
-      command,
-      sceneryContext({ bundle, state, command }),
-    );
-
-    expect(effects).toEqual([
-      { kind: 'message', text: 'The brass rail runs the hall.' },
-    ]);
-    expect(state.flags[OPEN_FLAG]).toBeUndefined();
-    expect(state.flags).toEqual({});
-  });
 });

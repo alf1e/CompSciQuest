@@ -1,9 +1,8 @@
-// Signature owned by this file: ScoreTracker.
+// Canonical signature from application-and-ui.md §8.
 // ScoreTracker is the sole writer of AreaProgress.earnedScore.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../GameState';
 import type { GameEvent } from '../events/GameEvent';
-import type { SpecTopic } from './SpecTopic';
 import {
   areaPairForRoom,
   areaPairForTopic,
@@ -81,14 +80,6 @@ function hasTopicCompletion(
   );
 }
 
-function isCoveredWithEvidence(topic: SpecTopic | undefined): boolean {
-  return (
-    topic !== undefined &&
-    topic.status === 'covered' &&
-    topic.evidence.trim().length > 0
-  );
-}
-
 function roomEntered(
   state: GameState,
   bundle: ContentBundle | undefined,
@@ -99,8 +90,6 @@ function roomEntered(
   const entry = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
   if (entry.visitedRooms.includes(event.room.id)) return;
   entry.visitedRooms.push(event.room.id);
-  const topics = bundle?.specTopics.getByRoomId(event.room.id) ?? [];
-  if (topics.every((topic) => !isCoveredWithEvidence(topic))) return;
   announce(
     bundle?.rooms.getById(event.room.id)?.score ?? 0,
     `room:${event.room.id}`,
@@ -122,7 +111,11 @@ function puzzleSolved(
   const topicId = definition.topicId;
   if (topicId === undefined) return;
   const topic = bundle?.specTopics.getById(topicId);
-  if (!isCoveredWithEvidence(topic)) {
+  if (
+    topic === undefined ||
+    topic.status !== 'covered' ||
+    topic.evidence.trim().length === 0
+  ) {
     return;
   }
   const reason = `puzzle:${event.puzzleId}`;
@@ -160,11 +153,7 @@ function quizEnded(
   const wasPassed = lastObserved.get(flag) === true;
   const isPassed = state.flags[flag] === true;
   if (isPassed && wasPassed) return;
-  const definition = bundle?.quizzes.getById(event.quizId);
-  if (definition === undefined) return;
-  const topic = bundle?.specTopics.getById(definition.topicId);
-  if (!isCoveredWithEvidence(topic)) return;
-  announce(definition.score, reason);
+  announce(bundle?.quizzes.getById(event.quizId)?.score ?? 0, reason);
 }
 
 function processEvent(

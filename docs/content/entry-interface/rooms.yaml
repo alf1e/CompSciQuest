@@ -26,9 +26,6 @@ worlds:
         area-assistance-ward,
         area-1-2-1-data-representation,
         area-1-4-concourse,
-        area-1-4-1-programming-constructs,
-        area-1-6-concourse,
-        area-1-6-logical-operators,
       ]
     startAreaId: area-entry-interface
     lives: 3
@@ -38,11 +35,10 @@ rooms:
   - id: room-arrival
     title: The Arrival Bay
     description: |-
-      You land on a floor that hums. The ${scenery:scenery-arrival-register}
-      lies open on a ${scenery:scenery-arrival-lectern} of coiled wire, a mark beside your name, and
-      ${npc:npc-the-ai} reads it aloud in a flat voice. It has read that mark
-      many times before. One paper finger taps the mark. It has a great deal
-      to explain.
+      You land on a floor that hums. The **attendance record** lies open on a
+      lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
+      reads it aloud in a flat voice. It has read that mark many times before.
+      One paper finger taps the mark. It has a great deal to explain.
 
       - Type `talk-to ai` and choose "Why am I here?".
       - Then type `south` to start the tutorial.
@@ -59,13 +55,9 @@ rooms:
     score: 0
     scenery:
       - id: scenery-arrival-register
-        aliases: [attendance record, register, record, mark]
+        aliases: [register, attendance record, record, mark]
         description: >-
           The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.
-      - id: scenery-arrival-lectern
-        aliases: [lectern]
-        description: >-
-          The lectern is made of coiled wire wound tight into a stand. The attendance record rests open across its top, warm from the hum in the floor.
     authoring:
       interesting: >-
         The attendance record does its work: the register lies open and the mark

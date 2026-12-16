@@ -78,7 +78,9 @@ function cleanParsedSet() {
           initialStateId: 'actorstate-ready',
         },
       ],
-      actorStates: [{ id: 'actorstate-ready', stateDesc: 'Ready.' }],
+      actorStates: [
+        { id: 'actorstate-ready', stateDesc: 'Ready.', specialDesc: 'Waits.' },
+      ],
       conversationTopics: [
         {
           id: 'topic-data-types',

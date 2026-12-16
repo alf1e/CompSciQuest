@@ -15,8 +15,8 @@ const WHITESPACE = /\s/u;
 type UtteranceConstructor = new (text: string) => SpeechSynthesisUtterance;
 
 interface BrowserSpeechOptions {
-  readonly synthesis?: SpeechSynthesis;
-  readonly Utterance?: UtteranceConstructor;
+  readonly synthesis?: SpeechSynthesis | undefined;
+  readonly Utterance?: UtteranceConstructor | undefined;
 }
 
 interface SpeechChunk {

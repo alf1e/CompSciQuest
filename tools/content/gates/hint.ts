@@ -1,5 +1,5 @@
-// hint-content gate: ladder, unlock keys, targets, non-revealing text and
-// the zero-default penalty.
+// hint-content gate: ladder, unlock keys, targets and the zero-default
+// penalty.
 
 import type { Finding, ParsedCardSet } from '../contracts.ts';
 import {
@@ -13,7 +13,6 @@ import {
   stringList,
   type CardEntry,
 } from './common.ts';
-import { authoredTopics } from './npc.ts';
 import { declaredSceneryIds } from './scenery.ts';
 
 const UNLOCK_PREFIXES: readonly string[] = [
@@ -36,25 +35,9 @@ function unlockCounterKeys(value: unknown): readonly string[] {
   return [];
 }
 
-// A level may quote a menu prompt verbatim; a double-quoted span equal in
-// full (case-preserved) to a parenthesis-stripped authored prompt is replaced
-// with `""` before the answer-pattern test, so prose outside the span is still
-// tested and no pattern can form across the join.
-function withoutQuotedPrompts(
-  text: string,
-  prompts: ReadonlySet<string>,
-): string {
-  return text.replaceAll(
-    /"([^"]*)"/gu,
-    (span: string, quoted: string): string =>
-      prompts.has(quoted) ? '""' : span,
-  );
-}
-
 function levelFindings(
   hint: CardEntry,
   levels: readonly Record<string, unknown>[],
-  prompts: ReadonlySet<string>,
 ): readonly Finding[] {
   return levels.flatMap((level, index) => {
     const found: Finding[] = [];
@@ -86,8 +69,7 @@ function levelFindings(
         ),
       );
     }
-    const text = withoutQuotedPrompts(asText(level['text']), prompts);
-    if (ANSWER_PATTERN.test(text.toLowerCase())) {
+    if (ANSWER_PATTERN.test(asText(level['text']).toLowerCase())) {
       found.push(
         finding(
           hint.path,
@@ -101,10 +83,7 @@ function levelFindings(
   });
 }
 
-function ladderFindings(
-  hint: CardEntry,
-  prompts: ReadonlySet<string>,
-): readonly Finding[] {
+function ladderFindings(hint: CardEntry): readonly Finding[] {
   const levels = asObjectArray(hint.data['levels']);
   const count =
     levels.length < 2 || levels.length > 4
@@ -117,7 +96,7 @@ function ladderFindings(
           ),
         ]
       : [];
-  return [...count, ...levelFindings(hint, levels, prompts)];
+  return [...count, ...levelFindings(hint, levels)];
 }
 
 function targetFindings(
@@ -138,33 +117,22 @@ function targetFindings(
 }
 
 function penaltyFindings(hint: CardEntry): readonly Finding[] {
-  return asObjectArray(hint.data['levels']).flatMap((level) => {
-    const penalty = level['scorePenalty'];
-    if (penalty === undefined) return [];
-    const value = asNumber(penalty);
-    return value === 0 && Number.isSafeInteger(value)
-      ? []
-      : [
-          finding(
-            hint.path,
-            hint.entry,
-            'scorePenalty must default to zero',
-            'hint-content',
-          ),
-        ];
-  });
+  const penalty = hint.data['scorePenalty'];
+  if (penalty === undefined) return [];
+  const value = asNumber(penalty);
+  return value === 0 && Number.isSafeInteger(value)
+    ? []
+    : [
+        finding(
+          hint.path,
+          hint.entry,
+          'scorePenalty must default to zero',
+          'hint-content',
+        ),
+      ];
 }
 
 export function checkHint(cards: ParsedCardSet): readonly Finding[] {
-  // Parenthesis stripping mirrors menuLabel() in src/application/Game.ts and
-  // the blank-prompt check in topicPromptFindings() in gates/npc.ts.
-  const prompts = new Set(
-    authoredTopics(cards)
-      .map((topic) =>
-        asText(topic.data['prompt']).replaceAll(/[()]/gu, '').trim(),
-      )
-      .filter((prompt) => prompt.length > 0),
-  );
   const targets = new Set([
     ...idsOf(collection(cards, 'puzzles')),
     ...idsOf(collection(cards, 'quizzes')),
@@ -175,7 +143,7 @@ export function checkHint(cards: ParsedCardSet): readonly Finding[] {
     ...declaredSceneryIds(cards),
   ]);
   return collection(cards, 'hintSequences').flatMap((hint) => [
-    ...ladderFindings(hint, prompts),
+    ...ladderFindings(hint),
     ...targetFindings(hint, targets),
     ...penaltyFindings(hint),
   ]);

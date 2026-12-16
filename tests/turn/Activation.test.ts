@@ -27,12 +27,16 @@ const INTERNAL_ID =
 // Inherited player-facing arms. The settled Batch E2 decision leaves all of
 // these exactly as they were; only `puzzle-activated` changes in this slice.
 // FS5-01 later removes `topic-suggested` from this set (render-suppressed;
-// canonical pin in tests/turn/formatEvent.test.ts). UI-HINT-01 likewise
-// removes `hint-shown` from this set (render-suppressed; canonical pin in
-// tests/turn/formatEvent.test.ts).
+// canonical pin in tests/turn/formatEvent.test.ts).
 const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
   { type: 'message', text: 'A narrow corridor hums.' },
   { type: 'npc-spoke', actorId: 'npc-1', text: 'The pattern repeats.' },
+  {
+    type: 'hint-shown',
+    hintId: 'hint-1',
+    level: 1,
+    text: 'Try the switch.',
+  },
   {
     type: 'answer-evaluated',
     quizId: 'quiz-1',
@@ -257,6 +261,7 @@ describe('formatEvent — ENG28-ACTIVATION-01', () => {
     for (const text of [
       'A narrow corridor hums.',
       'The pattern repeats.',
+      'Try the switch.',
       'A loop repeats.',
       'Example Room',
       'A room of ticking switches.',

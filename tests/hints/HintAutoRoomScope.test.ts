@@ -125,7 +125,8 @@ describe('automatic puzzle hints scoped to the current room', () => {
     const threshold = tallyThreshold();
     // Cross the threshold in room-signal-vault, then take the two north
     // exits (vault -> relay hall -> counting deck) back into reach and look
-    // again. hazards.yaml disarms hazard-carry-surge on counting-done, so the
+    // again. Holding the carry token keeps the carry-surge hazard from
+    // moving the player back to the relay hall before phase 4, so the
     // arrival turn really is spent in the counting deck. A deferred offer
     // (>= trigger or pending flag) would fire on that arrival turn; the
     // missed offer never fires again while the counter stays above.
@@ -135,7 +136,7 @@ describe('automatic puzzle hints scoped to the current room', () => {
         counters: { [COUNTER_KEY]: threshold - 1 },
         puzzles: { 'puzzle-tally-the-carries': { phase: 'active' } },
         progress: [switchyardProgress()],
-        flags: { 'counting-done': true },
+        heldItems: ['item-carry-token'],
       }),
     });
 

@@ -1,4 +1,4 @@
-// Signature owned by this file: TopicResolver.resolve. Typed ask and tell are
+// Canonical signature from application-and-ui.md §8. Typed ask and tell are
 // accepted conversation openers but do not select a topic by keyword, so the
 // resolver only reads state to resolve a give or show object: a visible name
 // first, then a declared object phrase, then free text.

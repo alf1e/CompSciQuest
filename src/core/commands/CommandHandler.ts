@@ -1,4 +1,4 @@
-// Signature owned by this file: CommandHandler.
+// Canonical signature from application-and-ui.md §5.2.
 import type { TurnContext } from '../TurnContext';
 import type { Effect } from '../effects/Effect';
 import type { Command } from './Command';

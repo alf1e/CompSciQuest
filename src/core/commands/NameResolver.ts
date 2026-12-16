@@ -1,4 +1,4 @@
-// Signature owned by this file: NameResolver.resolve.
+// Canonical signature from application-and-ui.md §8.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../GameState';
 import { buildNameIndex, resolveScopedName } from './NameScoping';

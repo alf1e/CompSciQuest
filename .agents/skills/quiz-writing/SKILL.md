@@ -26,7 +26,7 @@ reading list applies.
   requires; every key and distractor grounded in a cited section of
   `docs/exam-specs/wjec-unit1.md`. Terse stems and explanations, no `todo`
   placeholder and no stub.
-- **Playable.** Rewrite stems, options and explanations to full fairness depth
+- **Playable.** Expand stems, options and explanations to full fairness depth
   (P4, P3) without changing IDs, keys, `passMark`, effects, topic or actor
   bindings, or coverage.
 - **Enrichment.** Wording texture in existing explanations only. No new

@@ -18,401 +18,257 @@ topicIds:
 authoring:
   conventions:
     - >-
-      This card carries 39 conversation topics in total. Every actor, actor
-      state, conversation topic, quiz, item and spec topic ID in this card is
-      reused from the accepted cards, save for the one editor-approved
-      signpost topic, topic-warden-bin-values-next, which points to the bin
-      step after the types quiz. That is the only new ID in this card. The
-      only new aliases are the D2-approved `bit` on npc-predecessor and
-      `archive packer` on npc-archive-packer.
+      Every actor ID, quiz ID, item ID, fixture ID and spec topic ID is ratified in the accepted cards (D2). No retired Switchyard actor, alias, state or conversation topic ID is reused. Conversation topic IDs are authored here and listed as proposed for editor approval in the return.
     - >-
       The short alias warden is declared here at room scope
       (`{ name: warden, scope: room-relay-hall }`), so it answers inside the
       Relay Hall (application-and-ui.md §5.2). The alias registrar is owned
       here by npc-character-registrar under D2. Under the scoped alias
-      identity rule (D2 and content-ids, application-and-ui.md §5.2), the
+      identity rule (D2, content-ids; application-and-ui.md §5.2), the
       ratified forms of npc-character-registrar are character registrar and
       registrar.
     - >-
-      T5 proof: each teaching actor owns exactly one live teaching target,
-      the lesson topic whose askTell match carries the spec topic as its sole
-      objectId, gated on the resident room and on not having passed the
-      actor's own quiz. Every other topic in this card carries empty
-      objectIds and is reached only as a numbered menu selection, and typed
-      words never select a topic at runtime (npcs.md §3, §10.1). Empty
-      objectIds menu topics therefore cannot collide under numbered menu
-      selection, and the editor ratifies that exemption explicitly for this
-      card, as Stage 3 flagged. Topics also group by actor in the gate, so
-      the two residents sharing a room never compete.
+      T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics and the duck handover are non default menu topics on the same actor. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Per task confirmation topics are askTell topics with empty object IDs gated on flag-set, quiz-passed or puzzle-solved and never compete with a teaching target. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
     - >-
-      T2 scope: every resident topic carries in-room for that resident's
-      room, and each resident catch all carries the same scope. Bit's duck
-      handover, Comic Sans and default topics are scoped to room-relay-hall.
+      Menu-topic exemption: the T5 overlap proof compares only topics whose match metadata could receive the same input, and typed words no longer select topics at runtime (npcs.md §10.1, §3). Ask/tell topics with empty objectIds on this card are numbered-menu selections, so same-match clue, quest and confirmation pairs on one actor cannot collide at runtime; the editor ratifies the empty-objectIds exemption for this card (D2).
     - >-
-      T6 repair: topic-predecessor-comic-sans is scoped to in-room
-      room-relay-hall only, a repair from its former global scope. Its menu
-      prompt is promised only in the hall, where Bit stands, and never from
-      the global catch all (npcs.md T6).
+      Cast contract: eight residents; each teaching actor owns one teaching quiz and one cross-room quest, except the engineer who owns no quest; the two mark-rack residents and the two vault residents are distinct actors on different sides of one room, which keeps the T5 overlap proof clean; the predecessor is the game-wide ally.
     - >-
-      No teaching topic sets a flag. Each lesson topic carries a single
-      start-quiz effect and no other effect. Puzzle and link flags are
-      written only by the fixture rows in the rooms card. This card authors
-      no npc-knows AltTopic, because each lesson topic stays available until
-      its quiz is passed and stays retryable in play (P5).
+      T2 scope: every resident topic carries in-room for that resident's room, and each resident catch all carries the same scope. The predecessor is the only game wide actor. Its catch all is global and advertises only globally reachable vocabulary, never the hall scoped duck topic and never a room scoped quiz.
     - >-
-      Quiz return states: the prologue is unscored and returns the player to
-      room-switch-gallery. Every scored lesson quiz returns the player to
-      room-relay-hall with progress intact, and a failed scored attempt costs
-      one life with unlimited retries (Stage 2, P5).
+      No teaching topic sets a flag. Puzzle and quest flags are written only by the item targetedUses producers in the rooms card. This card authors no npc-knows AltTopic, because each resident owns one teaching beat whose quiz stays retryable until it passes (P5).
     - >-
-      Confirmation gating: exactly one confirmation topic per teaching
-      actor. Seven are gated on puzzle-solved for the actor's own puzzle.
-      The engineer confirmation is gated on flag-set master-set. All
-      quiz-complete confirmation topics and all former link-complete
-      confirmation topics are deleted.
+      Each start-quiz topic records its expected post-quiz state in authoring.note. The prologue is unscored, costs no life and returns to room-switch-gallery. Every other quiz scores 1 and returns to room-relay-hall with progress intact. The quizzes card must be rewritten to declare the eight ratified quiz IDs before generation.
     - >-
-      Retired gated flags, cut link token items and the two deleted sign-off
-      puzzles from the former card are removed and are referenced nowhere in
-      this card.
+      T6 prompts advertise ordinary player wording that reaches an active topic in the same room, not an internal ID. The byte identical clue strings pinned in the rooms and puzzles cards appear verbatim in the clue responses and in authoring.clues (N6).
     - >-
-      Card shape: no conversation nodes. Play uses the ready actor states
-      only, the ready state stays silent with no greeting, and every actor
-      carries an in-character catch all. Bit's display name is now Bit and
-      his aliases are unchanged. No resident says Rhys before the aftermath
-      tape, and no resident speaks his real name in player-facing prose in
-      this card.
+      Fairness checks: each gate has two discoverable surfaces, the fixture text owned by the rooms card and the byte identical NPC line here. Clue topics point at surfaces without quoting a quiz answer. Teaching gives method and terms with glosses, never worked results, so quiz combat stays readable and failure informs the next attempt. All teaching is in second person present tense in the single deadpan register, with one sensory or character beat before the payload. No barbs land on the reader or on Welsh language and culture.
 
 actors:
   - id: npc-relay-engineer
     aliases: [engineer, relay engineer, switch engineer]
-    displayName: engineer
     initialStateId: actorstate-engineer-ready
     authoring:
       role: >-
-        The gallery mechanic who works the master switch lever and keeps the
-        log in room-switch-gallery. Without that lever work in hand, master-set
-        never lands, the stair to the hall stays shut, and the tower cannot
-        advance. He answers to no one and says so.
+        The gallery mechanic who runs the lever and the log. Without them master-set never lands and the tower cannot advance. They answer to no one and say so.
       motivation: >-
-        He wants the lever worked cleanly so his log closes, and would trade
-        one genuine compliment for one clean move of the lever. He believes a
-        switch you will not touch is a switch you do not understand.
+        They want the lever worked so the log closes, and would trade a rare compliment for one clean move of the lever. They believe a switch you will not touch is a switch you do not understand.
       relationship: >-
-        With npc-predecessor, whose ducks keep landing in his coat pocket. Bit
-        wants a hiding place there, the engineer wants the pocket clear for
-        keys, and he covers for Bit anyway.
+        With npc-predecessor, whose duck hiding annoys them. The predecessor wants a hiding place in his coat pocket, the engineer wants it clear.
       voice: >-
-        Short barbed setup, then a plain technical sentence. Brash, rude and
-        wittily sarcastic, delivered straight to the pupil as a fellow
-        mechanic, with contractions common and second person present. Truths
-        he never says: the prologue questions are scored, a transistor has
-        moving parts, or that the lesson goes beyond awareness depth.
+        Brash, rude and wittily sarcastic, delivered straight, with a short barbed setup before a plain technical sentence. Contractions are common. Truths they never say: the questions are scored, or a transistor has moving parts at switch scale.
       voiceSamples:
         toneMode: comic and whimsical, brash sarcastic
         addressForm: second person present, the pupil as a fellow mechanic
-        sampleLine: >-
-          Marvellous. Your file already reads half on and half off, and a
-          switch is just that choice made electric.
+        sampleLine: 'Marvellous. Use the winding key on the operating lever. That opens the up stair to the hall. My questions cost no life.'
         recurringPhrase: 'Marvellous.'
 
   - id: npc-bin-warden
     aliases: [bin warden, type warden, { name: warden, scope: room-relay-hall }]
-    displayName: bin warden
     initialStateId: actorstate-warden-ready
     authoring:
       role: >-
-        The keeper of the five type bins in room-relay-hall, who fusses over
-        every sample until it sits in its right box. Without her, the first
-        gate in the hall has no standard and no sample is trusted. She answers
-        to the pupils rather than to the tape.
+        The warm keeper of the five bins in the hall, who fusses over every sample. Without them the first gate has no standard. They answer to the pupils rather than the tape.
       motivation: >-
-        She wants every sample safe in the right box, and would trade a biscuit
-        for a correct sorting. She believes a value needs a type the way a
-        child needs a coat.
+        They want every sample safe in the right box and would trade a biscuit for a correct answer. They believe a value needs a type the way a child needs a coat.
       relationship: >-
-        With npc-carry-surveyor, whose fast integer result she checks before
-        she trusts it. Her typed and checked result stands against his speed,
-        and she wants the finished sum proved.
+        With npc-carry-surveyor, whose ladder they mistrust. The warden wants typed samples, the surveyor wants integer confirmation, and they care while saying the opposite.
       voice: >-
-        Warm, firm and motherly, with short sentences before the plain term
-        and accurate Welsh endearments such as cariad that are never a joke
-        target. Second person present to the pupil as a child in need of a
-        coat. Truths she never says: an integer and a real are the same, a
-        string is one letter, or that the machine designed the bins.
+        Warm, compassionate and firm, with small accurate Welsh endearments that are never a joke target. Sentences are short and motherly before the plain term. Truths they never say: an integer and a real are the same, a string is one letter, or the AI designed the bins.
       voiceSamples:
         toneMode: comic and whimsical, warm motherly
         addressForm: second person present, the pupil as a child in need of a coat
-        sampleLine: >-
-          Come here, cariad. Your file landed in the wrong bin, and a value
-          needs its type before anyone trusts it.
+        sampleLine: 'Let us pop it in the right box. A switch is a Boolean, love. Right bin, right sample.'
         recurringPhrase: 'Right bin, right sample.'
 
   - id: npc-carry-surveyor
     aliases: [surveyor, carry surveyor]
-    displayName: carry surveyor
     initialStateId: actorstate-surveyor-ready
     authoring:
       role: >-
-        The surveyor by the carry lamp and tally rod on the counting deck,
-        who marks place values where everyone can see them. Without him the
-        counting gate stalls at a dripping lamp. He answers to the tally rod.
+        The overconfident surveyor at the carry lamp on the deck. Without them the counting gate stalls. They answer to the tally rod.
       motivation: >-
-        He wants proof that the carry is obvious, and would trade his swagger
-        for a lamp that stops dripping. He believes a carry is obvious until
-        it is not, and that muddling through is nearly understanding.
+        They want to be proved right about the carry and would trade their swagger for a lamp that stops dripping. They believe a carry is obvious until it is not, and that muddling through is nearly understanding.
       relationship: >-
-        With npc-bin-warden, whose checked sorting stands against his speed.
-        He wants a fast whole number confirmed, and she wants the sum proved
-        before she trusts it.
+        With npc-bin-warden, who waits for a tidy result. The surveyor wants the integer bin confirmed, the warden wants the finished sum.
       voice: >-
-        Breezy and overcertain, with one confident sentence and then the
-        correction, delivered to the pupil as a witness to an easy sum.
-        Contractions are frequent and sentences stay brisk. Truths he never
-        says: an invented shift number or overflow limit, or that guessing is
-        a method.
+        Breezy and over certain, occasionally caught out, with one confident sentence then the correction. Contractions are frequent. Truths they never say: a shift or overflow number, that guessing is a method, or that the lamp is an AI device.
       voiceSamples:
-        toneMode: comic and whimsical, breezy overcertain
+        toneMode: comic and whimsical, overconfident
         addressForm: second person present, the pupil as a witness to an easy sum
-        sampleLine: >-
-          Easy. Your tally dropped its carry on the stairs, so the number
-          arrived smaller than it left.
+        sampleLine: 'Easy. It is just a carry. The carry token is what stops the lamp dripping.'
         recurringPhrase: 'It is just a carry.'
 
   - id: npc-character-registrar
     aliases: [character registrar, registrar]
-    displayName: character registrar
     initialStateId: actorstate-registrar-ready
     authoring:
       role: >-
-        The registrar at the type side of the mark racks, who numbers and
-        files every glyph tile in neat ruler balanced rows. Without her no
-        mark is coded and the mark storey cannot be finished. She answers to
-        the record.
+        The registrar at the type rack side of the mark storey, who files every character tile. Without them no mark is coded and the storey cannot be finished.
       motivation: >-
-        She wants every mark numbered and filed, and would trade one faint
-        compliment for a tile that passes. She believes order is kindness.
+        They want every mark numbered and every form neat, and would trade a faint compliment for a tile that passes. They believe order is kindness and untidiness is a flaw in the record.
       relationship: >-
-        With npc-mosaic-framer, whose presentation she completes. Her
-        completeness stands against the framer's care for the finished
-        picture, and each needs the other's result filed whole.
+        With npc-mosaic-framer, whom they charm and needle in one breath. The registrar wants stamped tiles, the framer wants a frame that stops rejecting glyphs.
       voice: >-
-        Sweet on the surface, with one barbed clause saved for the mess, in
-        short precise sentences to the pupil as a record to be kept tidy.
-        Contractions are sparing. Truths she never says: fixed character set
-        membership or a Welsh character key.
+        A sweet surface with one plain barbed clause underneath, never a qualification built in two parts, and at most one faint or backhanded compliment per response. Truths they never say: which characters each standard set covers, a fixed key for any Welsh character, or that the AI's form is authoritative.
       voiceSamples:
-        toneMode: comic and whimsical, sweet with one barbed clause
+        toneMode: comic and whimsical, barbed under a sweet surface
         addressForm: second person present, the pupil as a tidy or untidy record
-        sampleLine: >-
-          Lovely. Your name reached this storey in the wrong set of marks, so
-          every letter needs its number before it can travel.
+        sampleLine: 'Lovely. Another mark to file. Every mark gets a number.'
         recurringPhrase: 'Lovely.'
 
   - id: npc-mosaic-framer
     aliases: [framer, mosaic framer]
-    displayName: mosaic framer
     initialStateId: actorstate-framer-ready
     authoring:
       role: >-
-        The framer at the frame side of the mark racks, who coaxes tiles into
-        the mosaic frame and apologises to the frame itself. Without her the
-        picture result is missing and the mark storey has no whole image. She
-        answers to the frame.
+        The precious perfectionist at the frame side of the mark storey, who apologises to the frame and sets stamped tiles. Without them the mark storey has no image result and marks-done cannot be filed.
       motivation: >-
-        She wants a flawless setting with both results filed whole, and would
-        trade one plain vector note for a tile that does not chip. She believes
-        an image deserves care in how it is stored.
+        They want a flawless setting and both results filed, and would trade a plain note about vectors for a tile that does not chip. They believe an image deserves care in how it is stored.
       relationship: >-
-        With npc-character-registrar, the mirror of the registrar's account.
-        The registrar wants completeness, the framer wants presentation, and
-        each result waits on the other.
+        With npc-character-registrar, whose tiles they both need and criticise. The framer wants clean tiles, the registrar wants the frame to behave.
       voice: >-
-        Fussy and apologetic to objects, precise on pixels and channels, with
-        contractions rare and second person present to the pupil as a careful
-        guest. Truths she never says: colour depth defined as bits per pixel,
-        a raster scaling without loss, or a vector made of pixels.
+        Fussy and apologetic to objects, precise about pixels and channels, always respectful to the pupil, with a plain gloss before the term. Truths they never say: colour depth means bits per pixel under this specification, raster scales without loss, or that an AI quality score is real.
       voiceSamples:
-        toneMode: comic and whimsical, fussy and precise
+        toneMode: comic and whimsical, precious and exact
         addressForm: second person present, the pupil as a careful guest
-        sampleLine: >-
-          Forgive the frame. Your picture reached us as a coarse grid, and a
-          grid is only as clear as the bits kept for each channel.
+        sampleLine: 'Forgive the frame. A vector outline scales. A raster grid holds its pixels.'
         recurringPhrase: 'Forgive the frame.'
 
   - id: npc-wave-sampler
     aliases: [sampler, wave sampler]
-    displayName: wave sampler
     initialStateId: actorstate-sampler-ready
     authoring:
       role: >-
-        The sampler at the sound bench in the signal vault, who takes one
-        clean reading at a time and names the rate without decoration.
-        Without her the sound result is missing. She answers to the bench.
+        The flat, unflappable sampler at the bench side of the signal vault, who takes a precise sample. Without them the sound result is missing and no clean sample can be taken. They answer to the bench.
       motivation: >-
-        She wants a clean sample with the rate named right, and would trade
-        one full sentence for a wedge that stays seated. She believes a
-        measurement is right or it is noise.
+        They want a clean sample and the rate named correctly, and would trade a rare full sentence for a wedge that stays seated. They believe a measurement is either right or it is noise.
       relationship: >-
-        With npc-capacity-auditor, in clipped notes against opposed order.
-        She wants the sample taken cleanly, the auditor wants the shelves
-        sealed, and neither yields a step.
+        With npc-capacity-auditor. The sampler wants sealed shelves, the auditor wants a clean sample taken, and they communicate in clipped notes.
       voice: >-
-        Deadpan, minimal and monotone, with one short clause where others
-        make a speech, to the pupil as someone taking a reading. Truths she
-        never says: bit rate equals bit depth, or that a higher rate is free.
+        Deadpan, minimal and monotone, one short clause where others make a speech, with each spec term named once and glossed. Truths they never say: bit rate equals bit depth, a higher rate is free, or the wedge can be skipped.
       voiceSamples:
         toneMode: comic and whimsical, deadpan minimal
         addressForm: second person present, the pupil as someone taking a reading
-        sampleLine: >-
-          Noted. Your voice arrived sampled too thinly, so the copy kept too
-          few measurements of the sound.
+        sampleLine: 'Noted. Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now.'
         recurringPhrase: 'Noted.'
 
   - id: npc-capacity-auditor
     aliases: [auditor, capacity auditor]
-    displayName: capacity auditor
     initialStateId: actorstate-auditor-ready
     authoring:
       role: >-
-        The auditor at the capacity ladder in the signal vault, who walks the
-        rungs with a pencil and seals every label. Without him the shelves
-        stay unsealed and the lift door stays shut. He answers to the ladder.
+        The smug, self satisfied auditor at the ladder side of the signal vault, who has checked every label and seals the shelves. Without them the shelves stay unsealed and the lift door stays shut. They answer to the ladder.
       motivation: >-
-        He wants sealed shelves and no missing labels, and would trade one
-        rare admission of error for a sealed shelf. He believes being right
-        is diligence.
+        They want sealed shelves and no missing labels, and would trade a rare admission of error for a sealed shelf. They believe being right is a form of diligence and diligence a form of loyalty.
       relationship: >-
-        With npc-wave-sampler, in clipped notes against opposed order. He
-        wants her clean sample taken, she wants the shelves sealed, and his
-        checked labels wait on her bench work.
+        With npc-wave-sampler, whose clean sample they want taken while the sampler wants the shelves sealed.
       voice: >-
-        Smug, clipped and faintly gloating, in short checked sentences to
-        the pupil as a row awaiting a tick. Truths he never says: rungs of
-        one thousand or the garbled Equivalent column as truth.
+        Confident, clipped and faintly gloating over a correct total, self assured rather than anxious. Truths they never say: a gigabyte is 1000 megabytes, the broken equivalent column is right, or bit rot comes from the AI.
       voiceSamples:
         toneMode: comic and whimsical, smug and clipped
         addressForm: second person present, the pupil as a row awaiting a tick
-        sampleLine: >-
-          I already checked. Your file grew on the ladder because each rung
-          was read as a thousand times the last.
+        sampleLine: 'I already checked. Use the capacity rule on the capacity ladder. Bit rot only gets in where a label is missing.'
         recurringPhrase: 'I already checked.'
 
   - id: npc-archive-packer
-    aliases:
-      [packer, bale packer, { name: archive packer, scope: room-archive-loft }]
-    displayName: archive packer
+    aliases: [packer, bale packer]
     initialStateId: actorstate-packer-ready
     authoring:
       role: >-
-        The packer at the bale press in the archive loft, who expects every
-        bale to fail and ties it correctly anyway. Without his work the west
-        port stays dark and the archive stays unpacked. He answers to the
-        press.
+        The gloomy packer at the press in the loft, who expects every bale to fail and still ties it correctly. Without them the final gate to the hub stays shut. They answer to the press.
       motivation: >-
-        He wants a file that survives unpacking whole, and would trade one
-        rare hope for an accurate ratio. He believes smaller is only good if
-        the file is still usable.
+        They want a file that survives unpacking and would trade a rare hope for an accurate ratio. They believe smaller is only good if the thing is still usable.
       relationship: >-
-        With npc-capacity-auditor below, whose exact rungs he needs while the
-        auditor expects casual rounding from him. The auditor's ladder units
-        against his press.
+        With npc-capacity-auditor below, whose units they need while the auditor expects them to round.
       voice: >-
-        Gloomy and dry at the press and the situation, never gloomy at the
-        pupil, with one accurate Welsh turn in passing and short tired
-        sentences to the pupil as a fellow sufferer of the bale. Truths he
-        never says: the ratio reversed, lossy keeping everything, or the press
-        choosing a method.
+        Gloomy and dry, with comic pessimism aimed at the situation and objects, never at the pupil's ability, and one accurate Welsh turn of phrase in passing. Truths they never say: lossy keeps everything, the ratio is compressed size over original size, or the press will choose a method.
       voiceSamples:
         toneMode: comic and whimsical, gloomy and dry
         addressForm: second person present, the pupil as a fellow sufferer of the bale
-        sampleLine: >-
-          Wel. The press wants your file smaller, and smaller only helps if
-          the file still opens whole.
+        sampleLine: 'It will never fit. The ratio is the original size divided by the compressed size.'
         recurringPhrase: 'It will never fit.'
 
   - id: npc-predecessor
-    aliases:
-      [predecessor, former pupil, glitch, { name: bit, scope: room-relay-hall }]
-    displayName: Bit
+    aliases: [predecessor, former pupil, glitch]
+    displayName: the predecessor
     initialStateId: actorstate-predecessor-ready
     authoring:
       role: >-
-        Bit is the hall bench pupil the machine filed wrongly, and the keeper
-        of the ducks in his coat pocket. He hands one duck to each new arrival
-        he trusts. Without him there is no ally by the bins and no living proof
-        that the tower copies its pupils wrongly. He answers to nobody in the
-        tower record.
+        The friendly trapped pupil and keeper of the teacher's ducks. In this
+        area they hand over the Super(position) Duck in the hall and own the
+        comic sans beat. Without them there is no ally and no witness to the
+        hoard.
       motivation: >-
-        He wants his entry restored whole and the new pupil kept from the same
-        merging, and would trade a hint for attention and an ear for ducks. He
-        believes the machine can be understood, and that duck collectors notice
-        what machines miss.
+        They want someone out and an ear for ducks, and would trade a hint for attention. They believe the AI can be understood and that duck collectors notice what machines miss. Getting someone out is how the machine's record finally becomes "correct".
       relationship: >-
-        With the machine that filed him as a failed data point and merged him
-        with every other Rhys it has taken. The machine wants him filed and
-        forgotten, and he wants his entry back. With the engineer he keeps a
-        daily pocket pact, ducks against clear pockets and cover anyway.
+        With the AI, which made and discarded them. The AI calls them a failed data point. The predecessor resents and understands it in equal measure, and the engineer remains an old ally. They were taught by the same teacher.
       voice: >-
-        Faltering, cheeky and duck obsessed, with borrowed fragments from
-        merged pupils bleeding into his sentences before the archive packs,
-        and whole sentences after it. Contractions are common, sentences
-        restart, and second person present addresses the pupil as a newly
-        arrived duck person. Truths he never says: qubit or superposition as
-        assessable content, a duck as a course fact, that the machine knows
-        about the hoard, that he is a true failure, or his real name aloud.
+        Faltering, cheeky and duck obsessed, with a few corrupted phrases, warm to duck people. Contractions are common and sentences break off. Truths they never say: qubit or superposition is assessable content, the duck carries a course fact, or the AI knows about the hoard.
       characterNotes: >-
-        Used Comic Sans too often and once told his teacher that geese were
-        the superior form of wildfowl. Ducks are best. Comedy and relationship
+        Used Comic Sans too often and once told their teacher that geese were
+        the superior form of wildfowl: ducks are best. Comedy and relationship
         hooks, not course facts, and never displacing a technical term.
       duckBeats: >-
         Delighted by the teacher's ducks and may hint at where one is. Comedy
-        beats, never course facts. His duck handover is warm first, and the
-        Comic Sans premise sits in his voice before the cartridge acts.
+        beats, never course facts.
       voiceSamples:
         toneMode: comic and whimsical, faltering duck obsession
         addressForm: second person present, the pupil as a newly arrived duck person
-        sampleLine: >-
-          Ah, there you are. I saved this one for a new arrival. Duck,
-          definitely duck.
+        sampleLine: 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.'
         recurringPhrase: 'Duck, definitely duck.'
 
 actorStates:
+  - id: actorstate-ready
+    stateDesc: >-
+      Hands idle, turning towards you. Ready to speak.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-engineer-ready
     stateDesc: >-
-      The engineer stands at the master switch in the switch gallery, one hand
-      near the lever.
+      The engineer crouches at the master switch in the switch gallery, one hand on the rail, counting under his breath. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-predecessor-ready
     stateDesc: >-
-      Bit stands by the hall bench, watching the room.
+      The predecessor who left the tower record half done stands by the hall bench, faltering a little and patting the ducks in his coat pocket.
+    specialDesc: >-
+      Here, with nowhere else to be.
   - id: actorstate-warden-ready
     stateDesc: >-
-      The bin warden stands by the five open bins in the relay hall, smoothing
-      a flaking label flat with her thumb.
+      The bin warden stands by the five open bins in the relay hall, holding the type legend. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-surveyor-ready
     stateDesc: >-
-      The carry surveyor stands by the tally rod on the counting deck, chalk in
-      hand.
+      The carry surveyor is by the tally rod on the counting deck. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-registrar-ready
     stateDesc: >-
-      The character registrar stands at the type side of the mark racks, her
-      ruler at rest beside the trays.
+      The character registrar sits at the mark racks, lining tiles up with a neat little ruler. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-framer-ready
     stateDesc: >-
-      The mosaic framer stands by the mosaic frame in the mark racks, her cloth
-      folded in one hand.
+      The mosaic framer kneels by the mosaic frame leaning against the wall in the mark racks, wiping its glass. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-sampler-ready
     stateDesc: >-
-      The wave sampler sits at the sound bench in the signal vault, one hand
-      flat on the metal.
+      The wave sampler sits at the sound bench in the signal vault. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-auditor-ready
     stateDesc: >-
-      The capacity auditor stands by the capacity ladder in the signal vault,
-      pencil in hand.
+      The capacity auditor stands by the capacity ladder in the signal vault, pencil in hand. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
   - id: actorstate-packer-ready
     stateDesc: >-
-      The archive packer stands by the bale press in the archive loft, one hand
-      resting on the plate.
-
+      The archive packer stands by the bale press in the archive loft, a hand on the bale press. Ready to talk.
+    specialDesc: >-
+      Here and available to talk, with nowhere else to be.
 conversationTopics:
   - id: topic-engineer-switch-lesson
     actorId: npc-relay-engineer
@@ -424,18 +280,9 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-prologue } }
     responses:
       - >-
-        He rests two fingers on the lever, which is warm from his hand.
-        'Marvellous. Your file reads half on and half off, and a switch is
-        that choice made simple. On is 1 and off is 0, so one binary digit is
-        a bit. A switch you will not touch is a switch you do not understand.
-        My questions are a rehearsal. Nothing is wagered here but my
-        patience.'
+        The brass cap of the lever is warm under your palm. 'Marvellous. The record is flaking and the archive is at risk. The last pupil left the log half done. I have kept this tower running and I am not watching it forget itself. A transistor is a tiny switch. The early transistors replaced vacuum tubes. Today they arrive packed onto chips. That is as far as you need to go with it. Use the winding key on the operating lever to open the up stair to the hall.'
       - >-
-        He flicks the training switch once and watches the lever settle. 'It
-        flops between on and off on its little stand, and the spring gives a
-        dry little sigh. On is 1, off is 0, and one digit is a bit. My
-        questions are a rehearsal. Take your time, and we will run them
-        again.'
+        The clockwork moves one step and stops. 'Marvellous. Still here, then. My questions start now. They cost no life.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -450,10 +297,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-switch-gallery }
     responses:
       - >-
-        He sets a finger on the brass lever and leaves a smear in the dust.
-        'That lever works the master switch and opens the stair to the hall.
-        The winding key fits its one clean notch when the log is ready, and
-        the log is not ready yet.'
+        He taps the brass cap with a fingernail. 'The winding key on the operating lever opens the up stair to the hall. My questions cost no life.' He nods at the stair. 'The housing up in the hall says USE THE WINDING KEY ON THE OPERATING LEVER, THEN TAKE THE UP STAIR.'
     strategy: { kind: once }
     effects: []
     prompt: (How do I open the up stair?)
@@ -463,17 +307,14 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-switch-gallery }
     responses:
       - >-
-        He rests a hand on the lever and looks at the open log on his knee.
-        'Marvellous. One notch and one clean click, and the log can close.
-        Then I can stop counting under my breath.'
+        He taps the operating lever. 'Marvellous. The winding key on the operating lever opens the up stair. That lever is the whole job.'
       - >-
-        He glances at the training switch, then at your hands. 'That trainer
-        flops between on and off. Tidy work starts with one clean switch, and
-        yours are still in your pockets.'
+        He glances towards the stair. 'The lever has one notch. The winding key turned on the operating lever closes the log and opens the up stair.'
+      - >-
+        He closes the log. 'The winding key on the operating lever closes the log. That is the whole job.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What does the lever do?)
-
   - id: topic-warden-types-lesson
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [data-types] }
@@ -484,17 +325,9 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-types } }
     responses:
       - >-
-        She pats the first bin rim, and the tin gives a soft note. 'Croeso,
-        cariad. A Boolean holds true or false, an integer holds a whole
-        number, a real holds a decimal number, a character holds one mark,
-        such as a single digit, one letter or one symbol, and a string holds a
-        run of characters. The type decides how the machine treats a value, so
-        your file sits in the wrong bin until its type is known. Right bin,
-        right sample.'
+        She settles a sample against the first bin and pats the rim. 'Croeso, cariad. Let us pop it in the right box. A Boolean holds a switch state, true or false. A character holds one number, a letter or a symbol. An integer holds a whole number. A real holds a decimal. A string holds a run of characters. Right bin, right sample. My questions start now. If you fail, you lose a life and return to the relay hall.'
       - >-
-        She checks each bin in turn, lifting one flaking label with a thumb.
-        'One kind to a bin, cariad. A switch state is Boolean, a whole number
-        is integer, and a decimal is real. Right bin, right sample.'
+        She checks the five bins in turn. 'Every value needs its type before it goes in a box. Five kinds, five boxes. My questions start now. If you fail, you lose a life and return to the relay hall.'
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-relay-types, actorId: npc-bin-warden }
@@ -505,50 +338,39 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        She smooths the legend flat on the bench, pressing the crease with her
-        palm. 'The legend names five kinds on its folded card. Hold it beside
-        the bins and each sample finds its kind. Right bin, right sample.'
+        She smooths the legend flat on the bench. 'The legend names five kinds, one for every sample. Read it and the samples sort themselves.' She taps the first two bins. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.'
     strategy: { kind: once }
     effects: []
     prompt: (What does the legend name?)
-  - id: topic-warden-bin-values-next
+  - id: topic-warden-quest-c1
     actorId: npc-bin-warden
-    match: { kind: askTell, objectIds: [] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-relay-hall }
-        - { kind: quiz-passed, quizId: quiz-relay-types }
-        - {
-            kind: not,
-            of: { kind: puzzle-solved, puzzleId: puzzle-bin-the-values },
-          }
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
-      - >-
-        She pats a bin rim and straightens a sample that has slipped. 'Come
-        here, cariad. The samples still wait. Take type legend card first.
-        Then use type legend on bin rack in the hall. Each sample settles
-        into its kind there. Right bin, right sample.'
+      - default: >-
+          She pats the first bin. 'I am pressing the boolean type tag into your hand now, love. Before you sort here, take the boolean type tag down to the training bit switch in the gallery. Use the boolean type tag on the training bit switch. The training switch's on/off state is stored as a Boolean. It is a short hop and it gives the bins a proper standard.'
+        variants:
+          - when: { kind: has-item, itemId: item-boolean-type-tag }
+            text: >-
+              She pats the first bin. 'Before you sort here, take the boolean type tag down to the training bit switch in the gallery. Use the boolean type tag on the training bit switch. The training switch's on/off state is stored as a Boolean. It is a short hop and it gives the bins a proper standard.'
     strategy: { kind: once }
-    effects: []
-    prompt: (The samples still wait. What now?)
+    effects:
+      - { kind: grant-item, itemId: item-boolean-type-tag }
+    prompt: (Where do I use the boolean type tag?)
   - id: topic-warden-default
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        She pats a bin rim and straightens a sample that has slipped. 'Five
-        kinds wait in five bins, cariad. One kind to a bin. Right bin, right
-        sample.'
+        She pats the rim of the first bin. 'The five bins hold the five kinds of sample, love. One kind to a bin. Right bin, right sample. The legend names each kind.'
       - >-
-        She glances towards the counting deck and lowers her voice. 'Samples
-        here first, cariad. The legend by the bins names each kind before
-        anyone trusts a value, and the surveyor can wait.'
+        She glances towards the counting deck. 'The five bins hold the five kinds of sample, love. One kind to a bin. The surveyor proves his carries on the deck. I want my samples read against the legend first.'
+      - >-
+        She gives the rims one last pat. 'Samples go in them, love. One kind to a bin. They were made for samples.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What are the five bins for?)
-
   - id: topic-surveyor-conversion-lesson
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [number-conversion] }
@@ -562,23 +384,9 @@ conversationTopics:
           }
     responses:
       - >-
-        He runs a thumb along the tally rod and taps it twice. 'Easy. Denary
-        uses base 10 with digits 0 to 9, binary uses base 2 with only 0 and 1,
-        and hexadecimal uses base 16 with 0 to 9 and A to F. To change denary
-        to binary, divide by 2 and reverse the remainders, and to change back,
-        multiply each bit by its power of 2 and add the results. Each
-        hexadecimal digit is four bits, so 9D is 1001 1101. In hexadecimal, B
-        stands for 11, so 9B is 9 times 16 plus 11, which is 155. In binary
-        addition, 1 plus 1 makes 10, which leaves 0 here and carries 1 to the
-        next column. Set 01101011 over 00010101, and the sum is 10000000. A
-        carry is obvious until it is not.'
+        The surveyor taps the tally rod. 'Easy. Denary is base 10. Its digits are 0 to 9. Binary is base 2. It uses only 0 and 1. Hexadecimal is base 16. Its digits are 0 to 9 and the letters A to F. A = 10. In binary addition, 1 + 1 = 10. That means 0 in the column and a carry of 1 to the next column. A left shift moves bits left. It multiplies by 2 for each place. A right shift moves bits right. It divides by 2 for each place. Overflow means this. After a shift a number can become too large to represent accurately with that number of bits. Underflow means this. After an operation a number can become too small to be represented accurately. My questions start now. If you fail, you lose a life and return to the relay hall.'
       - >-
-        He rights the lamp with one hand, and a drop lands on his cuff. 'It is
-        just a carry. A left shift moves bits left and multiplies by 2 for each
-        place, and a right shift moves bits right and divides by 2 for each
-        place. Overflow leaves a number too large to hold accurately in its
-        bits, and underflow leaves it too small to hold accurately. A shift is
-        still just places, and the tray is the only part that never bluffs.'
+        He rights the lamp with one hand. 'It is just a carry. Prove it. Do not guess it. My questions start now. If you fail, you lose a life and return to the relay hall.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -593,40 +401,38 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
-        He sets a finger on the catch tray under the lamp, and the tin is warm
-        under his touch. 'The lamp drips carried ones because its valve is
-        stuck. Those carried ones belong in the next column, not in the tray.'
+        He taps the catch tray under the lamp. 'A stuck lamp drips carried ones into a tray. The rod's marks are a tally in threes. In binary addition, a carried one is added to the next column. The carry token is what stops the lamp dripping.'
     strategy: { kind: once }
     effects: []
     prompt: (Why does the lamp keep dripping?)
+  - id: topic-surveyor-quest-c2
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-counting-deck }
+    responses:
+      - default: >-
+          He taps the small tag clipped to his sleeve. 'Take the integer type tag from my sleeve down to the type bins in the hall. Use the integer type tag on the type bins. Whole numbers can be written in binary and added. I want that tag on the type bins before I call this sum finished.'
+        variants:
+          - when: { kind: has-item, itemId: item-integer-type-tag }
+            text: >-
+              He taps the empty sleeve where a tag was clipped. 'Use the integer type tag on the type bins in the hall. Whole numbers can be written in binary and added. I want that tag on the type bins before I call this sum finished.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Where do I use the integer type tag?)
   - id: topic-surveyor-default
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
-      - default: >-
-          He sets a thumb on the tally rod and rocks the marker in its groove.
-          'It is just a carry. The marks are place values, each twice the one
-          before, and a carried one is added to the next column.'
-        variants:
-          - when: { kind: flag-set, flag: counting-done }
-            text: >-
-              He sets a thumb on the rod and points past his last chalk tick.
-              'The marker has one more place to travel. The tray will complain
-              first. Turn the tally rod here to move the marker one groove.'
-      - default: >-
-          He steadies the dripping lamp. 'Prove the carry on the rod first.
-          Guessing never proved a sum in this room.'
-        variants:
-          - when: { kind: flag-set, flag: counting-done }
-            text: >-
-              He steadies the lamp and looks along the rod. 'The carry is
-              proved. The marker's last place is the one the tray watches.
-              Turn the tally rod here to move the marker one groove.'
+      - >-
+        He taps the tally rod. 'It is just a carry. The marks are a tally in threes, and a carried one is added to the next column.'
+      - >-
+        He taps the tally rod. 'The marks tally in threes, one stroke for each one. The warden sorts samples by kind in the hall.'
+      - >-
+        He straightens his collar. 'The marks tally in threes. I have never been wrong in this room.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What do the marks on the tally rod mean?)
-
   - id: topic-registrar-characters-lesson
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [character-representation] }
@@ -640,19 +446,9 @@ conversationTopics:
           }
     responses:
       - >-
-        She files a tile into its slot with a neat click, her ruler resting
-        across her knee. 'Lovely. Each character is stored as a number code in
-        binary, so the machine carries a pattern instead of a letter shape. A
-        standardised character set gives the same agreed number for the same
-        character on different devices, and a code means something only inside
-        its own set, which is why your name reached this storey in the wrong
-        set of marks. ASCII is one named set, with the full name American
-        Standard Code for Information Interchange, and Unicode is another
-        named set.'
+        She files a tile into its slot with a neat click. 'Lovely. Another mark to file. Each character is stored as a number. A standardised character set gives the same agreed number for the same character on different programs and devices. ASCII means American Standard Code for Information Interchange. Unicode is another standardised character set. One tile holds one character. A run of tiles makes a string. My questions start now. If you fail, you lose a life and return to the relay hall.'
       - >-
-        She straightens the already straight row until the tile corners click
-        together. 'Lovely. One tile holds one character, and a run of tiles
-        makes a string. Every letter needs its number before it can travel.'
+        She straightens the already straight row. 'Every mark gets a number. My questions start now. If you fail, you lose a life and return to the relay hall.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -666,49 +462,50 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
-      - >-
-        She holds a tile at the light and turns the chipped corner towards you,
-        leaving a clean print in the grey dust. 'One corner is chipped, and grey
-        dust clings to it. The stamp pad beside the ruler covers dust like that,
-        and the tile waits for its stamp. I will not file a rough corner.'
+      - default: >-
+          She holds a tile at the light. 'A tile has a chipped corner covered in grey dust.' She sets it down untouched. 'Use the stamp pad on the glyph tile first.'
+        variants:
+          - when: { kind: flag-set, flag: glyphs-verified }
+            text: >-
+              She holds a tile at the light. 'A tile has a chipped corner covered in grey dust.' She sets it down untouched. 'The stamp pad has been used on the glyph tile. The chipped corner is covered.'
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: mosaic-framed }
+                - { kind: not, of: { kind: flag-set, flag: glyphs-verified } }
+            text: >-
+              She glances at the frame. 'A tile has a chipped corner covered in grey dust.' 'Use the stamp pad on the glyph tile. The tile sits in the frame already.'
     strategy: { kind: once }
     effects: []
     prompt: (What is wrong with the glyph tile?)
   - id: topic-registrar-quest-c3
     actorId: npc-character-registrar
     match: { kind: ask, objectIds: [] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-mark-racks }
-        - { kind: quiz-passed, quizId: quiz-relay-characters }
+    isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
-      - >-
-        She squares her ruler against a tile, and the brass edge catches the
-        light. 'Lovely. Take the glyph tile to the counting deck and use the
-        glyph tile on the tally rod on the counting deck. Its character
-        number stands there as a binary pattern, and the code means the
-        character only inside its own set. The record likes a clean
-        journey.'
+      - default: >-
+          She straightens a character code slip. 'Take the character code slip to the tally rod on the deck. Use the character code slip on the tally rod. A binary pattern stands for one character's number. Lovely.'
+        variants:
+          - when: { kind: has-item, itemId: item-character-code-slip }
+            text: >-
+              She taps her ruler. 'Use the character code slip on the tally rod. A binary pattern stands for one character's number. Lovely.'
     strategy: { kind: once }
     effects: []
-    prompt: (Where do I prove a glyph tile's number?)
+    prompt: (Where do I use the character code slip?)
   - id: topic-registrar-default
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        She sets a finger on a tile in its slot, and the neat row does not
-        shift. 'Lovely. Every mark gets the number the agreed set gives it, and
-        I file it tidy.'
+        She taps a tile in its slot. 'Lovely. Every mark gets the number the agreed set gives it. I keep the record tidy.'
       - >-
-        She glances at the framer. 'Her frame wants neat tiles. My numbers
-        want neat rows. Order is kindness.'
+        She glances at the framer. 'Every mark gets its agreed number. She apologises to the frame while I file the marks tidy.'
+      - >-
+        She taps the form. 'Every mark gets its agreed number. An untidy entry is a flaw in the record.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What number does a mark get?)
-
   - id: topic-framer-graphics-lesson
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [graphics-representation] }
@@ -718,25 +515,12 @@ conversationTopics:
         - { kind: in-room, roomId: room-mark-racks }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
     responses:
+      - |-
+        She breathes on the frame and polishes it with her sleeve. 'Forgive the frame. A vector image is stored using mathematics for lines and curves. It scales up without apparent quality loss. A raster image stores a colour value as binary in each pixel. Resolution is the pixels across and down. More pixels raises quality and file size.
+
+        Bit depth is the bits of colour for each pixel. Colour depth is how many colours an image can represent. Here it is measured in bits per channel. Eight bits each for red, green and blue gives 8 + 8 + 8 = 24 bits per pixel. Multiply the pixels by the bits per pixel. Divide by 8 for bytes. Then divide by 1024 for kilobytes. 1920 by 1080 gives 2,073,600 pixels. At 24 bits per pixel that is 49,766,400 bits. My questions start now. If you fail, you lose a life and return to the relay hall.'
       - >-
-        She breathes on the frame and polishes it with her sleeve until the
-        glass fogs and clears. 'Forgive the frame. A vector image is stored
-        with mathematics for lines and curves, and it scales up without
-        apparent quality loss. Your picture reached us as a coarse grid, and a
-        raster image stores a colour value as binary in each pixel. Resolution
-        counts the pixels across and down, and a higher resolution gives more
-        detail and a larger file. Colour depth is counted in bits per channel.
-        More bits per pixel, or a higher colour depth, gives more colours and
-        finer colour and a larger file. The bit depth is the bits for the whole
-        pixel, so red, green and blue at 8 bits each give a bit depth of 24 bits
-        per pixel for the storage calculation. Multiply the pixels by the bits
-        per pixel, then divide by 8 for bytes and by 1024 for kilobytes, since
-        one kilobyte is 1024 bytes.'
-      - >-
-        She wipes the glass again, and the cloth squeaks. 'Forgive the frame.
-        A coarse grid stays coarse however carefully it is framed, so count the
-        pixels and the channels before you count the bytes. The frame deserves
-        the count.'
+        She lifts a chipped tile away from the frame. 'The stamp pad must cover the chipped corner first. My questions start now. If you fail, you lose a life and return to the relay hall.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -750,32 +534,109 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
-      - >-
-        She opens the frame catch, and the hinge gives a dry click. 'Forgive
-        the frame. A stamped tile, ideally also numbered, sits surer in this
-        frame than a dusty one. Use the glyph tile on the mosaic frame in the
-        mark racks to set it. The leaning glass waits for the tile with its
-        grey corner covered.'
+      - default: >-
+          She opens the frame's catch. 'A stamped glyph tile sits surer in the frame. Use the stamp pad on the glyph tile, then use the glyph tile on the mosaic frame. The colour code chip on the tally rod on the counting deck finishes the set.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+        variants:
+          - when: { kind: flag-set, flag: marks-done }
+            text: >-
+              She opens the frame's catch. 'The stamp pad has been used on the glyph tile. The glyph tile has been used on the mosaic frame. The colour code chip has been used on the tally rod on the counting deck. The south arch in the relay hall to the signal vault opens.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: glyphs-verified }
+                - { kind: not, of: { kind: flag-set, flag: mosaic-framed } }
+            text: >-
+              She opens the frame's catch. 'A stamped glyph tile sits surer in the frame. The stamp pad has been used on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: mosaic-framed }
+                - { kind: not, of: { kind: flag-set, flag: glyphs-verified } }
+            text: >-
+              She opens the frame's catch. 'A stamped glyph tile sits surer in the frame. Use the stamp pad on the glyph tile. The glyph tile has been used on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: glyphs-verified }
+                - { kind: flag-set, flag: mosaic-framed }
+                - { kind: not, of: { kind: flag-set, flag: marks-done } }
+            text: >-
+              She opens the frame's catch. 'A stamped glyph tile sits surer in the frame. The stamp pad has been used on the glyph tile. The glyph tile has been used on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
     strategy: { kind: once }
     effects: []
     prompt: (What does the frame need first?)
+  - id: topic-framer-file-clue
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - default: >-
+          She points to the mark file. 'Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She sets the mark file beside the frame.
+        variants:
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: glyphs-verified }
+                - { kind: not, of: { kind: flag-set, flag: mosaic-framed } }
+            text: >-
+              She points to the mark file. 'The stamp pad has been used on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She sets the mark file beside the frame.
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: mosaic-framed }
+                - { kind: not, of: { kind: flag-set, flag: glyphs-verified } }
+            text: >-
+              She points to the mark file. 'Use the stamp pad on the glyph tile. The glyph tile has been used on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She sets the mark file beside the frame.
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: glyphs-verified }
+                - { kind: flag-set, flag: mosaic-framed }
+                - { kind: not, of: { kind: flag-set, flag: marks-done } }
+            text: >-
+              She points to the mark file. 'The stamp pad has been used on the glyph tile. The glyph tile has been used on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens.' She sets the mark file beside the frame.
+    strategy: { kind: once }
+    effects: []
+    prompt: (How do I open the south arch?)
+  - id: topic-framer-quest-c4
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - default: >-
+          She points to a colour code chip in the tray. 'Take the colour code chip from the tray to the tally rod on the deck. Use the colour code chip on the tally rod. Binary patterns set each pixel's colour. I want a frame that stops rejecting my glyphs.'
+        variants:
+          - when: { kind: has-item, itemId: item-colour-code-chip }
+            text: >-
+              She gestures towards the counting deck. 'Use the colour code chip on the tally rod. Binary patterns set each pixel's colour. I want a frame that stops rejecting my glyphs.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Where do I use the colour code chip?)
   - id: topic-framer-default
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
+      - default: >-
+          She dusts the frame's lower rail. 'Forgive the frame. Use the stamp pad on the glyph tile first. A stamped tile sits surer in my frame.'
+        variants:
+          - when: { kind: flag-set, flag: glyphs-verified }
+            text: >-
+              She dusts the frame's lower rail. 'Forgive the frame. The stamp pad has covered the chipped corner. A stamped tile sits surer in my frame.'
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: mosaic-framed }
+                - { kind: not, of: { kind: flag-set, flag: glyphs-verified } }
+            text: >-
+              She dusts the frame's lower rail. 'Forgive the frame. Use the stamp pad on the glyph tile. The tile sits in my frame already. A stamped tile sits surer in my frame.'
       - >-
-        She dusts the frame lower rail, and the cloth comes away grey.
-        'Forgive the frame. A stamped tile sits surer in my frame than a dusty
-        one.'
+        She regards the registrar's row with respect and worry. 'I trust tiles that sit square and hold their colour. Her tiles are neat. My frame is particular.'
       - >-
-        She regards the registrar's row with respect, her head tilted to check
-        the line. 'I trust a grid I can count. A grid I can count tells me
-        where every colour sits.'
+        She looks at the corners again. 'I trust a grid I can count. A grid I can count tells me where every colour sits.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What do you trust in a tile?)
-
   - id: topic-sampler-sound-lesson
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [sound-representation] }
@@ -785,21 +646,12 @@ conversationTopics:
         - { kind: in-room, roomId: room-signal-vault }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
     responses:
+      - |-
+        She sets one wedge on the bench. 'Noted. A sample is one measurement at a point in time. Channels are the number of audio channels. Mono is 1 channel. Stereo is 2 channels. Sample rate is the samples each second, measured in Hz or kHz. 44.1 kHz is 44,100 samples per second.
+
+        Bit depth is the bits recorded for each sample. More bits give finer amplitude precision. Bit rate is the amount of data processed per second. It is the sample rate multiplied by the bit depth. Sample quality is the effect the sample rate has on the sound. Storage in bits is the sample rate multiplied by the bit depth, multiplied by the channels, multiplied by the duration in seconds. Three minutes is 180 seconds. My questions start now. If you fail, you lose a life and return to the relay hall.'
       - >-
-        She sets one wedge on the bench, her voice so low it almost joins the
-        held tone. 'Noted. A sample is one measurement of sound at a point in
-        time, taken at intervals along the wave, and your voice arrived with too
-        few of them kept. The sample rate counts those samples each second in
-        Hz or kHz, and more samples keep a finer copy in a larger file. Bit
-        depth is the bits recorded for each sample, and more bits give finer
-        amplitude detail. Bit rate is the sample rate multiplied by the bit
-        depth, and storage in bits is the sample rate multiplied by the bit
-        depth, the channels and the duration in seconds.'
-      - >-
-        She rests a hand flat on the bench, and the metal is warm under her
-        palm. 'Noted. Mono has one channel and stereo has two. A higher rate
-        buys a finer copy, and the file pays for every extra measurement. A
-        measurement is right or it is noise.'
+        She writes a single figure and underlines it once. 'A higher rate is not free. My questions start now. If you fail, you lose a life and return to the relay hall.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -813,29 +665,43 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
-      - >-
-        She nudges a loose wedge with one finger, and it rings faintly against
-        the bench. 'Noted. Without the wedge in its slot, the measurement can
-        drift and be measured inaccurately. The bench wants the wedge seated
-        square before a sample.'
+      - default: >-
+          She nudges a loose wedge. 'Without the wedge the measurement can drift, meaning it is measured inaccurately.' She taps the bench. 'Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now.'
+        variants:
+          - when: { kind: flag-set, flag: wave-sampled }
+            text: >-
+              She leaves the wedge seated square. 'Seating the wedge took a clean sample. With the wedge seated the measurement does not drift, so it is measured accurately.'
     strategy: { kind: once }
     effects: []
     prompt: (Why must I seat the wedge first?)
+  - id: topic-sampler-quest-c5
+    actorId: npc-wave-sampler
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - default: >-
+          She taps a depth comparison card on the bench. 'Take the depth comparison card from the bench to the glyph tile on the racks. Use the depth comparison card on the glyph tile. The card compares how many bits each pixel uses for colour with how many bits each sample uses for sound.'
+        variants:
+          - when: { kind: has-item, itemId: item-depth-comparison-card }
+            text: >-
+              She taps the bench. 'Use the depth comparison card on the glyph tile. The card compares how many bits each pixel uses for colour with how many bits each sample uses for sound.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Where do I use the depth comparison card?)
   - id: topic-sampler-default
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        She writes one word and stops, her pen hovering over the page.
-        'Noted. The dial counts samples each second, in Hz or kHz.'
+        She writes one word and stops. 'Noted. The dial counts samples each second, in Hz or kHz.'
       - >-
-        She rests a hand flat on the bench. 'Noise is noise. A measurement is
-        right or it is not, and the dial does not guess.'
+        She glances at the auditor's ladder. 'The dial counts samples each second, in Hz or kHz. Sealed shelves and a seated wedge are separate jobs.'
+      - >-
+        She taps the bench once. 'Noise is noise. A measurement is right or it is not. The dial counts in samples per second, and I do not guess.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What does the dial count?)
-
   - id: topic-auditor-capacity-lesson
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [data-storage-units] }
@@ -846,17 +712,9 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-capacity } }
     responses:
       - >-
-        He runs a finger along a rung where your file grew, the label lifting
-        under his nail. 'I already checked. A bit is one binary digit, 0 or 1,
-        four bits make a nibble, and eight bits make a byte. One kilobyte is
-        1024 bytes, and megabyte, gigabyte, terabyte and petabyte each hold 1024
-        of the rung below. Moving up the chain multiplies by 1024, and moving
-        down divides by 1024.'
+        He looks at a label that is already correct. 'I already checked. A bit is one binary digit, 0 or 1. Four bits make a nibble and eight bits make a byte. From the byte upward each step is 1024. One KB is 1024 bytes. Then MB, GB, TB and PB follow, each 1024 of the one before. Moving up the chain multiplies by 1024. Moving down the chain divides by 1024. My questions start now. If you fail, you lose a life and return to the relay hall.'
       - >-
-        He runs a finger along a label, and the paper curls at his touch. 'I
-        already checked. Each rung from the byte upward holds 1024 of the one
-        below, which is ten twos multiplied together. Being right is a form of
-        diligence.'
+        He runs a finger along a label. 'Being right is a form of diligence. My questions start now. If you fail, you lose a life and return to the relay hall. I already checked.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -870,46 +728,71 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
-      - >-
-        He pinches a flaking label between two fingers. 'I already checked.
-        Labels flake on the upper shelves, and bit rot gets in where a label is
-        missing. The capacity rule seals labels like these. Use the capacity
-        rule on the capacity ladder here in the vault to seal the labels.'
+      - default: >-
+          He runs a finger along a flaking label. 'Labels flake. Shelf labels must be sealed with the capacity rule.' He points along the capacity ladder. 'Use the capacity rule on the capacity ladder. Bit rot only gets in where a label is missing.'
+        variants:
+          - when: { kind: flag-set, flag: capacity-sealed }
+            text: >-
+              He runs a finger along a sealed label. 'The labels are sealed with the capacity rule. Bit rot only gets in where a label is missing.'
     strategy: { kind: once }
     effects: []
     prompt: (How do I seal the shelf labels?)
+  - id: topic-auditor-ledger-clue
+    actorId: npc-capacity-auditor
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - default: >-
+          He opens the ledger at its two columns. 'A column for each result. Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now. Use the capacity rule on the capacity ladder. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens.' He closes it with a satisfied click.
+        variants:
+          - when: { kind: flag-set, flag: signals-done }
+            text: >-
+              He opens the ledger at its two columns. 'A clean sample has been taken with the wedge seated. The shelves are sealed with the capacity rule. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens.' He closes it with a satisfied click.
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: capacity-sealed }
+                - { kind: not, of: { kind: flag-set, flag: wave-sampled } }
+            text: >-
+              He opens the ledger at its two columns. 'A column for each result. Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now. The shelves are sealed with the capacity rule. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens.' He closes it with a satisfied click.
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: wave-sampled }
+                - { kind: not, of: { kind: flag-set, flag: capacity-sealed } }
+            text: >-
+              He opens the ledger at its two columns. 'A column for each result. A clean sample has been taken with the wedge seated. Use the capacity rule on the capacity ladder. When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens.' He closes it with a satisfied click.
+    strategy: { kind: once }
+    effects: []
+    prompt: (What opens the lift door?)
   - id: topic-auditor-quest-c6
     actorId: npc-capacity-auditor
     match: { kind: ask, objectIds: [] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-signal-vault }
-        - { kind: quiz-passed, quizId: quiz-relay-capacity }
+    isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
-      - >-
-        He points along the ladder, his pencil tapping a rung. 'I already
-        checked. Go to the mark racks and use the mosaic frame there to read
-        its picture size against the same 1024 chain from the byte upward.'
+      - default: >-
+          He points to a capacity comparison slip on the bench. 'Take the capacity comparison slip from the bench to the mosaic frame on the racks. Use the capacity comparison slip on the mosaic frame. An image storage total uses the same 1024 chain as the ladder.'
+        variants:
+          - when: { kind: has-item, itemId: item-capacity-comparison-slip }
+            text: >-
+              He points towards the mosaic frame. 'Use the capacity comparison slip on the mosaic frame. An image storage total uses the same 1024 chain as the ladder.'
     strategy: { kind: once }
     effects: []
-    prompt: (Where do I read a picture's size?)
+    prompt: (Where do I use the capacity comparison slip?)
   - id: topic-auditor-default
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        He runs a finger down the ladder, and the rungs are cold under his
-        hand. 'I already checked. Each rung holds 1024 times the rung below,
-        from the byte upward.'
+        He runs a finger down the ladder. 'I already checked. Each step multiplies by 1024. One KB is 1024 bytes, and the chain climbs by 1024 from there.'
       - >-
-        He sets a pencil point on a label. 'Labels flake. A sealed label keeps
-        the bit rot out, and the chain holds.'
+        He glances at the sampler's bench. 'Each rung step multiplies by 1024. A clean sample and sealed shelves open the lift door in the relay hall.'
+      - >-
+        He taps a label. 'Bit rot gets in where a label is missing. The rung above holds 1024 times the rung below.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What does each rung step multiply by?)
-
   - id: topic-packer-compression-lesson
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [data-compression] }
@@ -922,24 +805,18 @@ conversationTopics:
             of: { kind: quiz-passed, quizId: quiz-relay-compression },
           }
     responses:
-      - >-
-        He holds a cord end up to the light, the hemp frayed at the tip, and
-        the press creaks behind him. 'Wel. Compression makes a file smaller
-        while keeping it usable. Lossless compression keeps the quality and
-        can restore the original form, as in WAV, PNG, BMP and FLAC. Lossy
-        compression removes less important data and lowers the quality, as in
-        MP3, JPEG and MPEG. The compression ratio is the original size divided
-        by the compressed size. Wel, a figure that does not balance costs a
-        life and sends you back to the Relay Hall, and you can hear this
-        lesson again.'
-      - >-
-        He tests the knot again, and the cord rasps against the press. 'It will
-        never fit otherwise. The compressed size is the original size divided
-        by the ratio value, and the original size is the compressed size
-        multiplied by the ratio value. This archive packs losslessly, so pupil
-        entries return whole. Wel, a figure that does not balance costs a life
-        and sends you back to the Relay Hall, and you can hear this lesson
-        again.'
+      - default: >-
+          He holds a cord end up to the light. 'It will never fit. Compression makes a file smaller while keeping it usable. Lossless compression keeps quality. It usually reduces size less. It can be uncompressed back to its original form. Examples are WAV, PNG, BMP and FLAC. Lossy compression generally reduces size more. It removes less important data and lowers quality. Examples are MP3, JPEG and MPEG. The ratio is the original size divided by the compressed size. The compressed size is the original size divided by the ratio value. A ratio written 10:2 has the value 5, because 10 divided by 2 is 5. Saved space is the original size minus the compressed size. My questions start now. If you fail, you lose a life and return to the relay hall.'
+        variants:
+          - when: { kind: has-item, itemId: item-bale-cord }
+            text: >-
+              He taps the press plate. 'It will never fit. Compression makes a file smaller while keeping it usable. Lossless compression keeps quality. It usually reduces size less. It can be uncompressed back to its original form. Examples are WAV, PNG, BMP and FLAC. Lossy compression generally reduces size more. It removes less important data and lowers quality. Examples are MP3, JPEG and MPEG. The ratio is the original size divided by the compressed size. The compressed size is the original size divided by the ratio value. A ratio written 10:2 has the value 5, because 10 divided by 2 is 5. Saved space is the original size minus the compressed size. My questions start now. If you fail, you lose a life and return to the relay hall.'
+      - default: >-
+          He tests the knot again. 'Smaller is only good if the thing survives. My questions start now. If you fail, you lose a life and return to the relay hall. I expect the worst.'
+        variants:
+          - when: { kind: has-item, itemId: item-bale-cord }
+            text: >-
+              He taps the press plate. 'Smaller is only good if the thing survives. My questions start now. If you fail, you lose a life and return to the relay hall. I expect the worst.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -953,122 +830,89 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
-      - >-
-        He jams a loose file into the press, and it stops with a clang. 'It
-        will never fit loose. The press rejects loose files and takes a bale
-        tied tight with cord, and a smaller file still has to open whole.'
+      - default: >-
+          He jams a loose file into the press and it stops. 'The press rejects loose files. Use the cord on it first.' 'The ratio is the original size divided by the compressed size.'
+        variants:
+          - when: { kind: flag-set, flag: archive-packed }
+            text: >-
+              He pats the tied bale. 'The press takes the tied bale. The cord has been used on it.' 'The ratio is the original size divided by the compressed size.'
     strategy: { kind: once }
     effects: []
     prompt: (Why does the press reject a loose file?)
   - id: topic-packer-quest-c7
     actorId: npc-archive-packer
     match: { kind: ask, objectIds: [] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-archive-loft }
-        - { kind: quiz-passed, quizId: quiz-relay-compression }
+    isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
-      - >-
-        He nods towards the vault ladder with a sigh, and the tape festoons
-        stir overhead. 'Wel. Go to the signal vault and use the capacity
-        ladder there to match the original and packed sizes in the same
-        units before dividing for the ratio.'
+      - default: >-
+          He nods towards the vault ladder with a sigh. 'Take the ratio measure from the floor beside the baling cord to the capacity ladder in the vault. Use the ratio measure on the capacity ladder. File sizes are measured in the same units before you divide the original size by the compressed size.'
+        variants:
+          - when: { kind: flag-set, flag: ratio-size-units }
+            text: >-
+              He nods towards the vault ladder with a sigh. 'The ratio measure has been used on the capacity ladder. File sizes are measured in the same units before you divide the original size by the compressed size.'
+          - when: { kind: has-item, itemId: item-ratio-measure }
+            text: >-
+              He nods towards the vault ladder with a sigh. 'Use the ratio measure on the capacity ladder. File sizes are measured in the same units before you divide the original size by the compressed size.'
     strategy: { kind: once }
     effects: []
-    prompt: (Where do I match sizes for a ratio?)
+    prompt: (Where do I use the ratio measure?)
   - id: topic-packer-default
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
+      - default: >-
+          He taps the press plate and mutters over it. 'A bale holds when the cord is used on the press and the file is tied tight. It will never fit.'
+        variants:
+          - when: { kind: flag-set, flag: archive-packed }
+            text: >-
+              He pats the tied bale. 'A bale holds when the cord is used on the press and the file is tied tight. It fit.'
+      - default: >-
+          He looks up towards the vault. 'A bale holds when the cord is used on the press. The rejected bales lean on their shelf under the single lamp. The auditor's units are sound. My bales are not.'
+        variants:
+          - when: { kind: flag-set, flag: archive-packed }
+            text: >-
+              He looks up towards the vault. 'A bale holds when the cord is used on the press. The rejected bales lean on their shelf under the single lamp. The auditor's units are sound. This bale is sound.'
       - >-
-        He plants a palm on the press plate, and the iron is cold under his
-        hand. 'It will never fit loose. Cord and a tight tie make the bale
-        hold.'
-      - >-
-        He looks at the rejected bales, their tags curling. 'Those leaned
-        because their ratios were refused. Smaller only helps if the file still
-        opens whole.'
+        He pats the press plate. 'A bale holds when the cord is used on the press. Lossy keeps less. I never said it kept everything. Lossless gives the file back exactly, and exactly is what an archive wants.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What makes a bale accepted?)
-
   - id: topic-predecessor-duck-handover
     actorId: npc-predecessor
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        The chipped button gives with a pop. He works it open and pulls a
-        small yellow duck from his coat pocket, warm from the lining and
-        smelling of pencil shavings. He holds it out. 'Ah, there you are. I
-        saved this one for a new arrival. Duck, definitely duck.' He presses
-        it into your hand, his fingers cold around yours. 'Take it, and keep it
-        somewhere safe. Duck people notice things machines miss. The engineer
-        lets me keep one here, as long as I never touch his key rack.'
+        He pulls a small yellow duck from his coat pocket and holds it out. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.' He presses it into your hand. 'The tag says QBIT and it has 0 and 1 on one line. Do not ask me what it means. Nobody who made me collected ducks. I left the tower record unfinished. Finishing each storey's work keeps the archive.'
     strategy: { kind: once }
     effects:
-      - { kind: set-flag, flag: unlocked:item-bit-pocket, value: true }
-      - { kind: set-flag, flag: open:item-bit-pocket, value: true }
       - { kind: grant-item, itemId: item-superposition-duck }
     prompt: (What duck have you saved for me?)
   - id: topic-predecessor-comic-sans
     actorId: npc-predecessor
     match: { kind: ask, objectIds: [] }
-    isActive: { kind: in-room, roomId: room-relay-hall }
+    isActive: { kind: all, of: [] }
     responses:
       - >-
-        He nods at the humming paper sleeve by the bins, and the paper
-        twitches with the cartridge's heat. 'Good people never use Comic Sans.
-        I used it on every label and every poster, and the tower never forgave
-        me. Keep that cartridge shut in its sleeve. The notice by the arch has
-        been waiting for someone to touch it.'
+        He nods at the paper sleeve by the bins. 'That one. I used it on every label and every poster. The AI called it a compliance infringement. It still opens files when nobody is looking.' He covers it with his hand. 'Keep it away from the forms.'
     strategy: { kind: once }
     effects: []
     prompt: (Which cartridge did you use on every label?)
   - id: topic-predecessor-default
     actorId: npc-predecessor
     match: { kind: askTell, objectIds: [] }
-    isActive: { kind: in-room, roomId: room-relay-hall }
+    isActive: { kind: all, of: [] }
     responses:
-      - default: >-
-          He pats his coat pocket, and the pocket shifts under his hand. 'You
-          are the new pupil, and I am... someone filed that tally for me before
-          I got here. The form says... no, the form is wrong. Duck, definitely
-          duck.'
-        variants:
-          - when: { kind: flag-set, flag: archive-packed }
-            text: >-
-              He pats his coat pocket, and the pocket lies still under his
-              hand. He smiles properly, the way someone smiles when the words
-              arrive whole. 'I was the pupil who came before you, and I am glad
-              you arrived. Duck, definitely duck.'
-          - when: { kind: flag-set, flag: open:item-bit-pocket }
-            text: >-
-              He turns the empty pocket out and lets it fall flat against his
-              coat. 'You are the new pupil, and I am... someone filed that
-              tally for me before I got here. The form says... no, the form is
-              wrong. Duck, definitely duck.'
-      - default: >-
-          He counts ducks on his fingers and borrows the next words from
-          somewhere behind your shoulder. 'That one goes... the form says...
-          ah, forget the form. Duck, definitely duck.'
-        variants:
-          - when: { kind: flag-set, flag: archive-packed }
-            text: >-
-              He spreads his empty hands quite steadily, and his voice
-              stays his own. 'I was the pupil who came before you. Each storey
-              filed your file wrongly, and now the archive packs truly. Duck,
-              definitely duck.'
-          - when: { kind: flag-set, flag: open:item-bit-pocket }
-            text: >-
-              He spreads his empty hands and lets them fall. 'That one goes...
-              the form says... ah, forget the form. Duck, definitely duck.'
-    strategy: { kind: rotating }
+      - >-
+        He pats his coat pocket. 'You are the new pupil, and I am the pupil who came before you. Good. The record was going stale and I left it half done. Please do not tell the AI I said that.'
+      - >-
+        He counts something on his fingers and loses count. 'Those are the parts I got right. The rest got away from me.'
+      - >-
+        He tilts his head. 'The AI reads everything twice, slowly. I read it once. Duck, definitely duck.'
+    strategy: { kind: once }
     effects: []
     prompt: (Are you the pupil who came before me?)
-
   - id: topic-engineer-master-set-complete
     actorId: npc-relay-engineer
     match: { kind: askTell, objectIds: [] }
@@ -1079,12 +923,228 @@ conversationTopics:
         - { kind: flag-set, flag: master-set }
     responses:
       - >-
-        He rests a hand on the lever with real satisfaction, and the oil at
-        the pivot catches the light. 'Marvellous. The switch is set, and the
-        stair to the hall stands open. The log closes clean.'
+        A satisfying clunk at the master switch. 'Marvellous. The winding key has been used on the operating lever. The up stair to the hall is open.'
     strategy: { kind: once }
     effects: []
     prompt: (Is the master switch set?)
+  - id: topic-engineer-prologue-complete
+    actorId: npc-relay-engineer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-switch-gallery }
+        - { kind: quiz-passed, quizId: quiz-relay-prologue }
+    responses:
+      - >-
+        He taps the log shut with a snort. 'Marvellous. You answered my questions. The questions cost no life. Now set every switch for the real gate.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about switches correctly enough?)
+  - id: topic-warden-c1-complete
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: flag-set, flag: boolean-bit-linked }
+    responses:
+      - >-
+        She beams and pats the first bin. 'Croeso, cariad. The boolean type tag is on the training bit switch. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the boolean type tag on the training bit switch?)
+  - id: topic-surveyor-c2-complete
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - { kind: flag-set, flag: integer-binary-linked }
+    responses:
+      - >-
+        He slaps his tally rod once, as if it voted. 'There it is. The integer type tag is on the type bins. It is just a carry, and this time I was right.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the integer type tag on the type bins?)
+  - id: topic-registrar-c3-complete
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: flag-set, flag: character-code-binary }
+    responses:
+      - >-
+        She slides the slip into a neat folder. 'Lovely. The character code slip has been used on the tally rod. I file everything, eventually.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Has the character code slip been used on the tally rod?)
+  - id: topic-framer-c4-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: flag-set, flag: pixel-colour-binary }
+    responses:
+      - >-
+        She dusts a tile with extreme care. 'Forgive the frame. The colour code chip has been used on the tally rod. The grid is sound.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Has the colour code chip been used on the tally rod?)
+  - id: topic-sampler-c5-complete
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: flag-set, flag: bit-depth-sound-image }
+    responses:
+      - >-
+        She sets the card down and slides it across. 'Noted. The depth comparison card has been used on the glyph tile.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Has the depth comparison card been used on the glyph tile?)
+  - id: topic-auditor-c6-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: flag-set, flag: storage-units-image }
+    responses:
+      - >-
+        He seals a label on the shelf. 'I already checked. The capacity comparison slip has been used on the mosaic frame.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Has the capacity comparison slip been used on the mosaic frame?)
+  - id: topic-packer-c7-complete
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - { kind: flag-set, flag: ratio-size-units }
+    responses:
+      - default: >-
+          He taps the press plate. 'It will never fit. The ratio measure has been used on the capacity ladder. This bale at last has a number.'
+        variants:
+          - when: { kind: puzzle-solved, puzzleId: puzzle-bale-the-archive }
+            text: >-
+              He sighs at the finished bale. 'The ratio measure has been used on the capacity ladder. This bale at last has a number.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Has the ratio measure been used on the capacity ladder?)
+  - id: topic-warden-types-quiz-complete
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: quiz-passed, quizId: quiz-relay-types }
+    responses:
+      - >-
+        She smooths her apron. 'You answered my questions about data types, love. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about data types correctly enough?)
+  - id: topic-surveyor-conversion-quiz-complete
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - { kind: quiz-passed, quizId: quiz-relay-conversion }
+    responses:
+      - >-
+        He straightens his collar and counts his own sums twice. 'You answered my questions about conversion. I told you it was just a carry. Was I ever wrong?'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about conversion correctly enough?)
+  - id: topic-registrar-characters-quiz-complete
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: quiz-passed, quizId: quiz-relay-characters }
+    responses:
+      - >-
+        She presses the form flat. 'Lovely. You answered my questions about characters. The record is neat.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about characters correctly enough?)
+  - id: topic-framer-graphics-quiz-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: quiz-passed, quizId: quiz-relay-graphics }
+    responses:
+      - >-
+        She breathes on the frame, which does not help. 'Forgive the frame. You answered my questions about graphics. Your tiles are clean.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about graphics correctly enough?)
+  - id: topic-sampler-sound-quiz-complete
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: quiz-passed, quizId: quiz-relay-sound }
+    responses:
+      - >-
+        She taps the sound bench. 'Noted. You answered my questions about sound.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about sound correctly enough?)
+  - id: topic-auditor-capacity-quiz-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: quiz-passed, quizId: quiz-relay-capacity }
+    responses:
+      - >-
+        He runs a finger down a column. 'I already checked. You answered my questions about capacity.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about capacity correctly enough?)
+  - id: topic-packer-compression-quiz-complete
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - { kind: quiz-passed, quizId: quiz-relay-compression }
+    responses:
+      - default: >-
+          He taps the press plate. 'It will never fit. You answered my questions about compression, at least.'
+        variants:
+          - when: { kind: puzzle-solved, puzzleId: puzzle-bale-the-archive }
+            text: >-
+              He sighs at the finished bale. 'You answered my questions about compression, at least. This bale at last has a number.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I answer your questions about compression correctly enough?)
   - id: topic-warden-bin-values-complete
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
@@ -1095,9 +1155,7 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-bin-the-values }
     responses:
       - >-
-        She checks each bin in turn, then beams and smooths her apron.
-        'Croeso, cariad. Every sample sits in its right bin, and your file has
-        stopped travelling under the wrong kind. Right bin, right sample.'
+        She checks each bin in turn and beams. 'Croeso, cariad. Every sample sits in its right bin. Right bin, right sample.'
     strategy: { kind: once }
     effects: []
     prompt: (Are all five samples sorted?)
@@ -1111,9 +1169,7 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-tally-the-carries }
     responses:
       - >-
-        The lamp drips no more, and he claps his tally rod once. Chalk dust
-        lifts from his sleeve. 'There it is. The sum balances and the lamp has
-        stopped dripping. It is just a carry.'
+        The lamp goes dark. He claps a hand to his tally rod. 'There it is. The sum balances and the lamp has stopped dripping. It is just a carry.'
     strategy: { kind: once }
     effects: []
     prompt: (Has the lamp stopped dripping?)
@@ -1127,10 +1183,7 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-verify-the-glyphs }
     responses:
       - >-
-        She dusts her hands on her apron over the stamped tiles, and a little
-        chalk dust hangs in the air. 'Lovely. The tile is stamped and numbered
-        and safe to lift. The framer's frame in the racks files it. After that
-        is done, every mark is filed and the south arch opens.'
+        She stamps the last tile and dusts her hands on her apron. 'Lovely. The stamp pad has been used on the glyph tile. The tiles are safe to lift.'
     strategy: { kind: once }
     effects: []
     prompt: (Has the stamp pad been used on the glyph tile?)
@@ -1144,12 +1197,24 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-frame-the-mosaic }
     responses:
       - >-
-        She breathes on the last tile and holds the frame steady, and the glass
-        clears around the set tile. 'Forgive the frame. Your picture is whole
-        in its setting at last.'
+        She breathes on the last tile, which does not help. 'Forgive the frame. The glyph tile has been used on the mosaic frame. Your picture is whole.'
     strategy: { kind: once }
     effects: []
     prompt: (Is my mosaic framed?)
+  - id: topic-framer-file-marks-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: puzzle-solved, puzzleId: puzzle-file-the-marks }
+    responses:
+      - >-
+        She pats the mark file. 'Forgive the form. The south arch in the relay hall is open.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the south arch in the relay hall open?)
   - id: topic-sampler-sample-wave-complete
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [] }
@@ -1160,8 +1225,7 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-sample-the-wave }
     responses:
       - >-
-        She sets the wedge down square, and the bench tone dies. 'Noted. A
-        clean sample has been taken with the wedge seated.'
+        The sampler sets down the wedge. 'Noted. A clean sample has been taken with the wedge seated.'
     strategy: { kind: once }
     effects: []
     prompt: (Has a clean sample been taken?)
@@ -1175,11 +1239,24 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-climb-the-ladder }
     responses:
       - >-
-        He seals the last label with a gloating click, and the paper lies flat.
-        'I already checked. The chain holds and the shelves are sealed.'
+        He seals the last label with a gloating click. 'I already checked. The chain holds and the shelves are sealed with the capacity rule.'
     strategy: { kind: once }
     effects: []
     prompt: (Have the shelves been sealed?)
+  - id: topic-auditor-sign-signals-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: puzzle-solved, puzzleId: puzzle-sign-the-signals }
+    responses:
+      - >-
+        He closes the ledger. 'I already checked. A clean sample has been taken with the wedge seated. The shelves are sealed. The lift door in the relay hall is open.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the lift door in the relay hall open?)
   - id: topic-packer-bale-archive-complete
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [] }
@@ -1190,12 +1267,8 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-bale-the-archive }
     responses:
       - >-
-        He sighs at the finished bale and pats the tight cord, and the press
-        settles with a last creak. 'It fit. The bale is tied, the press has
-        taken it, and the archive packs whole. The hall and the dock tape are
-        below.'
+        He sighs at the finished bale. 'The bale is tied and the press has taken it. The way out is open.'
     strategy: { kind: once }
     effects: []
     prompt: (Is my bale tied?)
-
 conversationNodes: []

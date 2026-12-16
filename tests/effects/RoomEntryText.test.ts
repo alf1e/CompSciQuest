@@ -90,21 +90,19 @@ describe('authored room-entry summaries', () => {
 
   it('ROOM-TEXT-03: the authored gate description and exit notes carry every Relay Tower route clue and the navigation-only hub uses its own summary', () => {
     // The accepted Relay Hall is the hub of five arches. Each clue below is
-    // copied verbatim from room-relay-hall in the generated bundle: the retired
-    // uppercase command instruction is gone, so the description keeps the route
-    // clues (the floor diagram, the pinned tape and the south-arch notice), each
-    // gated exit's shut stateText carries its gate fact, and the down exit
-    // carries the wayfinding, so the completeness assertion still checks every
-    // route, not a retired subset.
+    // copied verbatim from room-relay-hall in the generated bundle: the
+    // description keeps the route clues, each gated exit's shut stateText
+    // carries its gate fact, and the down exit carries the wayfinding, so the
+    // completeness assertion still checks every route, not a retired subset.
     const hall = authoredBundle.rooms.getById('room-relay-hall');
     if (hall === undefined) {
       throw new Error('The authored Relay Hall is missing from the catalogue.');
     }
     const description = allRoomText(hall.description);
     for (const clue of [
-      'shows five ways out, its brass names worn smooth at the edges.',
-      'It reads A stuck lamp drips carried ones',
-      'Beside the south arch a notice reads Labels flake.',
+      'USE THE WINDING KEY ON THE OPERATING LEVER, THEN TAKE THE UP STAIR',
+      'A floor diagram shows five ways out.',
+      'A strip of tape reads A stuck lamp drips carried ones into a tray.',
     ]) {
       expect(
         description,
@@ -113,9 +111,9 @@ describe('authored room-entry summaries', () => {
     }
     const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
     for (const note of [
-      'Shut until the deck work is settled',
-      'Shut until the marks are filed',
-      'Shut until the vault signals are settled',
+      'Shut until the carry token is used on the carry lamp on the counting deck',
+      'Shut until the stamp pad, glyph tile and colour code chip actions are done',
+      'Shut until a clean sample is taken and the shelves are sealed',
     ]) {
       expect(shutNotes, `a Relay Hall exit note must carry: ${note}`).toContain(
         note,

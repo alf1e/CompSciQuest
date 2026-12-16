@@ -40,14 +40,18 @@ const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
 // Activation/SuccessIds puzzle and topic messages) is deliberately not
 // asserted here. FS5-01 removes topic-suggested from this set: it is
 // render-suppressed (canonical pin in tests/turn/formatEvent.test.ts).
-// UI-HINT-01 likewise removes hint-shown from this set: it is
-// render-suppressed (canonical pin in tests/turn/formatEvent.test.ts).
 const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
   { type: 'message', text: 'A narrow corridor hums.' },
   {
     type: 'npc-spoke',
     actorId: 'npc-example',
     text: 'The pattern repeats.',
+  },
+  {
+    type: 'hint-shown',
+    hintId: 'hint-example',
+    level: 1,
+    text: 'Try the switch.',
   },
   {
     type: 'answer-evaluated',
@@ -139,6 +143,7 @@ describe('formatEvent — ENG8-LOGID-01', () => {
     for (const text of [
       'A narrow corridor hums.',
       'The pattern repeats.',
+      'Try the switch.',
       'A loop repeats.',
       'Example Room',
       'A room of ticking switches.',
@@ -164,16 +169,15 @@ describe('formatEvent — ENG8-LOGID-01', () => {
       PLAYER_FACING_EVENTS[1]!,
       LEAKED_BOOKKEEPING_EVENTS[1]!,
       INTERNAL_STATE_EVENTS[2]!,
-      // FS5-01/UI-HINT-01: indices shifted after topic-suggested and
-      // hint-shown left PLAYER_FACING_EVENTS (room-entered is now [3],
-      // answer-evaluated [2], question-asked [4], score [5]).
-      PLAYER_FACING_EVENTS[3]!,
+      // FS5-01: indices shifted after topic-suggested left PLAYER_FACING_EVENTS
+      // (room-entered is now [4], hint-shown [2], question-asked [5], score [6]).
+      PLAYER_FACING_EVENTS[4]!,
       INTERNAL_STATE_EVENTS[3]!,
       PLAYER_FACING_EVENTS[2]!,
       INTERNAL_STATE_EVENTS[4]!,
-      PLAYER_FACING_EVENTS[4]!,
-      INTERNAL_STATE_EVENTS[5]!,
       PLAYER_FACING_EVENTS[5]!,
+      INTERNAL_STATE_EVENTS[5]!,
+      PLAYER_FACING_EVENTS[6]!,
     ];
 
     const renderedLines = mixed.flatMap((event) => formatEvent(event, bundle));
@@ -197,6 +201,7 @@ describe('formatEvent — ENG8-LOGID-01', () => {
     for (const text of [
       'A narrow corridor hums.',
       'The pattern repeats.',
+      'Try the switch.',
       'Example Room',
       'Which structure repeats?',
     ]) {

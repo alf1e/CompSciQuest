@@ -1,5 +1,9 @@
 # Copyright (C) 2026 Hamish Arnold
 # SPDX-License-Identifier: CC-BY-NC-4.0
+# puzzles card for 1-2-1-data-representation
+# Gate 1 rebuild. The retired Switchyard cards are replaced by the nine pinned
+# Relay Tower puzzles from the pinned Relay Tower design.
+# Applicable rules: N6, N7, N10, P1, P2, D1, D2, D3, D4, V1, V4.
 kind: puzzle
 areaId: 1-2-1-data-representation
 status: approved
@@ -17,26 +21,31 @@ topicIds:
 authoring:
   conventions:
     - >-
-      Thin Pass 2 card. Eight puzzles in one linear ancestor chain, each
-      requiring one culminating flag set by a named rooms.yaml row, each
-      scoring 1 and completing its own topic on solve. Puzzle prose stays
-      within its ancestor set and names no later plot point (N7).
+      End goal: the loft west port, opened by `archive-packed` after the whole
+      chain of puzzles; the duck handover has no bearing on the goal.
     - >-
-      Gate flags `marks-done` and `signals-done` are written by puzzle
-      onSolve effects here, on `puzzle-frame-the-mosaic` and
-      `puzzle-climb-the-ladder` respectively. No other puzzle writes a gate
-      flag.
+      Dependency graph: bin, tally, the verify-glyphs and frame-mosaic
+      siblings, file-marks, the sample-wave and climb-ladder siblings,
+      sign-signals, bale-archive. Every edge points to a strictly higher
+      layer, so the graph is acyclic and every node is reachable from the
+      hall. Sibling prose never names its sibling; a sign-off may name both
+      ancestors because both are guaranteed to have happened (N7).
+    - >-
+      Seven cross-room quests send the player to an ancestor room for a
+      canonical action; every destination is an ancestor of the asker, so no
+      trip opens a gate needed to reach its own destination.
 
 puzzles:
   - id: puzzle-bin-the-values
     requirements:
       - { kind: flag-set, flag: type-sorted }
+      - { kind: flag-set, flag: boolean-bit-linked }
     onSolve:
       - { kind: complete-topic, topicId: data-types }
       - kind: message
         text: >-
-          The warden checks each bin in turn. Right bin, right sample. Your
-          file sits under its true type now.
+          The warden checks each of the five bins in turn. Five samples sit in the
+          five matching bins named on the legend.
     topicId: data-types
     score: 1
     hintSequenceId: hint-bin-values
@@ -44,45 +53,47 @@ puzzles:
     authoring:
       room: room-relay-hall
       pillar: >-
-        P-b and P-c. The type a value belongs to is a physical bin, and the
-        right bin is the competence that settles the sample.
+        P-b, P-c. The five data types are physical bins. A sample sits in the bin
+        for its matching kind.
       task: >-
-        Sort the five waiting samples into the bins for their kinds so your
-        file stops travelling under the wrong type. The bins stand open under
-        the shaft, each label flaking at one corner, and the samples wait in
-        the wrong compartments. The legend beside the bins and the warden at
-        the bench give the standard to sort against.
+        You sort five samples into five bins named on the legend. The bins stay
+        unlabelled until you read the legend, so the rule arrives before the task.
+        A switch is a Boolean, a whole number is an integer, and a value with a
+        decimal point is a real. Each sample goes in the bin whose name matches
+        its kind. The warden's line and the legend text are the two clues on this
+        gate.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-type-legend` targeting
-        `item-bin-rack` in `room-relay-hall`, requiring
-        `quiz-passed:quiz-relay-types`, sets `type-sorted`.
+        `type-sorted` is written by the rooms.yaml `targetedUses` row on
+        `item-bin-rack` in `room-relay-hall`: use `item-type-legend` on the bin
+        rack. `boolean-bit-linked` is written by the rooms.yaml `targetedUses` row
+        for quest C1: use `item-boolean-type-tag` on `item-training-bit-switch` in
+        `room-switch-gallery`. This card only consumes both flags.
+      quest: >-
+        C1 sends you from `npc-bin-warden` to `room-switch-gallery` to use
+        `item-boolean-type-tag` on `item-training-bit-switch` before you sort the
+        samples.
       notes: >-
-        Owner npc-bin-warden in room-relay-hall. Root of the chain, so the
-        graph is acyclic and every later puzzle is reachable from it. The
-        warden's lesson names the five kinds before her quiz, and the legend
-        keeps the same words in reach beside the bins. Names no other puzzle.
-        No ancestor storey is named because this puzzle is the root (N7).
+        Teaching precedes application through the warden's five type glosses.
+        A sample in the wrong bin gets the bin refusal text and the legend
+        restated, and the sorted samples stay put, so recovery is cheap. The two
+        pinned strings below are byte identical across the rooms, NPC and puzzle
+        cards. No answer string is required. This root node names no other puzzle.
       clues:
         - >-
-          `item-type-legend` description, read in room-relay-hall: "The legend
-          names five kinds, one for every sample."
+          `item-type-legend` text: "The legend names five kinds, one for every sample."
         - >-
-          `npc-bin-warden` types lesson, first reply in room-relay-hall:
-          "A Boolean holds true or false, an integer holds a whole number, a
-          real holds a decimal number, a character holds one mark, such as a
-          single digit, one letter or one symbol, and a string holds a run of
-          characters."
+          `npc-bin-warden` line: "A switch is a Boolean, a whole number is an integer. Right bin, right sample."
 
   - id: puzzle-tally-the-carries
     requirements:
       - { kind: flag-set, flag: counting-done }
-      - { kind: quiz-passed, quizId: quiz-relay-conversion }
+      - { kind: flag-set, flag: integer-binary-linked }
     onSolve:
       - { kind: complete-topic, topicId: number-conversion }
       - kind: message
         text: >-
-          The dripping stops above the tray. It is just a carry. The tally
-          balances on the deck.
+          The carry token has stopped the lamp dripping. The tally rod marks are
+          complete. In binary addition, a carried one is added to the next column.
     topicId: number-conversion
     score: 1
     hintSequenceId: hint-tally-carries
@@ -90,76 +101,40 @@ puzzles:
     authoring:
       room: room-counting-deck
       pillar: >-
-        P-b, P-c and P-d. Binary addition is a lamp that leaks spare ones
-        until the carry is proved beside it.
+        P-b, P-c, P-d. Binary addition is a track with moving parts, and a lamp
+        that leaks spare ones is a problem you can see.
       task: >-
-        Prove the carry the lamp keeps dropping into its tray, so the deck
-        tally balances and the counts leave the deck settled. The tray is
-        dented by the drops and the rod is warm under the surveyor's thumb.
-        He wants the carry shown on the rod rather than guessed.
+        You use the carry token on the carry lamp in `room-counting-deck` and use
+        the integer type tag on the bin rack in `room-relay-hall`. A stuck lamp
+        drips carried ones into a tray. The rod's marks are a tally in threes. In
+        binary addition, a carried one is added to the next column. The lamp
+        keeps dripping carried ones until the carry token stops it. The carry
+        rule is that 1 + 1 gives 0 with a carry of 1. No worked shift or overflow
+        number is asserted, because the specification gives none.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-tally-rod` targeting
-        `item-carry-lamp` in `room-counting-deck`, requiring
-        `quiz-passed:quiz-relay-conversion`, sets `counting-done`.
+        `counting-done` is written by the rooms.yaml `targetedUses` row on
+        `item-carry-lamp` in `room-counting-deck`: use `item-carry-token` on the
+        lamp. `integer-binary-linked` is written by the rooms.yaml `targetedUses`
+        row for quest C2: use `item-integer-type-tag` on `item-bin-rack` in
+        `room-relay-hall`. This card only consumes both flags.
+      quest: >-
+        C2 sends you from `npc-carry-surveyor` to `room-relay-hall` to use
+        `item-integer-type-tag` on `item-bin-rack` before you use the carry token
+        on the lamp.
       notes: >-
-        Owner npc-carry-surveyor in room-counting-deck. Depends only on
-        `puzzle-bin-the-values`, keeping the chain acyclic. The proof happens
-        where the lamp drips and the rod lies clipped to the bench, so the
-        surveyor can see the carry settled in the room. The task names no
-        ancestor room (N7), and claims no shift result.
+        Teaching precedes application through the surveyor's carry beat and the
+        tally rod. A carry left in the lamp produces the telegraphed leak and a
+        fresh hint, and the lamp stays where you can reach it. Only the sorted
+        bins of the ancestor storey are named. The pinned strings below are byte
+        identical across the rooms, NPC and puzzle cards. No answer string is
+        required.
       clues:
         - >-
-          `room-counting-deck` description, read on entry: "A stuck lamp drips
-          carried ones into a tray."
+          `room-counting-deck` tape text: "A stuck lamp drips carried ones into a tray."
         - >-
-          `item-tally-rod` text, read in the deck: "In binary addition, a
-          carried one is added to the next column."
-
-  - id: puzzle-shift-the-tally
-    requirements:
-      - { kind: flag-set, flag: shift-demonstrated }
-      - { kind: flag-set, flag: counting-done }
-    onSolve:
-      - { kind: complete-topic, topicId: number-conversion }
-      - kind: message
-        text: >-
-          The marker sits moved along the rod. The surveyor steadies it as
-          the tray warns that a bigger result would spill.
-    topicId: number-conversion
-    score: 1
-    hintSequenceId: hint-shift-the-tally
-    dependsOn: [puzzle-tally-the-carries]
-    authoring:
-      room: room-counting-deck
-      pillar: >-
-        P-b and P-c. A shift is the tally marker moved along the rod, and
-        the tray is the limit that warns when a result grows too large.
-      task: >-
-        Shift the tally along the rod and heed the tray warning, so the deck
-        shows what moving bits does and where holding them stops. The marker
-        sits in its groove and the tray rim waits one place beyond it. The
-        shift stays qualitative, with no numeric result and no overflow limit
-        claimed.
-      producedBy: >-
-        The rooms.yaml bare targetedUses row on `item-tally-rod` in
-        `room-counting-deck`, conditioned on `quiz-passed:quiz-relay-conversion`
-        and `counting-done`, sets `shift-demonstrated` as the sole bare row
-        on that item.
-      notes: >-
-        Owner npc-carry-surveyor in room-counting-deck. Depends only on
-        `puzzle-tally-the-carries`, keeping the chain acyclic. The east arch
-        requires this flag with `counting-done`, so the marker move is proved
-        in the deck before the hall opens east. The task names no ancestor
-        room (N7).
-      clues:
+          `item-tally-rod` text: "The rod's marks are a tally in threes. In binary addition, a carried one is added to the next column."
         - >-
-          `npc-carry-surveyor` conversion lesson: "A left shift moves bits
-          left and multiplies by 2 for each place, and a right shift moves
-          bits right and divides by 2 for each place."
-        - >-
-          `npc-carry-surveyor` conversion lesson: "Overflow leaves a number
-          too large to hold accurately in its bits, and underflow leaves it
-          too small to hold accurately."
+          `npc-carry-surveyor` line: "The carry token is what stops the lamp dripping."
 
   - id: puzzle-verify-the-glyphs
     requirements:
@@ -169,226 +144,340 @@ puzzles:
       - { kind: complete-topic, topicId: character-representation }
       - kind: message
         text: >-
-          The tile's mark stands beside the rod's places, and the number
-          holds. In the racks, the registrar's file waits for it whole.
+          The registrar brushes grey dust away. The stamp pad has been
+          used on the glyph tile. The tile is safe to lift.
     topicId: character-representation
     score: 1
     hintSequenceId: hint-verify-glyphs
-    dependsOn: [puzzle-shift-the-tally]
+    dependsOn: [puzzle-tally-the-carries]
     authoring:
       room: room-mark-racks
       pillar: >-
-        P-b and P-c. A character travels as a numbered mark, and the dusty
-        chipped tile waits for its stamp before it can be filed.
+        P-b, P-c. A character is a stored mark. The stamped tile is the one you
+        may lift.
       task: >-
-        Stamp the chipped glyph tile so its dusty corner is covered. Carry the
-        tile to the counting deck and lay it beside the tally rod so the mark
-        carries its number, then bring it back for filing. The stamp pad's felt
-        is dark and the tile's corner is grey. The stamped tile can be filed
-        only once the number has been tied on the deck, and the registrar keeps
-        the file in the racks.
+        You use the stamp pad on the glyph tile first. A tile
+        has a chipped corner covered in grey dust. Characters are stored as
+        numbered marks. The registrar names the standardised character sets
+        without fixing which characters each covers. You have already worked the
+        binary columns on the deck, and a character code is one of those values.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-stamp-pad` targeting
-        `item-glyph-tile` in `room-mark-racks` carries no requirement and sets
-        `glyphs-verified`. The rooms.yaml targetedUses row on `item-glyph-tile`
-        targeting `item-tally-rod` in `room-counting-deck`, after
-        `quiz-passed:quiz-relay-characters`, sets `character-code-binary`.
+        `glyphs-verified` is written by the rooms.yaml `targetedUses` row on
+        `item-glyph-tile` in `room-mark-racks`: use `item-stamp-pad` on the glyph
+        tile. `character-code-binary` is written by the rooms.yaml `targetedUses`
+        row for quest C3: use `item-character-code-slip` on `item-tally-rod` in
+        `room-counting-deck`. This card only consumes both flags.
+      quest: >-
+        C3 sends you from `npc-character-registrar` to `room-counting-deck` to use
+        `item-character-code-slip` on `item-tally-rod` before you use the stamp
+        pad on the glyph tile.
       notes: >-
-        Owner npc-character-registrar in room-mark-racks. The chartered order is
-        stamp, then the deck link, then filing: the mark must carry its number
-        from the counting deck before the stamped tile can be filed, so the
-        topic completes on both actions and never on the stamp alone. The
-        frame's refusal and the tile's blocked variants name the same order in
-        the racks, so the trip is clued before it is taken. Depends only on
-        `puzzle-shift-the-tally`, keeping the chain acyclic. The task names
-        the counting deck of its ancestor storey only (N7), and fixes no
-        character set membership.
+        Teaching precedes application through the registrar's character beat.
+        Lifting a tool before the stamp pad is used gets the tile telegraph and
+        sends you back to the tile with no progress lost. No character set
+        membership is asserted, no key is fixed, and no Welsh character is named.
+        Only the deck of the ancestor storey is named. The pinned strings below
+        are byte identical across the rooms, NPC and puzzle cards. No answer
+        string is required.
       clues:
         - >-
-          `item-glyph-tile` text: "A tile has a chipped corner covered in
-          grey dust."
+          `item-glyph-tile` text: "A tile has a chipped corner covered in grey dust."
         - >-
-          `npc-character-registrar` glyph clue: "One corner is chipped, and
-          grey dust clings to it."
+          `npc-character-registrar` line: "Use the stamp pad on the glyph tile first."
 
   - id: puzzle-frame-the-mosaic
     requirements:
       - { kind: flag-set, flag: mosaic-framed }
-      - { kind: flag-set, flag: glyphs-verified }
-      - { kind: flag-set, flag: character-code-binary }
-      - { kind: quiz-passed, quizId: quiz-relay-graphics }
+      - { kind: flag-set, flag: pixel-colour-binary }
     onSolve:
-      - { kind: set-flag, flag: marks-done, value: true }
       - { kind: complete-topic, topicId: graphics-representation }
       - kind: message
         text: >-
-          The stamped tile settles into the frame. Forgive the frame. Your
-          picture is whole in its setting at last.
+          The glyph tile sits in the mosaic frame. Each square holds
+          its colour value. The frame holds the tile with its colour.
     topicId: graphics-representation
     score: 1
     hintSequenceId: hint-frame-mosaic
-    dependsOn: [puzzle-verify-the-glyphs]
+    dependsOn: [puzzle-tally-the-carries]
     authoring:
       room: room-mark-racks
       pillar: >-
-        P-b and P-c. A raster picture is colour values held in a grid, and
-        the verified tile is what the frame can hold.
+        P-b, P-c. Stored pixels become an image you can set in a frame. Each
+        square holds its colour value.
       task: >-
-        Choose between the stamped and numbered glyph tile and the spare ŵ tile
-        in the tray, then set the right tile into the leaning mosaic frame so
-        the coarse classroom grid holds as one picture. The frame refuses the
-        spare with no flag and no cost, because its face carries no number and
-        no set name. A coarse grid stays coarse however carefully it is framed.
+        You use the glyph tile on the mosaic frame in `room-mark-racks` and use
+        the colour code chip on the tally rod on `room-counting-deck`. The frame
+        holds the tile with its colour. A vector outline scales. A
+        raster grid holds its pixels. Colour depth is measured in bits per
+        channel rather than bits per pixel. You have already read binary
+        patterns on the deck, and each pixel colour is one of those patterns.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-glyph-tile` targeting
-        `item-mosaic-frame` in `room-mark-racks`, requiring `glyphs-verified`,
-        `character-code-binary` and `quiz-passed:quiz-relay-graphics`, sets
-        `mosaic-framed`. This puzzle writes `marks-done` in its own onSolve.
+        `mosaic-framed` is written by the rooms.yaml `targetedUses` row in
+        `room-mark-racks`: use `item-glyph-tile` on `item-mosaic-frame`.
+        `pixel-colour-binary` is written by the rooms.yaml `targetedUses`
+        row for quest C4: use `item-colour-code-chip` on `item-tally-rod` in
+        `room-counting-deck`. This card only consumes both flags.
+      quest: >-
+        C4 sends you from `npc-mosaic-framer` to `room-counting-deck` to use
+        `item-colour-code-chip` on `item-tally-rod` before you use the glyph tile
+        on the mosaic frame.
       notes: >-
-        Owner npc-mosaic-framer in room-mark-racks. Depends only on
-        `puzzle-verify-the-glyphs`, keeping the chain acyclic. The decision at
-        the frame tests the character rule, because a tile needs a number and
-        a set name, so the spare ŵ tile is refused with no cost. The deliberate
-        wrong target is `item-spare-tile`, whose row on the frame answers with
-        a message and no flag. The graphics quality and storage assessment is
-        `quiz-relay-graphics`. The bare frame read in the racks is the
-        `data-storage-units` picture-size chain. The decision itself is not a
-        graphics choice. The frame's description and the tile's blocked
-        variants name the deck link before the refusal. The task names no
-        ancestor room (N7).
+        Teaching precedes application through the framer's vector and raster
+        beat. No bits per pixel figure is stated as the current convention. Only
+        the deck of the ancestor storey is named. The two pinned strings below
+        are byte identical across the rooms, NPC and puzzle cards. No answer
+        string is required.
       clues:
         - >-
-          `npc-mosaic-framer` frame clue: "A stamped tile sits surer in
-          this frame than a dusty one."
+          `item-mosaic-frame` text: "Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens."
         - >-
-          `item-mosaic-frame` description: "The frame will not take a tile
-          until that tile's code has been tied on the counting deck."
+          `npc-mosaic-framer` line: "A vector outline scales. A raster grid holds its pixels."
+
+  - id: puzzle-file-the-marks
+    requirements:
+      - { kind: flag-set, flag: glyphs-verified }
+      - { kind: flag-set, flag: mosaic-framed }
+      - { kind: flag-set, flag: pixel-colour-binary }
+    onSolve:
+      - { kind: set-flag, flag: marks-done, value: true }
+      - { kind: complete-topic, topicId: character-representation }
+      - kind: message
+        text: >-
+          The stamp pad has been used on the glyph tile. The glyph tile has been
+          used on the mosaic frame. The colour code chip has been used on the tally
+          rod on the counting deck. The south arch in the relay hall to the signal
+          vault opens.
+    topicId: character-representation
+    score: 1
+    hintSequenceId: hint-file-marks
+    dependsOn: [puzzle-verify-the-glyphs, puzzle-frame-the-mosaic]
+    authoring:
+      room: room-mark-racks
+      pillar: >-
+        P-a, P-c. The south arch in the relay hall to the signal vault opens only
+        after the three named actions are done.
+      task: >-
+        You need all three actions done so the south arch in the relay hall to
+        the signal vault opens. Use the stamp pad on the glyph tile. Use the
+        glyph tile on the mosaic frame. Use the colour code chip on the tally
+        rod on the counting deck. One action alone leaves the arch shut. When
+        all three are done, the south arch opens.
+      producedBy: >-
+        This card writes `marks-done` in its own onSolve. Of the three consumed
+        flags, `glyphs-verified` is written by the rooms.yaml `targetedUses` row
+        on `item-glyph-tile`: use `item-stamp-pad` on the glyph tile.
+        `mosaic-framed` is written by the row on `item-mosaic-frame`: use
+        `item-glyph-tile` on the mosaic frame. `pixel-colour-binary` is written
+        by the row for quest C4: use `item-colour-code-chip` on `item-tally-rod`
+        in `room-counting-deck`. No item card writes `marks-done`.
+      notes: >-
+        It names no later storey. The glyph tile on the mosaic frame and the
+        colour code chip on the tally rod are required as well as the stamp pad
+        on the glyph tile, so the south arch cannot open until all three actions
+        are done. This puzzle completes automatically when all three flags hold.
+        A player who stalls is missing one of those actions. The topic choice is
+        flagged as an assumption in the writer report. Each clue string below
+        is quoted from its owning card. No answer string is required.
+      clues:
+        - >-
+          `item-mark-file` text: "A printed line on its cover lists three steps: stamp pad on the glyph tile, glyph tile on the mosaic frame, colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens."
+        - >-
+          `npc-mosaic-framer` line: "Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the counting deck. When all three are done, the south arch in the relay hall to the signal vault opens."
 
   - id: puzzle-sample-the-wave
     requirements:
       - { kind: flag-set, flag: wave-sampled }
-      - { kind: quiz-passed, quizId: quiz-relay-sound }
+      - { kind: flag-set, flag: bit-depth-sound-image }
     onSolve:
       - { kind: complete-topic, topicId: sound-representation }
       - kind: message
         text: >-
-          The held tone comes back clean from the bench. Noted. The sample
-          stands taken with the wedge seated.
+          The sampling wedge is seated on the sound bench. A clean sample has been
+          taken. The measurement will not drift.
     topicId: sound-representation
     score: 1
     hintSequenceId: hint-sample-wave
-    dependsOn: [puzzle-frame-the-mosaic]
+    dependsOn: [puzzle-file-the-marks]
     authoring:
       room: room-signal-vault
       pillar: >-
-        P-b and P-c. Sound travels as timed measurements, and a clean
-        sample is the one taken with its wedge seated square.
+        P-b, P-c. Sound becomes timed measurements, and a clean sample is the one
+        the bench will accept.
       task: >-
-        Seat the wedge and take one clean sample at the bench, so your voice
-        arrives as measurements rather than drift. The bench metal is warm and
-        the slots are lined with worn felt. The sampler at the bench keeps the
-        reading plain.
+        You use the sampling wedge on the sound bench in `room-signal-vault`.
+        Without the wedge the measurement can drift, meaning it is measured
+        inaccurately. Seating the wedge takes a clean sample now. A sample is one
+        measurement at a point in time, and the sample rate is the number of
+        samples per second. The depth comparison card sets the bit depth of a
+        pixel beside the bit depth of a sound sample.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-tone-wedge` targeting
-        `item-sound-bench` in `room-signal-vault`, requiring
-        `quiz-passed:quiz-relay-sound`, sets `wave-sampled`.
+        `wave-sampled` is written by the rooms.yaml `targetedUses` row on
+        `item-sound-bench` in `room-signal-vault`: use `item-tone-wedge` on the
+        bench. `bit-depth-sound-image` is written by the rooms.yaml `targetedUses`
+        row for quest C5: use `item-depth-comparison-card` on `item-glyph-tile` in
+        `room-mark-racks`. This card only consumes both flags.
+      quest: >-
+        C5 sends you from `npc-wave-sampler` to `room-mark-racks` to use
+        `item-depth-comparison-card` on `item-glyph-tile` before you use the
+        sampling wedge on the sound bench.
       notes: >-
-        Owner npc-wave-sampler in room-signal-vault. Depends only on
-        `puzzle-frame-the-mosaic`, keeping the chain acyclic. The wedge and the
-        bench are both in the room, so the clean reading happens where the
-        sampler can note it. The task names no ancestor room (N7).
+        Teaching precedes application through the sampler's clipped beat and the
+        sound bench. An unseated wedge gives the drift warning and a reachable
+        retry with the sample preserved. Bit rate is not equated with bit depth,
+        and no higher rate is described as free. Only the mark racks of the
+        ancestor chain are named. The pinned strings below are byte identical
+        across the rooms, NPC and puzzle cards. No answer string is required.
       clues:
         - >-
-          `item-tone-wedge` label: "Without the wedge the measurement can
-          drift, meaning it is measured inaccurately."
+          `room-signal-vault` bench edge label: "Without the wedge the measurement can drift, meaning it is measured inaccurately."
         - >-
-          `npc-wave-sampler` bench clue: "Without the wedge in its slot,
-          the measurement can drift and be measured inaccurately."
+          `npc-wave-sampler` line: "Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now."
 
   - id: puzzle-climb-the-ladder
     requirements:
       - { kind: flag-set, flag: capacity-sealed }
+      - { kind: flag-set, flag: storage-units-image }
     onSolve:
-      - { kind: set-flag, flag: signals-done, value: true }
       - { kind: complete-topic, topicId: data-storage-units }
       - kind: message
         text: >-
-          The auditor seals the last label with a click. I already checked.
-          The chain holds from the byte upward.
+          The auditor runs a finger along the sealed label and nods once. The
+          shelves are sealed with the capacity rule. From the byte upward, each
+          step holds 1024 of the unit below it. One kilobyte is 1024 bytes.
     topicId: data-storage-units
     score: 1
     hintSequenceId: hint-climb-ladder
-    dependsOn: [puzzle-sample-the-wave]
+    dependsOn: [puzzle-file-the-marks]
     authoring:
       room: room-signal-vault
       pillar: >-
-        P-b and P-c. Capacity is a ladder of shelves, and a sealed label
-        keeps every rung readable in the chain.
+        P-b, P-c. Capacity is a chain of shelves, and a sealed label keeps the
+        chain readable.
       task: >-
-        Seal the flaking shelf labels along the ladder so your file size reads
-        true on every rung. The upper labels curl like dry leaves, and the
-        auditor walks the rungs beside the bench where the sample was taken.
+        You use the capacity rule on the capacity ladder in `room-signal-vault`.
+        Shelf labels must be sealed with the capacity rule. Bit rot only gets in
+        where a label is missing. From the byte upward, each step holds 1024 of
+        the unit below it. One kilobyte is 1024 bytes. You have already worked
+        with image storage on the mark storey, and a capacity calculation uses
+        the same chain of units.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-capacity-rule` targeting
-        `item-capacity-ladder` in `room-signal-vault`, requiring
-        `storage-units-image`, `wave-sampled` and
-        `quiz-passed:quiz-relay-capacity`, sets `capacity-sealed`. This
-        puzzle writes `signals-done` in its own onSolve.
+        `capacity-sealed` is written by the rooms.yaml `targetedUses` row on
+        `item-capacity-ladder` in `room-signal-vault`: use `item-capacity-rule` on
+        the ladder. `storage-units-image` is written by the rooms.yaml
+        `targetedUses` row for quest C6: use `item-capacity-comparison-slip` on
+        `item-mosaic-frame` in `room-mark-racks`. This card only consumes both
+        flags.
+      quest: >-
+        C6 sends you from `npc-capacity-auditor` to `room-mark-racks` to use
+        `item-capacity-comparison-slip` on `item-mosaic-frame` before you use the
+        capacity rule on the capacity ladder.
       notes: >-
-        Owner npc-capacity-auditor in room-signal-vault. Depends only on
-        `puzzle-sample-the-wave`, keeping the chain acyclic. The sealed labels
-        hold the 1024 step from the byte upward, and the auditor checks the
-        chain in the room. The task names the bench where the sample was
-        taken, not an ancestor room (N7).
+        Teaching precedes application through the auditor's base two beat and the
+        ladder labels. A missing label gets the flaking warning and a short retry
+        with the ladder intact. Only the base two chain is used, with 1024 at
+        every step from the byte upward, and no 1000 based figure is asserted.
+        Only the mark racks of the ancestor chain are named. The pinned strings
+        below are byte identical across the rooms, NPC and puzzle cards. No
+        answer string is required.
       clues:
         - >-
-          `room-signal-vault` description: "Labels flake. Shelf labels must
-          be sealed with the capacity rule."
+          `room-signal-vault` telegraph text: "Labels flake. Shelf labels must be sealed with the capacity rule."
         - >-
-          `item-capacity-ladder` text: "Labels flake on the upper shelves.
-          Bytes climb in steps of 1024."
+          `npc-capacity-auditor` line: "Use the capacity rule on the capacity ladder. Bit rot only gets in where a label is missing."
+
+  - id: puzzle-sign-the-signals
+    requirements:
+      - { kind: flag-set, flag: wave-sampled }
+      - { kind: flag-set, flag: capacity-sealed }
+    onSolve:
+      - { kind: set-flag, flag: signals-done, value: true }
+      - { kind: complete-topic, topicId: sound-representation }
+      - kind: message
+        text: >-
+          A clean sample has been taken at the sound bench. The shelves are sealed
+          at the capacity ladder. The lift door in the relay hall to the archive
+          loft opens.
+    topicId: sound-representation
+    score: 1
+    hintSequenceId: hint-sign-signals
+    dependsOn: [puzzle-sample-the-wave, puzzle-climb-the-ladder]
+    authoring:
+      room: room-signal-vault
+      pillar: >-
+        P-a, P-c. The lift door in the relay hall to the archive loft opens only
+        after a clean sample has been taken and the shelves are sealed.
+      task: >-
+        You need a clean sample taken at the sound bench and the shelves sealed
+        at the capacity ladder so the lift door in the relay hall to the archive
+        loft opens. Use the sampling wedge on the sound bench before you take a
+        sample. Use the capacity rule on the capacity ladder. One action alone leaves
+        the door shut. When a clean sample has been taken and the shelves are
+        sealed, the lift door opens.
+      producedBy: >-
+        This card writes `signals-done` in its own onSolve. The two consumed flags
+        are written by the rooms.yaml `targetedUses` rows on `item-sound-bench`
+        and `item-capacity-ladder`: use `item-tone-wedge` on the sound bench and
+        use `item-capacity-rule` on the capacity ladder, in
+        `room-signal-vault`. No item card writes `signals-done`.
+      notes: >-
+        It names no later storey. This puzzle completes automatically when both
+        sibling flags hold. A player who stalls is missing one of those actions.
+        The topic choice is flagged as an assumption in the writer report. The
+        pinned strings below are byte identical across the rooms, NPC and puzzle
+        cards. No answer string is required.
+      clues:
+        - >-
+          `npc-wave-sampler` line: "Use the sampling wedge on the sound bench before you take a sample. Seating the wedge takes a clean sample now."
+        - >-
+          `npc-capacity-auditor` line: "When a clean sample has been taken and the shelves are sealed, the lift door in the relay hall opens."
 
   - id: puzzle-bale-the-archive
     requirements:
       - { kind: flag-set, flag: archive-packed }
+      - { kind: flag-set, flag: ratio-size-units }
     onSolve:
       - { kind: complete-topic, topicId: data-compression }
       - kind: message
         text: >-
-          The cord tightens and the press takes the bale. It fit. The
-          archive packs whole and the west port stands open.
+          The ratio measure reading completes the archive record. The ratio is
+          the original size divided by the compressed size. The file is smaller
+          and still usable. The tied bale stands accepted by the press. The west
+          port to the Lexicon Dome stands open.
     topicId: data-compression
     score: 1
     hintSequenceId: hint-bale-archive
-    dependsOn: [puzzle-climb-the-ladder]
+    dependsOn: [puzzle-sign-the-signals]
     authoring:
       room: room-archive-loft
       pillar: >-
-        P-b, P-c and P-d. Packing is smaller only when the file still opens
-        whole, and the press refuses anything loose.
+        P-b, P-c, P-d. The press sets one physical choice against another, and a
+        gloomy sales pitch sells the smaller tray.
       task: >-
-        Choose between the bale press and the rejected shelf, then tie the
-        archive bale tight for the press so the pupil entries pack whole and
-        survive unpacking. The rejected bales are refused with no cost, their
-        tags curling at the corner. The packer beside the press expects trouble
-        and ties the cord correctly anyway.
+        You use the cord on the bale press in `room-archive-loft`. The press
+        rejects loose files. Use the cord on it first. Compression makes a file
+        smaller while leaving it usable. Lossless gives the file back exactly,
+        while lossy reduces the quality. The ratio is the original size divided
+        by the compressed size. You have already worked through the capacity
+        chain on the storey below, and file sizes are measured in those units.
       producedBy: >-
-        The rooms.yaml targetedUses row on `item-bale-cord` targeting
-        `item-bale-press` in `room-archive-loft`, requiring
-        `ratio-size-units` and `quiz-passed:quiz-relay-compression`, sets
-        `archive-packed`.
+        `archive-packed` is written by the rooms.yaml `targetedUses` row on
+        `item-bale-press` in `room-archive-loft`: use `item-bale-cord` on the press.
+        `ratio-size-units` is written by the rooms.yaml `targetedUses` row for
+        quest C7: use `item-ratio-measure` on `item-capacity-ladder` in
+        `room-signal-vault`. This card only consumes both flags.
+      quest: >-
+        C7 sends you from `npc-archive-packer` to `room-signal-vault` to use
+        `item-ratio-measure` on `item-capacity-ladder` before you use the cord
+        on the bale press.
       notes: >-
-        Owner npc-archive-packer in room-archive-loft. Depends only on
-        `puzzle-climb-the-ladder`, keeping the chain acyclic and every puzzle
-        reachable from the root. The deliberate wrong target is
-        `item-rejected-bales`, whose row on the cord answers with a message
-        and no flag, so the decision costs nothing. The loft tape festoons and
-        the press plate both point at a file that opens whole. The task names
-        no ancestor room (N7).
+        Teaching precedes application through the packer's lossy and lossless
+        beat. A loose file is refused with a plain reason and stays in the tray,
+        so the retry is short. The ratio is the original size divided by the
+        compressed size, never the reverse. Only the vault of the ancestor chain
+        is named. The pinned strings below are byte identical across the rooms,
+        NPC and puzzle cards. No answer string is required.
       clues:
         - >-
-          `item-bale-press` text: "The press rejects loose files."
+          `item-bale-press` text: "The press rejects loose files. Use the cord on it first."
         - >-
-          `npc-archive-packer` press clue: "The press rejects loose files
-          and takes a bale tied tight with cord, and a smaller file still
-          has to open whole."
+          `npc-archive-packer` line: "The ratio is the original size divided by the compressed size."

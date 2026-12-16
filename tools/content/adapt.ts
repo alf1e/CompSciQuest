@@ -80,18 +80,15 @@ function isTrue(value: unknown): boolean {
   return value === true;
 }
 
-// A plain string or a block with an array of variants is preserved
-// unchanged, even when the block authors no string default: the renderer
-// catalogue must carry defaultless blocks so their variants print (with
-// an empty Default label on a no-selection repeat). Anything else yields
-// undefined so the caller can apply its existing fallback ('' for a
-// description, omission otherwise). A missing or non-string default
-// stays a malformed card for the schema and validator findings to
-// report, and the adapter still never throws.
+// A plain string or a block with a string default and an array of variants
+// is preserved unchanged; anything else yields undefined so the caller can
+// apply its existing fallback ('' for a description, omission otherwise)
+// and the schema finding stays the only report for a malformed card.
 export function variantTextOf(value: unknown): unknown {
   if (typeof value === 'string') return value;
   const record = asRecord(value);
   if (record === undefined) return undefined;
+  if (typeof record['default'] !== 'string') return undefined;
   return Array.isArray(record['variants']) ? value : undefined;
 }
 
@@ -212,34 +209,6 @@ function entriesOf(
   });
 }
 
-// §5.1 lock fields are copied only when the card supplies them; never
-// materialise undefined. The unlock key list keeps an explicit [] because it
-// declares a lock that accepts no key.
-function lockFieldsOf(
-  item: Record<string, unknown>,
-): Readonly<Record<string, unknown>> {
-  return {
-    ...((item['fixture'] === 'door' || item['fixture'] === 'container') && {
-      fixture: item['fixture'],
-    }),
-    ...(typeof item['lockable'] === 'boolean' && {
-      lockable: item['lockable'],
-    }),
-    ...(typeof item['locked'] === 'boolean' && {
-      locked: item['locked'],
-    }),
-    ...(typeof item['transparent'] === 'boolean' && {
-      transparent: item['transparent'],
-    }),
-    ...(Array.isArray(item['unlockedBy']) && {
-      unlockedBy: item['unlockedBy'],
-    }),
-    ...(typeof item['unlockNudge'] === 'string' && {
-      unlockNudge: item['unlockNudge'],
-    }),
-  };
-}
-
 export function bundleOf(cards: ParsedCardSet): ContentBundle {
   const of = (key: string): readonly Record<string, unknown>[] =>
     cards.cards.flatMap((card) => unpack(card.data[key]));
@@ -356,20 +325,17 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             description: descriptionOf(item['description']),
             initialRoom: text(item['initialRoom']),
             // Preserve the optional §5.2 refusal only when the card supplies a
-            // plain string or a record whose variants is an array (including a
-            // missing or non-string default, which the schema finding
-            // reports); never materialise an explicit `undefined` under
-            // exactOptionalPropertyTypes.
+            // plain string or a well-formed variant block; never materialise an
+            // explicit `undefined` under exactOptionalPropertyTypes.
             ...(refusalText !== undefined && {
               refusalText: refusalText as string,
             }),
             ...(useText && { useText }),
             ...(interactionText && { interactionText }),
             // Preserve the optional §5.2 unlock success prose only when the card
-            // supplies a plain string or a record whose variants is an array
-            // (including a missing or non-string default, which the schema
-            // finding reports); never materialise an explicit `undefined`
-            // under exactOptionalPropertyTypes.
+            // supplies a plain string or a well-formed variant block; never
+            // materialise an explicit `undefined` under
+            // exactOptionalPropertyTypes.
             ...(unlockText !== undefined && {
               unlockText: unlockText as string,
             }),
@@ -384,18 +350,28 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             ...(Array.isArray(item['targetedPuts']) && {
               targetedPuts: item['targetedPuts'],
             }),
-            // Copy the authored take claim rows verbatim too; omit the field
-            // when the card has none so no value is invented.
-            ...(Array.isArray(item['targetedTakes']) && {
-              targetedTakes: item['targetedTakes'],
+            // §5.1 lock fields are copied only when the card supplies them;
+            // never materialise undefined. The unlock key list keeps an explicit
+            // [] because it declares a lock that accepts no key.
+            ...((item['fixture'] === 'door' ||
+              item['fixture'] === 'container') && {
+              fixture: item['fixture'],
             }),
-            // Copy the authored verb aliases verbatim, including an empty
-            // array; omit the field when the card supplies none so no value
-            // is invented under exactOptionalPropertyTypes (§5.2).
-            ...(Array.isArray(item['verbAliases']) && {
-              verbAliases: item['verbAliases'],
+            ...(typeof item['lockable'] === 'boolean' && {
+              lockable: item['lockable'],
             }),
-            ...lockFieldsOf(item),
+            ...(typeof item['locked'] === 'boolean' && {
+              locked: item['locked'],
+            }),
+            ...(Array.isArray(item['unlockedBy']) && {
+              unlockedBy: item['unlockedBy'],
+            }),
+            // §5.1: copy the authored bare-unlock nudge verbatim and omit the
+            // field when the card has none; never materialise an explicit
+            // `undefined` under exactOptionalPropertyTypes.
+            ...(typeof item['unlockNudge'] === 'string' && {
+              unlockNudge: item['unlockNudge'],
+            }),
             // The top-level marker is copied to the canonical item; a key under
             // authoring: never reaches this field (content-toolchain.md §5).
             ...(item['collection'] === 'duck' && {

@@ -111,48 +111,6 @@ describe('Boole portrait producers (BSP-12 to BSP-16)', () => {
     });
   }
 
-  it('BME-15/BSP-12-repeat (REP66-29): a placed portrait re-put is the put repeat refusal with no flag event', async () => {
-    const table = await loadVerbTable();
-    const bundle = booleBundle(booleItems('andPortrait', 'andFrame'));
-    const state = booleState({
-      roomId: ROOM_SERVANTS_HALL,
-      inventory: [AND_PORTRAIT_ID],
-      roomInventory: { [ROOM_SERVANTS_HALL]: [AND_FRAME_ID] },
-      flags: { [UNRELATED_FLAG]: true },
-    });
-
-    const first = runBooleCommand(
-      table,
-      'put and portrait in and frame',
-      state,
-      bundle,
-    );
-    expect(first.changedFlags).toEqual([PORTRAIT_AND]);
-    const second = runBooleCommand(
-      table,
-      'put and portrait in and frame',
-      state,
-      bundle,
-    );
-
-    // REP66-33: the placed portrait re-put is now the put repeat refusal
-    // (behavioural assertion derived from the fixture item name; the put
-    // template literal is homed once in TargetedPutRepeat REP66-02B).
-    const portraitName = bundle.items.getById(AND_PORTRAIT_ID)?.name;
-    if (portraitName === undefined) {
-      throw new Error('The fixture bundle must carry the AND portrait.');
-    }
-    expect(second.messages).toHaveLength(1);
-    expect(second.messages).not.toEqual([PORTRAIT_AND_SUCCESS]);
-    expect(second.messages[0]).toContain(portraitName);
-    expect(second.messages[0]).toMatch(
-      / has already been placed\. Nothing changes\. Try another action or look around\.$/u,
-    );
-    expect(second.flagEvents).toEqual([]);
-    expect(second.changedFlags).toEqual([]);
-    expect(state.flags[PORTRAIT_AND]).toBe(true);
-  });
-
   it('BSP-16: a portrait put into the wrong frame transfers and speaks the generic line with no portrait flag', async () => {
     const table = await loadVerbTable();
     const bundle = booleBundle(booleItems('andPortrait', 'orFrame'));

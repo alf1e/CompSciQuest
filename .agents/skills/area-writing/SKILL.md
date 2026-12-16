@@ -28,7 +28,7 @@ reading list applies.
   sets its flag; the duck contract applied where the area teaches
   ([areas.md §3](../../../docs/developer/areas.md#the-duck-collectible)). No
   `todo` placeholder and no stub.
-- **Playable.** Rewrite descriptions to the full
+- **Playable.** Expand descriptions to the full
   [confirmed-pattern](../../../docs/developer/areas.md#confirmed-patterns)
   depth without changing IDs, flags, exits, clue placements, topic IDs or
   coverage.

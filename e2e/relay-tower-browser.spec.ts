@@ -39,7 +39,6 @@ interface SeedState {
     answers: number[];
   };
   quizAttempts: Record<string, number>;
-  counters: Record<string, number>;
   progress: Array<{
     worldId: string;
     areaId: string;
@@ -74,31 +73,6 @@ function authoredHint(id: string): string {
   if (text === undefined) throw new Error(`Missing authored hint ${id}`);
   return text.slice(0, 60);
 }
-
-// Level 1 unlocks on genuine stuck evidence the card declares, so the seed
-// reads the threshold from the authored condition instead of repeating the
-// counter name. The first failed-attempts branch is the quiz evidence the
-// ladder resolves in a hall with no active quiz.
-function binStuckEvidence(): Record<string, number> {
-  const levelOne = hints
-    .find((entry) => entry.id === 'hint-bin-values')
-    ?.levels.find((level) => level.level === 1);
-  if (levelOne === undefined)
-    throw new Error('Missing authored level 1 for hint-bin-values');
-  const unlock = levelOne.unlock;
-  const branches = unlock.kind === 'any' ? unlock.of : [unlock];
-  const evidence = branches.find(
-    (branch) =>
-      branch.kind === 'counter-at-least' &&
-      branch.key.startsWith('failed-attempts:'),
-  );
-  if (evidence === undefined || evidence.kind !== 'counter-at-least') {
-    throw new Error('Authored bin ladder level 1 has no failed attempt');
-  }
-  return { [evidence.key]: evidence.value };
-}
-
-const BIN_STUCK_EVIDENCE = binStuckEvidence();
 
 function hallPreconditions(state: SeedState): void {
   const area = areas.find((entry) => entry.id === RELAY_AREA_ID);
@@ -232,12 +206,6 @@ test.describe('Relay Tower browser behaviour', () => {
     const binFragment = authoredHint('hint-bin-values');
     await seedFromLiveSave(page, (state) => {
       hallPreconditions(state);
-      // Level 1 of the bin ladder opens on two failed types-quiz attempts,
-      // the only evidence left once the quiz itself is cleared.
-      state.counters = {
-        ...state.counters,
-        ...BIN_STUCK_EVIDENCE,
-      };
       state.hints = {};
       state.quiz = { questionIds: [], index: 0, correctCount: 0, answers: [] };
       state.quizAttempts = {};
@@ -266,12 +234,6 @@ test.describe('Relay Tower browser behaviour', () => {
     const tallyFragment = authoredHint('hint-tally-carries');
     await seedFromLiveSave(page, (state) => {
       hallPreconditions(state);
-      // The explicit hint below restores the bin ladder, so its authored
-      // level 1 needs the same failed-attempt evidence as the row above.
-      state.counters = {
-        ...state.counters,
-        ...BIN_STUCK_EVIDENCE,
-      };
       // Continue is a state replacement, so it clears the rendered hint view
       // (application-and-ui.md §7.2). Only the unrelated tally ladder is
       // seeded; the bin ladder is shown again below with a live hint command.

@@ -1,6 +1,6 @@
 // Turn accounting and browser-facing authored producer acceptance for ITEM-USE-11
 // and E2E-3. Every collaborator is injected; no browser or real storage is used.
-// The accepted Relay Tower set has eight puzzles.
+// The accepted Relay Tower set has nine puzzles.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
@@ -31,7 +31,6 @@ const EXPECTED_FLAGS: readonly string[] = [
   'archive-packed',
   'marks-done',
   'signals-done',
-  'shift-demonstrated',
 ];
 
 const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
@@ -41,15 +40,15 @@ const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
     heldItems: ['item-type-legend'],
     flag: 'type-sorted',
     puzzleId: 'puzzle-bin-the-values',
-    extraFlags: { 'quiz-passed:quiz-relay-types': true },
+    extraFlags: { 'boolean-bit-linked': true },
   },
   {
-    raw: 'use tally rod on carry lamp',
+    raw: 'use carry token on carry lamp',
     roomId: 'room-counting-deck',
-    heldItems: ['item-tally-rod'],
+    heldItems: ['item-carry-token'],
     flag: 'counting-done',
     puzzleId: 'puzzle-tally-the-carries',
-    extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
+    extraFlags: { 'integer-binary-linked': true },
   },
   {
     raw: 'use stamp pad on glyph tile',
@@ -65,11 +64,15 @@ const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
     heldItems: ['item-glyph-tile'],
     flag: 'mosaic-framed',
     puzzleId: 'puzzle-frame-the-mosaic',
-    extraFlags: {
-      'glyphs-verified': true,
-      'character-code-binary': true,
-      'quiz-passed:quiz-relay-graphics': true,
-    },
+    extraFlags: { 'pixel-colour-binary': true },
+  },
+  {
+    raw: 'use stamp pad on glyph tile',
+    roomId: 'room-mark-racks',
+    heldItems: ['item-stamp-pad', 'item-glyph-tile'],
+    flag: 'glyphs-verified',
+    puzzleId: 'puzzle-file-the-marks',
+    extraFlags: { 'mosaic-framed': true, 'pixel-colour-binary': true },
   },
   {
     raw: 'use tone wedge on sound bench',
@@ -77,7 +80,7 @@ const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
     heldItems: ['item-tone-wedge'],
     flag: 'wave-sampled',
     puzzleId: 'puzzle-sample-the-wave',
-    extraFlags: { 'quiz-passed:quiz-relay-sound': true },
+    extraFlags: { 'bit-depth-sound-image': true },
   },
   {
     raw: 'use capacity rule on capacity ladder',
@@ -85,33 +88,23 @@ const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
     heldItems: ['item-capacity-rule'],
     flag: 'capacity-sealed',
     puzzleId: 'puzzle-climb-the-ladder',
-    extraFlags: {
-      'storage-units-image': true,
-      'wave-sampled': true,
-      'quiz-passed:quiz-relay-capacity': true,
-    },
+    extraFlags: { 'storage-units-image': true },
   },
   {
-    raw: 'use baling cord on bale press',
+    raw: 'use tone wedge on sound bench',
+    roomId: 'room-signal-vault',
+    heldItems: ['item-tone-wedge'],
+    flag: 'wave-sampled',
+    puzzleId: 'puzzle-sign-the-signals',
+    extraFlags: { 'capacity-sealed': true },
+  },
+  {
+    raw: 'use bale cord on bale press',
     roomId: 'room-archive-loft',
     heldItems: ['item-bale-cord'],
     flag: 'archive-packed',
     puzzleId: 'puzzle-bale-the-archive',
-    extraFlags: {
-      'ratio-size-units': true,
-      'quiz-passed:quiz-relay-compression': true,
-    },
-  },
-  {
-    raw: 'use tally rod',
-    roomId: 'room-counting-deck',
-    heldItems: ['item-tally-rod'],
-    flag: 'shift-demonstrated',
-    puzzleId: 'puzzle-shift-the-tally',
-    extraFlags: {
-      'counting-done': true,
-      'quiz-passed:quiz-relay-conversion': true,
-    },
+    extraFlags: { 'ratio-size-units': true },
   },
 ];
 
@@ -120,10 +113,11 @@ const EXPECTED_PUZZLES: readonly string[] = [
   'puzzle-tally-the-carries',
   'puzzle-verify-the-glyphs',
   'puzzle-frame-the-mosaic',
+  'puzzle-file-the-marks',
   'puzzle-sample-the-wave',
   'puzzle-climb-the-ladder',
+  'puzzle-sign-the-signals',
   'puzzle-bale-the-archive',
-  'puzzle-shift-the-tally',
 ];
 
 function hasStateChange(batch: readonly GameEvent[]): boolean {
@@ -154,9 +148,7 @@ function solvedPuzzles(batch: readonly GameEvent[]): string[] {
 describe('authored item-command turns', () => {
   it('ITEM-USE-11: USE and PUT advance exactly one turn and blocked attempts emit friendly text with gameplay state unchanged', () => {
     const validUse = authoredGame({
-      state: producerState('room-switch-gallery', ['item-clock-key'], {
-        extraFlags: { 'quiz-passed:quiz-relay-prologue': true },
-      }),
+      state: producerState('room-switch-gallery', ['item-clock-key']),
     });
     const useBefore = readSave(validUse.game, validUse.storage).dto.state;
     validUse.bus.batches.length = 0;
@@ -219,7 +211,7 @@ describe('authored item-command turns', () => {
 });
 
 describe('authored producer acceptance', () => {
-  it('E2E-3: the accepted USE and handoff commands set all producer flags and emit all eight Relay Tower puzzle completions', () => {
+  it('E2E-3: the accepted USE and handoff commands set all producer flags and emit all nine Relay Tower puzzle completions', () => {
     const observations = PRODUCER_CASES.map((testCase) =>
       observeProducer(testCase),
     );

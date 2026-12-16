@@ -29,14 +29,21 @@ import {
   emitPuzzleEdges,
   emitTopicEdges,
 } from './graph/rules.ts';
-import { emitEngineVerbEdges } from './graph/tables.ts';
+import {
+  emitEngineVerbEdges,
+  emitTableEdges,
+  emitTableFlagNodes,
+  type InteractionGraphSources,
+} from './graph/tables.ts';
 import type { Context, InteractionGraph } from './graph/types.ts';
 
 export type { GraphLink, GraphNode, InteractionGraph } from './graph/types.ts';
+export type { InteractionGraphSources } from './graph/tables.ts';
 
 export function emitInteractionGraph(
   build: BuiltCatalogues,
   index: LineIndex,
+  sources: InteractionGraphSources = {},
 ): InteractionGraph {
   const context: Context = {
     build,
@@ -53,6 +60,8 @@ export function emitInteractionGraph(
   collectRuleFlags(context);
   collectFlagsFromVariants(context);
   emitFlagNodes(context);
+  emitTableFlagNodes(context, sources);
+  emitTableEdges(context, sources);
   emitEngineVerbEdges(context);
   emitContainmentEdges(context);
   emitRoomEdges(context);

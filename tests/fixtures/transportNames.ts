@@ -165,6 +165,7 @@ export function transportBundle(
       {
         id: 'talking',
         stateDesc: 'Waiting to speak.',
+        specialDesc: 'A figure waits.',
       },
     ]),
   };

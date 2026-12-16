@@ -7,12 +7,7 @@
 // and CSS-flex clauses stay with Browser QA), FS7-12, FS8-03, FS8-10/29
 // (rendered legs), FS8-35, FS8-36, FS8-37, FS8-38, FS8-41, FS8-42,
 // FS8-43, FS8-44, FS8-46, FS8-47, FS8-50, FS8-51 (narrow leg; wide leg
-// and focus treatment stay with Browser QA). The FS8 rendered legs for
-// the sidebar are superseded by the pure verb index (E2E-57-01…09 in
-// .opencode/scratchpad/branch-matrix.md): concrete entries such as
-// `talk-to ai`, `open practice cabinet` and `answer <n>` are replaced
-// by bare verb templates (`talk-to␣`, `open␣`, `answer␣`), exact
-// intransitive words and select ranges.
+// and focus treatment stay with Browser QA).
 import { expect, test, type Page } from 'playwright/test';
 import {
   authoredQuizQuestionIds,
@@ -97,7 +92,7 @@ test.describe('first-steps guidance surfaces', () => {
     expect(errors(), 'no console errors').toEqual([]);
   });
 
-  test('E2E-57-01 E2E-57-02 E2E-57-03 E2E-57-04 E2E-57-07 FS8-35/41/42/43/44 FS8-46 FS7-11-rendered-part FS7-12-rendered-part FS5-01-rendered — Arrival verb-index click-fill, then Enter button opens the conversation with no bracketed prompt', async ({
+  test('FS8-35/41/42/43/44 FS8-46 FS7-11-rendered-part FS7-12-rendered-part FS5-01-rendered — Arrival sidebar click-fill, then Enter button opens the conversation with no bracketed prompt', async ({
     page,
   }) => {
     await startNewGame(page);
@@ -151,14 +146,6 @@ test.describe('first-steps guidance surfaces', () => {
       const code = (codeText ?? '').trim();
       expect((buttonText ?? '').trim()).toBe(code);
     }
-    // E2E-57-03/04: raw code textContent is untrimmed — transitive
-    // templates carry exactly one trailing space; the Arrival index is
-    // exact, in authored exit order (east before south), with no
-    // concrete entity command.
-    await expect
-      .poll(() => panel.locator('button code').allTextContents())
-      .toEqual(['talk-to ', 'examine ', 'east', 'south', 'look', 'inventory']);
-    expect(await commandReferenceCodes(page)).not.toContain('talk-to ai');
 
     // FS7-11: the Enter button sits inside .terminal after the input and
     // starts disabled on the empty input (playtest S1).
@@ -184,43 +171,18 @@ test.describe('first-steps guidance surfaces', () => {
     expect(terminalOrder.inTerminal).toBe(true);
     expect(terminalOrder.afterInput).toBe(true);
 
-    // E2E-57-02: intransitive entries fill their exact word with no
-    // trailing space, focus the input and submit nothing.
-    for (const word of ['east', 'look', 'inventory']) {
-      const countBefore = await transcriptCount(page);
-      const wordEntry = await commandReferenceEntry(page, word);
-      await wordEntry.click();
-      await expect(commandInput(page)).toHaveValue(word);
-      await expect(commandInput(page)).toBeFocused();
-      await expect(enter).toBeEnabled();
-      expect(await transcriptCount(page)).toBe(countBefore);
-      await commandInput(page).fill('');
-    }
-    await expect(enter).toBeDisabled();
-
-    // E2E-57-01: a transitive entry fills the verb plus exactly one
-    // trailing space (proved by the untrimmed input value), focuses,
-    // enables Enter and submits nothing — no turn is consumed.
+    // Sidebar click-to-fill at Arrival (S3): fills and focuses, submits
+    // nothing, transcript unchanged.
+    await expect
+      .poll(() => commandReferenceCodes(page))
+      .toContain('talk-to ai');
     const before = await transcriptCount(page);
-    const examineEntry = await commandReferenceEntry(page, 'examine');
-    await examineEntry.click();
-    await expect(commandInput(page)).toHaveValue('examine ');
-    await expect(commandInput(page)).toBeFocused();
-    await expect(enter).toBeEnabled();
-    expect(await transcriptCount(page)).toBe(before);
-    await commandInput(page).fill('');
-
-    // E2E-57-04: clicking talk-to␣ at Arrival fills only the template;
-    // the player completes the target by typing before submitting.
-    const talkEntry = await commandReferenceEntry(page, 'talk-to');
+    const talkEntry = await commandReferenceEntry(page, 'talk-to ai');
     await talkEntry.click();
-    await expect(commandInput(page)).toHaveValue('talk-to ');
+    await expect(commandInput(page)).toHaveValue('talk-to ai');
     await expect(commandInput(page)).toBeFocused();
     await expect(enter).toBeEnabled();
     expect(await transcriptCount(page)).toBe(before);
-    await expect(page.locator('.conversation-panel')).toBeHidden();
-    await commandInput(page).pressSequentially('ai');
-    await expect(commandInput(page)).toHaveValue('talk-to ai');
 
     // Enter BUTTON submit (S4, FS7-12): same echo seam as a typed Enter.
     await clickEnterButton(page);
@@ -233,19 +195,9 @@ test.describe('first-steps guidance surfaces', () => {
     ).toBeVisible();
     await expect(conversation.locator('p').last()).toHaveText(CHROME_HINT);
 
-    // FS8-46/E2E-57-07 (S6/S8): in conversation the sidebar shows only
-    // the select range and `bye`; clicking `bye` fills exactly `bye` —
-    // the conversation stays open and nothing is submitted until the
-    // player submits the fill. The range reflects the rendered menu, so
-    // derive it from the option count instead of pinning a content count
-    // (on the first Arrival conversation the follow-ups are still gated
-    // on why-here's learn-topic effect).
-    const optionCount = await page
-      .locator('.conversation-options button')
-      .count();
-    await expect
-      .poll(() => panel.locator('button code').allTextContents())
-      .toEqual([`1-${optionCount}`, 'bye']);
+    // FS8-46 (S6/S8): in conversation the sidebar `bye` entry click-fills
+    // like any other entry — the conversation stays open and nothing is
+    // submitted until the player submits the fill.
     const beforeBye = await transcriptCount(page);
     const byeEntry = await commandReferenceEntry(page, 'bye');
     await byeEntry.click();
@@ -287,9 +239,8 @@ test.describe('first-steps guidance surfaces', () => {
       .toContain(START_ROOM_TITLE);
     await expect
       .poll(() => commandReferenceCodes(page))
-      .toEqual(['talk-to', 'examine', 'east', 'south', 'look', 'inventory']);
+      .toContain('talk-to ai');
     const codes = await commandReferenceCodes(page);
-    expect(codes).not.toContain('talk-to ai');
     expect(codes).not.toContain('talk-to custodian');
   });
 
@@ -310,7 +261,7 @@ test.describe('first-steps guidance surfaces', () => {
     expect(transcriptLines.join('\n')).not.toContain(CHROME_HINT);
 
     // Derive the printed index from the rendered order (S4/S7: the
-    // "Why am I here?" pick echoes > 1 and retires that `once` line).
+    // "Why am I here?" pick echoes > 1 and loses that line).
     const labels = await page
       .locator('.conversation-options button')
       .allTextContents();
@@ -327,22 +278,9 @@ test.describe('first-steps guidance surfaces', () => {
     await expect(
       page.getByRole('button', { name: 'Why am I here?', exact: true }),
     ).toHaveCount(0);
-    // why-here is `once`, and its learn-topic effect activates the three
-    // nested follow-ups, so the menu keeps the other standing options and
-    // adds those three.
-    const followUps = [
-      'Do you know anything about the ducks?',
-      'What happens if I fail?',
-      'Why is there no recycling bin?',
-    ];
     await expect(page.locator('.conversation-options button')).toHaveCount(
-      labels.length - 1 + followUps.length,
+      labels.length - 1,
     );
-    for (const label of followUps) {
-      await expect(
-        page.getByRole('button', { name: label, exact: true }),
-      ).toBeVisible();
-    }
     // FS8-50 focus return (playtest Finding 2, fixed in fs8-playtest-fixes):
     // after a menu click the command input owns focus again.
     await expect(commandInput(page)).toBeFocused();
@@ -351,7 +289,7 @@ test.describe('first-steps guidance surfaces', () => {
     );
   });
 
-  test('E2E-57-05 FS8-29-rendered FS8-10-rendered-legs — guided cabinet sequence: unlock, then open, then close templates stage by stage', async ({
+  test('FS8-29-rendered FS8-10-rendered-legs — guided cabinet sequence: open after unlock, close after open', async ({
     page,
   }) => {
     await startNewGame(page);
@@ -359,14 +297,6 @@ test.describe('first-steps guidance surfaces', () => {
     await waitForLine(page, 'Intake Bay');
     await submit(page, 'east');
     await waitForLine(page, 'Demonstration Ward');
-
-    // Demonstration Ward entry (issue #57 evidence): the first entry is
-    // the bare talk-to template wherever mateo, kofi and the AI stand;
-    // no concrete entity command appears anywhere in the index.
-    await expect
-      .poll(() => commandReferenceCodes(page))
-      .toEqual(['talk-to', 'examine', 'take', 'use', 'west', 'north']);
-
     await submit(page, 'examine cat');
     await waitForLine(page, '> examine cat');
     await submit(page, 'take hat');
@@ -375,82 +305,57 @@ test.describe('first-steps guidance surfaces', () => {
     await waitForLine(page, '> put hat on cat');
     await submit(page, 'take practice key');
     await waitForLine(page, '> take practice key');
-
-    // Stage 1: carrying the practice key, the sidebar offers unlock␣
-    // and not open␣ (the cabinet is still locked).
-    let codes = await commandReferenceCodes(page);
-    expect(codes).toContain('unlock');
-    expect(codes).not.toContain('open');
-
     await submit(page, 'unlock practice key with practice cabinet');
     await waitForLine(page, '> unlock practice key with practice cabinet');
 
-    // Stage 2 (FS8-29/FS8-10 amended): after the unlock the sidebar
-    // offers the bare open␣ template within the six-entry cap, and
-    // neither unlock␣ nor close␣.
+    // Finding 1 regression (FS8-29 priority revision): after the unlock
+    // the sidebar must offer the guided `open practice cabinet` within
+    // the six-entry cap.
     await expect
       .poll(() => commandReferenceCodes(page), {
-        message: 'sidebar offers open template after unlock',
+        message: 'sidebar offers open practice cabinet after unlock',
       })
-      .toContain('open');
-    codes = await commandReferenceCodes(page);
-    expect(codes).not.toContain('unlock');
-    expect(codes).not.toContain('close');
+      .toContain('open practice cabinet');
 
-    // Clicking open␣ fills only `open ` (one trailing space, proved by
-    // the untrimmed input value); the player appends the target name.
     const before = await transcriptCount(page);
-    const openEntry = await commandReferenceEntry(page, 'open');
+    const openEntry = await commandReferenceEntry(
+      page,
+      'open practice cabinet',
+    );
     await openEntry.click();
-    await expect(commandInput(page)).toHaveValue('open ');
+    await expect(commandInput(page)).toHaveValue('open practice cabinet');
     await expect(commandInput(page)).toBeFocused();
     expect(await transcriptCount(page)).toBe(before);
-    await commandInput(page).pressSequentially('practice cabinet');
-    await expect(commandInput(page)).toHaveValue('open practice cabinet');
 
     await clickEnterButton(page);
     await waitForLine(page, 'You open it.');
 
-    // Stage 3: after opening, close␣ is present alongside put␣, and
-    // open␣ is gone.
     await expect
       .poll(() => commandReferenceCodes(page), {
-        message: 'sidebar offers close template after opening',
+        message: 'sidebar offers close practice cabinet after opening',
       })
-      .toContain('close');
-    codes = await commandReferenceCodes(page);
-    expect(codes).toContain('put');
-    expect(codes).not.toContain('open');
+      .toContain('close practice cabinet');
   });
 
-  test('E2E-57-06 FS8-03 FS8-47 — orientation quiz sidebar shows only the range and answer template; click-fill consumes nothing, then a derived typed answer advances', async ({
+  test('FS8-03 FS8-47 — orientation quiz sidebar shows only answer forms; click-fill consumes nothing, then a derived typed answer advances', async ({
     page,
   }) => {
     await seedOrientationQuiz(page);
 
-    // FS8-03/E2E-57-06 rendered: Talking only, exactly the select
-    // range and the `answer␣` template (raw text proves the space).
+    // FS8-03 rendered: Talking only, exactly the two answer forms.
     await expect
       .poll(() => commandReferenceCodes(page))
-      .toEqual(['1-4', 'answer']);
-    await expect
-      .poll(() =>
-        commandReferencePanel(page).locator('button code').allTextContents(),
-      )
-      .toEqual(['1-4', 'answer ']);
+      .toEqual(expect.arrayContaining(['1-4', 'answer <n>']));
+    expect(await commandReferenceCodes(page)).toHaveLength(2);
     await expect(page.locator('.quiz-panel')).toContainText('Question 1 of 4');
 
-    // FS8-47/E2E-57-06 (S49/S50): each entry click-fills its exact
-    // string (untrimmed input value) and focuses, but consumes no
-    // answer (log and question unchanged).
-    for (const [form, fill] of [
-      ['answer', 'answer '],
-      ['1-4', '1-4'],
-    ] as const) {
+    // FS8-47 (S49/S50): each entry click-fills its literal form and
+    // focuses, but consumes no answer (log and question unchanged).
+    for (const form of ['answer <n>', '1-4']) {
       const before = await transcriptCount(page);
       const formEntry = await commandReferenceEntry(page, form);
       await formEntry.click();
-      await expect(commandInput(page)).toHaveValue(fill);
+      await expect(commandInput(page)).toHaveValue(form);
       await expect(commandInput(page)).toBeFocused();
       expect(await transcriptCount(page)).toBe(before);
       await expect(page.locator('.quiz-panel')).toContainText(
@@ -458,7 +363,7 @@ test.describe('first-steps guidance surfaces', () => {
       );
     }
 
-    // Typed `answer N` with the number derived from the displayed
+    // Typed `answer <n>` with the number derived from the displayed
     // prompt (S51 form): evaluated, and the quiz advances.
     const correct = await displayedCorrectAnswer(page, ORIENTATION_QUIZ_ID);
     const beforeAnswer = await transcriptCount(page);
@@ -470,11 +375,11 @@ test.describe('first-steps guidance surfaces', () => {
     const codesAfter = await commandReferenceCodes(page);
     expect(codesAfter.toSorted((a, b) => a.localeCompare(b))).toEqual([
       '1-4',
-      'answer',
+      'answer <n>',
     ]);
   });
 
-  test('E2E-57-08 FS8-36 FS8-37 — Help tab hides the panel, Saves tab hides it behind the save controls, Game tab restores the identical verb index', async ({
+  test('FS8-36 FS8-37 — Help tab hides the panel, Saves tab hides it behind the save controls, Game tab restores it', async ({
     page,
   }) => {
     await startNewGame(page);
@@ -496,7 +401,7 @@ test.describe('first-steps guidance surfaces', () => {
     expect(await commandReferenceCodes(page)).toEqual(codesBefore);
   });
 
-  test('E2E-57-09 FS8-38-rendered FS8-51-narrow-leg — narrow viewport: panel follows the terminal, the talk-to template click fills, and panel entries stay Tab-reachable', async ({
+  test('FS8-38-rendered FS8-51-narrow-leg — narrow viewport: panel follows the terminal, an entry click fills, and panel entries stay Tab-reachable', async ({
     page,
   }) => {
     await startNewGame(page);
@@ -507,30 +412,20 @@ test.describe('first-steps guidance surfaces', () => {
     const terminal = page.locator('.terminal');
     await expect(terminal).toBeVisible();
 
-    // Placement rides the matchMedia change event (GameWindow
-    // watchCommandReferencePlacement), so poll for the narrow mount
-    // instead of reading it the moment the viewport changes: the panel
-    // is visible in both placements.
-    await expect
-      .poll(
-        async () => {
-          const placement = await panel.evaluate((element) => {
-            const terminalElement = document.querySelector('.terminal');
-            return {
-              inMain: element.closest('main') !== null,
-              afterTerminal:
-                terminalElement !== null &&
-                Boolean(
-                  terminalElement.compareDocumentPosition(element) &
-                  Node.DOCUMENT_POSITION_FOLLOWING,
-                ),
-            };
-          });
-          return placement.inMain && placement.afterTerminal;
-        },
-        { message: 'panel follows the terminal at a narrow viewport' },
-      )
-      .toBe(true);
+    const placement = await panel.evaluate((element) => {
+      const terminalElement = document.querySelector('.terminal');
+      return {
+        inMain: element.closest('main') !== null,
+        afterTerminal:
+          terminalElement !== null &&
+          Boolean(
+            terminalElement.compareDocumentPosition(element) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+          ),
+      };
+    });
+    expect(placement.inMain).toBe(true);
+    expect(placement.afterTerminal).toBe(true);
 
     const panelBox = await panel.boundingBox();
     const terminalBox = await terminal.boundingBox();
@@ -542,12 +437,11 @@ test.describe('first-steps guidance surfaces', () => {
       terminalBox.y + terminalBox.height - 1,
     );
 
-    // Click-to-fill still works narrow (S60/E2E-57-09): the talk-to
-    // template fills `talk-to ` exactly and submits nothing.
+    // Click-to-fill still works narrow (S60).
     const before = await transcriptCount(page);
-    const entry = await commandReferenceEntry(page, 'talk-to');
+    const entry = await commandReferenceEntry(page, 'talk-to ai');
     await entry.click();
-    await expect(commandInput(page)).toHaveValue('talk-to ');
+    await expect(commandInput(page)).toHaveValue('talk-to ai');
     await expect(commandInput(page)).toBeFocused();
     expect(await transcriptCount(page)).toBe(before);
 
@@ -569,15 +463,12 @@ test.describe('first-steps guidance surfaces', () => {
     // in the aside again and stays visible with its entries.
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(panel).toBeVisible();
-    // Same matchMedia relocation on the way back: poll for the aside
-    // mount (the CI flake read placement before the change event ran).
+    const backInAside = await panel.evaluate(
+      (element) => element.closest('aside') !== null,
+    );
+    expect(backInAside).toBe(true);
     await expect
-      .poll(
-        async () =>
-          panel.evaluate((element) => element.closest('aside') !== null),
-        { message: 'panel mounts in the aside at a wide viewport' },
-      )
-      .toBe(true);
-    await expect.poll(() => commandReferenceCodes(page)).toContain('talk-to');
+      .poll(() => commandReferenceCodes(page))
+      .toContain('talk-to ai');
   });
 });

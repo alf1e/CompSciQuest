@@ -8,7 +8,7 @@ import {
   AREA_PATH,
   graphCardSet,
   graphFrom,
-  graphCardSetWithBareRegisterRow,
+  tableSources,
   type GraphLink,
   type GraphNode,
   type InteractionGraph,
@@ -109,9 +109,9 @@ describe('unified locking in the interaction and flag graphs (UL-06, UL-07)', ()
   });
 
   it('UL-07: ENGINE_PRODUCED_PREFIXES is [unlocked:] in the graph and the flag-graph gate', async () => {
-    // Graph side: an engine unlock flag named by a bare card row gets its
-    // producer edge from the item, and the old prefixed spelling does not.
-    const graph = await graphFrom(graphCardSetWithBareRegisterRow());
+    // Graph side: an engine unlock flag named by a table row gets its producer
+    // edge from the item, and the old prefixed spelling does not.
+    const graph = await graphFrom(graphCardSet(), tableSources());
     const flag = nodeOf(graph, `unlocked:${TARGET_ID}`);
     expect(flag.metadata['node_type']).toBe('flag');
     const edge = edgeBetween(

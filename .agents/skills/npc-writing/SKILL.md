@@ -20,13 +20,13 @@ body's cross-cutting reading list applies.
 - **Thin.** A structurally valid card that passes every gate: each actor's
   pinned profile recorded in its `authoring:` fields at
   [Profile depth](../../../docs/developer/npcs.md#profile-depth); actor
-  states with a real `stateDesc`; every topic with a real
+  states with real `stateDesc` and `specialDesc`; every topic with a real
   match, `isActive`, strategy, effects and a non-blank `prompt`; every
   authored topic and node bound with `actorId`; an in-character catch-all per
   actor; `defaultTopicId` on every node; an unproduced node marked
   `authoring.reserved: true` with a reason; terse but in-voice responses; the
   ready state silent; no `todo` placeholder and no stub.
-- **Playable.** Rewrite responses to full A1–A6 depth without changing IDs,
+- **Playable.** Expand responses to full A1–A6 depth without changing IDs,
   flags, effects, gating or node membership.
 - **Enrichment.** Incidental conversation nodes and texture topics only: no
   new flags, quiz starts, spec-topic IDs, scores or coverage claims. New IDs

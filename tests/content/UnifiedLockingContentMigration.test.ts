@@ -121,7 +121,7 @@ describe('authored card migration (UL-62..UL-69)', () => {
     expect(messages).not.toContain('It is locked.');
   });
 
-  it('UL-69: the five fixtures stay lockable and locked by default; the cabinet keeps its key list and the prompt press has an empty unlockedBy', async () => {
+  it('UL-69: the five fixtures stay lockable and locked by default; only the cabinet has unlockedBy', async () => {
     const cards = await parsedZone1();
     const fixtures = [
       CABINET,
@@ -136,11 +136,7 @@ describe('authored card migration (UL-62..UL-69)', () => {
       expect(item['locked'] ?? true, `${id} stays locked`).toBe(true);
     }
     expect(itemOf(cards, CABINET)['unlockedBy']).toEqual([PRACTICE_KEY]);
-    expect(
-      itemOf(cards, PROMPT_PRESS)['unlockedBy'],
-      'item-prompt-press has an empty key list (no key fits)',
-    ).toEqual([]);
-    for (const id of [ORNAMENT_BOX, BACK_DOOR, SEALED_ARCHWAYS]) {
+    for (const id of fixtures.slice(1)) {
       expect(itemOf(cards, id)['unlockedBy'], `${id} has no key list`).toBe(
         undefined,
       );

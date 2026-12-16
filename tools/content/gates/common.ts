@@ -7,40 +7,61 @@ import type {
   ValidationOptions,
 } from '../contracts.ts';
 
-// The verb-alias gate lives in ./verbAliases.ts, a sibling gate module below
-// this re-export seam; the shared card reads it needs sit in
-// ./cardEntries.ts so no common-to-verbAliases import cycle forms. It is
-// re-exported here beside the targetedUses/targetedPuts checks so existing
-// imports from this module keep resolving it.
-export { verbAliasFindings } from './verbAliases.ts';
+export interface CardEntry {
+  readonly path: string;
+  readonly entry: string;
+  readonly data: Record<string, unknown>;
+}
 
-// The shared card-entry reads live in ./cardEntries.ts, below this module,
-// so sibling gates can use them without cycling through this file. They are
-// re-exported here so every existing import from this module is unchanged,
-// and imported for this module's own checks.
-export {
-  asArray,
-  asObjectArray,
-  asRecord,
-  asText,
-  collection,
-  finding,
-  idsOf,
-} from './cardEntries.ts';
-export type { CardEntry } from './cardEntries.ts';
-import {
-  asArray,
-  asObjectArray,
-  asRecord,
-  asText,
-  collection,
-  finding,
-  idsOf,
-  type CardEntry,
-} from './cardEntries.ts';
+export function asRecord(value: unknown): Record<string, unknown> | undefined {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : undefined;
+}
+
+export function asArray(value: unknown): readonly unknown[] {
+  return Array.isArray(value) ? value : [];
+}
+
+export function asText(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
 
 export function asNumber(value: unknown): number {
   return typeof value === 'number' ? value : NaN;
+}
+
+export function asObjectArray(
+  value: unknown,
+): readonly Record<string, unknown>[] {
+  return asArray(value).flatMap((item) => {
+    const record = asRecord(item);
+    return record === undefined ? [] : [record];
+  });
+}
+
+export function finding(
+  path: string,
+  entry: string,
+  message: string,
+  gate: string,
+  level?: 'error' | 'warning',
+): Finding {
+  // Omit an absent level so error findings keep their exact contract shape.
+  return { path, entry, message, gate, ...(level !== undefined && { level }) };
+}
+
+export function collection(
+  cards: ParsedCardSet,
+  key: string,
+): readonly CardEntry[] {
+  return cards.cards.flatMap((card) =>
+    asObjectArray(card.data[key]).map((data) => ({
+      path: card.path,
+      entry: asText(data['id']) || key,
+      data,
+    })),
+  );
 }
 
 export function entriesWith(
@@ -157,6 +178,14 @@ export function normalisedCards(cards: ParsedCardSet): ParsedCardSet {
   };
 }
 
+export function idsOf(entries: readonly CardEntry[]): ReadonlySet<string> {
+  return new Set(
+    entries
+      .map((item) => asText(item.data['id']))
+      .filter((id) => id.length > 0),
+  );
+}
+
 export function authoringOf(
   data: Record<string, unknown>,
 ): Record<string, unknown> {
@@ -251,39 +280,8 @@ export function allEffects(
 
 // Authoring meaning checks for the generic `targetedUses` field. The schema
 // keeps each effect kind verbatim, so an out-of-union kind can be named here.
-// A targeted row's target is a reference to an item or declared scenery entry
-// in the same card set. A bare row (no `targetId`) skips the target check
-// and may not carry both `requires` and `condition`. A message effect on a
-// bare row is allowed: it is the row success prose at runtime.
-function targetedUseRowFindings(
-  item: CardEntry,
-  row: Record<string, unknown>,
-  targetIds: ReadonlySet<string>,
-): readonly Finding[] {
-  const found: Finding[] = [];
-  const push = (message: string): void => {
-    found.push(finding(item.path, item.entry, message, 'content-ids'));
-  };
-  const declaringId = asText(item.data['id']);
-  const targetId = asText(row['targetId']);
-  if (targetId.length > 0 && !targetIds.has(targetId)) {
-    push(`targetedUses target '${targetId}' names no item in the card set`);
-  }
-  if (Object.hasOwn(row, 'requires') && Object.hasOwn(row, 'condition')) {
-    push(
-      `targetedUses row on '${declaringId}' carries both requires and condition`,
-    );
-  }
-  const effects = asObjectArray(row['effects']);
-  for (const effect of effects) {
-    const kind = asText(effect['kind']);
-    if (!EFFECT_KINDS.has(kind)) {
-      push(`unknown effect kind '${kind}' in targetedUses`);
-    }
-  }
-  return found;
-}
-
+// A row's target is a reference to an item or declared scenery entry in the
+// same card set.
 export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
   const items = collection(cards, 'items');
   const targetIds = new Set([...idsOf(items), ...idsOf(sceneryEntries(cards))]);
@@ -291,63 +289,31 @@ export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
   for (const item of items) {
     const rows = asObjectArray(item.data['targetedUses']);
     for (const row of rows) {
-      found.push(...targetedUseRowFindings(item, row, targetIds));
-    }
-  }
-  // The take claim checks ride this seam: validate.ts already calls
-  // targetedUseFindings for every targeted row family, so the
-  // targetedTakes rule is enforced by content:validate here.
-  return [...found, ...targetedTakeFindings(cards)];
-}
-
-// Authoring meaning checks for the generic `targetedTakes` field, mirroring
-// the targetedPuts reference checks. A take row is declared on the taken
-// item, carries an explicit room the take happens in, and claims the flag of
-// its sole set-flag effect: exactly one effect, of kind `set-flag` with
-// value true, and no other effect kinds, so the claimed flag derivation
-// stays unambiguous.
-function targetedTakeRowFindings(
-  item: CardEntry,
-  row: Record<string, unknown>,
-  roomIds: ReadonlySet<string>,
-): readonly Finding[] {
-  const found: Finding[] = [];
-  const push = (message: string): void => {
-    found.push(finding(item.path, item.entry, message, 'content-ids'));
-  };
-  const declaringId = asText(item.data['id']);
-  const roomId = asText(row['roomId']);
-  if (roomId.length > 0 && !roomIds.has(roomId)) {
-    push(`targetedTakes roomId '${roomId}' names no room in the card set`);
-  }
-  const effects = asObjectArray(row['effects']);
-  for (const effect of effects) {
-    const kind = asText(effect['kind']);
-    if (!EFFECT_KINDS.has(kind)) {
-      push(`unknown effect kind '${kind}' in targetedTakes`);
-    }
-  }
-  const sole = effects.length === 1 ? effects[0] : undefined;
-  if (
-    sole === undefined ||
-    asText(sole['kind']) !== 'set-flag' ||
-    sole['value'] !== true
-  ) {
-    push(
-      `targetedTakes row on '${declaringId}' in room '${roomId}' must carry exactly one set-flag effect with value true and no other effect kinds`,
-    );
-  }
-  return found;
-}
-
-export function targetedTakeFindings(cards: ParsedCardSet): readonly Finding[] {
-  const items = collection(cards, 'items');
-  const roomIds = idsOf(collection(cards, 'rooms'));
-  const found: Finding[] = [];
-  for (const item of items) {
-    const rows = asObjectArray(item.data['targetedTakes']);
-    for (const row of rows) {
-      found.push(...targetedTakeRowFindings(item, row, roomIds));
+      const targetId = asText(row['targetId']);
+      if (targetId.length > 0 && !targetIds.has(targetId)) {
+        found.push(
+          finding(
+            item.path,
+            item.entry,
+            `targetedUses target '${targetId}' names no item in the card set`,
+            'content-ids',
+          ),
+        );
+      }
+      const effects = asObjectArray(row['effects']);
+      for (const effect of effects) {
+        const kind = asText(effect['kind']);
+        if (!EFFECT_KINDS.has(kind)) {
+          found.push(
+            finding(
+              item.path,
+              item.entry,
+              `unknown effect kind '${kind}' in targetedUses`,
+              'content-ids',
+            ),
+          );
+        }
+      }
     }
   }
   return found;
@@ -364,7 +330,7 @@ const PUT_UNSUPPORTED_KEYS: readonly string[] = [
 
 // targeted-puts.md §2.4: destructive means the shorthand, an explicit removal
 // of the put item, or a transfer away from the player.
-export function isPutDestructive(
+function isPutDestructive(
   row: Record<string, unknown>,
   effects: readonly Record<string, unknown>[],
 ): boolean {

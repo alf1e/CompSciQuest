@@ -1,4 +1,4 @@
-// Contract owned by this file: SpecTopicCatalogue lookup by id, room and area.
+// Canonical contract from application-and-ui.md §8.
 import type { SpecTopic } from './SpecTopic';
 
 export interface SpecTopicCatalogue {

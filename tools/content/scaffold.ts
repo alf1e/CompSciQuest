@@ -14,7 +14,6 @@ const FILES: Readonly<Record<string, string>> = {
   puzzles: 'puzzles.yaml',
   hazards: 'hazards.yaml',
   hints: 'hints.yaml',
-  quests: 'quests.yaml',
 };
 
 // Authoring rule IDs printed in each scaffold header (content-toolchain.md §3).
@@ -24,7 +23,6 @@ const RULES: Readonly<Record<string, string>> = {
   puzzles: 'N6, P2',
   hazards: 'H1',
   hints: 'H2, H3',
-  quests: 'D2, D4 (quests.md §2, §5)',
 };
 
 // Plural file groups to the singular values of the schema `kind` enum
@@ -36,7 +34,6 @@ const SCAFFOLD_KINDS: Readonly<Record<string, string>> = {
   puzzles: 'puzzle',
   hazards: 'hazard',
   hints: 'hint',
-  quests: 'quest',
 };
 
 function header(kind: string, areaId: string, rules: string): string {
@@ -118,7 +115,7 @@ function bodyFor(kind: string): readonly string[] {
       return [
         '# actors: id, aliases, initialStateId (C1, C6)',
         'actors: []',
-        '# actorStates: id, stateDesc; no greeting on ready (C6)',
+        '# actorStates: id, stateDesc, specialDesc; no greeting on ready (C6)',
         'actorStates: []',
         '# conversationTopics: id, actorId, match, isActive, responses, prompt (C3, C6)',
         'conversationTopics: []',
@@ -153,13 +150,6 @@ function bodyFor(kind: string): readonly string[] {
         '# hintSequences: targets, levels, cooldownTurns (H2, H3)',
         'hintSequences: []',
         '# unlock keys: failed-attempts:<quizId> or turns-since:<puzzleId> (H3)',
-      ];
-    }
-    case 'quests': {
-      return [
-        '# Contract: docs/developer/quests.md §2-§5 (D2, D4)',
-        '# todo: outline-first quest content lands in the pilot slice',
-        'quests: []',
       ];
     }
     default: {

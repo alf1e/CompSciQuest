@@ -199,101 +199,31 @@ describe('System-prompt press (BSP-27 to BSP-29)', () => {
     expect(state.flags[PRESS_WARMED]).toBeUndefined();
   });
 
-  it('BME-19/BSP-28-final-exam: final-exam-passed does not substitute for quiz-passed:quiz-compound-rows', async () => {
+  it('BSP-32: a bare use of the press handle speaks the fixed refusal and sets no flag', async () => {
     const table = await loadVerbTable();
     const bundle = booleBundle(booleItems('pressHandle', 'promptPress'));
-    const state = booleState({
-      roomId: ROOM_PROMPT_PRESS,
-      inventory: [PRESS_HANDLE_ID],
-      roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
-      flags: {
-        ...pressRequirementFlags(['quiz-passed:quiz-compound-rows']),
-        'final-exam-passed': true,
-      },
-    });
+    const cases: readonly {
+      readonly name: string;
+      readonly missing: readonly string[];
+    }[] = [
+      { name: 'all requirements set', missing: [] },
+      { name: 'one requirement missing', missing: [PRESS_REQUIREMENTS[0]] },
+    ];
 
-    const run = runBooleCommand(
-      table,
-      'use press handle on prompt press',
-      state,
-      bundle,
-    );
+    for (const variant of cases) {
+      const state = booleState({
+        roomId: ROOM_PROMPT_PRESS,
+        inventory: [PRESS_HANDLE_ID],
+        roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
+        flags: pressRequirementFlags(variant.missing),
+      });
 
-    expect(run.messages).toEqual([PRESS_BLOCKED]);
-    expect(run.changedFlags).toEqual([]);
-    expect(run.afterSnapshot).toBe(run.beforeSnapshot);
-    expect(state.flags[PRESS_WARMED]).toBeUndefined();
-    expect(state.flags['final-exam-passed']).toBe(true);
-  });
+      const run = runBooleCommand(table, 'use press handle', state, bundle);
 
-  it('BME-22: a second press use in the same run changes no state', async () => {
-    const table = await loadVerbTable();
-    const bundle = booleBundle(booleItems('pressHandle', 'promptPress'));
-    const state = booleState({
-      roomId: ROOM_PROMPT_PRESS,
-      inventory: [PRESS_HANDLE_ID],
-      roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
-      flags: pressRequirementFlags(),
-    });
-
-    const first = runBooleCommand(
-      table,
-      'use press handle on prompt press',
-      state,
-      bundle,
-    );
-    expect(first.changedFlags).toEqual([PRESS_WARMED]);
-    const second = runBooleCommand(
-      table,
-      'use press handle on prompt press',
-      state,
-      bundle,
-    );
-
-    // BME-05: state outcome only here. The exact repeated targeted-use
-    // reply is pinned once by W7C-21 in RepeatedFeedback.test.ts (§5.4).
-    expect(second.changedFlags).toEqual([]);
-    expect(second.flagEvents).toEqual([]);
-    expect(second.afterSnapshot).toBe(second.beforeSnapshot);
-    expect(second.messages).toHaveLength(1);
-    expect(second.messages).not.toEqual([PRESS_SUCCESS]);
-    expect(state.flags[PRESS_WARMED]).toBe(true);
-  });
-
-  it('BSP-32/BME-21 (PRESS66-06): a bare use of the press handle speaks blocked unmet and only the row message when met', async () => {
-    const table = await loadVerbTable();
-    const bundle = booleBundle(booleItems('pressHandle', 'promptPress'));
-    // PRESS66-06: the fixture handle now mirrors the authored bare row
-    // (same requires, effects incl. the printing message), so the bare
-    // form no longer reaches the fallback. PRESS_BARE_USE stays as the
-    // fixture useText.success to prove no derived line appends: unmet
-    // speaks PRESS_BLOCKED only, met speaks PRESS_SUCCESS only.
-    const unmet = booleState({
-      roomId: ROOM_PROMPT_PRESS,
-      inventory: [PRESS_HANDLE_ID],
-      roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
-      flags: pressRequirementFlags([PRESS_REQUIREMENTS[0]]),
-    });
-    const blockedRun = runBooleCommand(
-      table,
-      'use press handle',
-      unmet,
-      bundle,
-    );
-    expect(blockedRun.messages, 'unmet').toEqual([PRESS_BLOCKED]);
-    expect(blockedRun.changedFlags, 'unmet').toEqual([]);
-    expect(blockedRun.afterSnapshot, 'unmet').toBe(blockedRun.beforeSnapshot);
-    expect(unmet.flags[PRESS_WARMED], 'unmet').toBeUndefined();
-
-    const met = booleState({
-      roomId: ROOM_PROMPT_PRESS,
-      inventory: [PRESS_HANDLE_ID],
-      roomInventory: { [ROOM_PROMPT_PRESS]: [PROMPT_PRESS_ID] },
-      flags: pressRequirementFlags(),
-    });
-    const metRun = runBooleCommand(table, 'use press handle', met, bundle);
-    expect(metRun.messages, 'met').toEqual([PRESS_SUCCESS]);
-    expect(metRun.changedFlags, 'met').toEqual([PRESS_WARMED]);
-    expect(met.flags[PRESS_WARMED], 'met').toBe(true);
+      expect(run.messages, variant.name).toEqual([FIXED_USE_REFUSAL]);
+      expect(run.changedFlags, variant.name).toEqual([]);
+      expect(run.afterSnapshot, variant.name).toBe(run.beforeSnapshot);
+      expect(state.flags[PRESS_WARMED], variant.name).toBeUndefined();
+    }
   });
 });

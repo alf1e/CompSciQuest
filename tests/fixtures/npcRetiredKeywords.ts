@@ -117,6 +117,7 @@ export function specialKeywordCards(): ParsedCardSet {
         {
           id: 'actorstate-ready',
           stateDesc: 'Ready.',
+          specialDesc: 'Waits.',
         },
       ],
       conversationTopics: [

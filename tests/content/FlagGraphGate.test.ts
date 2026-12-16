@@ -95,23 +95,7 @@ describe('flag-graph gate (content-toolchain.md §4)', () => {
       'flag: bins-labelled',
       () => `flag: ${XOR_ONE_DISH}`,
     );
-    // The conforming fixture carries no dish item or back-stairs room, so
-    // its sole item gains the migrated soup/pudding targetedTakes row
-    // shape in its own declared room: the flag-graph walk derives the
-    // producer from that card set-flag effect, exactly as it does for the
-    // authored dish cards.
-    const rooms = cardText(cards, ROOMS_PATH).replace(
-      '    initialRoom: room-binary-hall\n',
-      () =>
-        '    initialRoom: room-binary-hall\n' +
-        '    targetedTakes:\n' +
-        '      - roomId: room-binary-hall\n' +
-        '        effects:\n' +
-        `          - { kind: set-flag, flag: ${XOR_ONE_DISH}, value: true }\n`,
-    );
-    const findings = await findingsOf(
-      withCard(withCard(cards, PUZZLES_PATH, puzzles), ROOMS_PATH, rooms),
-    );
+    const findings = await findingsOf(withCard(cards, PUZZLES_PATH, puzzles));
     expect(flagFindings(findings)).not.toContain(XOR_ONE_DISH);
   });
 });

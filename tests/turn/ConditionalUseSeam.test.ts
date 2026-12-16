@@ -39,7 +39,7 @@ const REQUIRED_FLAGS: readonly string[] = [
 
 // All ward copy is read from the authored bundle at runtime, never pinned here,
 // so approved wording can change without breaking these behavioural tests.
-interface WardUseText {
+interface AuthoredUseText {
   readonly success?: string;
   readonly blocked?: string;
 }
@@ -47,7 +47,7 @@ interface WardUseText {
 // ItemDefinition now declares useText. This narrow local guard still reads the
 // field structurally into a small optional shape instead of forcing the full
 // declared type.
-function useTextOf(item: ItemDefinition): WardUseText | undefined {
+function useTextOf(item: ItemDefinition): AuthoredUseText | undefined {
   const candidate: unknown = item;
   if (typeof candidate !== 'object' || candidate === null) return undefined;
   const raw: unknown = (candidate as Record<string, unknown>)['useText'];
@@ -304,7 +304,7 @@ describe('authored conditional use seam', () => {
 
     // The font declares both useText fields and one targeted row on the poster
     // (W6S-04). Bare `use gill sans font` matches no targeted row, authored-use
-    // row, so application-and-ui.md §5.2 speaks
+    // row or fixed USE_INTERACTIONS row, so application-and-ui.md §5.2 speaks
     // useText.success and changes no state.
     const bareUse = observeUse(
       'use gill sans font',

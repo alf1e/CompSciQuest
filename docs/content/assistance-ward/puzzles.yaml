@@ -38,7 +38,7 @@ puzzles:
         You work from the recovery board, the dial labels, the pupils' fixed
         practice fixtures and the AI's audit.
       producedBy: >-
-        DESCRIBE: in the Intake, after the lyrics sheet, `topic-nia-observation`
+        OBSERVE: in the Intake, after the lyrics sheet, `topic-nia-observation`
         sets `nia-observation-recovered`. READ: in the Demonstration Ward, at the
         computer screen, `topic-mateo-refresh` or `topic-mateo-delete` sets
         `mateo-reading-recovered`. REASON: in Records, `topic-priya-choice-start`
@@ -63,16 +63,16 @@ puzzles:
       clues:
         - >-
           `room-assistance-records`, `item-assistance-recovery-board` text: "Four
-          name a classmate: DESCRIBE is Nia, READ is Mateo, REASON is Priya,
+          name a classmate: OBSERVE is Nia, READ is Mateo, REASON is Priya,
           OPERATE is Kofi. The fifth slot is marked ORIENTATION PASS for the
           audit. All five records are required before the dial calibrates."
         - >-
           `room-assistance-records`, `item-assistance-calibration-dial` labels:
-          "DESCRIBE, READ, REASON, OPERATE, ORIENTATION PASS", with the sockets
+          "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS", with the sockets
           labelled with the records they wait for.
         - >-
           `room-assistance-records`, `item-assistance-calibration-dial` blocked
-          use text: "Each printed label names its source: DESCRIBE comes from Nia
+          use text: "Each printed label names its source: OBSERVE comes from Nia
           and the lyrics sheet, READ from Mateo and the computer screen, REASON
           from Priya and the poster, OPERATE from Kofi and the desktop, and
           ORIENTATION PASS from the practice quiz."

@@ -1,17 +1,15 @@
 // Pure GameEvent → transcript lines (application-and-ui.md §6.1). Internal-state
-// events, `topic-suggested` and `hint-shown` are suppressed at render time;
-// score-changed prints once only on a real gain, in friendly wording without
-// a room ID.
+// events and `topic-suggested` are suppressed at render time; score-changed
+// prints once only on a real gain, in friendly wording without a room ID.
 // Labels come from the injected bundle.
 // Room-description entity markers, on arrival and on a `look` re-read, are
 // resolved here before the Markdown lexer runs; other message strings keep
 // their authored text byte-for-byte.
 import type { ContentBundle } from '../content/ContentBundle';
-import { entityMarkerName } from '../core/displayNames';
 import { roomEntryLines } from '../core/RoomText';
 import type { GameEvent } from '../core/events/GameEvent';
 
-const AUTHOR_MARKER = /\$\{(npc|item|scenery):([^}]*)\}/gu;
+const AUTHOR_MARKER = /\$\{(npc|item):([^}]*)\}/gu;
 const SENTENCE_END = /[.!?]\s+$/u;
 
 function topicLabel(bundle: ContentBundle, topicId: string): string {
@@ -23,11 +21,25 @@ function capitaliseFirst(text: string): string {
   return first === undefined ? text : `${first.toUpperCase()}${text.slice(1)}`;
 }
 
+function visibleName(
+  bundle: ContentBundle,
+  kind: string,
+  id: string,
+): string | undefined {
+  if (kind === 'npc') {
+    const actor = bundle.actors.getById(id);
+    const name = actor?.displayName ?? actor?.aliases[0]?.name;
+    return name === undefined || name === '' ? undefined : name;
+  }
+  const name = bundle.items.getById(id)?.name;
+  return name === undefined || name === '' ? undefined : name;
+}
+
 function resolveEntityMarkers(text: string, bundle: ContentBundle): string {
   return text.replaceAll(
     AUTHOR_MARKER,
     (marker: string, kind: string, id: string, offset: number): string => {
-      const name = entityMarkerName(bundle, kind, id);
+      const name = visibleName(bundle, kind, id);
       if (name === undefined) return marker;
       const isSentenceStart =
         offset === 0 || SENTENCE_END.test(text.slice(0, offset));
@@ -60,13 +72,8 @@ export function formatEvent(
     case 'topic-suggested': {
       return [];
     }
-    // Render-time suppression: the event is still emitted and observed for
-    // hint-view bookkeeping, but it yields no transcript line; the HintPanel
-    // is the single presentation through GameViewData.hints.
+    case 'npc-spoke':
     case 'hint-shown': {
-      return [];
-    }
-    case 'npc-spoke': {
       return [event.text];
     }
     case 'answer-evaluated': {
@@ -95,11 +102,6 @@ export function formatEvent(
       return [`Topic completed: **${topicLabel(bundle, event.topicId)}**.`];
     }
     case 'lives-changed': {
-      if (event.areaCompleted === true) {
-        return [
-          `Completing this area restores your lives to **${event.lives}**.`,
-        ];
-      }
       return [`Lives: **${event.lives}**.`];
     }
     case 'game-over': {

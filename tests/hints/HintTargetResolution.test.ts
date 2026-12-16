@@ -35,37 +35,33 @@ function racksState(): ReturnType<typeof authoredState> {
     // The glyph ladder has finished, but its recorded hint remains in state.
     puzzles: { 'puzzle-verify-the-glyphs': { phase: 'solved' } },
     hints: { 'hint-verify-glyphs': { levelsShown: [1], lastShownTurn: 2 } },
-    counters: {
-      'hints-shown:hint-verify-glyphs': 1,
-      // hint-frame-mosaic level 1 unlocks on eight stuck turns on its puzzle.
-      'turns-since:puzzle-frame-the-mosaic': 8,
-    },
+    counters: { 'hints-shown:hint-verify-glyphs': 1 },
     progress: [switchyardProgress()],
   });
 }
 
 describe('explicit hint targets (hints.md §3 step 1)', () => {
   it('RT-03: a typed racks puzzle id shows the named ladder despite a completed competing ladder', () => {
-    const expectedText = levelOf(authoredBundle, 'hint-frame-mosaic', 1).text;
+    const expectedText = levelOf(authoredBundle, 'hint-file-marks', 1).text;
     const explicit = authoredGame({ state: racksState() });
-    const batch = explicit.game.submit('hint puzzle frame the mosaic');
+    const batch = explicit.game.submit('hint puzzle file the marks');
     expect(batch).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-frame-mosaic',
+      hintId: 'hint-file-marks',
       level: 1,
       text: expectedText,
     });
     const saved = readSave(explicit.game, explicit.storage).dto.state;
-    expect(saved.hints['hint-frame-mosaic']).toEqual({
+    expect(saved.hints['hint-file-marks']).toEqual({
       levelsShown: [1],
       lastShownTurn: saved.turn,
     });
 
     // The authored hint sequence id is accepted as an explicit target too.
     const bySequenceId = authoredGame({ state: racksState() });
-    expect(bySequenceId.game.submit('hint hint frame mosaic')).toContainEqual({
+    expect(bySequenceId.game.submit('hint hint file marks')).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-frame-mosaic',
+      hintId: 'hint-file-marks',
       level: 1,
       text: expectedText,
     });

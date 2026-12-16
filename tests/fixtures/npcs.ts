@@ -152,6 +152,7 @@ export function actorState(
   return {
     id,
     stateDesc: `${id} description.`,
+    specialDesc: `${id} special description.`,
     ...overrides,
   };
 }

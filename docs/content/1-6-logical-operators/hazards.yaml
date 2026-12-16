@@ -4,7 +4,7 @@
 # the start room, and none starts a quiz (H1, H1a, H1b).
 kind: hazard
 areaId: 1-6-logical-operators
-status: approved
+status: draft
 topicIds: [logical-operators]
 
 hazards:
@@ -36,24 +36,17 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. Approach-room telegraphs precede the trigger on both routes to
-        room-back-stairs. On the Main Hall route, room-entrance-hall reads:
-        "The landing stair rail above is warm to the touch. The servants'
-        door goes down from here, and the brass valve key that turns the
-        pressure down belongs downstairs in the servants' hall." The player
-        then passes room-upper-landing, where "The rail is warm under your
-        hand" and a service stair creaks beyond the west door. On the
-        servants' hall route the player climbs the service stair directly,
-        with the valve key in the room below, hung on a nail beside the
-        range in its own item description. These name the symptom and the
-        tool's whereabouts without giving a command. In room-back-stairs
-        the warning repeats: "the rail warm under your hand", "A pipe
-        hisses above the turn" and "the boiler ticks there like a held
-        breath, its gauge needle well into the red". The boiler item
+        H1. Approach-room telegraph in room-entrance-hall, read before the stairs
+        are climbed: "The stair rail above is warm to the touch, and the brass
+        valve key that turns the pressure down hangs on a nail in the servants'
+        hall." It names the symptom and the tool's whereabouts without giving a
+        command. In room-back-stairs the warning repeats: "the rail warm under
+        your hand", "A pipe hisses above the landing" and "the boiler ticks there
+        like a held breath, its gauge needle well into the red". The boiler item
         adds "topped by a pressure gauge whose needle sits deep in the red. The
         pipe above it hisses." and "The whole case ticks like something counting
         to a number it does not like." The brass valve is visible at the boiler,
-        "the wheel green with age". All of these say what is wrong, not
+        "the wheel green with age". Three surfaces, all saying what is wrong, not
         what to do.
       counterplay: >-
         H1a. The response is in reach from the warning: fetch the valve key from
@@ -63,11 +56,9 @@ hazards:
         with a registered item and a registered fixture, so no new verb or alias
         is needed. Carrying the valve key also keeps entry safe through the
         has-item arm, so a player who has fetched it may walk the stairs before
-        turning the wheel, and the key is not consumed. The key is downstairs
-        in the servants' hall and the valve is upstairs on the back stairs,
-        so the fix is a short round trip down the service stair, or through
-        the Main Hall and upper landing, not a guess. H1b. The once cap
-        bounds a careless entry to one life, and
+        turning the wheel, and the key is not consumed. The key is downstairs and
+        the valve upstairs, so the fix is a short round trip through the hall,
+        not a guess. H1b. The once cap bounds a careless entry to one life, and
         the disarm is permanent for the save. No puzzle flag, no hint and no quiz
         is attached.
       pillar: >-
@@ -78,12 +69,9 @@ hazards:
         will not hold a reading is the master's non-determinism leaking into the
         house's machinery (topic design).
       notes: >-
-        Fairness. On the Main Hall route two clues precede the trigger (N6):
-        the entrance hall line and the warm rail on the upper landing. The
-        back-stairs prose and the boiler item repeat the warning at the
-        trigger room, and on the service stair route from the servants'
-        hall the valve key is in the room below before the climb. The
-        warning is sensory and actionable, and the response is a short trip
+        Fairness. Two independent clues precede the trigger (N6): the entrance
+        hall line and the back-stairs prose, with the boiler item as a third.
+        The warning is sensory and actionable, and the response is a short trip
         away, so failure points back at the clue instead of surprising the
         player (H1, H1a). Recovery is the existing entrance-hall return with
         puzzle phase intact, no timer and no random quiz, and the once cap keeps

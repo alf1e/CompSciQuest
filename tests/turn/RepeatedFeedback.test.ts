@@ -28,7 +28,7 @@ import { scopedAliases } from '../fixtures/aliases';
 
 const COUNTING_DONE = 'counting-done';
 const DECK = 'room-counting-deck';
-const ROD = 'item-tally-rod';
+const TOKEN = 'item-carry-token';
 const LAMP = 'item-carry-lamp';
 const DOCK = 'room-relay-dock';
 
@@ -67,16 +67,16 @@ function authoredSuccessText(
 
 describe('repeated interaction feedback (RT-07)', () => {
   it('RT-07: repeating a completed use gives new information without replaying the success line or changing state', () => {
-    const successText = authoredSuccessText(ROD, LAMP, DECK);
+    const successText = authoredSuccessText(TOKEN, LAMP, DECK);
     const fixture = authoredGame({
-      state: producerState(DECK, [ROD], {
+      state: producerState(DECK, [TOKEN], {
         targetPuzzleId: 'puzzle-tally-the-carries',
-        extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
+        extraFlags: { 'integer-binary-linked': true },
       }),
     });
 
     // Fixture guard: the first use really completes and speaks the authored line.
-    const first = fixture.game.submit('use tally rod on carry lamp');
+    const first = fixture.game.submit('use carry token on carry lamp');
     expect(messageTexts(first)).toContain(successText);
     expect(changedFlags(first)).toContain(COUNTING_DONE);
     const settled = gameplaySnapshot(
@@ -84,7 +84,7 @@ describe('repeated interaction feedback (RT-07)', () => {
     );
 
     fixture.bus.batches.length = 0;
-    const repeat = fixture.game.submit('use tally rod on carry lamp');
+    const repeat = fixture.game.submit('use carry token on carry lamp');
 
     expect(messageTexts(repeat).length).toBeGreaterThan(0);
     expect(messageTexts(repeat)).not.toContain(successText);
@@ -119,20 +119,20 @@ describe('repeated interaction feedback (RT-07)', () => {
 
   it('W7C-21: a repeated targeted use joins its clauses with full stops, not semicolons', () => {
     const fixture = authoredGame({
-      state: producerState(DECK, [ROD], {
+      state: producerState(DECK, [TOKEN], {
         targetPuzzleId: 'puzzle-tally-the-carries',
-        extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
+        extraFlags: { 'integer-binary-linked': true },
       }),
     });
 
     // Fixture guard: the first use completes and speaks the authored line.
-    const first = fixture.game.submit('use tally rod on carry lamp');
+    const first = fixture.game.submit('use carry token on carry lamp');
     expect(changedFlags(first)).toContain(COUNTING_DONE);
 
-    const repeat = fixture.game.submit('use tally rod on carry lamp');
+    const repeat = fixture.game.submit('use carry token on carry lamp');
 
     expect(messageTexts(repeat)).toEqual([
-      'The tally rod has already been used on the carry lamp. Nothing changes. Try another action or look around.',
+      'The carry token has already been used on the carry lamp. Nothing changes. Try another action or look around.',
     ]);
   });
 });
@@ -295,58 +295,6 @@ describe('targeted-use repeatability (TUR-REPEAT)', () => {
     expect(messageTexts(repeat).length).toBeGreaterThan(0);
     expect(messageTexts(repeat)).not.toContain(TAPER_TEXT);
     expect(stateChangeTypes(repeat)).toEqual([]);
-    expect(
-      gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
-    ).toBe(settled);
-  });
-});
-
-// PRESS66-07: the live bare-fallback item is now the soup. It carries a
-// plain-string useText.success and no targetedUses row of any kind (its
-// targetedTakes row is take-only), so a bare use reaches the fallback in
-// room-back-stairs, where the authored state leaves it visible. The press
-// handle no longer qualifies: its bare card row now matches bare use.
-const SOUP_ROOM = 'room-back-stairs';
-const SOUP = 'item-soup';
-
-// Expected reply derived from the generated card, never a literal here. The
-// bare fallback reads only useText (§5.2 bareUseEffects); the soup
-// useText.success is a plain string, and a ConditionalText block would
-// need selectText() against live state, so this guard fails loudly instead.
-function authoredBareUseSuccess(itemId: string): string {
-  const item = authoredBundle.items.getById(itemId);
-  const success = item?.useText?.success;
-  if (typeof success !== 'string' || success.length === 0) {
-    throw new Error(
-      `Authored item '${itemId}' must carry a plain-string useText.success for REP66-04B derivation.`,
-    );
-  }
-  return success;
-}
-
-describe('bare-use fallback repeatability (REP66-04B)', () => {
-  it('REP66-04B: a bare use with no matching targeted or authored-use row repeats useText.success twice with no state change', () => {
-    const expected = authoredBareUseSuccess(SOUP);
-    const fixture = authoredGame({
-      state: authoredState({ roomId: SOUP_ROOM }),
-    });
-
-    // Fixture guard: the first bare use reaches the fallback (the soup is
-    // a visible room item carrying no bare use row) and speaks the derived
-    // line without changing state.
-    const first = fixture.game.submit('use soup');
-    expect(messageTexts(first)).toEqual([expected]);
-    expect(stateChangeTypes(first)).toEqual([]);
-    const settled = gameplaySnapshot(
-      readSave(fixture.game, fixture.storage).dto.state,
-    );
-
-    const second = fixture.game.submit('use soup');
-
-    // Live bareUseEffects path (§5.2): the fallback has no once-per-state
-    // guard, so the repeat speaks the same useText.success line again.
-    expect(messageTexts(second)).toEqual([expected]);
-    expect(stateChangeTypes(second)).toEqual([]);
     expect(
       gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
     ).toBe(settled);

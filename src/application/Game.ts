@@ -104,7 +104,13 @@ const END_STATE_COMMANDS: ReadonlySet<Command['kind']> = new Set([
 ]);
 
 export function menuLabel(prompt: string | undefined): string {
-  return prompt === undefined ? '' : prompt.replaceAll(/[()]/gu, '').trim();
+  if (prompt === undefined) return '';
+  const stripped = prompt.replaceAll(/[()]/gu, '').trim();
+  if (stripped.length <= 60) return stripped;
+  const truncated = stripped.slice(0, 60);
+  const lastSpace = truncated.lastIndexOf(' ');
+  const cut = lastSpace > 0 ? lastSpace : truncated.length;
+  return truncated.slice(0, cut) + '…';
 }
 
 export function createGame(dependencies: GameDependencies): Game {
@@ -142,9 +148,8 @@ export function createGame(dependencies: GameDependencies): Game {
   // only from the NPC event stream; the panel never computes a prompt itself.
   let conversationPrompt: string | undefined;
   // Transient hint-view state: a new quiz attempt hides hints from the
-  // previous attempt, moving to a different room hides them until a fresh
-  // hint-shown, and starting a conversation clears them until a fresh
-  // hint-shown. All are view-only; persisted HintStateDto records, hint
+  // previous attempt, and moving to a different room hides them until a fresh
+  // hint-shown. Both are view-only; persisted HintStateDto records, hint
   // penalties, cooldown counters and quiz scoring are never touched.
   let isHintViewSuppressed = false;
   let isHintViewCleared = false;
@@ -239,10 +244,6 @@ export function createGame(dependencies: GameDependencies): Game {
       }
       case 'conversation-ended': {
         conversationPrompt = undefined;
-        break;
-      }
-      case 'conversation-started': {
-        isHintViewCleared = true;
         break;
       }
       case 'quiz-started': {
@@ -435,11 +436,9 @@ export function createGame(dependencies: GameDependencies): Game {
     applyAll(dispatch(command, context), events);
 
     // Phase 4: one reaction pass, plus one extra when a reaction produces a
-    // state-changing event that can enable another rule. The extra pass
-    // receives only the events the previous pass produced, never the original
-    // dispatch batch, so a rule that matched the command's own events cannot
-    // match them again. A third pass is never allowed (shared-rules.md §2).
-    // Systems return events; Game owns the buffer and the single publication.
+    // state-changing event that can enable another rule. A third pass is never
+    // allowed (shared-rules.md §2). Systems return events; Game owns the
+    // buffer and the single publication.
     // Compose the five phase-4 systems once per turn: both allowed passes must
     // reuse the same instances so once-per-turn guards stay intact. The
     // injected seam remains a single supplied function.
@@ -447,7 +446,7 @@ export function createGame(dependencies: GameDependencies): Game {
     const firstPass = react(context, events);
     events.push(...firstPass);
     if (firstPass.some((event) => event.type !== 'message')) {
-      events.push(...react(context, firstPass));
+      events.push(...react(context, events));
     }
     return events;
   };
@@ -511,7 +510,7 @@ export function createGame(dependencies: GameDependencies): Game {
       startFresh(createFreshState());
     },
     continueGame(dto: SaveDto): void {
-      publish(replaceState(dependencies.saveManager.restore(dto), false));
+      publish(replaceState(createFromDto(dto.state), false));
     },
     restart(): void {
       startFresh(createFreshState());
@@ -572,7 +571,6 @@ export function createGame(dependencies: GameDependencies): Game {
         commandReference: commandReferenceView(state, dependencies.bundle, {
           ...(actorId !== undefined && { conversationActorId: actorId }),
           quizActive: state.quiz.activeQuizId !== undefined,
-          world,
         }),
       };
     },

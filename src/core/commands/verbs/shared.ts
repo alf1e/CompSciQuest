@@ -69,30 +69,6 @@ export function isUnlocked(context: TurnContext, targetId: string): boolean {
   );
 }
 
-// §5.1: authored contents live-owned by a closed transparent fixture are
-// sealed: nameable through the glass, but refused as a take/use/put source
-// until the owner opens. Restricting this to transparent owners keeps opaque
-// contents on the existing cannot-see path; items placed in play were not
-// authored there, so they stay retrievable while closed. The line is the
-// owner's resolved refusalText, else the locked/closed fallback.
-export function sealedContainerRefusal(
-  context: TurnContext,
-  itemId: string,
-): string | undefined {
-  const ownerId = itemVisibility.ownerOf(context.state, itemId);
-  if (ownerId === undefined) return undefined;
-  const owner = context.bundle.items.getById(ownerId);
-  if (owner === undefined || owner.portable !== false) return undefined;
-  if (owner.transparent !== true) return undefined;
-  const item = context.bundle.items.getById(itemId);
-  if (item?.initialRoom !== ownerId) return undefined;
-  if (context.state.flags[`open:${ownerId}`] === true) return undefined;
-  return (
-    resolveItemText(owner, context).refusalText ??
-    (isUnlocked(context, ownerId) ? 'It is closed.' : 'It is locked.')
-  );
-}
-
 // §5.1: only an explicit fixture or a live contents owner answers to
 // open/close. A door-named item with neither is not openable and answers with
 // its ordinary description instead of a false lock; an authored `initialRoom`

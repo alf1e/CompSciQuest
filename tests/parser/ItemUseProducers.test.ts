@@ -160,19 +160,18 @@ describe('authored USE producers', () => {
       roomId: 'room-switch-gallery',
       heldItems: ['item-clock-key'],
       flag: 'master-set',
-      extraFlags: { 'quiz-passed:quiz-relay-prologue': true },
     });
     expect(changedFlags(batch)).toEqual(['master-set', 'gallery-cooled']);
     expectProducer(batch, 'master-set');
 
     const conversion = submitCase({
-      raw: 'use tally rod on carry lamp',
+      raw: 'use carry token on carry lamp',
       roomId: 'room-counting-deck',
-      heldItems: ['item-tally-rod'],
+      heldItems: ['item-carry-token'],
       flag: 'counting-done',
       puzzleId: 'puzzle-tally-the-carries',
       topicId: 'number-conversion',
-      extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
+      extraFlags: { 'integer-binary-linked': true },
     });
     expectProducer(
       conversion.batch,
@@ -185,11 +184,10 @@ describe('authored USE producers', () => {
   it('ITEM-USE-03: the four switch gallery, hall and deck uses set their flags without handler state writes', () => {
     const cases: readonly ProducerCase[] = [
       {
-        raw: 'use clock key on operating lever',
+        raw: 'use boolean type tag on training bit switch',
         roomId: 'room-switch-gallery',
-        heldItems: ['item-clock-key'],
-        flag: 'master-set',
-        extraFlags: { 'quiz-passed:quiz-relay-prologue': true },
+        heldItems: ['item-boolean-type-tag'],
+        flag: 'boolean-bit-linked',
       },
       {
         raw: 'use type legend on bin rack',
@@ -198,21 +196,22 @@ describe('authored USE producers', () => {
         flag: 'type-sorted',
         puzzleId: 'puzzle-bin-the-values',
         topicId: 'data-types',
-        extraFlags: { 'quiz-passed:quiz-relay-types': true },
+        extraFlags: { 'boolean-bit-linked': true },
       },
       {
-        raw: 'use tally rod on carry lamp',
+        raw: 'use integer type tag on bin rack',
+        roomId: 'room-relay-hall',
+        heldItems: ['item-integer-type-tag'],
+        flag: 'integer-binary-linked',
+        puzzleId: 'puzzle-tally-the-carries',
+        topicId: 'number-conversion',
+        extraFlags: { 'counting-done': true },
+      },
+      {
+        raw: 'use carry token on carry lamp',
         roomId: 'room-counting-deck',
-        heldItems: ['item-tally-rod'],
+        heldItems: ['item-carry-token'],
         flag: 'counting-done',
-        extraFlags: { 'quiz-passed:quiz-relay-conversion': true },
-      },
-      {
-        raw: 'use glyph tile on tally rod',
-        roomId: 'room-counting-deck',
-        heldItems: ['item-glyph-tile'],
-        flag: 'character-code-binary',
-        extraFlags: { 'quiz-passed:quiz-relay-characters': true },
       },
     ];
     for (const testCase of cases) {
@@ -240,30 +239,21 @@ describe('authored USE producers', () => {
     expectProducer(batch, 'glyphs-verified', 'puzzle-verify-the-glyphs');
   });
 
-  it('ITEM-USE-05: each glyph tile chain action sets the mosaic flags by action rather than possession', () => {
+  it('ITEM-USE-05: the glyph tile and colour chip set their mosaic flags by action rather than possession', () => {
     for (const testCase of [
       {
         raw: 'use glyph tile on mosaic frame',
         roomId: 'room-mark-racks',
         heldItems: ['item-glyph-tile'],
         flag: 'mosaic-framed',
-        extraFlags: {
-          'glyphs-verified': true,
-          'character-code-binary': true,
-          'quiz-passed:quiz-relay-graphics': true,
-        },
+        extraFlags: { 'pixel-colour-binary': true },
       },
       {
-        raw: 'use glyph tile on tally rod',
+        raw: 'use colour code chip on tally rod',
         roomId: 'room-counting-deck',
-        heldItems: ['item-glyph-tile'],
-        flag: 'character-code-binary',
-        extraFlags: {
-          'glyphs-verified': true,
-          'mosaic-framed': true,
-          'quiz-passed:quiz-relay-graphics': true,
-          'quiz-passed:quiz-relay-characters': true,
-        },
+        heldItems: ['item-colour-code-chip'],
+        flag: 'pixel-colour-binary',
+        extraFlags: { 'mosaic-framed': true },
       },
     ] as const) {
       const { batch, game } = submitCase({
@@ -299,22 +289,18 @@ describe('authored USE producers', () => {
   it('ITEM-USE-06: the tone wedge and capacity rule set their flags for their chain puzzles', () => {
     for (const testCase of [
       {
-        raw: 'use sampling wedge on sound bench',
+        raw: 'use tone wedge on sound bench',
         heldItems: ['item-tone-wedge'],
         flag: 'wave-sampled',
         puzzleId: 'puzzle-sample-the-wave',
-        extraFlags: { 'quiz-passed:quiz-relay-sound': true },
+        extraFlags: { 'bit-depth-sound-image': true },
       },
       {
         raw: 'use capacity rule on capacity ladder',
         heldItems: ['item-capacity-rule'],
         flag: 'capacity-sealed',
         puzzleId: 'puzzle-climb-the-ladder',
-        extraFlags: {
-          'storage-units-image': true,
-          'wave-sampled': true,
-          'quiz-passed:quiz-relay-capacity': true,
-        },
+        extraFlags: { 'storage-units-image': true },
       },
     ] as const) {
       const { batch } = submitCase({
@@ -326,39 +312,47 @@ describe('authored USE producers', () => {
         extraFlags: testCase.extraFlags,
       });
       expectProducer(batch, testCase.flag, testCase.puzzleId);
-      expect(changedFlags(batch)).not.toContain('ratio-size-units');
+      expect(batch).not.toContainEqual({
+        type: 'flag-changed',
+        flag: 'sound-sampled',
+        value: true,
+      });
     }
   });
 
-  it('ITEM-USE-07: the baling cord packs the archive and the bare capacity ladder sets the size flag without solving a puzzle', () => {
-    const packed = submitCase({
-      raw: 'use baling cord on bale press',
-      roomId: 'room-archive-loft',
-      heldItems: ['item-bale-cord'],
-      flag: 'archive-packed',
-      puzzleId: 'puzzle-bale-the-archive',
-      topicId: 'data-compression',
-      extraFlags: {
-        'ratio-size-units': true,
-        'quiz-passed:quiz-relay-compression': true,
+  it('ITEM-USE-07: the bale cord and ratio measure set both compression flags for the shared bale puzzle', () => {
+    for (const testCase of [
+      {
+        raw: 'use bale cord on bale press',
+        roomId: 'room-archive-loft',
+        heldItems: ['item-bale-cord'],
+        flag: 'archive-packed',
+        extraFlags: { 'ratio-size-units': true },
       },
-    });
-    expectProducer(
-      packed.batch,
-      'archive-packed',
-      'puzzle-bale-the-archive',
-      'data-compression',
-    );
-
-    const sizeSide = submitCase({
-      raw: 'use capacity ladder',
-      roomId: 'room-signal-vault',
-      heldItems: ['item-capacity-ladder'],
-      flag: 'ratio-size-units',
-      extraFlags: { 'quiz-passed:quiz-relay-compression': true },
-    });
-    expect(changedFlags(sizeSide.batch)).toContain('ratio-size-units');
-    expect(eventTypes(sizeSide.batch)).not.toContain('puzzle-solved');
+      {
+        raw: 'use ratio measure on capacity ladder',
+        roomId: 'room-signal-vault',
+        heldItems: ['item-ratio-measure'],
+        flag: 'ratio-size-units',
+        extraFlags: { 'archive-packed': true },
+      },
+    ] as const) {
+      const { batch } = submitCase({
+        raw: testCase.raw,
+        roomId: testCase.roomId,
+        heldItems: testCase.heldItems,
+        flag: testCase.flag,
+        puzzleId: 'puzzle-bale-the-archive',
+        topicId: 'data-compression',
+        extraFlags: testCase.extraFlags,
+      });
+      expectProducer(
+        batch,
+        testCase.flag,
+        'puzzle-bale-the-archive',
+        'data-compression',
+      );
+    }
   });
 });
 
@@ -379,7 +373,7 @@ describe('authored PUT and SHOW producers', () => {
       flag: 'type-sorted',
       puzzleId: 'puzzle-bin-the-values',
       topicId: 'data-types',
-      extraFlags: { 'quiz-passed:quiz-relay-types': true },
+      extraFlags: { 'boolean-bit-linked': true },
     });
     expectProducer(batch, 'type-sorted', 'puzzle-bin-the-values', 'data-types');
     expect(itemOwners(state, legend.id)).toEqual(['player']);

@@ -13,6 +13,7 @@ import {
   graphFrom,
   type GraphLink,
   type GraphNode,
+  type GraphSources,
   type InteractionGraph,
 } from '../fixtures/interactionGraph';
 
@@ -51,78 +52,23 @@ function cardsWithScenery(): ReturnType<typeof graphCardSet> {
   };
 }
 
-// SM-RN-05: the same fixture with a declared scenery marker in the room
-// description (content-toolchain.md §8; branch matrix G7 — no marker edge is
-// asserted, build success and the scenery node only).
-function cardsWithSceneryMarker(): ReturnType<typeof graphCardSet> {
-  const base = cardsWithScenery();
+// One code-owned use row whose target is injected, with every other table empty
+// so no real table row reaches the graph.
+function sources(targetId: string): GraphSources {
   return {
-    cards: base.cards.map((card) => {
-      if (card.path !== AREA_PATH) return card;
-      const rooms = Array.isArray(card.data['rooms'])
-        ? (card.data['rooms'] as readonly Data[])
-        : [];
-      return {
-        ...card,
-        data: {
-          ...card.data,
-          rooms: rooms.map((room) =>
-            room['id'] === ROOM_ID
-              ? {
-                  ...room,
-                  description: `A bay with \${scenery:${SCENERY_ID}} gleaming.`,
-                }
-              : room,
-          ),
-        },
-      };
-    }),
+    useInteractions: [
+      {
+        itemId: ITEM_ID,
+        targetId,
+        roomId: ROOM_ID,
+        flags: ['chute-used'],
+        requires: [],
+      },
+    ],
+    authoredUses: [],
+    putInteractions: [],
+    takeInteractions: [],
   };
-}
-
-// The shared scenery fixture with the sort plate card carrying a single
-// targetedUses row whose target is injected, so the acts-on edge is derived
-// from the card path with no injected table sources.
-function withTargetedRow(
-  base: ReturnType<typeof graphCardSet>,
-  targetId: string,
-): ReturnType<typeof graphCardSet> {
-  return {
-    cards: base.cards.map((card) => {
-      if (card.path !== AREA_PATH) return card;
-      const items = Array.isArray(card.data['items'])
-        ? (card.data['items'] as readonly Record<string, unknown>[])
-        : [];
-      return {
-        ...card,
-        data: {
-          ...card.data,
-          items: items.map((item) =>
-            item['id'] === ITEM_ID
-              ? {
-                  ...item,
-                  targetedUses: [
-                    {
-                      targetId,
-                      roomId: ROOM_ID,
-                      effects: [
-                        { kind: 'set-flag', flag: 'chute-used', value: true },
-                      ],
-                    },
-                  ],
-                }
-              : item,
-          ),
-        },
-      };
-    }),
-  };
-}
-
-function cardsWithTargetedRow(
-  targetId: string,
-): ReturnType<typeof graphCardSet> {
-  return withTargetedRow(cardsWithScenery(), targetId);
 }
 
 function nodeOf(graph: InteractionGraph, label: string): GraphNode | undefined {
@@ -141,7 +87,7 @@ function actsOnLinksTo(
 
 describe('TC-13: an interaction row resolves a card scenery reference', () => {
   it('TC-13: an interaction row targeting card scenery emits acts-on to the scenery node', async () => {
-    const graph = await graphFrom(cardsWithTargetedRow(SCENERY_ID));
+    const graph = await graphFrom(cardsWithScenery(), sources(SCENERY_ID));
     const scenery = nodeOf(graph, SCENERY_ID);
     const item = nodeOf(graph, ITEM_ID);
 
@@ -163,7 +109,8 @@ describe('TC-13: an interaction row resolves a card scenery reference', () => {
 describe('GAP-TC-05: interaction-graph scenery references', () => {
   it('GAP-TC-05: the graph emits one scenery node per declared card entry', async () => {
     const { graph, index } = await buildGraphWithIndex(
-      cardsWithTargetedRow(SCENERY_ID),
+      cardsWithScenery(),
+      sources(SCENERY_ID),
     );
     const roomLocation = index[ROOM_ID];
     expect(
@@ -188,31 +135,11 @@ describe('GAP-TC-05: interaction-graph scenery references', () => {
     }
   });
 
-  it('SM-RN-05: graph build completes with a declared scenery marker in the room description and emits the scenery node citing the room', async () => {
-    const { graph, index } = await buildGraphWithIndex(
-      withTargetedRow(cardsWithSceneryMarker(), SCENERY_ID),
-    );
-    const roomLocation = index[ROOM_ID];
-
-    const matches = graph.nodes.filter((node) => node.label === SCENERY_ID);
-    expect(matches, `'${SCENERY_ID}' must have exactly one node`).toHaveLength(
-      1,
-    );
-    const node = matches[0];
-    expect(node?.metadata['node_type']).toBe('scenery');
-    expect(node?.metadata['card_path']).toBe(AREA_PATH);
-    expect(
-      node?.source_file,
-      `'${SCENERY_ID}' must cite the generated room catalogue`,
-    ).toBe('src/content/authored/rooms.ts');
-    expect(
-      node?.source_location,
-      `'${SCENERY_ID}' must cite the owning room entry line`,
-    ).toBe(roomLocation?.source_location);
-  });
-
   it('GAP-TC-05: an undeclared scenery target leaves no node and no acts-on edge', async () => {
-    const graph = await graphFrom(cardsWithTargetedRow('scenery-absent'));
+    const graph = await graphFrom(
+      cardsWithScenery(),
+      sources('scenery-absent'),
+    );
 
     expect(nodeOf(graph, 'scenery-absent')).toBeUndefined();
     expect(

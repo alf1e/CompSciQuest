@@ -24,35 +24,49 @@
       },
       "room-relay-hall": {
         "inventory": [
+          "item-comic-sans-cartridge",
+          "item-compliance-notice",
+          "item-boolean-type-tag",
+          "item-switch-housing",
           "item-bin-rack",
           "item-type-legend",
-          "item-compliance-notice",
-          "item-comic-sans-cartridge",
-          "item-bit-pocket"
+          "item-carry-token",
+          "item-superposition-duck"
         ]
       },
       "room-counting-deck": {
-        "inventory": ["item-carry-lamp", "item-tally-rod"]
+        "inventory": [
+          "item-integer-type-tag",
+          "item-carry-lamp",
+          "item-tally-rod"
+        ]
       },
       "room-mark-racks": {
         "inventory": [
-          "item-stamp-pad",
+          "item-character-code-slip",
+          "item-colour-code-chip",
           "item-glyph-tile",
+          "item-stamp-pad",
           "item-mosaic-frame",
-          "item-capacity-rule",
+          "item-mark-file",
           "item-ascii-sheet",
-          "item-spare-tile"
+          "item-spare-tile",
+          "item-capacity-rule"
         ]
       },
       "room-signal-vault": {
         "inventory": [
+          "item-capacity-comparison-slip",
+          "item-depth-comparison-card",
           "item-tone-wedge",
           "item-sound-bench",
-          "item-capacity-ladder"
+          "item-capacity-ladder",
+          "item-signal-ledger"
         ]
       },
       "room-archive-loft": {
         "inventory": [
+          "item-ratio-measure",
           "item-bale-cord",
           "item-bale-press",
           "item-rejected-bales"
@@ -124,8 +138,8 @@
           "item-portrait-or",
           "item-frame-and",
           "item-frame-or",
-          "item-sigil-case-and",
-          "item-sigil-case-or"
+          "item-sigil-dot",
+          "item-sigil-plus"
         ]
       },
       "room-pantry": {
@@ -152,12 +166,9 @@
           "item-frame-xor",
           "item-frame-not",
           "item-row-note",
-          "item-sigil-case-not",
-          "item-sigil-case-xor"
+          "item-sigil-negation",
+          "item-sigil-xor"
         ]
-      },
-      "room-upper-landing": {
-        "inventory": ["item-upper-landing-bedroom-door"]
       },
       "room-notation-cabinet": {
         "inventory": [
@@ -212,26 +223,11 @@
           "item-tenancy-agreement"
         ]
       },
-      "item-bit-pocket": {
-        "inventory": ["item-superposition-duck"]
-      },
       "item-ornament-box": {
         "inventory": ["item-wooden-goose"]
       },
       "item-prompt-press": {
         "inventory": ["item-boole-system-prompt"]
-      },
-      "item-sigil-case-and": {
-        "inventory": ["item-sigil-dot"]
-      },
-      "item-sigil-case-or": {
-        "inventory": ["item-sigil-plus"]
-      },
-      "item-sigil-case-not": {
-        "inventory": ["item-sigil-negation"]
-      },
-      "item-sigil-case-xor": {
-        "inventory": ["item-sigil-xor"]
       },
       "item-assistance-practice-cabinet": {
         "inventory": ["item-assistance-practice-key", "item-duck-clive"]

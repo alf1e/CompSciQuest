@@ -8,6 +8,10 @@ its agent brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md).
 
+The area's hazards are selected in the area design stage, and the card is
+written from that pinned selection. See the
+[design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
+
 Rule map: [write the hazard first](#write-the-hazard-first),
 [hazard palette](#hazard-palette), [card format](#7-card-format),
 [review checks](#8-reviewer-and-playtest-checks) and
@@ -41,15 +45,12 @@ electrified"). The player had no chance to act, so the loss teaches nothing.
 
 ## Hazard palette
 
-All three themes are available to every area, but hazard IDs are
-world-unique: an area adopting a theme already used elsewhere mints a new
-`hazard-…` ID in that theme rather than reusing a first-use ID below. The
-area's hazards are selected in the area design stage and the card records
-the concrete IDs, telegraphs and triggers. Absurd options are comic
-detours, not gates, and are owned by
+All three themes are available to every area. The area's hazards are selected in
+the area design stage and the card records the concrete IDs, telegraphs and
+triggers. Absurd options are comic detours, not gates, and are owned by
 [narrative-principles.md §5](../content/narrative-principles.md#5-absurd-options).
 
-| Palette            | First-use example | Typical zone use                                                                          |
+| Palette            | Reserved ID       | Typical zone use                                                                          |
 | ------------------ | ----------------- | ----------------------------------------------------------------------------------------- |
 | Machine faults     | `hazard-overheat` | Overheating, power surges, packet collisions, cache misses — physical machine areas       |
 | Corruption threats | `hazard-bit-rot`  | Bit rot, ransomware locks, memory leaks — storage, network and OS areas                   |
@@ -65,28 +66,28 @@ the game-over check
 
 ## 2. Model
 
-The `Hazard` interface is defined in
-[`src/core/hazards/Hazard.ts`](../../src/core/hazards/Hazard.ts).
+```ts
+// src/core/hazards/Hazard.ts — declarative definition
+export interface Hazard {
+  readonly id: string;
+  readonly trigger: Trigger; // shared spine §4
+  readonly when: Condition; // shared spine §3
+  readonly effects: readonly Effect[]; // shared spine §5
+  readonly once?: boolean; // omit for repeatable hazards
+  readonly cooldownTurns?: number; // omit when no cooldown
+  readonly schedule?: ScheduledEvent; // fuse/daemon, shared spine §6
+}
+```
 
 Typical shapes are an entry trap (`on-room-enter` with a negated flag
-condition) and an action trap (`on-item-used` with a not-disarmed
-condition). Timed hazards take one of two patterns, owned by
-[shared-rules.md §6](shared-rules.md#6-scheduler-tads-fuse--daemon):
+condition), a timed hazard (a fuse registered on room entry that fires after a
+set number of turns), and an action trap (`on-item-used` with a not-disarmed
+condition).
 
-- A registering hazard whose `effects` include a `schedule` effect carrying
-  a single-effect `ScheduledEvent`: the fuse's effect is the whole
-  consequence.
-- A registering hazard that schedules a fuse with no consequence of its own,
-  plus a separate hazard triggered by `on-schedule` on that event ID and
-  carrying the consequences. `Scheduler` emits the firing `scheduled` event
-  at `remainingTurns: 0`, and hazards receive it in the same phase-4 pass, so
-  the consequences land on the turn the fuse expires. The registration event
-  carries the authored countdown, so the `on-schedule` hazard cannot fire
-  early.
-
-`schedule` on a hazard definition is validation metadata; registration
-happens through the `schedule` effect above, and the `Scheduler` then owns
-the countdown.
+`schedule` is validation metadata. A scheduled hazard registers its event by
+including a `schedule` effect in `effects`; the `Scheduler` then owns the
+countdown
+([shared-rules.md §6](shared-rules.md#6-scheduler-tads-fuse--daemon)).
 
 `HazardStateDto` is defined in
 [storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state).
@@ -101,14 +102,10 @@ iterates `bundle.hazards.all` in declaration order:
 
 1. Skip a hazard whose `once` is set and whose `timesFired` is above zero.
 2. Skip a hazard whose `cooldownTurns` has not elapsed since `lastFiredTurn`.
-3. Match the `trigger` against the turn's command and that pass's events, then
+3. Match the `trigger` against the turn's command and buffered events, then
    evaluate `when` against the state as earlier hazards left it. Effects are
    applied before the next hazard's `when` is evaluated, so hazards in one turn
-   see each other's changes. A hazard ID fires at most once per turn. In the
-   extra reaction pass ([shared-rules.md §2](shared-rules.md#2-turn-pipeline))
-   hazards match that pass's events, including any scheduler tick events the
-   pass produces, never the turn's dispatch batch, so an `on-room-enter` hazard
-   cannot re-match the `room-entered` event the command produced.
+   see each other's changes. A hazard ID fires at most once per turn.
 4. Record `timesFired` and `lastFiredTurn`, then apply an `announce-hazard`
    effect and the definition's `effects` in order through the injected
    `EffectApplier`
@@ -116,10 +113,9 @@ iterates `bundle.hazards.all` in declaration order:
    `HazardSystem` never applies `set-puzzle-*` effects; puzzle phase belongs to
    `PuzzleSystem`.
 
-`on-room-enter` matches a buffered `room-entered` event. An `on-room-enter`
-hazard naming the area `startRoomId` also matches on turn 1 while the player is
-in that room, because the first turn has no buffered entry; later turns match
-only a buffered `room-entered`. `once` and `cooldownTurns` still bound it.
+`on-room-enter` matches a buffered `room-entered` event. The first turn buffers
+none, so the area's start room counts as entered: entry hazards there fire after
+the initial room description.
 
 A `move-player` effect emits `room-entered`, so room scoring follows the normal
 first-visit rule
@@ -127,9 +123,9 @@ first-visit rule
 
 ## 4. Failure consequences
 
-Failure effects are bounded by H1b in
-[Write the hazard first](#write-the-hazard-first); the gate list is
-[§10](#10-gates).
+A hazard's failure effects may include `change-lives` with `delta: -1`,
+`move-player` back to the level start, and `set-flag` resets for level-local
+flags. A hazard never changes puzzle phase.
 
 The level-start room is the runtime `startRoomId` on `AreaDefinition`
 ([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions)).
@@ -150,9 +146,7 @@ and belongs to the canonical union in
 `formatEvent` suppresses it from the transcript because it carries an internal
 hazard ID ([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping));
 the accompanying `message` event carries the player-facing text that `OutputLog`
-renders through the markdown block channel
-([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping)).
-Life loss reaches `ScorePanel` through
+renders with `textContent`. Life loss reaches `ScorePanel` through
 `lives-changed` and `GameViewData`. There is no hazard-specific panel.
 
 ## 7. Card format

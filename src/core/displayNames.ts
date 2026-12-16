@@ -1,9 +1,7 @@
 // Shared display naming for engine-generated lines and conversation chrome
-// (application-and-ui.md §5.3), including the entity-marker name (§6.1). Pure
-// naming only: command resolution still uses lowercase aliases and IDs are
-// never a display source.
+// (application-and-ui.md §5.3). Pure naming only: command
+// resolution still uses lowercase aliases and IDs are never a display source.
 import type { ActorDefinition } from '../content/ActorDefinition';
-import type { ContentBundle } from '../content/ContentBundle';
 
 export const LEADING_ARTICLES: ReadonlySet<string> = new Set([
   'the',
@@ -56,30 +54,4 @@ export function withArticle(name: string): string {
 export function withArticleSentence(name: string): string {
   const form = withArticle(name);
   return form.charAt(0).toUpperCase() + form.slice(1);
-}
-
-// The display name an entity marker resolves to, per marker kind (§5.3): an
-// actor's displayName else its first alias, an item's authored name verbatim,
-// or scenery's first alias. A blank or absent name resolves to undefined so
-// the caller keeps the marker literal.
-export function entityMarkerName(
-  bundle: ContentBundle,
-  kind: string,
-  id: string,
-): string | undefined {
-  if (kind === 'npc') {
-    const actor = bundle.actors.getById(id);
-    const name = actor?.displayName ?? actor?.aliases[0]?.name;
-    return name === undefined || name === '' ? undefined : name;
-  }
-  if (kind === 'scenery') {
-    // Scenery IDs are globally unique, so search every room (D4); the first
-    // alias is the display name (D1).
-    const name = bundle.rooms.all
-      .flatMap((room) => room.scenery ?? [])
-      .find((entry) => entry.id === id)?.aliases[0]?.name;
-    return name === undefined || name.trim() === '' ? undefined : name;
-  }
-  const name = bundle.items.getById(id)?.name;
-  return name === undefined || name === '' ? undefined : name;
 }

@@ -69,8 +69,8 @@ const RESOLVED_ROOM_PROSE: Readonly<Record<string, ResolvedRoomProse>> = {
   'room-1-2-concourse': {
     prose: [
       'Words crowd the inside of the dome',
-      'The ${entity-scenery:mind map} has no centre and no bottom',
-      'The AI waits at the thickest part of the ${entity-scenery:web}',
+      'The mind map has no centre and no bottom',
+      'The AI waits at the thickest part of the web',
     ],
     names: ['The AI', 'token note', 'section slate', 'dark sockets'],
     authoredIds: [
@@ -82,18 +82,15 @@ const RESOLVED_ROOM_PROSE: Readonly<Record<string, ResolvedRoomProse>> = {
   },
   'room-relay-dock': {
     prose: [
-      'Heat haze off the racks and faster clicks from above.',
-      'stands shut and parked',
-      'strip headed CROESO, a welcome for anyone who arrives.',
-      'is bolted under the arch on',
-      'The stair up climbs to the switch gallery',
+      'A goods lift stands shut and parked behind a brass rail in a bay of warm dust',
+      'RECORD INCOMPLETE. ARCHIVE AT RISK. NEXT PUPIL REQUIRED.',
+      'is bolted under the bay arch',
     ],
-    names: ['goods lift', 'paper tape', 'bench', 'interface plaque'],
+    names: ['Paper tape', 'winding key', 'interface plaque'],
     authoredIds: [
       'item-paper-tape',
+      'item-clock-key',
       'item-assistance-interface-plaque',
-      'scenery-relay-dock-lift',
-      'scenery-relay-dock-bench',
     ],
   },
 };
@@ -190,9 +187,9 @@ describe('authored room-entry transcript', () => {
     // the gated exits' shut stateText notes and the down-exit wayfinding.
     expect(hallLines).toContain(`## ${hall.title}`);
     for (const clue of [
-      'Shut until the deck work is settled',
-      'Shut until the marks are filed',
-      'Shut until the vault signals are settled',
+      'Shut until the carry token is used on the carry lamp on the counting deck',
+      'Shut until the stamp pad, glyph tile and colour code chip actions are done',
+      'Shut until a clean sample is taken and the shelves are sealed',
       '**Down:** The Switch Gallery',
     ]) {
       expect(hallLines.join('\n')).toContain(clue);
@@ -282,9 +279,8 @@ describe('authored room-entry transcript', () => {
     // has no `up`.
     game.submit('east');
     game.submit('east');
-    // The accepted overheat warning fires on entering the Switch Gallery
-    // without the cooling flag or the winding key, and leaves the player in
-    // the gallery to take the stair down for the key.
+    // The accepted overheat fires on entering the Switch Gallery without the
+    // cooling flag or the winding key, and returns the player to the hall.
     const hazardBatch = game.submit('up');
     // The Relay Hall description prose is pinned once by ROOM-TEXT-03 in
     // tests/effects/RoomEntryText.test.ts. Here assert only the gate facts and
@@ -295,9 +291,9 @@ describe('authored room-entry transcript', () => {
     }
     const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
     for (const note of [
-      'Shut until the deck work is settled',
-      'Shut until the marks are filed',
-      'Shut until the vault signals are settled',
+      'Shut until the carry token is used on the carry lamp on the counting deck',
+      'Shut until the stamp pad, glyph tile and colour code chip actions are done',
+      'Shut until a clean sample is taken and the shelves are sealed',
     ]) {
       expect(shutNotes).toContain(note);
     }
@@ -318,9 +314,7 @@ describe('authored room-entry transcript', () => {
     });
     const hazardLines = transcript(hazardBatch);
     expect(hazardLines.indexOf('## The Switch Gallery')).toBeLessThan(
-      hazardLines.findIndex((line) =>
-        line.startsWith('Warm air rolls off the racks'),
-      ),
+      hazardLines.findIndex((line) => line.startsWith('Heat haze rolls')),
     );
     expect(bus.batches.at(-1)).toEqual(hazardBatch);
 
@@ -335,7 +329,6 @@ describe('authored room-entry transcript', () => {
           'capacity-sealed': true,
           'glyphs-verified': true,
           'master-set': true,
-          'shift-demonstrated': true,
           'counting-done': true,
           'marks-done': true,
           'signals-done': true,
@@ -344,9 +337,6 @@ describe('authored room-entry transcript', () => {
       },
     };
     game.continueGame(disarmed);
-    // The accepted gallery warning sets relay-overheat-warned and leaves the
-    // player in the gallery, and the worked master switch opens the stair up.
-    game.submit('up');
     bus.batches.length = 0;
 
     const disarmedState = authoredState({

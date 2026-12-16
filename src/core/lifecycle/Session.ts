@@ -1,4 +1,4 @@
-// Signature owned by this file: Session. The session observes the
+// Canonical signature from application-and-ui.md §8. The session observes the
 // buffered turn and owns the end-state transitions (§11), never re-announcing
 // an end state on restore.
 import type { ContentBundle } from '../../content/ContentBundle';

@@ -11,7 +11,6 @@ const KINDS = [
   'puzzle',
   'hazard',
   'hint',
-  'quest',
   'spec-topics',
 ] as const;
 
@@ -60,29 +59,10 @@ const useTextShape = z.object({
 // The effect kind is deliberately left as a string. The shape keeps an
 // out-of-union kind verbatim so the authoring gate can name it in a finding.
 const targetedUseEffectShape = z.object({ kind: z.string() }).passthrough();
-const targetedUseConditionRowShape = z.object({
-  flag: z.string(),
-  label: z.string(),
-  lit: z.boolean(),
-});
-// The bare-row condition pattern: every `all` flag set, every `none` flag
-// clear, every expected `rows` entry matched, and `reset` flags cleared on
-// failure. Meaning (which flags exist, label interpolation) is gate-owned.
-const targetedUseConditionShape = z.object({
-  all: z.array(z.string()).optional(),
-  none: z.array(z.string()).optional(),
-  rows: z.array(targetedUseConditionRowShape).optional(),
-  reset: z.array(z.string()).optional(),
-});
 const targetedUseShape = z.object({
-  targetId: z.string().optional(),
+  targetId: z.string(),
   roomId: z.string(),
   requires: z.array(z.string()).optional(),
-  condition: targetedUseConditionShape.optional(),
-  effects: z.array(targetedUseEffectShape),
-});
-const targetedTakeShape = z.object({
-  roomId: z.string(),
   effects: z.array(targetedUseEffectShape),
 });
 // The put row mirrors the use row: the effect shape stays shared so an
@@ -97,17 +77,6 @@ const targetedPutShape = z.object({
   speaksTargetText: z.boolean().optional(),
   destroysItem: z.boolean().optional(),
 });
-// One item-scoped verb-alias entry (areas.md §7). Structure and types only:
-// the pattern enum, companion coherence and every other meaning check belong
-// to the verb-alias gate (tools/content/gates/verbAliases.ts), so `verb` and
-// `pattern` stay plain required strings here.
-const verbAliasShape = z.object({
-  verb: z.string(),
-  pattern: z.string(),
-  command: z.string().optional(),
-  itemId: z.string().optional(),
-  targetId: z.string().optional(),
-});
 const itemShape = entryShape.extend({
   description: variantTextShape.optional(),
   refusalText: variantTextShape.optional(),
@@ -117,8 +86,6 @@ const itemShape = entryShape.extend({
   aliases: aliasesShape,
   targetedUses: z.array(targetedUseShape).optional(),
   targetedPuts: z.array(targetedPutShape).optional(),
-  targetedTakes: z.array(targetedTakeShape).optional(),
-  verbAliases: z.array(verbAliasShape).optional(),
   // §5.1 lock fields: the fixture kind, its optional lock state and the key
   // list. `unlockedBy` holds non-empty key IDs; whether each names a declared
   // item, and every other cross-field meaning (lock fields need a fixture),
@@ -126,7 +93,6 @@ const itemShape = entryShape.extend({
   fixture: z.enum(['door', 'container']).optional(),
   lockable: z.boolean().optional(),
   locked: z.boolean().optional(),
-  transparent: z.boolean().optional(),
   unlockedBy: z.array(z.string().min(1)).optional(),
   // §5.1/§3.2: bare-unlock nudge, a plain string (not variant text) because it
   // is resolved at parse time. Any string passes here, including a blank one:
@@ -169,17 +135,11 @@ const roomShape = entryShape.extend({
   scenery: z.array(sceneryShape).optional(),
 });
 const roomsShape = z.array(roomShape).optional();
-// The response strategy is deliberately an object with any string `kind`, not
-// a closed enum: the renderer prints an unknown kind verbatim (QR-ATT-13), so
-// an out-of-union kind stays reachable while a scalar or list `strategy` is a
-// shape finding naming the topic entry (npcs.md §8, QR-ATT-17).
-const strategyShape = z.object({ kind: z.string() }).passthrough().optional();
 // A topic response element is a covered text field, so the same variant shape
 // applies to each responses[] entry (plan §4.3, conditional-text.md
 // §Content pipeline).
 const conversationTopicShape = entryShape.extend({
   responses: z.array(variantTextShape).optional(),
-  strategy: strategyShape,
 });
 
 // One envelope covers every kind; the kind-specific collections are optional
@@ -203,7 +163,6 @@ export const cardShape = z
     puzzles: entriesShape,
     hazards: entriesShape,
     hintSequences: entriesShape,
-    quests: entriesShape,
     topics: entriesShape,
   })
   .passthrough();

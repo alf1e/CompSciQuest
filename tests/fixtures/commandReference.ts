@@ -1,16 +1,11 @@
-// Deterministic in-memory fixtures for the verb-index command-reference
-// builder (branch matrix UI-57-01..71, G01..G08). Bundle and state come
-// from the shared
+// Deterministic in-memory fixtures for the FS8 command-reference builder
+// (branch matrix FS8-01..FS8-34). Bundle and state come from the shared
 // persistence owners; every item, actor, topic, puzzle and quiz below is a
 // small declared literal. No authored YAML, real storage, wall clock,
 // Math.random, network or file system is used.
 import type { ActorDefinition } from '../../src/content/ActorDefinition';
 import type { ContentBundle } from '../../src/content/ContentBundle';
-import type { ExitDefinition } from '../../src/content/ExitDefinition';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
-import type { World } from '../../src/core/World';
-import { createWorld } from '../../src/core/World';
-import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
 import type { GameState, QuizStateDto } from '../../src/core/GameState';
 import type { NpcStateDto } from '../../src/core/NpcStateDto';
 import type { ConversationTopic } from '../../src/core/npcs/ConversationTopic';
@@ -23,7 +18,6 @@ import type { CommandReferenceView } from '../../src/application/GameViewData';
 import { scopedAliases } from './aliases';
 import { topic } from './npcs';
 import {
-  FakeRandom,
   catalogueOf,
   makeBundle,
   makeRuntimeState,
@@ -334,43 +328,13 @@ export interface ReferenceBundleOptions {
   readonly puzzles?: readonly Puzzle[];
   readonly questions?: readonly QuizQuestion[];
   readonly quizzes?: readonly Quiz[];
-  // Exits authored on the stub start room, in card order. Omit to keep the
-  // stub north exit; pass [] where an exact list must not gain `north`.
-  readonly exits?: readonly ExitDefinition[];
-}
-
-export function referenceExit(
-  direction: ExitDefinition['direction'],
-  preconditions: ExitDefinition['preconditions'] = [],
-  targetRoomId: string = REF_OTHER_ROOM,
-): ExitDefinition {
-  return { direction, targetRoomId, preconditions };
-}
-
-export function referenceWorld(bundle: ContentBundle): World {
-  return createWorld({
-    bundle,
-    evaluator: createConditionEvaluator(),
-    random: new FakeRandom([0]),
-  });
 }
 
 export function referenceBundle(
   options: ReferenceBundleOptions = {},
 ): ContentBundle {
-  const base = makeBundle();
-  const exits = options.exits;
-  const rooms =
-    exits === undefined
-      ? base.rooms
-      : catalogueOf(
-          base.rooms.all.map((room) =>
-            room.id === REF_ROOM ? { ...room, exits } : room,
-          ),
-        );
   return {
-    ...base,
-    rooms,
+    ...makeBundle(),
     items: catalogueOf(options.items ?? defaultReferenceItems()),
     actors: catalogueOf(options.actors ?? defaultReferenceActors()),
     conversationTopics: catalogueOf(options.topics ?? defaultReferenceTopics()),
@@ -448,18 +412,16 @@ export function referenceSnapshot(state: GameState): string {
   });
 }
 
-// The pinned builder signature (UI-57-02): commandReferenceView(state,
-// bundle, { conversationActorId?, quizActive, world }) in
-// src/application/game/viewBuilders.ts, where world supplies canTraverse
-// direction filtering. Loaded through the shared seam loader so a missing
-// builder fails each test on the named export, never on a raw import error.
+// The pinned builder signature (FS8-01): commandReferenceView(state, bundle,
+// { conversationActorId?, quizActive }) in src/application/game/viewBuilders.ts.
+// Loaded through the shared seam loader so a missing builder fails each test
+// on the named export, never on a raw import error.
 export type CommandReferenceBuilder = (
   state: GameState,
   bundle: ContentBundle,
   options: {
     readonly conversationActorId?: string;
     readonly quizActive: boolean;
-    readonly world: World;
   },
 ) => CommandReferenceView;
 
@@ -467,7 +429,7 @@ export function loadCommandReferenceBuilder(): Promise<CommandReferenceBuilder> 
   return loadSeam<CommandReferenceBuilder>(
     '../../src/application/game/viewBuilders',
     'commandReferenceView',
-    'branch matrix UI-57-02 pins commandReferenceView(state, bundle, { conversationActorId?, quizActive, world }) in src/application/game/viewBuilders.ts',
+    'branch matrix FS8-01 pins commandReferenceView(state, bundle, { conversationActorId?, quizActive }) in src/application/game/viewBuilders.ts',
   );
 }
 
@@ -477,15 +439,10 @@ export async function buildReference(
   options: {
     readonly conversationActorId?: string;
     readonly quizActive?: boolean;
-    readonly world?: World;
   } = {},
 ): Promise<CommandReferenceView> {
   const build = await loadCommandReferenceBuilder();
-  return build(state, bundle, {
-    quizActive: false,
-    ...options,
-    world: options.world ?? referenceWorld(bundle),
-  });
+  return build(state, bundle, { quizActive: false, ...options });
 }
 
 export function commandsOf(view: CommandReferenceView): readonly string[] {
@@ -510,54 +467,3 @@ export function entryOf(view: CommandReferenceView, command: string) {
 
 // The room core offered in every live plain-room context (FS8-04).
 export const REF_CORE = ['look', 'inventory'] as const;
-
-// One-call scene builder for the verb-index tests: short keys for the
-// carried inventory and room contents, bundle parts default to empty
-// catalogues and no exits so exact command lists stay predictable.
-export interface BuildSceneOptions {
-  readonly inv?: readonly string[];
-  readonly room?: readonly string[];
-  readonly otherRoom?: readonly string[];
-  readonly held?: ReferenceStateOptions['rooms'];
-  readonly flags?: ReferenceStateOptions['flags'];
-  readonly npcs?: ReferenceStateOptions['npcs'];
-  readonly status?: ReferenceStateOptions['status'];
-  readonly quiz?: ReferenceStateOptions['quiz'];
-  readonly items?: ReferenceBundleOptions['items'];
-  readonly actors?: ReferenceBundleOptions['actors'];
-  readonly topics?: ReferenceBundleOptions['topics'];
-  readonly bundlePuzzles?: ReferenceBundleOptions['puzzles'];
-  readonly exits?: ReferenceBundleOptions['exits'];
-  readonly questions?: ReferenceBundleOptions['questions'];
-  readonly view?: Parameters<typeof buildReference>[2];
-}
-
-export async function buildScene(
-  s: BuildSceneOptions = {},
-): Promise<CommandReferenceView> {
-  const state: ReferenceStateOptions = {
-    npcs: s.npcs ?? {},
-    inventory: s.inv ?? [],
-    flags: s.flags ?? {},
-    roomInventory: {
-      [REF_ROOM]: s.room ?? [],
-      ...(s.otherRoom !== undefined && { [REF_OTHER_ROOM]: s.otherRoom }),
-    },
-    ...(s.held !== undefined && { rooms: s.held }),
-    ...(s.status !== undefined && { status: s.status }),
-    ...(s.quiz !== undefined && { quiz: s.quiz }),
-  };
-  const bundle: ReferenceBundleOptions = {
-    items: s.items ?? [],
-    actors: s.actors ?? [],
-    topics: s.topics ?? [],
-    exits: s.exits ?? [],
-    ...(s.bundlePuzzles !== undefined && { puzzles: s.bundlePuzzles }),
-    ...(s.questions !== undefined && { questions: s.questions }),
-  };
-  return buildReference(
-    referenceState(state),
-    referenceBundle(bundle),
-    s.view ?? {},
-  );
-}

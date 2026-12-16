@@ -193,7 +193,6 @@ function hasValidSchedule(value: unknown): boolean {
         typeof event['id'] === 'string' &&
         ['fuse', 'daemon'].includes(String(event['kind'])) &&
         typeof event['remainingTurns'] === 'number' &&
-        hasOptionalNumber(event, 'repeatEveryTurns') &&
         isRecord(event['effect']),
     )
   );
@@ -285,15 +284,7 @@ function hasValidPositionReferences(
       Object.keys(state.rooms),
       (id) => bundle.rooms.getById(id) ?? bundle.items.getById(id),
     ) &&
-    haveExistingIds(Object.keys(state.npcs), (id) =>
-      bundle.actors.getById(id),
-    ) &&
-    Object.values(state.npcs).every((npc) =>
-      haveExistingIds(npc.inventory, (id) => bundle.items.getById(id)),
-    ) &&
-    Object.values(state.rooms).every((room) =>
-      haveExistingIds(room.inventory, (id) => bundle.items.getById(id)),
-    )
+    haveExistingIds(Object.keys(state.npcs), (id) => bundle.actors.getById(id))
   );
 }
 
@@ -325,8 +316,7 @@ function hasValidProgressReferences(
       bundle.areas.getById(entry.areaId) !== undefined &&
       haveExistingIds(entry.completedTopics, (id) =>
         bundle.specTopics.getById(id),
-      ) &&
-      haveExistingIds(entry.visitedRooms, (id) => bundle.rooms.getById(id)),
+      ),
   );
 }
 
@@ -348,21 +338,6 @@ function hasValidFlagReferences(
   });
 }
 
-function hasValidEntityRecordReferences(
-  state: GameStateDto,
-  bundle: ContentBundle,
-): boolean {
-  return (
-    haveExistingIds(Object.keys(state.hazards), (id) =>
-      bundle.hazards.getById(id),
-    ) &&
-    haveExistingIds(Object.keys(state.puzzles), (id) =>
-      bundle.puzzles.getById(id),
-    ) &&
-    haveExistingIds(Object.keys(state.hints), (id) => bundle.hints.getById(id))
-  );
-}
-
 function hasValidReferences(
   state: GameStateDto,
   bundle: ContentBundle,
@@ -371,7 +346,6 @@ function hasValidReferences(
     hasValidPositionReferences(state, bundle) &&
     hasValidQuizReferences(state, bundle) &&
     hasValidProgressReferences(state, bundle) &&
-    hasValidEntityRecordReferences(state, bundle) &&
     hasValidFlagReferences(state, bundle) &&
     hasUniqueProgress(state) &&
     hasUniqueItemOwnership(state)

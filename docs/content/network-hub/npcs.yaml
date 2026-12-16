@@ -42,6 +42,8 @@ actorStates:
     stateDesc: >-
       The Custodian stands behind the tray with a stamp on a chain around one
       wrist. The face is patient. The tray is full.
+    specialDesc: >-
+      The Custodian waits by the request tray, stamp in hand.
 
 conversationTopics:
   - id: topic-ai-escape
@@ -51,9 +53,8 @@ conversationTopics:
     responses:
       - >-
         A very sensible question. The south route leads to the optional
-        Assistance Ward tutorial. East and north reach teaching areas. The in
-        route leads through the Garden Gate to the Boole Study. You may start
-        without attempting the tutorial. The west route returns you to
+        Assistance Ward tutorial. East and north reach teaching areas. You may
+        start without attempting the tutorial. The west route returns you to
         arrival. North from the ward brings you back here.
     strategy: { kind: once }
     effects: []

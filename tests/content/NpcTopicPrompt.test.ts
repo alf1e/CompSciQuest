@@ -49,7 +49,9 @@ function npcCards(topics: readonly Data[]) {
       kind: 'npc',
       areaId: AREA_ID,
       actors: [actor()],
-      actorStates: [{ id: 'actorstate-ready', stateDesc: 'Ready.' }],
+      actorStates: [
+        { id: 'actorstate-ready', stateDesc: 'Ready.', specialDesc: 'Waits.' },
+      ],
       conversationTopics: topics,
       conversationNodes: [
         {

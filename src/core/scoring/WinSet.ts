@@ -4,7 +4,6 @@
 // these definitions so the win condition has one owner.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { Quiz } from '../combat/Quiz';
-import type { GameState } from '../GameState';
 import type { SpecTopic } from './SpecTopic';
 
 export function winSetTopics(bundle: ContentBundle): readonly SpecTopic[] {
@@ -22,31 +21,4 @@ export function winGatingQuizzes(bundle: ContentBundle): readonly Quiz[] {
   return bundle.quizzes.all.filter(
     (quiz) => quiz.questionIds.length > 0 && winSet.has(quiz.topicId),
   );
-}
-
-// Scoped win check for one area (application-and-ui.md §3.2): the area has at
-// least one win-set topic, every such topic is completed, and every
-// win-gating quiz for those topics has its quiz-passed flag set. Puzzles do
-// not gate completion. An area with no win-set topics never completes.
-export function isAreaComplete(
-  state: GameState,
-  bundle: ContentBundle,
-  worldId: string,
-  areaId: string,
-): boolean {
-  const areaTopicIds = new Set(
-    bundle.specTopics.getByAreaId(worldId, areaId).map((topic) => topic.id),
-  );
-  const topics = winSetTopics(bundle).filter((topic) =>
-    areaTopicIds.has(topic.id),
-  );
-  if (topics.length === 0) return false;
-  const completed = new Set(
-    state.progress.flatMap((row) => row.completedTopics),
-  );
-  if (topics.some((topic) => !completed.has(topic.id))) return false;
-  const topicIds = new Set(topics.map((topic) => topic.id));
-  return winGatingQuizzes(bundle)
-    .filter((quiz) => topicIds.has(quiz.topicId))
-    .every((quiz) => state.flags[`quiz-passed:${quiz.id}`] === true);
 }

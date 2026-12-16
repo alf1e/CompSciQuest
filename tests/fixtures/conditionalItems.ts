@@ -5,10 +5,10 @@
 // construction, so fixtures can deliberately omit fields or set them to
 // `undefined` (the CT-ITEM-01 omitted-description case). No storage, clock,
 // randomness or file system is read;
-// randomness is the injected FakeRandom. Tests that drive bare card rows
-// or take groups declare those rows on the fixture items themselves (see
-// ConditionalUseText and ConditionalItemText), mirroring the authored
-// cards, so no code table is read here.
+// randomness is the injected FakeRandom. Engine-constant interaction rows
+// (AUTHORED_USES, TAKE_INTERACTIONS) are driven by their real item and room
+// IDs, read from interactionTables.ts, so the fixture never drifts from the
+// tables the runtime matches.
 import { expect } from 'vitest';
 import type { ActorDefinition } from '../../src/content/ActorDefinition';
 import type { ContentBundle } from '../../src/content/ContentBundle';
