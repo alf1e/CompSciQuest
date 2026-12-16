@@ -184,6 +184,11 @@ Conventions:
   the value observed before the batch rather than treating the event as a score
   trigger
   ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
+- `claim-group-take` is the grouped-take claim: it sets its `flag` through the
+  `set-flag` path and records `itemId` as a claimant of `roomId` in the
+  persisted claim record
+  ([storage-schema.md §3.1](storage-schema.md#31-top-level-dto)). It emits
+  exactly the `set-flag` events.
 - `Session` owns game-over. There is no score-carrying effect variant.
 - The area-completion lives restore also runs through the `change-lives`
   writer; its completion definition and once-only rule are owned by

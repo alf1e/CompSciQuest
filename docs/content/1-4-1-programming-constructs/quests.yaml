@@ -15,13 +15,13 @@ authoring:
     and the seven hint ladders on their puzzle or quiz steps. No step
     confirms duck fate, delivery, an eating outcome, cabinet contents, or
     any connection between the handover, duck absence and the taxidermy
-    object. The trace ends at the handover payoff, so puzzle-rogue-handover
-    is refed by the final step as completesWith requires. The cabinet
-    reveal and the seller relief returns happen after the task and stay in
-    the game as untraced aftermath, covered by the walkthrough rather than
-    by quest steps, because any relief step refing a topic that requires
-    handover-complete would force the handover puzzle ref off the final
-    step.
+    object. The main task ends at the handover step, and the final cabinet
+    step carries the puzzle-rogue-handover ref as the completion anchor
+    completesWith requires, tracing the cabinet room, the cabinet and the
+    wax grapes. The duck collectible and the seller relief returns stay in
+    the game as untraced aftermath (issue #82), covered by the walkthrough,
+    because any relief step refing a topic that requires handover-complete
+    would force the handover puzzle ref off the final step.
 
 quests:
   - id: quest-market-lane
@@ -126,7 +126,6 @@ quests:
               topic-grape-seller-show-bunch,
               topic-grape-seller-default,
             ]
-          hazards: [hazard-duck-demand-loop]
 
       - id: step-duck-demand-loop
         narrativePoint: startingPoint
@@ -147,6 +146,7 @@ quests:
               topic-duck-default,
             ]
           nodes: [node-duck-demand]
+          hazards: [hazard-duck-demand-loop]
 
       - id: step-bread-early-quiz
         narrativePoint: startingPoint

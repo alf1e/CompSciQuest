@@ -11,10 +11,12 @@ import {
   isSceneryVisible,
   sceneryDisplayName,
   sceneryInRoom,
-  takeInteraction,
 } from '../../core/commands/InteractionRules';
 import { resolveItemText } from '../../core/commands/ItemText';
-import { isPutAllowed } from '../../core/commands/verbs/itemHandlers';
+import {
+  isPutAllowed,
+  isTakeAllowed,
+} from '../../core/commands/verbs/itemHandlers';
 import {
   fixtureOf,
   isOpenable,
@@ -61,8 +63,7 @@ function itemCandidates(
   } else if (
     !isSealed &&
     item.portable &&
-    takeInteraction({ kind: 'take', itemId: item.id }, context)?.blocked ===
-      undefined
+    isTakeAllowed({ kind: 'take', itemId: item.id }, context)
   ) {
     candidates.push(`take ${item.name}`);
   }

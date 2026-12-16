@@ -1,6 +1,4 @@
-// Sole mutator for effect-driven fields (shared-rules.md §5). This slice
-// implements the effects the persistence contracts exercise and gives every
-// other documented effect its canonical event without inventing mechanics.
+// Sole mutator for effect-driven fields (shared-rules.md §5).
 import type { ContentBundle } from '../../content/ContentBundle';
 import { collectionTally } from '../collection/CollectionTally';
 import { areaPairForTopic, ensureProgressRow } from '../AreaProgress';
@@ -75,9 +73,8 @@ function transferItem(
 }
 
 // First acquisition is recorded at this single hub, never by a verb handler
-// or a panel. A record follows real movement into the player's inventory, not
-// a transfer whose destination merely says 'player' (areas.md §3 duck
-// collectible; storage-schema.md §3.3 invariant 3).
+// or a panel: real movement into the player's inventory, not a transfer whose
+// destination merely says 'player' (areas.md §3; storage-schema.md §3.3).
 function acquisitionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
@@ -163,6 +160,16 @@ function applyStateEffect(
   effect: Effect,
   bundle: ContentBundle | undefined,
 ): readonly GameEvent[] | undefined {
+  // Reuse the set-flag branch so flag-changed and area completion stay single-owner.
+  if (effect.kind === 'claim-group-take') {
+    const claims = state as unknown as {
+      claimedGroupTakes?: Record<string, string[]>;
+    };
+    const record = (claims.claimedGroupTakes ??= {});
+    const rooms = record[effect.itemId] ?? [];
+    record[effect.itemId] = [...new Set([...rooms, effect.roomId])];
+    effect = { kind: 'set-flag', flag: effect.flag, value: true };
+  }
   if (effect.kind === 'change-lives') {
     const player = state.player as { lives: number };
     player.lives = Math.max(0, player.lives + effect.delta);
@@ -190,28 +197,33 @@ function applyStateEffect(
   }
   if (effect.kind === 'complete-topic')
     return completeTopicEvents(state, bundle, effect.topicId);
-  if (effect.kind === 'schedule') {
-    // A daemon without an explicit repeat materialises its authored first
-    // countdown as the repeat interval at registration (shared-rules.md §6).
-    const entry =
-      effect.event.kind === 'daemon' &&
-      effect.event.repeatEveryTurns === undefined
-        ? {
-            ...effect.event,
-            repeatEveryTurns: effect.event.remainingTurns,
-          }
-        : effect.event;
-    (state.schedule as unknown[]).push(entry);
-    return [
-      {
-        type: 'scheduled',
-        eventId: effect.event.id,
-        kind: effect.event.kind,
-        remainingTurns: effect.event.remainingTurns,
-      },
-    ];
-  }
+  if (effect.kind === 'schedule') return applyScheduleEffect(state, effect);
   return undefined;
+}
+
+function applyScheduleEffect(
+  state: GameState,
+  effect: Extract<Effect, { kind: 'schedule' }>,
+): readonly GameEvent[] {
+  // A daemon without an explicit repeat materialises its authored first
+  // countdown as the repeat interval at registration (shared-rules.md §6).
+  const entry =
+    effect.event.kind === 'daemon' &&
+    effect.event.repeatEveryTurns === undefined
+      ? {
+          ...effect.event,
+          repeatEveryTurns: effect.event.remainingTurns,
+        }
+      : effect.event;
+  (state.schedule as unknown[]).push(entry);
+  return [
+    {
+      type: 'scheduled',
+      eventId: effect.event.id,
+      kind: effect.event.kind,
+      remainingTurns: effect.event.remainingTurns,
+    },
+  ];
 }
 // §3.2: on transition into area completion (WinSet's scoped win check),
 // restore lives upward once via the change-lives writer; entry/load never heal.
@@ -348,9 +360,9 @@ function firstQuestionEvent(
 ): readonly GameEvent[] {
   const questionId = state.quiz.questionIds[0];
   const question =
-    questionId === undefined || bundle === undefined
+    questionId === undefined
       ? undefined
-      : bundle.questions.getById(questionId);
+      : bundle?.questions.getById(questionId);
   return question === undefined ? [] : [questionAskedEvent(quizId, question)];
 }
 
@@ -369,8 +381,7 @@ function startQuiz(
   bundle: ContentBundle | undefined,
   random: Random,
 ): readonly GameEvent[] {
-  // A second start while an attempt is live is a no-op: no replacement
-  // question and no extra attempt (combat.md §3).
+  // A second start while an attempt is live is a no-op (combat.md §3).
   if (state.quiz.activeQuizId !== undefined) return [];
   const quiz = bundle?.quizzes.getById(effect.quizId);
   const attempts = state.quizAttempts[effect.quizId] ?? 0;
@@ -404,13 +415,11 @@ function evaluateAnswer(
   effect: Extract<Effect, { kind: 'evaluate-answer' }>,
 ): readonly GameEvent[] {
   const current = state.quiz;
-  const answers = [...current.answers, effect.option];
-  const correctCount = current.correctCount + (effect.correct ? 1 : 0);
   (state as { quiz: QuizStateDto }).quiz = {
     ...current,
     index: current.index + 1,
-    correctCount,
-    answers,
+    correctCount: current.correctCount + (effect.correct ? 1 : 0),
+    answers: [...current.answers, effect.option],
   };
   if (!effect.correct) {
     const key = `failed-attempts:${effect.quizId}`;
@@ -535,24 +544,13 @@ function applySystemEffect(
   return undefined;
 }
 
-export function hazardTriggeredEvent(
+export const hazardTriggeredEvent = (
   effect: Extract<Effect, { kind: 'announce-hazard' }>,
-): GameEvent {
-  return {
-    type: 'hazard-triggered',
-    hazardId: effect.hazardId,
-    reason: effect.reason,
-  };
-}
-
-function applyBookkeepingEffect(
-  _state: GameState,
-  effect: Effect,
-): readonly GameEvent[] | undefined {
-  return effect.kind === 'announce-hazard'
-    ? [hazardTriggeredEvent(effect)]
-    : undefined;
-}
+): GameEvent => ({
+  type: 'hazard-triggered',
+  hazardId: effect.hazardId,
+  reason: effect.reason,
+});
 
 function applyEffect(
   state: GameState,
@@ -566,7 +564,9 @@ function applyEffect(
     applyStateEffect(state, effect, bundle) ??
     applyEntityEffect(state, effect, bundle, world) ??
     applySystemEffect(state, effect, bundle, random) ??
-    applyBookkeepingEffect(state, effect) ?? [{ type: 'message', text: '' }]
+    (effect.kind === 'announce-hazard'
+      ? [hazardTriggeredEvent(effect)]
+      : undefined) ?? [{ type: 'message', text: '' }]
   );
 }
 

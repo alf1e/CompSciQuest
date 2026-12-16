@@ -238,12 +238,20 @@ rooms:
             Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and trade moving again at last.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm. ${item:item-grape-vine} hangs above him in a warm tangle, its cut twine loop empty.
 
             The ${item:item-sample-grapes} sit on the front counter, loose and dusty, and the boards around them have been swept clean. ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down between the stalls to the lemonade stall.
-        - when: { kind: flag-set, flag: handover-complete }
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: handover-complete }
+              - { kind: not, of: { kind: flag-set, flag: bunch-taken } }
           text: |-
             Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall where trade moves again, and every grape in its place.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm. ${item:item-grape-vine} hangs above him in a warm tangle, its leaves stirring in the lane air.
 
             The ${item:item-sample-grapes} sit on the front counter, loose and dusty, and the boards around them have been swept clean. ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
-        - when: { kind: flag-set, flag: bunch-taken }
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: bunch-taken }
+              - { kind: not, of: { kind: flag-set, flag: handover-complete } }
           text: |-
             Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} leans at the counter with a dark bunch balanced in one hand and a grape leaf fanning his brow with the other, the pyramid of dark grapes rebuilt and gleaming. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and a bunch gone to its errand.' At the stall edge ${npc:npc-market-duck} stamps one webbed foot, turns its head toward the lemonade side of the lane and refuses the grapes with a curt wing flick. ${item:item-grape-vine} hangs above in a warm tangle, its cut twine loop empty.
 

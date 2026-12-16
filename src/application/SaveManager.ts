@@ -1,6 +1,7 @@
 // Canonical API contract from storage-schema.md §10 (interface plus runtime
 // factory). The factory keeps storage, clock and catalogues injectable.
 import type { ContentBundle } from '../content/ContentBundle';
+import { flagsSetBy } from '../core/commands/TopicFlags';
 import { createFromDto } from '../core/GameState';
 import type { GameState, GameStateDto } from '../core/GameState';
 import { isWon } from '../core/lifecycle/Session';
@@ -108,6 +109,12 @@ function isBooleanRecord(
     isRecord(value) &&
     Object.values(value).every((entry) => typeof entry === 'boolean')
   );
+}
+
+function isStringArrayRecord(
+  value: unknown,
+): value is Readonly<Record<string, readonly string[]>> {
+  return isRecord(value) && Object.values(value).every(isStringArray);
 }
 
 function hasValidPlayer(value: unknown): boolean {
@@ -226,6 +233,10 @@ function hasValidShape(value: unknown): value is GameStateDto {
     hasValidQuiz(value['quiz']) &&
     isNumberRecord(value['quizAttempts']) &&
     isBooleanRecord(value['flags']) &&
+    // Additive v1 field: absent is the default, and a present record must be
+    // item ID -> string array (storage-schema.md §8.1).
+    (value['claimedGroupTakes'] === undefined ||
+      isStringArrayRecord(value['claimedGroupTakes'])) &&
     isNumberRecord(value['counters']) &&
     hasValidProgress(value['progress']) &&
     typeof value['turn'] === 'number' &&
@@ -401,6 +412,35 @@ function refreshMaxima(
   return { ...state, progress };
 }
 
+// A save written before the claim record existed carries only the group flag.
+// The flag cannot say which item claimed, so every targetedTakes row whose
+// set-flag effects are already true is recorded for its room. This is the
+// legacy-save default and may widen the retake exception to a sibling sharing
+// the flag in that save, which is accepted. A present record is authoritative
+// and is never merged with a derived one (storage-schema.md §7).
+function repairClaimedGroupTakes(
+  state: GameStateDto,
+  bundle: ContentBundle,
+): GameStateDto {
+  if (state.claimedGroupTakes !== undefined) return state;
+  const claims: Record<string, string[]> = {};
+  for (const item of bundle.items.all) {
+    const rows = item.targetedTakes ?? [];
+    for (const row of rows) {
+      const claimed = flagsSetBy(row.effects).some(
+        (flag) => state.flags[flag] === true,
+      );
+      if (!claimed) continue;
+      const rooms = claims[item.id] ?? [];
+      if (!rooms.includes(row.roomId)) rooms.push(row.roomId);
+      claims[item.id] = rooms;
+    }
+  }
+  return Object.keys(claims).length === 0
+    ? state
+    : { ...state, claimedGroupTakes: claims };
+}
+
 export function createSaveManager(
   dependencies: SaveManagerDependencies,
 ): SaveManager {
@@ -525,8 +565,15 @@ export function createSaveManager(
     },
     slotSummaries,
     restore(dto: SaveDto): GameState {
+      // Play mutates the runtime's entity and inventory records in place, so
+      // the runtime must not alias the caller's DTO: a kept or re-restored
+      // save reads the same snapshot (storage-schema.md §7).
+      const state = structuredClone(dto.state);
       const restored = createFromDto(
-        refreshMaxima(dto.state, dependencies.bundle),
+        repairClaimedGroupTakes(
+          refreshMaxima(state, dependencies.bundle),
+          dependencies.bundle,
+        ),
       );
       // Restore derives an already-satisfied win without announcing it; a save
       // that recorded an end state keeps that status (storage-schema.md §7).

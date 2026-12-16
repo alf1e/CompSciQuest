@@ -1419,25 +1419,80 @@ conversationTopics:
             text: >-
               Bunch changed hands at this desk. Your task ended there.
           - when:
-              kind: not
+              kind: all
               of:
-                {
-                  kind: npc-knows,
-                  actorId: npc-rogue-value,
-                  topicId: topic-rogue-value-meaning,
-                }
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: npc-knows,
+                        actorId: npc-rogue-value,
+                        topicId: topic-rogue-value-meaning,
+                      },
+                  }
             text: >-
               Formalisation is missing. Learn iteration, count and rogue
               value first. The desk waits on plain names.
           - when:
-              kind: not
-              of: { kind: quiz-passed, quizId: quiz-rogue-final }
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                  }
             text: >-
               Final quiz is missing. The test comes next. Pass it and the
               bunch moves.
           - when:
-              kind: not
-              of: { kind: has-item, itemId: item-vine-bunch }
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                      },
+                  }
+                - { kind: not, of: { kind: has-item, itemId: item-vine-bunch } }
             text: >-
               The vine bunch is missing from your hands. Fetch it from the
               vine before the handover.
@@ -1449,25 +1504,80 @@ conversationTopics:
             text: >-
               Bunch changed hands here. Your task ended there.
           - when:
-              kind: not
+              kind: all
               of:
-                {
-                  kind: npc-knows,
-                  actorId: npc-rogue-value,
-                  topicId: topic-rogue-value-meaning,
-                }
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: npc-knows,
+                        actorId: npc-rogue-value,
+                        topicId: topic-rogue-value-meaning,
+                      },
+                  }
             text: >-
               Learn the plain names in order first. Iteration, then count,
               then rogue value.
           - when:
-              kind: not
-              of: { kind: quiz-passed, quizId: quiz-rogue-final }
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                  }
             text: >-
               The final test stands between names and bunch. Pass it
               first.
           - when:
-              kind: not
-              of: { kind: has-item, itemId: item-vine-bunch }
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                      },
+                  }
+                - { kind: not, of: { kind: has-item, itemId: item-vine-bunch } }
             text: >-
               No bunch in hand. The handover takes the vine bunch. Bring it
               from the vine.

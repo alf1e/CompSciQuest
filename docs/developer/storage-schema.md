@@ -69,6 +69,12 @@ UI preferences use their own keys beside the save keys:
 for areas with spec topics (§7); an area with no spec topics keeps its saved
 value, which is then the display fallback.
 
+`claimedGroupTakes` is optional: item ID → the room IDs in which that item
+claimed its take group. Absent means no claims and is the default for an older
+save; a present record is authoritative and is never merged with a derived one
+(§7). An empty record is never written, so a save with no claims carries no
+key.
+
 ### 3.2 Entity and system state
 
 Sub-DTOs are owned by their source files:
@@ -170,8 +176,8 @@ exist (§8). The engine never hard-codes content IDs.
 
 ## 7. Restore-time derivation
 
-`SaveManager.restore(dto)` performs two derivations before constructing
-`GameState`:
+`SaveManager.restore(dto)` clones the DTO state and performs three derivations
+before constructing `GameState`:
 
 1. **Score** — compute the total from `progress[].earnedScore` and expose it as
    the runtime `GameState.score`. It is never read from the save.
@@ -181,6 +187,17 @@ exist (§8). The engine never hard-codes content IDs.
    [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures)),
    so an older save adjusts when content changes. An area with no spec topics
    keeps its saved `maxScore`.
+3. **Group-take claims** — when `claimedGroupTakes` is absent, record every
+   `targetedTakes` row whose group flag is already true in the saved `flags`
+   as item ID → that row's room ID. A legacy save carries only the group flag,
+   which cannot name the claimer, so the repair may also record a sibling item
+   sharing the flag in that save; that widening is accepted. A present record
+   is authoritative and is never merged with a derived one, and a state with
+   no matching row gains no key.
+
+The clone keeps the restored runtime from aliasing the caller's save: play
+mutates the runtime's entity and inventory records in place, so a kept or
+re-restored DTO still reads the snapshot it carried.
 
 Boot Continue calls `restore` too: the boot path loads with
 `SaveManager.load()` and `Game.continueGame(dto)` runs
@@ -224,6 +241,8 @@ not refilled on load
   below `1` is `wrong-version`; above `1` is `newer-version`.
 - A schedule entry's `repeatEveryTurns` must be absent or a number; any other
   type is `invalid-shape`.
+- `claimedGroupTakes` is optional; when present, it must be a record whose
+  values are all arrays of strings, and any other value is `invalid-shape`.
 - Content validation (`hasValidReferences` in
   [`src/application/SaveManager.ts`](../../src/application/SaveManager.ts))
   checks:
@@ -242,7 +261,8 @@ not refilled on load
   - `(worldId, areaId)` progress pairs are unique, and no item ID appears in
     more than one owner list across player, NPC and room inventories.
 
-  It does not catalogue-check schedule IDs.
+  It does not catalogue-check schedule IDs or the item and room IDs in
+  `claimedGroupTakes`.
 
 ### 8.2 Result type
 

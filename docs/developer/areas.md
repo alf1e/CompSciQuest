@@ -419,8 +419,10 @@ An item may also carry an optional `targetedTakes` array for a grouped take.
 Declare each row on the taken item. A row is `{roomId, effects}` carrying
 exactly one `set-flag` effect with value `true` and no other effect kinds.
 The group flag is derived from that sole effect; the row names no separate
-flag field. The first take in that room claims the flag, and later group
-takes refuse in that room. Shape:
+flag field. A take in that room while the group flag is unset claims it, and
+other group takes refuse there. The claiming item retakes once it is no longer
+carried, with no second claim, and the claim is saved with the game state, so
+a restored save keeps the exception. Shape:
 [`targetedTakeShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
 ([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); the
 claim and refusal contract is owned by

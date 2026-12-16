@@ -568,14 +568,12 @@ export interface TargetedTakeResult {
 }
 
 // The one-course group: the first dish taken claims the shared flag; a later
-// dish refuses through its own `useText.blocked`, then `refusalText`, then the
-// engine's generic take refusal. No item moves on a refusal. The claim lives
-// on the taken item's card as a targetedTakes row for this room, and the
-// claimed flag is derived from that row's sole set-flag effect. A room
-// mismatch is neither a claim nor a refusal.
+// dish refuses, moving nothing. A room mismatch neither claims nor refuses,
+// and `hasClaimedGroupTake` lets the claimer retake without a second claim.
 export function takeInteraction(
   command: Extract<TurnContext['command'], { kind: 'take' }>,
   context: TurnContext,
+  hasClaimedGroupTake = false,
 ): TargetedTakeResult | undefined {
   const item = context.bundle.items.getById(command.itemId);
   const row = item?.targetedTakes?.find(
@@ -585,6 +583,7 @@ export function takeInteraction(
   const groupFlag = flagsSetBy(row.effects)[0];
   if (groupFlag === undefined) return undefined;
   if (context.state.flags[groupFlag] === true) {
+    if (hasClaimedGroupTake) return {};
     const resolved =
       item === undefined ? undefined : resolveItemText(item, context);
     return {

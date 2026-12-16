@@ -644,12 +644,24 @@ Grouped take uses card `targetedTakes` rows on the taken item. A row carries
 `roomId` and `effects` with exactly one `set-flag` effect whose value is
 `true` and no other effect kinds (validator-enforced). The claimed group
 flag is derived from that sole effect; the row names no separate flag field.
-In that room, the first take of any item in the group claims the flag and
-transfers that item. A later take of any group item in that room refuses
-before any transfer and moves nothing, speaking the taken item's resolved
-`useText.blocked`, then `refusalText`, then the generic take refusal
-(§5.4). A row for another room neither claims nor refuses: the take is
-free.
+In that room, a take while the group flag is unset claims the flag and
+transfers that item. While the flag is set, a take of any other group item,
+even its first, refuses before any transfer and moves nothing, speaking the
+taken item's resolved `useText.blocked`, then `refusalText`, then the generic
+take refusal (§5.4). The claiming item is the exception: once it is no
+longer carried, taking it again in that room transfers it with no second
+claim. A row for another room neither claims nor refuses: the take is free.
+
+A first take emits one `claim-group-take` effect carrying the group flag, the
+item ID and the room ID; `EffectApplier` sets the flag and records the claim in
+the persisted `claimedGroupTakes` record
+([storage-schema.md §3.1](storage-schema.md#31-top-level-dto)). A retake of the
+claiming item emits neither the claim nor a flag change. The record travels
+with the save, so a restored game keeps the retake exception; a save written
+before the record existed is repaired at restore from the group flags
+([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)). The
+command reference offers `take` through the same predicate, so it agrees with
+the handler.
 
 Neither `take` nor `drop` acts on room scenery. A visible scenery name answers
 the fixed scenery line (§5.4) with no transfer and no flag change.
@@ -840,7 +852,8 @@ nothing; a repeat that would change state runs and speaks success again
 no card row: it carries no spoken guard and re-speaks `useText.success` on
 a repeat. `take` is unchanged by this family rule: a second take of a
 carried item keeps its table line, and a grouped take keeps its authored
-blocked prose (§5.2). Targeted and bare use, targeted put and grouped take
+blocked prose, except the claiming item's retake (§5.2). Targeted and bare
+use, targeted put and grouped take
 behaviour comes only from card rows (`targetedUses`, `targetedPuts` and
 `targetedTakes`). No code table supplies any of them.
 
@@ -1276,7 +1289,7 @@ live attempt, which is a no-op. The complete mapping is:
 
 | Effect                                       | Event                                                                                                                                         |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `set-flag`                                   | `flag-changed`, plus marked `lives-changed` on an area-completion transition (§3.2)                                                           |
+| `set-flag`, `claim-group-take`               | `flag-changed`, plus marked `lives-changed` on an area-completion transition (§3.2)                                                           |
 | `message`                                    | `message`                                                                                                                                     |
 | `change-lives`                               | `lives-changed`                                                                                                                               |
 | `complete-topic`                             | `topic-completed`, plus marked `lives-changed` on an area-completion transition (§3.2)                                                        |
