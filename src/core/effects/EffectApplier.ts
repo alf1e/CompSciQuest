@@ -15,6 +15,7 @@ import {
   setConversation,
 } from '../npcs/conversation-flow/ConversationState';
 import { createConditionEvaluator } from '../rules/ConditionEvaluator';
+import { isAreaComplete } from '../scoring/WinSet';
 import { createWorld } from '../World';
 import type { World } from '../World';
 import type { Effect } from './Effect';
@@ -75,7 +76,8 @@ function transferItem(
 
 // First acquisition is recorded at this single hub, never by a verb handler
 // or a panel. A record follows real movement into the player's inventory, not
-// a transfer whose destination merely says 'player' (storage-schema.md §3.3(2)).
+// a transfer whose destination merely says 'player' (areas.md §3 duck
+// collectible; storage-schema.md §3.3 invariant 3).
 function acquisitionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
@@ -146,6 +148,16 @@ function applyItemEffect(
   ];
 }
 
+function completionPairForFlag(
+  bundle: ContentBundle | undefined,
+  flag: string,
+): { readonly worldId: string; readonly areaId: string } | undefined {
+  const prefix = 'quiz-passed:';
+  if (bundle === undefined || !flag.startsWith(prefix)) return undefined;
+  const quiz = bundle.quizzes.getById(flag.slice(prefix.length));
+  return areaPairForTopic(bundle, quiz?.topicId);
+}
+
 function applyStateEffect(
   state: GameState,
   effect: Effect,
@@ -157,8 +169,16 @@ function applyStateEffect(
     return [{ type: 'lives-changed', lives: player.lives }];
   }
   if (effect.kind === 'set-flag') {
+    const pair = completionPairForFlag(bundle, effect.flag);
+    const wasComplete =
+      bundle !== undefined &&
+      pair !== undefined &&
+      isAreaComplete(state, bundle, pair.worldId, pair.areaId);
     (state.flags as Record<string, boolean>)[effect.flag] = effect.value;
-    return [{ type: 'flag-changed', flag: effect.flag, value: effect.value }];
+    return [
+      { type: 'flag-changed', flag: effect.flag, value: effect.value },
+      ...areaCompletionEvents(state, bundle, pair, wasComplete),
+    ];
   }
   if (effect.kind === 'message') {
     if (effect.roomDescription !== true)
@@ -168,19 +188,20 @@ function applyStateEffect(
     // prettier-ignore
     return [{ type: 'message', text: effect.text, roomDescription: true, lines: effect.lines }];
   }
-  if (effect.kind === 'complete-topic') {
-    const pair = areaPairForTopic(bundle, effect.topicId) ?? {
-      worldId: state.player.position.worldId,
-      areaId: state.player.position.areaId,
-    };
-    const current = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
-    if (!current.completedTopics.includes(effect.topicId)) {
-      current.completedTopics.push(effect.topicId);
-    }
-    return [{ type: 'topic-completed', topicId: effect.topicId }];
-  }
+  if (effect.kind === 'complete-topic')
+    return completeTopicEvents(state, bundle, effect.topicId);
   if (effect.kind === 'schedule') {
-    (state.schedule as unknown[]).push(effect.event);
+    // A daemon without an explicit repeat materialises its authored first
+    // countdown as the repeat interval at registration (shared-rules.md §6).
+    const entry =
+      effect.event.kind === 'daemon' &&
+      effect.event.repeatEveryTurns === undefined
+        ? {
+            ...effect.event,
+            repeatEveryTurns: effect.event.remainingTurns,
+          }
+        : effect.event;
+    (state.schedule as unknown[]).push(entry);
     return [
       {
         type: 'scheduled',
@@ -192,50 +213,54 @@ function applyStateEffect(
   }
   return undefined;
 }
-// application-and-ui.md §3.2 (canonical owner): entering a new area resets
-// lives to the destination's declared value only when every quiz and puzzle of
-// the DEPARTED area is solved;
-// otherwise lives carry across the boundary. Topics map to an area through the
-// existing specTopics relation. The value comes from the injected bundle,
-// never from a literal; the change-lives branch above remains the sole writer
-// and emits the canonical lives-changed event (application-and-ui.md §9).
-function areaChangeEvents(
+// §3.2: on transition into area completion (WinSet's scoped win check),
+// restore lives upward once via the change-lives writer; entry/load never heal.
+function areaCompletionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
-  previous: { readonly worldId: string; readonly areaId: string },
-  next: { readonly worldId: string; readonly areaId: string },
+  pair: { readonly worldId: string; readonly areaId: string } | undefined,
+  wasComplete: boolean,
 ): readonly GameEvent[] {
-  if (previous.worldId === next.worldId && previous.areaId === next.areaId) {
+  if (bundle === undefined || pair === undefined || wasComplete) return [];
+  const area = bundle.areas.getById(pair.areaId);
+  const complete = isAreaComplete(state, bundle, pair.worldId, pair.areaId);
+  if (!complete || area === undefined || area.worldId !== pair.worldId)
     return [];
-  }
-  const area = bundle?.areas.getById(next.areaId);
-  if (area === undefined || area.worldId !== next.worldId) return [];
-  if (bundle !== undefined) {
-    const topicIds = new Set(
-      bundle.specTopics
-        .getByAreaId(previous.worldId, previous.areaId)
-        .map((topic) => topic.id),
-    );
-    const quizzesPassed = bundle.quizzes.all
-      .filter((quiz) => topicIds.has(quiz.topicId))
-      .every((quiz) => state.flags[`quiz-passed:${quiz.id}`] === true);
-    const puzzlesSolved = bundle.puzzles.all
-      .filter((puzzle) => {
-        const topicId = puzzle.topicId;
-        return topicId !== undefined && topicIds.has(topicId);
-      })
-      .every((puzzle) => state.puzzles[puzzle.id]?.phase === 'solved');
-    if (!quizzesPassed || !puzzlesSolved) return [];
-  }
-  const player = state.player as { lives: number };
-  const delta = area.lives - player.lives;
-  return delta === 0
-    ? []
-    : (applyStateEffect(
-        state,
-        { kind: 'change-lives', delta, reason: 'area change' },
-        bundle,
-      ) ?? []);
+  const delta = area.lives - state.player.lives;
+  if (delta <= 0) return [];
+  const restored =
+    applyStateEffect(
+      state,
+      { kind: 'change-lives', delta, reason: 'area completion' },
+      bundle,
+    ) ?? [];
+  const [event] = restored;
+  return event?.type === 'lives-changed'
+    ? [{ type: 'lives-changed', lives: event.lives, areaCompleted: true }]
+    : restored;
+}
+
+function completeTopicEvents(
+  state: GameState,
+  bundle: ContentBundle | undefined,
+  topicId: string,
+): readonly GameEvent[] {
+  const candidate = areaPairForTopic(bundle, topicId);
+  const wasComplete =
+    bundle !== undefined &&
+    candidate !== undefined &&
+    isAreaComplete(state, bundle, candidate.worldId, candidate.areaId);
+  const pair = candidate ?? {
+    worldId: state.player.position.worldId,
+    areaId: state.player.position.areaId,
+  };
+  const current = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
+  if (!current.completedTopics.includes(topicId))
+    current.completedTopics.push(topicId);
+  return [
+    { type: 'topic-completed', topicId },
+    ...areaCompletionEvents(state, bundle, candidate, wasComplete),
+  ];
 }
 
 function applyEntityEffect(
@@ -245,13 +270,8 @@ function applyEntityEffect(
   world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'move-player') {
-    const { roomEvent, previous, pair } = applyMovePlayer(
-      state,
-      effect,
-      bundle,
-      world,
-    );
-    return [roomEvent, ...areaChangeEvents(state, bundle, previous, pair)];
+    const { roomEvent } = applyMovePlayer(state, effect, bundle, world);
+    return [roomEvent];
   }
   if (effect.kind === 'set-actor-state') {
     const npc = state.npcs[effect.actorId] as { stateId: string } | undefined;

@@ -51,7 +51,7 @@ describe('quiz and hint view data (application-and-ui.md §7.2)', () => {
     const { game } = authoredGame({
       state: authoredState({
         roomId: 'room-relay-hall',
-        counters: { 'turns-since:puzzle-bin-the-values': 3 },
+        counters: { 'turns-since:puzzle-bin-the-values': 8 },
         quiz: activeQuiz('quiz-relay-types'),
         progress: [switchyardProgress()],
       }),

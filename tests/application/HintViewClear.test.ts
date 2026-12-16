@@ -2,6 +2,7 @@
 // application-and-ui.md §7.2 and hints.md §3: a room change empties the view,
 // and a ladder whose target completes stops appearing while other ladders stay.
 // Both clears are view-only; persisted hint records and counters do not move.
+// UI-HINT-02 adds the conversation-start clear on the same view-only terms.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { HintLevel } from '../../src/core/hints/HintSequence';
@@ -32,6 +33,8 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     const { game, storage } = authoredGame({
       state: authoredState({
         roomId: 'room-relay-hall',
+        // hint-bin-values level 1 unlocks on eight stuck turns on the bin puzzle.
+        counters: { 'turns-since:puzzle-bin-the-values': 8 },
         // Keeps the authored carry-surge hazard from bouncing the move back.
         flags: { 'counting-done': true },
         progress: [switchyardProgress()],
@@ -77,8 +80,16 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     const { game, storage } = authoredGame({
       state: authoredState({
         roomId: 'room-mark-racks',
-        heldItems: ['item-glyph-tile'],
-        flags: { 'pixel-colour-binary': true },
+        heldItems: ['item-stamp-pad', 'item-glyph-tile'],
+        // Both racks ladders unlock on eight stuck turns on their own puzzle.
+        counters: {
+          'turns-since:puzzle-verify-the-glyphs': 8,
+          'turns-since:puzzle-frame-the-mosaic': 8,
+        },
+        // The accepted chain solves the earlier glyph puzzle first, so only
+        // that puzzle's deck-link flag is seeded. The frame ladder's target
+        // stays unsolved.
+        flags: { 'character-code-binary': true },
         progress: [switchyardProgress()],
       }),
     });
@@ -108,15 +119,20 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     expect(before.counters['hints-shown:hint-frame-mosaic']).toBe(1);
     expect(before.counters['hints-shown:hint-verify-glyphs']).toBe(1);
 
-    const solved = game.submit('use glyph tile on mosaic frame');
+    // The stamp pad row on the glyph tile has no requirement and sets
+    // glyphs-verified, which with character-code-binary solves the earlier
+    // glyph puzzle. The accepted chain solves that earlier puzzle first, and
+    // the frame ladder's target stays unsolved, so only the solved ladder's
+    // entry clears from the view.
+    const solved = game.submit('use stamp pad on glyph tile');
     expect(solved).toContainEqual(
       expect.objectContaining({
         type: 'puzzle-solved',
-        puzzleId: 'puzzle-frame-the-mosaic',
+        puzzleId: 'puzzle-verify-the-glyphs',
       }),
     );
     const after = readSave(game, storage).dto.state;
-    expect(after.puzzles['puzzle-frame-the-mosaic']?.phase).toBe('solved');
+    expect(after.puzzles['puzzle-verify-the-glyphs']?.phase).toBe('solved');
     expect(after.hints).toEqual(before.hints);
     expect(after.counters['hints-shown:hint-frame-mosaic']).toBe(1);
     expect(after.counters['hints-shown:hint-verify-glyphs']).toBe(1);
@@ -125,7 +141,7 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     );
 
     expect(game.getViewData().hints.map((view) => view.hintId)).toEqual([
-      'hint-verify-glyphs',
+      'hint-frame-mosaic',
     ]);
   });
 
@@ -137,12 +153,15 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
           'hint-tally-carries': { levelsShown: [1], lastShownTurn: 1 },
           'hint-bin-values': { levelsShown: [1], lastShownTurn: 2 },
         },
-        flags: { 'quiz-passed:quiz-relay-conversion': true },
+        // quiz-relay-types declares hint-bin-values as its ladder, so passing
+        // that quiz hides the bin ladder. number-conversion owns two ladders,
+        // so the conversion quiz no longer hides the tally ladder.
+        flags: { 'quiz-passed:quiz-relay-types': true },
         progress: [switchyardProgress()],
       }),
     });
     expect(game.getViewData().hints.map((view) => view.hintId)).toEqual([
-      'hint-bin-values',
+      'hint-tally-carries',
     ]);
   });
 
@@ -244,5 +263,73 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     const afterImport = readSave(game, storage).dto.state;
     expect(afterImport.hints).toEqual(dto.state.hints);
     expect(afterImport.counters['hints-shown:hint-assistance-intake']).toBe(1);
+  });
+
+  it('UI-HINT-02: conversation start clears the hint view only, the stale view does not reappear after bye, and a fresh hint inside the conversation restores the next level', () => {
+    const { game, storage } = authoredGame({
+      state: authoredState({ roomId: 'room-assistance-intake' }),
+    });
+    const first = levelOf(authoredBundle, 'hint-assistance-intake', 1);
+    const second = levelOf(authoredBundle, 'hint-assistance-intake', 2);
+    expect(game.submit('hint')).toContainEqual({
+      type: 'hint-shown',
+      hintId: 'hint-assistance-intake',
+      level: 1,
+      text: first.text,
+    });
+    expect(game.getViewData().hints).toEqual([
+      { hintId: 'hint-assistance-intake', level: 1, text: first.text },
+    ]);
+    const beforeTalk = readSave(game, storage).dto.state;
+    expect(beforeTalk.hints['hint-assistance-intake']).toEqual({
+      levelsShown: [1],
+      lastShownTurn: beforeTalk.turn,
+    });
+    expect(beforeTalk.counters['hints-shown:hint-assistance-intake']).toBe(1);
+
+    expect(game.submit('talk-to nia')).toContainEqual(
+      expect.objectContaining({
+        type: 'conversation-started',
+        actorId: 'npc-nia',
+      }),
+    );
+    expect(game.getViewData().conversation?.actorId).toBe('npc-nia');
+    expect(game.getViewData().hints).toEqual([]);
+    const afterTalk = readSave(game, storage).dto.state;
+    expect(afterTalk.hints).toEqual(beforeTalk.hints);
+    expect(afterTalk.counters['hints-shown:hint-assistance-intake']).toBe(1);
+
+    game.submit('bye');
+    expect(game.getViewData().conversation).toBeUndefined();
+    expect(game.getViewData().hints).toEqual([]);
+
+    expect(game.submit('talk-to nia')).toContainEqual(
+      expect.objectContaining({
+        type: 'conversation-started',
+        actorId: 'npc-nia',
+      }),
+    );
+    expect(game.getViewData().hints).toEqual([]);
+    // Advance an ordinary turn inside the conversation to clear the intake
+    // ladder cooldown (2 turns); look does not close the conversation.
+    game.submit('look');
+    expect(game.getViewData().conversation?.actorId).toBe('npc-nia');
+    expect(game.getViewData().hints).toEqual([]);
+
+    expect(game.submit('hint')).toContainEqual({
+      type: 'hint-shown',
+      hintId: 'hint-assistance-intake',
+      level: 2,
+      text: second.text,
+    });
+    expect(game.getViewData().conversation?.actorId).toBe('npc-nia');
+    expect(game.getViewData().hints).toEqual([
+      { hintId: 'hint-assistance-intake', level: 2, text: second.text },
+    ]);
+    const afterFresh = readSave(game, storage).dto.state;
+    expect(afterFresh.hints['hint-assistance-intake']?.levelsShown).toEqual([
+      1, 2,
+    ]);
+    expect(afterFresh.counters['hints-shown:hint-assistance-intake']).toBe(2);
   });
 });

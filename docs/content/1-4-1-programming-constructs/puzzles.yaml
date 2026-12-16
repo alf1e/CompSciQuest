@@ -1,0 +1,399 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# puzzles card for 1-4-1-programming-constructs (Pass 3 revision).
+# Applicable rules: N6, N7, P1, P2, D2, D3, D4, V1.
+kind: puzzle
+areaId: 1-4-1-programming-constructs
+status: draft
+topicIds: [programming-constructs]
+
+authoring:
+  conventions:
+    - >-
+      Five puzzles in one route-linear chain, bread, lemonade, grape, count
+      route, then handover. Each puzzle declares topicId
+      programming-constructs, scores 1 following the per-puzzle pattern in
+      the 1-2-1 and Boole Study cards, and completes that topic on solve by
+      its explicit complete-topic effect. All five puzzles carry allocated
+      hintSequenceId bindings to hint ladders declared in the hints card.
+      Both quizzes, quiz-bread-early and quiz-rogue-final, are declared in
+      the quizzes card. Puzzle prose stays within its ancestor set and
+      names no later plot point (N7).
+    - >-
+      Requirement producers, all action-set flags and never possession.
+      bread-pegs-introduced comes from topic-bread-seller-pegs in the npcs
+      card. Bread ticket flags come from the rooms card chalk stick
+      targeted uses. lemonade-condition-introduced comes from
+      topic-lemonade-seller-variation-guidance in the npcs card. Lemonade
+      variation comes from the rooms card plain jug targeted use.
+      grape-sample-1 comes from topic-grape-seller-sample-one in the npcs
+      card. Grape sample completion comes from the grape seller sequence
+      topics in the npcs card, and bunch-taken comes from the rooms card
+      vine bunch targeted take. The three count flags come from the three
+      seller confirmation topics in the npcs card. Grapes given comes from
+      the rogue accepting give topic in the npcs card, and the final quiz
+      pass comes from the quizzes card onPass for quiz-rogue-final.
+    - >-
+      Accepted no-reset bread shape: a wrong ticket tick sets no step flag
+      and resets nothing, because a wrong ticket cannot be ticked out of
+      order. This card claims no reset behaviour. Each chalk step speaks
+      its own message, so intermediate progress has feedback, and the
+      chalk blocked variants name the next ticket in the morning order.
+    - >-
+      The one-off lemonade sample life gain is the rooms card plain jug bare
+      condition row. It is not this lemonade puzzle, it is not repeated here,
+      and this puzzle does not gate it. lemonade-variation-confirmed from
+      the targeted jug use is this puzzle's solving flag, with
+      lemonade-condition-introduced as its activation precursor.
+    - >-
+      Grape samples are the grape seller sequence topics, one counted taste
+      per topic in order. Sample eating is not claimed here as a bare item
+      use of the sample grapes, which carry no bare rows and set no flag.
+      Bunch possession may be early: the vine bunch targeted take carries
+      no prerequisite field, so the bunch can be taken before the samples
+      finish. Early possession solves nothing because the grape puzzle
+      requires grape-sample-1, grape-sample-complete and bunch-taken.
+    - >-
+      The count route puzzle proves the counted Pass 3 route from the three
+      confirmation flags. It does not re-produce back-street-open. The grape
+      count topic already sets that flag in the npcs card, and this card
+      sets no gate flag for it.
+    - >-
+      Give transfer producer state, checked against puzzles.md section 2 and
+      the npcs card: topic-rogue-value-give-bunch matches give
+      item-vine-bunch, is active on knowing the rogue value meaning,
+      passing quiz-rogue-final, holding item-vine-bunch and not yet having
+      grapes-given-to-rogue, and carries both effects, set-flag
+      grapes-given-to-rogue and an authored transfer-item effect for
+      item-vine-bunch from player to npc-rogue-value. Puzzle handover is
+      unsolved at give time in the turn pipeline, and its requirements name
+      bunch-taken and grapes-given-to-rogue, flags written by the bunch
+      targeted take and by this accepting give topic itself, so
+      item-vine-bunch derives as protected. Under puzzles.md section 2 and
+      application-and-ui.md section 5.1, the authored transfer-item effect
+      on the accepting topic takes precedence over the protected refusal
+      for the built-in transfer path. The early give twins carry no
+      transfer effect.
+    - >-
+      Scores are 1 per puzzle following the inspected per-puzzle pattern.
+      The programming-constructs maxScore in spec-topics.yaml is an editor
+      owned coverage fact and is not edited here. All five puzzle IDs are
+      allocated in the brief, every flag named here is allocated in the
+      brief or the rooms and npcs cards, and this card proposes no new ID
+      or alias.
+
+puzzles:
+  - id: puzzle-bread-peg-order
+    requirements:
+      - { kind: flag-set, flag: bread-pegs-introduced }
+      - { kind: flag-set, flag: peg-dough-set }
+      - { kind: flag-set, flag: peg-oven-set }
+      - { kind: flag-set, flag: peg-cart-set }
+    onSolve:
+      - { kind: complete-topic, topicId: programming-constructs }
+      - kind: message
+        text: >-
+          The three tickets hang ticked in morning order. Dough first,
+          then the oven, then the cart. The loaves can leave the stall in
+          sequence now.
+    topicId: programming-constructs
+    score: 1
+    hintSequenceId: hint-bread-peg-order
+    dependsOn: []
+    authoring:
+      room: room-bread-stall
+      pillar: >-
+        P-b and P-c. Sequence is the bread seller morning order made
+        physical at the order board, and ticking the tickets in order is the
+        competence that clears the stall.
+      task: >-
+        Tick the three order tickets in the morning order with the chalk
+        stick so the bread stall work stands done. The blocker is order.
+        A ticket ticked before its turn sets nothing, so the player must
+        read the ticket tags and the seller teaching before ticking.
+      producedBy: >-
+        topic-bread-seller-pegs in the npcs card sets
+        bread-pegs-introduced in room-bread-stall. That precursor alone
+        activates this puzzle and solves nothing. The rooms card
+        targetedUses rows on item-loaf-paddle in room-bread-stall follow.
+        USE chalk stick on dough ticket sets peg-dough-set. USE
+        chalk stick on oven ticket requires peg-dough-set and sets
+        peg-oven-set. USE chalk stick on cart ticket requires
+        peg-dough-set and peg-oven-set and sets peg-cart-set. No reset
+        behaviour is claimed, per the accepted no-reset shape in the
+        conventions above.
+      notes: >-
+        Owner npc-bread-seller in room-bread-stall. Root of the chain, so
+        the graph is acyclic and every later puzzle is reachable from it.
+        The seller sequence lesson names dough, oven, cart before the
+        ticket work, and each correct chalk row speaks its own step
+        message. The
+        task names no other stall and no ancestor room (N7).
+      clues:
+        - >-
+          `item-dough-peg` tag and `item-oven-peg` tag text in
+          room-bread-stall: the dough ticket tag shows risen dough and
+          the oven ticket tag shows the hot oven.
+        - >-
+          `item-sequence-recipe-card` description in room-bread-stall
+          lists dough, oven, cart in numbered order.
+        - >-
+          `npc-bread-seller` topic-bread-seller-sequence-pass in
+          room-bread-stall: "Sequence is instructions one after another.
+          Dough, oven, cart are my baking steps."
+        - >-
+          `item-loaf-paddle` blocked text in room-bread-stall names the
+          next ticket in the order when a ticket is ticked early.
+
+  - id: puzzle-lemonade-variation
+    requirements:
+      - { kind: flag-set, flag: lemonade-condition-introduced }
+      - { kind: flag-set, flag: lemonade-variation-confirmed }
+    onSolve:
+      - { kind: complete-topic, topicId: programming-constructs }
+      - kind: message
+        text: >-
+          The plain jug stands pale and clear on the counter in its jug
+          ring. The seller can serve the morning jug today. The choice
+          follows the mint leaves in the jar.
+    topicId: programming-constructs
+    score: 1
+    hintSequenceId: hint-lemonade-variation
+    dependsOn: [puzzle-bread-peg-order]
+    authoring:
+      room: room-lemonade-stall
+      pillar: >-
+        P-b and P-c. Selection is the jug choice made by the mint condition
+        in front of the seller, and setting the live jug on the counter is
+        the competence.
+      task: >-
+        Set the right jug on the lemonade counter so the stall serves the
+        variation that matches today's condition. The blocker is the
+        condition. The mint has wilted, so the mint jug is the dead branch
+        and only the plain jug targeted use confirms the variation.
+      producedBy: >-
+        topic-lemonade-seller-variation-guidance in the npcs card sets
+        lemonade-condition-introduced in room-lemonade-stall. That
+        precursor alone activates this puzzle and solves nothing. The
+        rooms card targetedUses row on item-plain-jug targeting
+        item-lemonade-counter in room-lemonade-stall sets
+        lemonade-variation-confirmed. The mint jug row on the same target
+        refuses and sets no flag. The bare plain jug sample row, whose
+        one-off life gain is not this puzzle, is not required and is not
+        gated here.
+      notes: >-
+        Owner npc-lemonade-seller in room-lemonade-stall. Depends only on
+        puzzle-bread-peg-order, keeping the chain acyclic. The mint jar,
+        both jugs and the seller guidance all stand in the stall room
+        before the choice is needed. The task names no grape stall work
+        (N7).
+      clues:
+        - >-
+          `item-mint-bunch` description in room-lemonade-stall: "Mint
+          bunch. Leaves wilted."
+        - >-
+          `item-plain-jug` and `item-mint-jug` descriptions in
+          room-lemonade-stall: "Plain lemonade jug. No mint." and "Mint
+          lemonade jug. Mint wilted."
+        - >-
+          `npc-lemonade-seller` topic-lemonade-seller-selection-pass in
+          room-lemonade-stall: "Mint not fresh means plain lemonade."
+
+  - id: puzzle-grape-sample-count
+    requirements:
+      - { kind: flag-set, flag: grape-sample-1 }
+      - { kind: flag-set, flag: grape-sample-complete }
+      - { kind: flag-set, flag: bunch-taken }
+    onSolve:
+      - { kind: complete-topic, topicId: programming-constructs }
+      - kind: message
+        text: >-
+          Three samples stand counted aloud under the vine. The vine bunch
+          stands claimed from the vine for its errand east.
+    topicId: programming-constructs
+    score: 1
+    hintSequenceId: hint-grape-sample-count
+    dependsOn: [puzzle-lemonade-variation]
+    authoring:
+      room: room-grape-stall
+      pillar: >-
+        P-b and P-c. Iteration by a set count is the sample bowl counted
+        aloud to three, and the claimed bunch is what the finished count
+        releases.
+      task: >-
+        Finish the counted sample sequence at the grape stall and claim
+        the vine bunch, so the grape stall work stands done. The blocker
+        is the set count. One or two samples set no completion, and taking
+        the bunch early sets bunch-taken alone without finishing the
+        count.
+      producedBy: >-
+        Grape sample flags are produced by the grape seller sequence topics
+        in the npcs card in room-grape-stall: topic-grape-seller-sample-one
+        sets grape-sample-1, then sample-two sets grape-sample-2, then
+        sample-three sets grape-sample-3, then sample-complete sets
+        grape-sample-complete. Sample eating is not claimed here as a bare
+        item use, because item-sample-grapes carries no bare rows. The
+        bunch-taken flag is produced by the rooms card targetedTakes row
+        on item-vine-bunch in room-grape-stall, whose sole effect claims
+        that flag and names no prerequisite. Early bunch possession is
+        therefore possible and solves nothing on its own. grape-sample-1
+        alone activates this puzzle and solves nothing, because
+        grape-sample-complete and bunch-taken are also required. This
+        puzzle sets no bunch flag in its onSolve.
+      notes: >-
+        Owner npc-grape-seller in room-grape-stall. Depends only on
+        puzzle-lemonade-variation, keeping the chain acyclic, because the
+        first sample topic is active only once lemonade variation stands
+        confirmed. Each sample topic speaks its count aloud, so partial
+        progress has feedback. The task names no hide work (N7).
+      clues:
+        - >-
+          `item-sample-grapes` description in room-grape-stall: "Bowl of
+          loose sample grapes."
+        - >-
+          `npc-grape-seller` topic-grape-seller-sample-one in
+          room-grape-stall: "One. Taste that sample. Taste another next.
+          The tasting card on the board shows the count rule."
+        - >-
+          `npc-grape-seller` topic-grape-seller-sample-complete in
+          room-grape-stall: "One. Two. Three. Counted and complete." The
+          same reply ends: "The vine bunch is ready next."
+
+  - id: puzzle-market-count-route
+    requirements:
+      - { kind: flag-set, flag: count-one-confirmed }
+      - { kind: flag-set, flag: count-two-confirmed }
+      - { kind: flag-set, flag: count-three-confirmed }
+    onSolve:
+      - { kind: complete-topic, topicId: programming-constructs }
+      - kind: message
+        text: >-
+          One at the bread stall, two at the lemonade stall, three at the
+          grape stall. The three confirmations stand done in lane order.
+          The way east past the vine curtain stands clear.
+    topicId: programming-constructs
+    score: 1
+    hintSequenceId: hint-market-count-route
+    dependsOn: [puzzle-grape-sample-count]
+    authoring:
+      room: room-grape-stall
+      pillar: >-
+        P-b and P-c. A count that increments by one at each stall is the
+        lane sweep in furniture, and three confirmations in order finish
+        the counted route.
+      task: >-
+        Prove the counted Pass 3 route by standing confirmed at all three
+        stalls in lane order. The blocker is sequence. Count two waits
+        for count one, and count three waits for count two with the grape
+        samples complete and the bunch taken, so no single stall finishes
+        the route.
+      producedBy: >-
+        The seller confirmation topics in the npcs card. In
+        room-bread-stall after all three ticket flags,
+        topic-bread-seller-count-one sets count-one-confirmed. In
+        room-lemonade-stall after count-one-confirmed and
+        lemonade-variation-confirmed, topic-lemonade-seller-count-two sets
+        count-two-confirmed. In room-grape-stall after
+        count-two-confirmed, grape-sample-complete and bunch-taken,
+        topic-grape-seller-count-three sets count-three-confirmed. This
+        puzzle does not re-produce back-street-open, which the grape count
+        topic already sets in the npcs card.
+      notes: >-
+        Owners npc-bread-seller, npc-lemonade-seller and npc-grape-seller
+        in their stall rooms. Depends only on puzzle-grape-sample-count,
+        keeping the chain acyclic, because count three cannot stand before
+        the sample count and bunch claim. Each confirmation topic speaks
+        its number and shifts its stall obstacle, so partial progress has
+        feedback. The task names only ancestor stalls (N7).
+      clues:
+        - >-
+          `npc-bread-seller` topic-bread-seller-count-one in
+          room-bread-stall: "Count one confirmed." The flour sacks variant
+          in the rooms card then shows the side gate clear.
+        - >-
+          `npc-lemonade-seller` topic-lemonade-seller-count-two in
+          room-lemonade-stall: "Count two confirmed." The vinegar crates
+          variant in the rooms card then shows the lane mouth clear.
+        - >-
+          `npc-grape-seller` topic-grape-seller-count-three in
+          room-grape-stall: "Count three confirmed. Head east into the
+          office."
+
+  - id: puzzle-rogue-handover
+    requirements:
+      - { kind: flag-set, flag: lemonade-variation-confirmed }
+      - { kind: flag-set, flag: grape-sample-complete }
+      - { kind: flag-set, flag: bunch-taken }
+      - { kind: flag-set, flag: grapes-given-to-rogue }
+      - { kind: quiz-passed, quizId: quiz-rogue-final }
+    onSolve:
+      - { kind: set-flag, flag: handover-complete, value: true }
+      - { kind: complete-topic, topicId: programming-constructs }
+      - kind: message
+        text: >-
+          The bunch has changed hands in the office. The stall work
+          stands done, and the sellers can trade the rest of the morning
+          in peace. The heavy latch on the east door clicks open.
+    topicId: programming-constructs
+    score: 1
+    hintSequenceId: hint-rogue-handover
+    dependsOn: [puzzle-market-count-route]
+    authoring:
+      room: room-back-street-hide
+      pillar: >-
+        P-b and P-c. Handing the vine bunch to Rogue Value in the hide
+        after the formal names and final test is the competence that
+        releases the latch. The formal rogue value definition lives in the
+        NPC meaning teaching and the final quiz, separate from this story
+        handover action.
+      task: >-
+        Complete the handover in the hide by giving the vine bunch to
+        Rogue Value once the lemonade variation, the grape samples, the
+        bunch claim, the formal teaching and the final test all stand
+        done. The blocker is the full prerequisite set. An early give
+        before the formal names or before the final pass changes no
+        hands, and earlier stall work alone does not finish the task.
+      producedBy: >-
+        Lemonade variation, grape sample completion and bunch-taken are
+        produced as named on puzzle-lemonade-variation and
+        puzzle-grape-sample-count. The quiz-passed requirement reads the
+        quiz-passed:quiz-rogue-final flag, set by the quiz-rogue-final
+        onPass effects in the quizzes card. The grapes-given-to-rogue
+        flag is produced by topic-rogue-value-give-bunch in the npcs card
+        in room-back-street-hide, active only on knowing the meaning
+        topic, passing quiz-rogue-final, holding item-vine-bunch and not
+        yet having given it. That topic also carries the authored
+        transfer-item effect for item-vine-bunch from player to
+        npc-rogue-value. This puzzle sets handover-complete in its
+        onSolve,
+        which is the producer the hide east exit and the seller relief
+        topics already consume.
+      notes: >-
+        Owner npc-rogue-value in room-back-street-hide. Depends only on
+        puzzle-market-count-route, keeping the chain acyclic and every
+        puzzle reachable from the root, with the variation, sample and
+        bunch requirements reached transitively in the chain and named
+        directly as requirements here. The early give twins name the
+        missing formalisation or final pass, so a wrong attempt gives
+        useful feedback and transfers nothing. The solve message states
+        only that the bunch has changed hands in the hide, the stall work
+        stands done, the sellers can trade the rest of the morning in
+        peace and the heavy latch on the east door clicks open. The give
+        transfer producer state is recorded in the card conventions above:
+        the accepting give topic carries both the grapes-given-to-rogue
+        set-flag effect and the authored transfer-item effect.
+      clues:
+        - >-
+          `npc-rogue-value` topic-rogue-value-meaning in
+          room-back-street-hide: "Normal loop values are the values a
+          loop usually expects. A rogue value is an abnormal value
+          entered into a loop that would not normally arise. It
+          terminates the loop."
+        - >-
+          `npc-rogue-value` topic-rogue-value-final-quiz in
+          room-back-street-hide: "Formal names are done. Final questions
+          cover iteration, count and rogue value."
+        - >-
+          `npc-rogue-value` topic-rogue-value-give-early-quiz in
+          room-back-street-hide names the missing step before any give:
+          "Formal names are done. Pass the final test first."

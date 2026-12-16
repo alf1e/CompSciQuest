@@ -2,7 +2,7 @@
 # Rules in scope: N1-N10, P1, D2, D3, D4, V1
 kind: area
 areaId: 1-6-concourse
-status: draft
+status: approved
 
 definition:
   id: area-1-6-concourse
@@ -18,10 +18,17 @@ definition:
 rooms:
   - id: room-1-6-concourse
     title: The Garden Gate
-    description: |
-      The gate clicks shut behind you, and the walled front garden takes you in. Wet gravel shifts underfoot, raked into a path that runs north to the house steps. The box hedges are clipped into overlapping circles, each ring half swallowed by the next, a Venn of leaves with the damp dark in the overlaps. The leaves smell green and sharp. Beyond the hedge tops the house shows its face, red brick and dark glass, and the chimneys send coal smoke up in a slow, considering way. The windows are warm all the same. Someone has kept the lamps in.
+    description:
+      default: |
+        The gate clicks shut behind you, and the walled front garden takes you in. Wet gravel shifts underfoot, raked into a path that runs north to the house steps. The box hedges are clipped into overlapping circles, each ring half swallowed by the next, a Venn of leaves with the damp dark in the overlaps. The leaves smell green and sharp. Beyond the hedge tops the house shows its face, red brick and dark glass, and the chimneys send coal smoke up in a slow, considering way. The windows are warm all the same. Someone has kept the lamps in.
 
-      The gate is iron, cold to the palm, and its four panels carry raised marks: a dot, a plus, a bar, and a plus inside a ring. Hands have worn the edges bright. Through the house wall, muffled by brick and glass, comes the tick of a pendulum, steady, steady, then a beat too soon. You count it twice and get a different answer. Coal smoke settles in your collar, and the gravel gives a small wet sound as you turn.
+        The gate is iron, cold to the palm, and its four panels carry raised marks: a dot, a plus, a bar, and a plus inside a ring. Hands have worn the edges bright. Through the house wall, muffled by brick and glass, comes the tick of a pendulum, steady, steady, then a beat too soon. You count it twice and get a different answer. Coal smoke settles in your collar, and the gravel gives a small wet sound as you turn. Covered here: 1.6.1 Logical operators.
+      variants:
+        - when: { kind: flag-set, flag: study-settled }
+          text: |
+            The gate clicks shut behind you, and the walled front garden takes you in. Wet gravel shifts underfoot, raked into a path that runs north to the house steps. The box hedges are clipped into overlapping circles, each ring half swallowed by the next, a Venn of leaves with the damp dark in the overlaps. The leaves smell green and sharp. Beyond the hedge tops the house shows its face, red brick and dark glass, and the chimneys send coal smoke up in a slow, considering way. The windows are warm all the same. Someone has kept the lamps in.
+
+            The gate is iron, cold to the palm, and its four panels carry raised marks: a dot, a plus, a bar, and a plus inside a ring. Hands have worn the edges bright. Through the house wall, muffled by brick and glass, comes the tick of a pendulum, steady, steady, steady. You count it twice and get the same answer. Coal smoke settles in your collar, and the gravel gives a small wet sound as you turn. Covered here: 1.6.1 Logical operators.
     exits:
       - { direction: out, to: room-network-hub }
       - { direction: north, to: room-entrance-hall }
@@ -64,21 +71,25 @@ rooms:
         no up or down exit and no other route.
       atmosphere: >-
         Cosy Victorian garden mystery, warm and deadpan, with one small wrongness
-        in the pendulum and no harm. Safe navigation with no hazard, no quiz and
-        no life lost.
+        in the pendulum before the house settles and no harm. Safe navigation
+        with no hazard, no quiz and no life lost.
       motifs: >-
         The Venn of clipped circles, the four iron operator marks, the warm
-        windows over the dark glass, the coal smoke and the pendulum's wrong
-        beat.
+        windows over the dark glass, the coal smoke and the pendulum's beat,
+        wrong before the house settles and steady after it.
       tone: >-
         Household Inquiry: warm, deadpan and harmless. The garden is welcoming at
         the gate and a little uncanny in its timing. The AI is not named here.
       readability: >-
-        Two short paragraphs of 181 words for a 12 year old reader.
+        Two short paragraphs of 186 words for a 12 year old reader.
         That sits within N8's 150–200 usual range, which
         a navigation-only garden warrants: enough texture, in wet gravel,
         clipped box, cold iron and coal smoke, to make the place real, and no
-        teaching payload to carry (P1). The Victorian details are plain words or
-        glossed by their own sentences, and room descriptions carry no
-        direction sentences, since wayfinding is the generated location line.
-        British English, with no semicolon, dash or em dash.
+        teaching payload to carry (P1). The final sentence is the user-approved
+        explicit spec signpost from world-design.md Standing topology, in
+        Covered here form for the zone reached north through the house, with
+        the garden itself still navigation-only and carrying no topic. The
+        Victorian details are plain words or glossed by their own sentences,
+        and room descriptions carry no direction sentences, since wayfinding
+        is the generated location
+        line. British English, with no semicolon, dash or em dash.

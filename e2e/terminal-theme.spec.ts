@@ -524,21 +524,22 @@ test.describe('terminal theme shell', () => {
   }) => {
     await startNewGame(page);
     await submit(page, 'look');
-    // Scenery keeps Markdown bold after the entity-marker migration. It is the
-    // real remaining bold affordance in the arrival room, so the strong probes
-    // below still exercise authored bold content rather than an entity span.
-    const bold = page
-      .locator('.output-log strong')
+    // Scenery migrated to a bold-only entity span, not <strong>. The first
+    // strong (probed by readingStyles()) is the location-line label.
+    const bold = page.locator('.output-log strong').first();
+    await expect(bold, 'location-line label').toContainText('East:');
+    const scenery = page
+      .locator('.output-log .entity-scenery')
       .filter({ hasText: 'attendance record' })
       .first();
-    await expect(bold, 'authored bold scenery').toContainText(
-      'attendance record',
-    );
-    await expect(
-      bold,
-      'scenery stays bold without an entity class',
-    ).not.toHaveClass(/entity-/u);
-
+    await expect(scenery, 'scenery span').toContainText('attendance record');
+    await expect(scenery, 'sole scenery class').toHaveClass('entity-scenery');
+    const expectBoldOnly = async (colour: string): Promise<void> => {
+      await expect(scenery).toHaveCSS('font-weight', '700');
+      await expect(scenery).toHaveCSS('font-style', 'normal');
+      await expect(scenery).toHaveCSS('text-decoration-line', 'none');
+      await expect(scenery).toHaveCSS('color', colour);
+    };
     // -03: light mode keeps normal and strong black, bold and un-underlined.
     const light = await readingStyles(page);
     expect(light.theme).toBe('light');
@@ -546,6 +547,9 @@ test.describe('terminal theme shell', () => {
     expect(light.bold).toBe('rgb(0, 0, 0)');
     expect(light.weight).toBe('700');
     expect(light.line).toBe('none');
+
+    // SM-RT-07/D3 (light): bold only, at the normal prose colour pinned above.
+    await expectBoldOnly('rgb(0, 0, 0)');
 
     await page.getByRole('button', { name: 'Dark mode' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -571,6 +575,9 @@ test.describe('terminal theme shell', () => {
     expect(dark.padding).toBe('0px');
     expect(dark.border).toBe('0px');
     expect(dark.accent).toBe('#4ff0ff');
+
+    // SM-RT-07/D3 (dark): bold only, at the normal prose colour pinned above.
+    await expectBoldOnly('rgb(217, 222, 247)');
 
     // -04: Help bold labels stay bold but gain no underline; its link keeps the
     // accent colour and underline.

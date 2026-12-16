@@ -3,7 +3,6 @@ import type { Direction } from '../../types/domain';
 import type { GameState } from '../GameState';
 import type { World } from '../World';
 import type { Exit } from '../Exit';
-import { areaPairForRoom } from '../AreaProgress';
 import { neutralContext } from '../rules/ConditionContext';
 import { selectText } from '../rules/TextSelection';
 import { classifyLocationState, locationStateEntry } from './LocationState';
@@ -43,26 +42,7 @@ const DISPLAY_DIRECTION_INDEX = new Map<Direction, number>(
   DISPLAY_DIRECTION_ORDER.map((direction, index) => [direction, index]),
 );
 
-function destinationName(
-  bundle: ContentBundle,
-  currentRoomId: string,
-  exit: Exit,
-): string {
-  const currentArea = areaPairForRoom(bundle, currentRoomId);
-  const destinationArea = areaPairForRoom(bundle, exit.targetRoomId);
-
-  if (
-    destinationArea !== undefined &&
-    (currentArea === undefined ||
-      currentArea.worldId !== destinationArea.worldId ||
-      currentArea.areaId !== destinationArea.areaId)
-  ) {
-    const area = bundle.areas.getById(destinationArea.areaId);
-    if (area !== undefined) {
-      return area.name;
-    }
-  }
-
+function destinationName(bundle: ContentBundle, exit: Exit): string {
   const destinationRoom = bundle.rooms.getById(exit.targetRoomId);
   return destinationRoom?.title ?? exit.targetRoomId;
 }
@@ -98,7 +78,7 @@ export function buildLocationOptions(
       return {
         direction: exit.direction,
         state: locationState,
-        name: destinationName(bundle, roomId, exit),
+        name: destinationName(bundle, exit),
         emoji: entry.emoji,
         ...(note !== undefined && { note }),
       };

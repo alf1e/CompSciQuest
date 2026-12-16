@@ -1,0 +1,389 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# quests card for 1-4-1-programming-constructs (thin pass).
+# Applicable rules: D2, D4, V1 (quests.md §3-§6).
+kind: quest
+areaId: 1-4-1-programming-constructs
+status: draft
+authoring:
+  note: >-
+    Thin linear trace for the pinned market lane route. Step IDs are
+    proposed and need editor approval (D2). Primary artefacts have one home
+    each: the five puzzles, the two quizzes, hazard-duck-demand-loop refed
+    only at the grape observation and warning step as a warning reference,
+    and the seven hint ladders on their puzzle or quiz steps. The cabinet
+    steps ref item-market-cabinet, item-wax-grapes and item-taxidermy-duck
+    as physical objects only. No step confirms duck fate, delivery, an
+    eating outcome, cabinet contents beyond that physical reveal, or any
+    connection between the handover, duck absence and the taxidermy object.
+    The trace continues through the cabinet room and the return after the
+    handover step. The completesWith final-step warning is expected at
+    draft status because the cabinet and relief return beats follow the
+    handover step, and the promotion restructure is deferred to the
+    playable pass.
+
+quests:
+  - id: quest-market-lane
+    title: The Market Lane
+    premise: >-
+      The three market sellers want an ordinary trading morning back. The
+      market duck asks for the wrong stock at each stall and refuses the
+      stock on sale, so each seller stays stuck. Rogue Value waits in the
+      office for the vine bunch once the formal names and final questions
+      stand done.
+    goal: >-
+      The bread ticket order, the lemonade variation and the grape sample
+      count stand done. The stall counts stand confirmed one, two and
+      three in lane order, the final questions stand passed and the vine
+      bunch handover stands complete.
+    outline: >-
+      Work the three stalls in sequence, selection and counted iteration,
+      confirm the lane counts, pass the final questions and complete the
+      handover in the office.
+    startingPoint: >-
+      You enter the Vine Archway from the House of Wisdom concourse at the
+      start of the market lane. No stall task stands done and Rogue Value
+      waits unseen in the office behind the vine curtain.
+    midpoint: >-
+      The crossed routine is not one refusal but a repeated pattern across
+      the stalls. Sequence, selection and a counted repetition must each
+      stand done before the lane counts can advance in order and the
+      formal names can be learned in the office.
+    payoff: >-
+      The handover stands complete in the office and the east door latch
+      is released. The cabinet room beyond the office can be entered. On
+      the return through the stalls, each seller speaks a relief line.
+    room: room-vine-archway
+    specTopics: [programming-constructs]
+    teaching: >-
+      `programming-constructs` (1.4.1), strand only: sequence, selection,
+      iteration, counts and rogue values are taught, applied and retrieved
+      here. AO1 is taught through the seller accounts in Pass 1 and the
+      Rogue Value formal topics in the hide. AO2 is assessed in the early
+      and final quizzes and applied in the five stall and handover puzzles.
+      This quest does not teach identifiers, subroutines, input/output as a
+      wider strand, string handling, mathematical and logical operations,
+      local and global variables or arrays.
+    completesWith: puzzle-rogue-handover
+    steps:
+      - id: step-enter-vine-archway
+        narrativePoint: startingPoint
+        room: room-vine-archway
+        outline: Enter the Vine Archway north from the House of Wisdom concourse.
+        refs:
+          rooms: [room-1-4-concourse]
+
+      - id: step-bread-duck-observation
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Watch the duck ask the bread seller for grapes, hear the bread seller account and examine the bread duck prints.
+        refs:
+          items: [item-bread-duck-prints]
+          actors: [npc-bread-seller, npc-market-duck]
+          actorStates:
+            [actorstate-bread-seller-ready, actorstate-market-duck-ready]
+          topics: [topic-bread-seller-sequence-pass]
+
+      - id: step-lemonade-duck-observation
+        narrativePoint: startingPoint
+        room: room-lemonade-stall
+        outline: Watch the duck ask the lemonade seller for grapes, hear her account and examine the prints.
+        refs:
+          items: [item-lemonade-duck-prints]
+          actors: [npc-lemonade-seller, npc-market-duck]
+          actorStates:
+            [actorstate-lemonade-seller-ready, actorstate-market-duck-ready]
+          topics: [topic-lemonade-seller-selection-pass]
+
+      - id: step-grape-duck-observation
+        narrativePoint: startingPoint
+        room: room-grape-stall
+        outline: Watch the duck ask the grape seller for lemonade, hear his account and take the duck warning.
+        refs:
+          items: [item-grape-duck-prints]
+          actors: [npc-grape-seller, npc-market-duck]
+          actorStates:
+            [actorstate-grape-seller-ready, actorstate-market-duck-ready]
+          topics:
+            [topic-grape-seller-duck-pass, topic-grape-seller-duck-warning]
+          hazards: [hazard-duck-demand-loop]
+
+      - id: step-bread-early-quiz
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Return to the bread stall and pass the early questions with the bread seller.
+        refs:
+          actors: [npc-bread-seller]
+          actorStates: [actorstate-bread-seller-ready]
+          topics: [topic-bread-seller-quiz-early]
+          quizzes: [quiz-bread-early]
+          hints: [hint-bread-early-quiz]
+
+      - id: step-bread-peg-guidance
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Hear the bread seller describe the three order tickets at the post.
+        refs:
+          items:
+            [
+              item-dough-peg,
+              item-oven-peg,
+              item-cart-peg,
+              item-loaf-paddle,
+              item-sequence-recipe-card,
+            ]
+          actors: [npc-bread-seller]
+          actorStates: [actorstate-bread-seller-ready]
+          topics: [topic-bread-seller-pegs]
+
+      - id: step-bread-peg-dough
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Tick the dough ticket with the chalk stick.
+        refs:
+          items: [item-loaf-paddle, item-dough-peg]
+
+      - id: step-bread-peg-oven
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Tick the oven ticket with the chalk stick.
+        refs:
+          items: [item-loaf-paddle, item-oven-peg]
+
+      - id: step-bread-peg-cart
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Tick the cart ticket with the chalk stick.
+        refs:
+          items: [item-loaf-paddle, item-cart-peg]
+
+      - id: step-bread-peg-order
+        narrativePoint: startingPoint
+        room: room-bread-stall
+        outline: Complete the bread ticket order at the order board.
+        refs:
+          items:
+            [item-loaf-paddle, item-dough-peg, item-oven-peg, item-cart-peg]
+          puzzles: [puzzle-bread-peg-order]
+          hints: [hint-bread-peg-order]
+
+      - id: step-lemonade-variation-guidance
+        narrativePoint: startingPoint
+        room: room-lemonade-stall
+        outline: Hear the lemonade seller guidance and inspect the mint bunch and both jugs.
+        refs:
+          items:
+            [
+              item-mint-bunch,
+              item-plain-jug,
+              item-mint-jug,
+              item-lemonade-counter,
+              item-selection-note,
+            ]
+          actors: [npc-lemonade-seller]
+          actorStates: [actorstate-lemonade-seller-ready]
+          topics: [topic-lemonade-seller-variation-guidance]
+
+      - id: step-lemonade-variation
+        narrativePoint: startingPoint
+        room: room-lemonade-stall
+        outline: Set the plain jug on the lemonade counter.
+        refs:
+          items: [item-plain-jug, item-lemonade-counter]
+          puzzles: [puzzle-lemonade-variation]
+          hints: [hint-lemonade-variation]
+
+      - id: step-lemonade-sample
+        narrativePoint: startingPoint
+        room: room-lemonade-stall
+        outline: Taste the plain lemonade from the counter jug once.
+        refs:
+          items: [item-plain-jug, item-lemonade-counter]
+
+      - id: step-lemonade-sample-reaction
+        narrativePoint: startingPoint
+        room: room-lemonade-stall
+        outline: Hear the lemonade seller react to the plain sample.
+        refs:
+          actors: [npc-lemonade-seller]
+          actorStates: [actorstate-lemonade-seller-ready]
+          topics: [topic-lemonade-seller-sample-reaction]
+
+      - id: step-grape-samples
+        narrativePoint: startingPoint
+        room: room-grape-stall
+        outline: Taste the counted samples with the grape seller in order to completion, then say bye.
+        refs:
+          items: [item-sample-grapes, item-iteration-card]
+          actors: [npc-grape-seller]
+          actorStates: [actorstate-grape-seller-ready]
+          topics:
+            [
+              topic-grape-seller-sample-one,
+              topic-grape-seller-sample-two,
+              topic-grape-seller-sample-three,
+              topic-grape-seller-sample-complete,
+              topic-grape-seller-bunch-ready,
+            ]
+
+      - id: step-grape-bunch-take
+        narrativePoint: startingPoint
+        room: room-grape-stall
+        outline: Take the vine bunch from the vine at the grape stall.
+        refs:
+          items: [item-vine-bunch, item-grape-vine]
+          actors: [npc-grape-seller]
+          actorStates: [actorstate-grape-seller-ready]
+
+      - id: step-grape-sample-count
+        narrativePoint: startingPoint
+        room: room-grape-stall
+        outline: Complete the grape sample count with the vine bunch claimed.
+        refs:
+          items: [item-sample-grapes, item-vine-bunch]
+          puzzles: [puzzle-grape-sample-count]
+          hints: [hint-grape-sample-count]
+
+      - id: step-bread-count-one
+        narrativePoint: midpoint
+        room: room-bread-stall
+        outline: Confirm count one with the bread seller and clear the flour sacks at the side gate.
+        refs:
+          items: [item-flour-sacks]
+          actors: [npc-bread-seller]
+          actorStates: [actorstate-bread-seller-ready]
+          topics: [topic-bread-seller-count-one]
+
+      - id: step-lemonade-count-two
+        narrativePoint: midpoint
+        room: room-lemonade-stall
+        outline: Confirm count two with the lemonade seller and clear the vinegar crates at the lane mouth.
+        refs:
+          items: [item-vinegar-crates]
+          actors: [npc-lemonade-seller]
+          actorStates: [actorstate-lemonade-seller-ready]
+          topics: [topic-lemonade-seller-count-two]
+
+      - id: step-grape-count-three
+        narrativePoint: midpoint
+        room: room-grape-stall
+        outline: Confirm count three with the grape seller and clear the vine curtain at the back street mouth.
+        refs:
+          items: [item-vine-curtain, item-boot-prints]
+          actors: [npc-grape-seller]
+          actorStates: [actorstate-grape-seller-ready]
+          topics: [topic-grape-seller-count-three]
+
+      - id: step-market-count-route
+        narrativePoint: midpoint
+        room: room-grape-stall
+        outline: Prove the counted market route at the grape stall.
+        refs:
+          puzzles: [puzzle-market-count-route]
+          hints: [hint-market-count-route]
+
+      - id: step-enter-back-street-hide
+        narrativePoint: midpoint
+        room: room-back-street-hide
+        outline: Examine the boot prints and enter the shady office to the east.
+        refs:
+          items: [item-boot-prints]
+          actors: [npc-rogue-value]
+          actorStates: [actorstate-rogue-value-ready]
+
+      - id: step-rogue-value-teaching
+        narrativePoint: midpoint
+        room: room-back-street-hide
+        outline: Hear Rogue Value teach iteration, count and rogue value meaning in order.
+        refs:
+          items: [item-vine-bunch]
+          actors: [npc-rogue-value]
+          actorStates: [actorstate-rogue-value-ready]
+          topics:
+            [
+              topic-rogue-value-iteration,
+              topic-rogue-value-count,
+              topic-rogue-value-meaning,
+            ]
+
+      - id: step-rogue-final-quiz
+        narrativePoint: midpoint
+        room: room-back-street-hide
+        outline: Pass Rogue Value final questions in the office after the formal names.
+        refs:
+          actors: [npc-rogue-value]
+          actorStates: [actorstate-rogue-value-ready]
+          topics: [topic-rogue-value-final-quiz]
+          quizzes: [quiz-rogue-final]
+          hints: [hint-rogue-final-quiz]
+
+      - id: step-rogue-grape-give
+        narrativePoint: payoff
+        room: room-back-street-hide
+        outline: Give the vine bunch to Rogue Value in the office.
+        refs:
+          items: [item-vine-bunch]
+          actors: [npc-rogue-value]
+          actorStates: [actorstate-rogue-value-ready]
+          topics: [topic-rogue-value-give-bunch]
+
+      - id: step-rogue-handover
+        narrativePoint: payoff
+        room: room-back-street-hide
+        outline: Complete the handover and hear Rogue Value promise confirmation, then say bye.
+        refs:
+          items: [item-vine-bunch]
+          actors: [npc-rogue-value]
+          actorStates: [actorstate-rogue-value-ready]
+          topics: [topic-rogue-value-promise-confirmation]
+          puzzles: [puzzle-rogue-handover]
+          hints: [hint-rogue-handover]
+
+      - id: step-enter-market-cabinet
+        narrativePoint: payoff
+        room: room-market-cabinet
+        outline: Enter the market cabinet room through the east door from the office.
+        refs:
+          items: [item-market-cabinet]
+
+      - id: step-open-market-cabinet
+        narrativePoint: payoff
+        room: room-market-cabinet
+        outline: Open the market cabinet, examine the wax grapes and take the taxidermy duck.
+        refs:
+          items: [item-market-cabinet, item-wax-grapes, item-taxidermy-duck]
+
+      - id: step-return-grape-stall
+        narrativePoint: payoff
+        room: room-grape-stall
+        outline: Return through the office to the grape stall and hear the grape seller relief line.
+        refs:
+          rooms: [room-back-street-hide]
+          actors: [npc-grape-seller]
+          actorStates: [actorstate-grape-seller-ready]
+          topics: [topic-grape-seller-relief]
+
+      - id: step-return-lemonade-stall
+        narrativePoint: payoff
+        room: room-lemonade-stall
+        outline: Return south to the lemonade stall and hear the lemonade seller relief line.
+        refs:
+          actors: [npc-lemonade-seller]
+          actorStates: [actorstate-lemonade-seller-ready]
+          topics: [topic-lemonade-seller-relief]
+
+      - id: step-return-bread-stall
+        narrativePoint: payoff
+        room: room-bread-stall
+        outline: Return south to the bread stall and hear the bread seller relief line.
+        refs:
+          actors: [npc-bread-seller]
+          actorStates: [actorstate-bread-seller-ready]
+          topics: [topic-bread-seller-relief]
+
+      - id: step-return-vine-archway
+        narrativePoint: payoff
+        room: room-vine-archway
+        outline: Return to the vine archway and out south to the House of Wisdom concourse.
+        refs:
+          rooms: [room-1-4-concourse]

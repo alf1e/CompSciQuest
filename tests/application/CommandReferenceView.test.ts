@@ -1,567 +1,535 @@
-// Red tests for the FS8 command-reference builder, item and room rows
-// (branch matrix FS8-01, FS8-04..FS8-15, FS8-23, FS8-24, FS8-26, plus the
-// FS8-29 actor-heavy demonstration-cabinet regression under priority v3
-// dedup, playtest Finding 1 revision, and the HELP-PRIMER-01-07 uncapped list;
-// docs/feature-plans/first-steps-guidance.md#data). The builder is exercised
-// only through its pinned seam. Shared literal descriptions are pinned
-// exactly once in CommandReferenceGroups.test.ts (FS8-28); here expected
-// descriptions are derived with withArticle(source of truth) or commands
-// alone carry the assertion.
+// Red tests for verb-index-57: builder seam, verb gates (examine, take,
+// use, unlock, open/close, show, drop, directions), won/lost modes, cap
+// recounts, purity and the G03..G08 resolutions (branch matrix UI-57-02,
+// UI-57-10..24, UI-57-33..54, UI-57-60, UI-57-61, UI-57-65..67, UI-57-70, UI-57-71,
+// UI-57-G03..G08; UI-57-G01 and UI-57-69 live in the Groups file for the line cap).
+// These replace the superseded FS8 item/room rows that lived in this file.
+// Template constants carry exactly one trailing space (verb + ␣).
 import { describe, expect, it } from 'vitest';
 import { createGame } from '../../src/application/Game';
 import { createFromDto } from '../../src/core/GameState';
-import { withArticle } from '../../src/core/displayNames';
+import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import { scopedAliases } from '../fixtures/aliases';
 import {
-  booleBundle,
-  booleItem,
-  booleState,
-  PUDDING_ID,
-  ROOM_BACK_STAIRS,
-  SOUP_ID,
-  XOR_ONE_DISH,
-} from '../fixtures/booleProducers';
-import {
-  aiActor,
+  AI_ID as AI,
+  BOX_ID as BOX,
+  BOX2_ID as BOX2,
+  DOOR_ID as DOOR,
+  GUIDE_ID as GUIDE,
+  HAT_ID as HAT,
+  LAMP_ID as LAMP,
+  NOALIAS_ID as NOALIAS,
+  OUTSIDER_ID as OUTSIDER,
+  REF_OTHER_ROOM,
+  REF_ROOM,
+  SLAB_ID as SLAB,
+  aiActor as ai,
   aiInRoomTopic,
-  AI_ID,
-  ARTICLE_LAMP_ID,
-  BOX_ID,
-  brassLamp,
+  brassLamp as lamp,
   buildReference,
+  buildScene as scene,
   commandsOf,
-  DOOR_ID,
-  entryOf,
-  groupCommands,
   guideActor,
   guideInRoomTopic,
-  GUIDE_ID,
-  HAT_ID,
-  LAMP_ID,
-  oakDoor,
-  ORB_ID,
+  ironBox as iron,
+  noAliasActor,
+  oakDoor as door,
   outsiderActor,
-  outsiderInRoomTopic,
-  OUTSIDER_ID,
-  REF_CORE,
-  REF_ROOM,
+  outsiderTopic,
   referenceBundle,
-  referenceItem,
-  referenceNpc,
+  referenceExit as exit,
+  referenceNpc as npc,
+  referenceQuestion as question,
+  referenceQuizState as quizState,
   referenceSnapshot,
   referenceState,
-  SLAB_ID,
-  stoneSlab,
-  stripedHat,
-  woodenBox,
+  stoneSlab as slab,
+  stripedHat as hat,
+  woodenBox as box,
 } from '../fixtures/commandReference';
+import { topic } from '../fixtures/npcs';
 import { makeGameDependencies } from '../fixtures/persistence';
+import { withRoomScenery as withScenery } from '../fixtures/scenery';
 
-function expectOffered(
-  view: Parameters<typeof commandsOf>[0],
-  command: string,
-): void {
-  expect(commandsOf(view), `'${command}' must be offered`).toContain(command);
-}
-function expectNotOffered(
-  view: Parameters<typeof commandsOf>[0],
-  command: string,
-): void {
-  expect(commandsOf(view), `'${command}' must not be offered`).not.toContain(
-    command,
-  );
-}
-
-// Actor-heavy demonstration miniature for FS8-13/FS8-29 v3: three present
-// actors, one carried hat (the key surrogate) and one lockable box (the
-// cabinet surrogate) in the reference room.
-function actorHeavyCabinetBundle() {
-  return referenceBundle({
-    items: [woodenBox({ lockable: true }), stripedHat()],
-    actors: [guideActor(), aiActor(), outsiderActor()],
-    topics: [guideInRoomTopic(), aiInRoomTopic(), outsiderInRoomTopic()],
-  });
-}
-function actorHeavyCabinetState(flags: Readonly<Record<string, boolean>>) {
-  return referenceState({
-    npcs: {
-      [GUIDE_ID]: referenceNpc(),
-      [AI_ID]: referenceNpc(),
-      [OUTSIDER_ID]: referenceNpc(),
-    },
-    inventory: [HAT_ID],
-    roomInventory: { [REF_ROOM]: [BOX_ID] },
-    flags,
-  });
-}
-
-describe('FS8 command reference builder: items and room (first-steps-guidance#data)', () => {
-  it('FS8-01: builder returns grouped entries and Game.getViewData carries them without mutating state', async () => {
-    // Five eligible entries only (Here core 2 + carried examine/drop), so this
-    // row pins field presence/shape; FS8-21/22 and HELP-PRIMER-01-07 pin the
-    // uncapped list itself.
-    const bundle = referenceBundle({ items: [stripedHat()] });
-    const state = referenceState({ npcs: {}, inventory: [HAT_ID] });
-    const before = referenceSnapshot(state);
-    const view = await buildReference(state, bundle);
-    expect(referenceSnapshot(state), 'building mutates no state').toBe(before);
-    expect(view.groups.length).toBeGreaterThan(0);
-    for (const group of view.groups) {
-      expect(group.heading.length).toBeGreaterThan(0);
-      for (const entry of group.entries) {
-        expect(entry.command.length).toBeGreaterThan(0);
-        expect(entry.description.length).toBeGreaterThan(0);
-      }
-    }
-    const game = createGame(
-      makeGameDependencies({
-        bundle,
-        initialState: createFromDto(state),
-      }),
-    );
-    expect(
-      game.getViewData().commandReference,
-      'GameViewData.commandReference (FS8-01) must carry the builder output',
-    ).toEqual(view);
-    expect(referenceSnapshot(state)).toBe(before);
-  });
-
-  it('FS8-04: an empty room offers only look and inventory in Here', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {} }),
-      referenceBundle({ items: [], actors: [], topics: [] }),
-    );
-    expect(view.groups.map((group) => group.heading)).toEqual(['Here']);
-    expect(commandsOf(view)).toEqual([...REF_CORE]);
-  });
-
-  it('FS8-05: a portable visible item offers examine and take by its authored name', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [LAMP_ID] } }),
-      referenceBundle({ items: [brassLamp()] }),
-    );
-    expectOffered(view, 'examine brass lamp');
-    expectOffered(view, 'take brass lamp');
-    expect(entryOf(view, 'examine brass lamp')?.description).toBe(
-      `look closely at ${withArticle('brass lamp')}`,
-    );
-  });
-
-  it('FS8-06: a non-portable visible item offers examine but no take', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [SLAB_ID] } }),
-      referenceBundle({ items: [stoneSlab()] }),
-    );
-    expectOffered(view, 'examine stone slab');
-    expectNotOffered(view, 'take stone slab');
-  });
-
-  it('FS8-07: a claimed one-course take group removes take but leaves examine', async () => {
-    const claimed = await buildReference(
-      booleState({
-        roomId: ROOM_BACK_STAIRS,
-        roomInventory: { [ROOM_BACK_STAIRS]: [SOUP_ID, PUDDING_ID] },
-        flags: { [XOR_ONE_DISH]: true },
-      }),
-      booleBundle([booleItem('soup'), booleItem('pudding')]),
-    );
-    expectOffered(claimed, 'examine Soup');
-    expectNotOffered(claimed, 'take Soup');
-    const unclaimed = await buildReference(
-      booleState({
-        roomId: ROOM_BACK_STAIRS,
-        roomInventory: { [ROOM_BACK_STAIRS]: [SOUP_ID] },
-      }),
-      booleBundle([booleItem('soup')]),
-    );
-    expectOffered(unclaimed, 'take Soup');
-  });
-
-  it('FS8-08: a carried item offers drop and examine, never take', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {}, inventory: [HAT_ID] }),
-      referenceBundle({ items: [stripedHat()] }),
-    );
-    expectOffered(view, 'drop striped hat');
-    expectOffered(view, 'examine striped hat');
-    expectNotOffered(view, 'take striped hat');
-    expect(entryOf(view, 'drop striped hat')?.description).toBe(
-      `drop ${withArticle('striped hat')}`,
-    );
-  });
-
-  it('FS8-09: an item hidden in a closed fixture offers no examine, take or use', async () => {
-    const bundle = referenceBundle({
-      items: [
-        woodenBox(),
-        brassLamp({
-          initialRoom: BOX_ID,
-          useText: { success: 'The lamp lights.' },
-        }),
-      ],
-    });
-    const closed = await buildReference(
-      referenceState({
-        npcs: {},
-        roomInventory: { [REF_ROOM]: [BOX_ID] },
-        rooms: { [BOX_ID]: [LAMP_ID] },
-      }),
-      bundle,
-    );
-    expectNotOffered(closed, 'examine brass lamp');
-    expectNotOffered(closed, 'take brass lamp');
-    expectNotOffered(closed, 'use brass lamp');
-    expectOffered(closed, 'open wooden box');
-    const open = await buildReference(
-      referenceState({
-        npcs: {},
-        roomInventory: { [REF_ROOM]: [BOX_ID] },
-        rooms: { [BOX_ID]: [LAMP_ID] },
-        flags: { [`open:${BOX_ID}`]: true },
-      }),
-      bundle,
-    );
-    expectOffered(open, 'examine brass lamp');
-  });
-
-  it('FS8-10: a closed unlocked container offers open and no close', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [BOX_ID] } }),
-      referenceBundle({ items: [woodenBox()] }),
-    );
-    expectOffered(view, 'open wooden box');
-    expectNotOffered(view, 'close wooden box');
-    expect(entryOf(view, 'open wooden box')?.description).toBe(
-      `open ${withArticle('wooden box')}`,
-    );
-  });
-
-  it('FS8-11: an open container offers close and no open', async () => {
-    const view = await buildReference(
-      referenceState({
-        npcs: {},
-        roomInventory: { [REF_ROOM]: [BOX_ID] },
-        flags: { [`open:${BOX_ID}`]: true },
-      }),
-      referenceBundle({ items: [woodenBox()] }),
-    );
-    expectOffered(view, 'close wooden box');
-    expectNotOffered(view, 'open wooden box');
-  });
-
-  it('FS8-12: a door fixture uses the same open flag for open and close', async () => {
-    const bundle = referenceBundle({ items: [oakDoor()] });
-    const closed = await buildReference(
-      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [DOOR_ID] } }),
-      bundle,
-    );
-    expectOffered(closed, 'open oak door');
-    expectNotOffered(closed, 'close oak door');
-    const open = await buildReference(
-      referenceState({
-        npcs: {},
-        roomInventory: { [REF_ROOM]: [DOOR_ID] },
-        flags: { [`open:${DOOR_ID}`]: true },
-      }),
-      bundle,
-    );
-    expectOffered(open, 'close oak door');
-    expectNotOffered(open, 'open oak door');
-  });
-
-  it('FS8-13: a locked openable offers neither open nor close, examine unaffected', async () => {
-    const bundle = referenceBundle({ items: [woodenBox({ lockable: true })] });
-    for (const flags of [{}, { [`open:${BOX_ID}`]: true }]) {
-      const view = await buildReference(
-        referenceState({
-          npcs: {},
-          roomInventory: { [REF_ROOM]: [BOX_ID] },
-          flags,
-        }),
-        bundle,
-      );
-      expectOffered(view, 'examine wooden box');
-      expectNotOffered(view, 'open wooden box');
-      expectNotOffered(view, 'close wooden box');
-    }
-    // Actor-heavy locked stage: the open/close tier (FS8-29 v3) must not
-    // resurrect either entry for a locked target, and every other eligible
-    // entry stays listed now that HELP-PRIMER-01-07 removes the cap.
-    const lockedState = actorHeavyCabinetState({});
-    const before = referenceSnapshot(lockedState);
-    const locked = await buildReference(lockedState, actorHeavyCabinetBundle());
-    expect(commandsOf(locked)).toEqual([
-      'talk-to guide',
-      'talk-to ai',
-      'talk-to outsider',
-      'look',
-      'inventory',
-      'examine wooden box',
-      'examine striped hat',
-      'drop striped hat',
-    ]);
-    expectNotOffered(locked, 'open wooden box');
-    expectNotOffered(locked, 'close wooden box');
-    expect(referenceSnapshot(lockedState)).toBe(before);
-  });
-
-  it('FS8-14: a visible item whose useText resolves offers use', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [LAMP_ID] } }),
-      referenceBundle({
-        items: [brassLamp({ useText: { success: 'The lamp lights.' } })],
-      }),
-    );
-    expectOffered(view, 'use brass lamp');
-    expect(entryOf(view, 'use brass lamp')?.description).toBe(
-      `use ${withArticle('brass lamp')}`,
-    );
-  });
-
-  it('FS8-15: no usable useText means no use entry, and a blocked-only text still offers use', async () => {
-    const variants = [
-      { name: 'no useText', item: brassLamp(), offered: false },
+const EXAMINE = 'examine ';
+const TAKE = 'take ';
+const USE = 'use ';
+const UNLOCK = 'unlock ';
+const OPEN = 'open ';
+const CLOSE = 'close ';
+const SHOW = 'show ';
+const DROP = 'drop ';
+const TALK = 'talk-to ';
+const ANSWER = 'answer ';
+const CORE = ['look', 'inventory'];
+const GUIDE_NPC = { [GUIDE]: npc() };
+const OPEN_BOX = { [`open:${BOX}`]: true };
+const GATE = { kind: 'flag-set', flag: 'ref-gate' } as const;
+const useLamp = () => lamp({ useText: { success: 'The lamp lights.' } });
+const lbox = (extra: Partial<ItemDefinition> = {}) =>
+  box({ lockable: true, ...extra });
+const claimed = (roomId: string) =>
+  lamp({
+    targetedTakes: [
       {
-        name: 'blank success text',
-        item: brassLamp({ useText: { success: ' '.repeat(3) } }),
-        offered: false,
+        roomId,
+        effects: [{ kind: 'set-flag', flag: 'ref-claimed', value: true }],
       },
-      {
-        name: 'blocked text only',
-        item: brassLamp({
-          useText: { success: ' '.repeat(3), blocked: 'Not yet.' },
-        }),
-        offered: true,
-      },
-    ] as const;
-    for (const variant of variants) {
-      const view = await buildReference(
-        referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [LAMP_ID] } }),
-        referenceBundle({ items: [variant.item] }),
-      );
-      if (variant.offered) expectOffered(view, 'use brass lamp');
-      else expectNotOffered(view, 'use brass lamp');
-      expectOffered(view, 'examine brass lamp');
-      expectOffered(view, 'take brass lamp');
-    }
+    ],
   });
-
-  it('FS8-23: no bare target-requiring verb is offered, standalone exceptions aside', async () => {
-    const view = await buildReference(
-      referenceState({
-        inventory: [HAT_ID],
-        roomInventory: { [REF_ROOM]: [LAMP_ID, BOX_ID] },
-        flags: { [`open:${BOX_ID}`]: true },
-      }),
-      referenceBundle({
-        items: [
-          brassLamp({ useText: { success: 'The lamp lights.' } }),
-          woodenBox(),
-          stripedHat(),
-        ],
-      }),
-    );
-    const standalone = new Set(['look', 'inventory', 'help', 'bye']);
-    for (const command of commandsOf(view)) {
-      if (standalone.has(command)) continue;
-      expect(
-        /^\S+ \S/u.test(command) || command.startsWith('1-'),
-        `'${command}' must carry its target name or number`,
-      ).toBe(true);
-    }
-    for (const bare of [
-      'take',
-      'examine',
-      'open',
-      'close',
-      'use',
-      'drop',
-      'put',
-      'talk-to',
-    ]) {
-      expectNotOffered(view, bare);
-    }
-    expect(commandsOf(view).length).toBeGreaterThan(0);
-  });
-
-  it('FS8-24: item commands use the authored name verbatim, capitals and articles included', async () => {
-    const view = await buildReference(
-      referenceState({
-        npcs: {},
-        roomInventory: { [REF_ROOM]: [ORB_ID, ARTICLE_LAMP_ID] },
-      }),
-      referenceBundle({
-        items: [
-          referenceItem(ORB_ID, 'ORB'),
-          referenceItem(ARTICLE_LAMP_ID, 'the brass lamp'),
-        ],
-      }),
-    );
-    expectOffered(view, 'examine ORB');
-    expectOffered(view, 'take ORB');
-    expectOffered(view, 'examine the brass lamp');
-    expectNotOffered(view, 'examine the the brass lamp');
-    expectNotOffered(view, `examine ${ORB_ID}`);
-  });
-
-  it('FS8-26: rebuilding from the same state is pure, with the same output and no mutation', async () => {
-    const bundle = referenceBundle({ items: [brassLamp(), stripedHat()] });
-    const state = referenceState({
-      inventory: [HAT_ID],
-      roomInventory: { [REF_ROOM]: [LAMP_ID] },
-    });
-    const before = referenceSnapshot(state);
-    const first = await buildReference(state, bundle);
-    const second = await buildReference(state, bundle);
-    expect(second).toEqual(first);
-    expect(referenceSnapshot(state), 'the builder must not mutate state').toBe(
-      before,
-    );
-  });
-
-  // Playtest Finding 1 regression, actor-heavy v3 miniature: three present
-  // actors, one carried hat and one lockable cabinet. The tier order
-  // (Talking, puts, open/close, carried, remaining visible, Here core) now
-  // only deduplicates; HELP-PRIMER-01-07 lists every eligible entry, so the
-  // open and every Here core entry are offered. Groups render unchanged:
-  // open sits in Here.
-  it('FS8-29 / HELP-PRIMER-01-07: demonstration cabinet open is listed after unlock in an actor-heavy room', async () => {
-    const state = actorHeavyCabinetState({ [`unlocked:${BOX_ID}`]: true });
-    const before = referenceSnapshot(state);
-    const view = await buildReference(state, actorHeavyCabinetBundle());
-    expectOffered(view, 'talk-to guide');
-    expectOffered(view, 'talk-to ai');
-    expectOffered(view, 'talk-to outsider');
-    expectOffered(view, 'open wooden box');
-    expectOffered(view, 'examine wooden box');
-    expectOffered(view, 'examine striped hat');
-    expectOffered(view, 'drop striped hat');
-    expectOffered(view, 'look');
-    expectOffered(view, 'inventory');
-    expectNotOffered(view, 'close wooden box');
-    expectNotOffered(view, 'help');
-    expect(commandsOf(view)).toEqual([
-      'talk-to guide',
-      'talk-to ai',
-      'talk-to outsider',
-      'look',
-      'inventory',
-      'examine wooden box',
-      'open wooden box',
-      'examine striped hat',
-      'drop striped hat',
-    ]);
-    expect(groupCommands(view, 'Here')).toEqual([
-      'look',
-      'inventory',
-      'examine wooden box',
-      'open wooden box',
-    ]);
-    expect(referenceSnapshot(state)).toBe(before);
-  });
-
-  // Open stage of the same miniature: the tier order still deduplicates the
-  // put, close and carried entries, and HELP-PRIMER-01-07 lists every one of
-  // them plus the Here core.
-  it('FS8-29 / HELP-PRIMER-01-07: demonstration cabinet close is listed after opening in an actor-heavy room', async () => {
-    const state = actorHeavyCabinetState({
-      [`unlocked:${BOX_ID}`]: true,
-      [`open:${BOX_ID}`]: true,
-    });
-    const before = referenceSnapshot(state);
-    const view = await buildReference(state, actorHeavyCabinetBundle());
-    expectOffered(view, 'talk-to guide');
-    expectOffered(view, 'talk-to ai');
-    expectOffered(view, 'talk-to outsider');
-    expectOffered(view, 'put striped hat in wooden box');
-    expectOffered(view, 'close wooden box');
-    expectOffered(view, 'examine wooden box');
-    expectOffered(view, 'examine striped hat');
-    expectOffered(view, 'drop striped hat');
-    expectOffered(view, 'look');
-    expectOffered(view, 'inventory');
-    expectNotOffered(view, 'open wooden box');
-    expectNotOffered(view, 'help');
-    expect(commandsOf(view)).toEqual([
-      'talk-to guide',
-      'talk-to ai',
-      'talk-to outsider',
-      'look',
-      'inventory',
-      'examine wooden box',
-      'close wooden box',
-      'examine striped hat',
-      'drop striped hat',
-      'put striped hat in wooden box',
-    ]);
-    expect(groupCommands(view, 'Here')).toEqual([
-      'look',
-      'inventory',
-      'examine wooden box',
-      'close wooden box',
-    ]);
-    expect(referenceSnapshot(state)).toBe(before);
-  });
+const flagRow = (
+  extra: { targetId?: string; roomId?: string; requires?: string[] } = {},
+) => ({
+  roomId: REF_ROOM,
+  effects: [
+    { kind: 'set-flag' as const, flag: 'ref-used', value: true as const },
+  ],
+  ...extra,
 });
+const guide = {
+  npcs: GUIDE_NPC,
+  actors: [guideActor()],
+  topics: [guideInRoomTopic()],
+};
 
-// HELP-PRIMER-01-08: the view model carries `groups` alone. The removed
-// `truncated` field is pinned out of the builder output, the command-reference
-// sources and the application tests, and the misleading capped helper name is
-// gone. The source scan stays on the command-reference path because
-// src/application/Game.ts has an unrelated text-truncation helper.
-describe('HELP-PRIMER-01-08 command reference view shape', () => {
-  const COMMAND_REFERENCE_SOURCES = [
-    '../../src/application/GameViewData.ts',
-    '../../src/application/game/viewBuilders.ts',
-  ] as const;
+type View = Awaited<ReturnType<typeof buildReference>>;
 
-  it('HELP-PRIMER-01-08: builder output carries groups alone, with no truncated field', async () => {
-    const view = await buildReference(
-      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [LAMP_ID] } }),
-      referenceBundle({ items: [brassLamp()] }),
+function has(v: View, command: string): void {
+  expect(commandsOf(v), `'${command}' offered`).toContain(command);
+}
+function once(v: View, command: string): void {
+  expect(commandsOf(v).filter((c) => c === command)).toHaveLength(1);
+}
+const ended = (status: 'won' | 'lost') =>
+  scene({
+    status,
+    inv: [HAT],
+    room: [LAMP],
+    items: [lamp(), hat()],
+    quiz: quizState(),
+    view: { conversationActorId: GUIDE, quizActive: true },
+  });
+
+describe('verb-index-57 command reference: verb gates and modes', () => {
+  it('UI-57-02: Game.getViewData carries the builder output and filters directions through its World', async () => {
+    const exits = [exit('north', [GATE]), exit('east')];
+    const bundle = referenceBundle({
+      items: [],
+      actors: [],
+      topics: [],
+      exits,
+    });
+    const state = referenceState({ npcs: {} });
+    const before = referenceSnapshot(state);
+    const v = await buildReference(state, bundle);
+    has(v, 'east');
+    expect(commandsOf(v)).not.toContain('north');
+    expect(referenceSnapshot(state)).toBe(before);
+    const game = createGame(
+      makeGameDependencies({ bundle, initialState: createFromDto(state) }),
     );
-    expect(Object.keys(view)).toEqual(['groups']);
-    expect('truncated' in view).toBe(false);
+    expect(game.getViewData().commandReference).toEqual(v);
   });
-
-  it('HELP-PRIMER-01-08: no command-reference source declares truncated and the capped helper is renamed', async () => {
-    const sources = import.meta.glob<string>('../../src/application/**/*.ts', {
-      query: '?raw',
-      import: 'default',
+  it('UI-57-10: a carried item offers examine exactly once', async () => {
+    once(await scene({ inv: [HAT], items: [hat()] }), EXAMINE);
+  });
+  it('UI-57-11: a visible room item offers examine exactly once', async () => {
+    once(await scene({ room: [LAMP], items: [lamp()] }), EXAMINE);
+  });
+  it('UI-57-12: room scenery offers examine, but scenery alone feeds no take or use', async () => {
+    const bundle = withScenery(
+      referenceBundle({ items: [], actors: [], topics: [], exits: [] }),
+      REF_ROOM,
+      [
+        {
+          id: 'scenery-ref',
+          aliases: scopedAliases('stone statue'),
+          description: 'A statue.',
+        },
+      ],
+    );
+    const v = await buildReference(referenceState({ npcs: {} }), bundle);
+    expect(commandsOf(v)).toEqual([EXAMINE, ...CORE]);
+  });
+  it('UI-57-13: an empty room with no exits offers exactly look and inventory in Here', async () => {
+    const v = await scene();
+    expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
+    expect(commandsOf(v)).toEqual(CORE);
+  });
+  it('UI-57-14: a portable visible room item offers take exactly once', async () => {
+    once(await scene({ room: [LAMP], items: [lamp()] }), TAKE);
+  });
+  it('UI-57-15: carried items only offer no take', async () => {
+    const v = await scene({ inv: [HAT], items: [hat()] });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-16: a claimed take group removes take, unclaimed and other-room rows leave it', async () => {
+    const flags = { 'ref-claimed': true };
+    const v = await scene({ room: [LAMP], items: [claimed(REF_ROOM)], flags });
+    expect(commandsOf(v)).toEqual([EXAMINE, ...CORE]);
+    has(await scene({ room: [LAMP], items: [claimed(REF_ROOM)] }), TAKE);
+    has(await scene({ room: [LAMP], items: [claimed(REF_OTHER_ROOM)] }), TAKE);
+  });
+  it('UI-57-17: only non-portable visible items offer examine and no take', async () => {
+    const v = await scene({ room: [SLAB], items: [slab()] });
+    expect(commandsOf(v)).toEqual([EXAMINE, ...CORE]);
+  });
+  it('UI-57-18: a lamp hidden in a closed opaque container feeds no take or use; container feeds examine and open', async () => {
+    const defs = [
+      box(),
+      lamp({ initialRoom: BOX, useText: { success: 'Lights.' } }),
+    ];
+    const v = await scene({
+      room: [BOX],
+      items: defs,
+      held: { [BOX]: [LAMP] },
     });
-
-    for (const path of COMMAND_REFERENCE_SOURCES) {
-      const load = sources[path];
-      if (load === undefined) {
-        expect.fail(`${path} must be part of the source scan`);
-      }
-      const source = await load();
-      expect(
-        source,
-        `${path} must not declare the removed command-reference field`,
-      ).not.toContain('truncated');
-      if (path.endsWith('viewBuilders.ts')) {
-        expect(
-          source,
-          'the capped helper must be renamed to a name that does not promise a cap',
-        ).not.toContain('cappedReferenceView');
-      }
+    expect(commandsOf(v)).toEqual([EXAMINE, OPEN, ...CORE]);
+  });
+  it('UI-57-19: a visible item with non-blank useText success offers use exactly once', async () => {
+    once(await scene({ room: [LAMP], items: [useLamp()] }), USE);
+  });
+  it('UI-57-20: blank useText alone offers no use; a blocked-only text offers use', async () => {
+    const blankUse = { success: ' '.repeat(3) };
+    const blankLamp = lamp({ useText: blankUse });
+    const v = await scene({ room: [LAMP], items: [blankLamp] });
+    expect(commandsOf(v)).toEqual([EXAMINE, TAKE, ...CORE]);
+    const blockedLamp = lamp({ useText: { ...blankUse, blocked: 'Not yet.' } });
+    const w = await scene({ room: [LAMP], items: [blockedLamp] });
+    has(w, USE);
+  });
+  it('UI-57-21: a room-matching targetedUses row feeds use when source is carried and target visible', async () => {
+    const source = lamp({ targetedUses: [flagRow({ targetId: SLAB })] });
+    once(
+      await scene({ inv: [LAMP], room: [SLAB], items: [source, slab()] }),
+      USE,
+    );
+  });
+  it('UI-57-22: a bare room-matching targetedUses row feeds use with no useText', async () => {
+    const defs = [lamp({ targetedUses: [flagRow()] })];
+    once(await scene({ inv: [LAMP], items: defs }), USE);
+  });
+  it('UI-57-23: another-room targetedUses rows and interactionText alone offer no use', async () => {
+    const source = lamp({
+      targetedUses: [flagRow({ targetId: SLAB, roomId: REF_OTHER_ROOM })],
+    });
+    const v = await scene({
+      inv: [LAMP],
+      room: [SLAB],
+      items: [source, slab()],
+    });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+    const handled = lamp({ interactionText: { success: 'Handled.' } });
+    const w = await scene({ room: [LAMP], items: [handled] });
+    expect(commandsOf(w)).toEqual([EXAMINE, TAKE, ...CORE]);
+  });
+  it('UI-57-24: a matching targetedUses row feeds use despite unset requires, without mutating state', async () => {
+    const state = referenceState({
+      npcs: {},
+      inventory: [LAMP],
+      roomInventory: { [REF_ROOM]: [SLAB] },
+    });
+    const source = lamp({
+      targetedUses: [flagRow({ targetId: SLAB, requires: ['ref-unset-flag'] })],
+    });
+    const bundle = referenceBundle({ items: [source, slab()] });
+    const before = referenceSnapshot(state);
+    has(await buildReference(state, bundle), USE);
+    expect(referenceSnapshot(state), 'no mutation').toBe(before);
+  });
+  it('UI-57-33: a visible locked target plus its carried accepted key offers unlock exactly once', async () => {
+    const defs = [hat(), lbox({ unlockedBy: [HAT] })];
+    once(await scene({ inv: [HAT], room: [BOX], items: defs }), UNLOCK);
+  });
+  it('UI-57-34: a locked target with no unlockedBy list accepts any carried item for unlock', async () => {
+    const defs = [hat(), lbox()];
+    has(await scene({ inv: [HAT], room: [BOX], items: defs }), UNLOCK);
+  });
+  it('UI-57-35: a different carried item does not feed a specifically-keyed unlock', async () => {
+    const defs = [lamp(), lbox({ unlockedBy: [HAT] })];
+    const v = await scene({ inv: [LAMP], room: [BOX], items: defs });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-36: an explicitly empty unlockedBy list accepts nothing', async () => {
+    const defs = [hat(), lbox({ unlockedBy: [] })];
+    const v = await scene({ inv: [HAT], room: [BOX], items: defs });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-37: an accepted key that is not carried offers no unlock', async () => {
+    const defs = [hat(), lbox({ unlockedBy: [HAT] })];
+    const cases = [
+      { room: [HAT, BOX], expected: [EXAMINE, TAKE, ...CORE] },
+      { room: [BOX], expected: [EXAMINE, ...CORE] },
+    ];
+    for (const { room, expected } of cases) {
+      const v = await scene({ room, items: defs });
+      expect(commandsOf(v)).toEqual(expected);
     }
   });
-
-  it('HELP-PRIMER-01-08: no application test reads the removed truncated field', async () => {
-    // Assembled so this pin's own source does not match the scan.
-    const fieldAccess = ['.', 'truncated'].join('');
-    const sources = import.meta.glob<string>('./*.ts', {
-      query: '?raw',
-      import: 'default',
+  it('UI-57-38: an already-unlocked target offers no unlock', async () => {
+    const flags = { [`unlocked:${BOX}`]: true };
+    const defs = [hat(), lbox({ unlockedBy: [HAT] })];
+    const v = await scene({ inv: [HAT], room: [BOX], items: defs, flags });
+    expect(commandsOf(v)).toEqual([EXAMINE, OPEN, DROP, ...CORE]);
+  });
+  it('UI-57-39: lockable false wins over authored locked true, so no unlock is offered', async () => {
+    const defs = [hat(), box({ locked: true })];
+    const v = await scene({ inv: [HAT], room: [BOX], items: defs });
+    expect(commandsOf(v)).toEqual([EXAMINE, OPEN, DROP, ...CORE]);
+  });
+  it('UI-57-40: a locked target in another room or hidden in a closed fixture offers no unlock', async () => {
+    const defs = [hat(), lbox({ unlockedBy: [HAT] })];
+    const v = await scene({ inv: [HAT], otherRoom: [BOX], items: defs });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+    const locked = lbox({ unlockedBy: [HAT], initialRoom: BOX2 });
+    const w = await scene({
+      inv: [HAT],
+      room: [BOX2],
+      items: [hat(), iron(), locked],
+      held: { [BOX2]: [BOX] },
     });
-
-    for (const [path, load] of Object.entries(sources)) {
-      const source = await load();
-      expect(
-        source.includes(fieldAccess),
-        `${path} must not read the removed command-reference field`,
-      ).toBe(false);
+    expect(commandsOf(w)).toEqual([EXAMINE, OPEN, DROP, ...CORE]);
+  });
+  it('UI-57-41: a closed unlocked container and door each offer open exactly once and no close', async () => {
+    for (const [id, item] of [
+      [BOX, box()],
+      [DOOR, door()],
+    ] as const) {
+      const v = await scene({ room: [id], items: [item] });
+      expect(commandsOf(v)).toEqual([EXAMINE, OPEN, ...CORE]);
     }
+  });
+  it('UI-57-42: an open unlocked container and door each offer close exactly once and no open', async () => {
+    for (const [id, item] of [
+      [BOX, box()],
+      [DOOR, door()],
+    ] as const) {
+      const v = await scene({
+        room: [id],
+        items: [item],
+        flags: { [`open:${id}`]: true },
+      });
+      expect(commandsOf(v)).toEqual([EXAMINE, CLOSE, ...CORE]);
+    }
+  });
+  it('UI-57-43: one closed and one open container offer open before close, one entry each', async () => {
+    const flags = { [`open:${BOX2}`]: true };
+    const v = await scene({ room: [BOX, BOX2], flags, items: [box(), iron()] });
+    expect(commandsOf(v)).toEqual([EXAMINE, OPEN, CLOSE, ...CORE]);
+  });
+  it('UI-57-44: a locked openable offers neither open nor close in either flag scene', async () => {
+    for (const flags of [{}, OPEN_BOX] as const) {
+      const v = await scene({ room: [BOX], items: [lbox()], flags });
+      expect(commandsOf(v)).toEqual([EXAMINE, ...CORE]);
+    }
+  });
+  it('UI-57-45: non-openable items and a carried openable offer neither open nor close', async () => {
+    const v = await scene({ room: [SLAB], items: [slab()] });
+    expect(commandsOf(v)).toEqual([EXAMINE, ...CORE]);
+    const w = await scene({ inv: [BOX], items: [box()] });
+    expect(commandsOf(w)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-46: a carried item plus an in-room aliased actor offers show exactly once', async () => {
+    once(await scene({ ...guide, inv: [HAT], items: [hat()] }), SHOW);
+  });
+  it('UI-57-47: an in-room actor with empty inventory offers no show', async () => {
+    const v = await scene({ ...guide });
+    expect(commandsOf(v)).toEqual([TALK, ...CORE]);
+  });
+  it('UI-57-48: a carried item with no in-room actor offers no show', async () => {
+    const v = await scene({ inv: [HAT], items: [hat()] });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+    const w = await scene({
+      inv: [HAT],
+      items: [hat()],
+      npcs: { [OUTSIDER]: npc() },
+      actors: [outsiderActor()],
+      topics: [outsiderTopic()],
+    });
+    expect(commandsOf(w)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-49: drop is offered for a portable and for a non-portable carried item', async () => {
+    has(await scene({ inv: [HAT], items: [hat()] }), DROP);
+    has(await scene({ inv: [SLAB], items: [slab()] }), DROP);
+  });
+  it('UI-57-50: empty inventory offers no drop', async () => {
+    const v = await scene({ ...guide, room: [LAMP], items: [lamp()] });
+    expect(commandsOf(v)).toEqual([TALK, EXAMINE, TAKE, ...CORE]);
+  });
+  it('UI-57-51: directions follow authored exit order south, north, east before look', async () => {
+    const exits = [exit('south'), exit('north'), exit('east')];
+    const v = await scene({ exits });
+    expect(commandsOf(v)).toEqual(['south', 'north', 'east', ...CORE]);
+    expect(v.truncated).toBe(false);
+  });
+  it('UI-57-52: a flag-gated north exit with the flag unset is absent while east remains', async () => {
+    const v = await scene({ exits: [exit('north', [GATE]), exit('east')] });
+    has(v, 'east');
+    expect(commandsOf(v)).not.toContain('north');
+  });
+  it('UI-57-53: a flag-gated north exit with the flag set is present', async () => {
+    const exits = [exit('north', [GATE])];
+    has(await scene({ flags: { 'ref-gate': true }, exits }), 'north');
+  });
+  it('UI-57-54: an empty room with exits overridden to none offers exactly look and inventory', async () => {
+    const v = await scene();
+    expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
+    expect(commandsOf(v)).toEqual(CORE);
+    expect(v.truncated).toBe(false);
+  });
+  it('UI-57-60: won offers only look and inventory in Here', async () => {
+    const v = await ended('won');
+    expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
+    expect(commandsOf(v)).toEqual(CORE);
+    expect(v.truncated).toBe(false);
+  });
+  it('UI-57-61: lost offers only look and inventory in Here', async () => {
+    const v = await ended('lost');
+    expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
+    expect(commandsOf(v)).toEqual(CORE);
+    expect(v.truncated).toBe(false);
+  });
+  it('UI-57-65: exactly six available verbs are all shown in fixed order with no truncation', async () => {
+    const defs = [lamp(), hat()];
+    const v = await scene({
+      inv: [HAT],
+      room: [LAMP],
+      items: defs,
+      exits: [exit('north')],
+    });
+    expect(commandsOf(v)).toEqual([EXAMINE, TAKE, DROP, 'north', ...CORE]);
+    expect(v.truncated).toBe(false);
+  });
+  it('UI-57-66: a seventh available entry (east) truncates inventory past the cap', async () => {
+    const exits = [exit('north'), exit('east')];
+    const defs = [lamp(), hat()];
+    const v = await scene({ inv: [HAT], room: [LAMP], items: defs, exits });
+    expect(commandsOf(v)).toEqual([
+      EXAMINE,
+      TAKE,
+      DROP,
+      'north',
+      'east',
+      'look',
+    ]);
+    expect(v.truncated).toBe(true);
+  });
+  it('UI-57-67: each direction consumes a cap slot, truncating mid-directions', async () => {
+    const exits = [exit('north'), exit('east'), exit('south')];
+    const flags = { [`open:${BOX2}`]: true };
+    const v = await scene({
+      ...guide,
+      room: [SLAB, BOX, BOX2],
+      items: [slab(), box(), iron()],
+      flags,
+      exits,
+    });
+    expect(commandsOf(v)).toEqual([
+      TALK,
+      EXAMINE,
+      OPEN,
+      CLOSE,
+      'north',
+      'east',
+    ]);
+    expect(v.truncated).toBe(true);
+  });
+  it('UI-57-70: catalogue and inventory permutations yield byte-identical commands', async () => {
+    const items = [useLamp(), slab(), hat()];
+    const npcs = { [GUIDE]: npc(), [AI]: npc() };
+    const first = await scene({
+      npcs,
+      inv: [HAT, LAMP],
+      items,
+      actors: [guideActor(), ai()],
+      topics: [guideInRoomTopic(), aiInRoomTopic()],
+    });
+    const second = await scene({
+      npcs,
+      inv: [LAMP, HAT],
+      items: items.toReversed(),
+      actors: [ai(), guideActor()],
+      topics: [aiInRoomTopic(), guideInRoomTopic()],
+    });
+    expect(commandsOf(first).length).toBeGreaterThan(0);
+    has(first, TALK);
+    expect(JSON.stringify(commandsOf(second))).toBe(
+      JSON.stringify(commandsOf(first)),
+    );
+    expect(second.groups).toEqual(first.groups);
+  });
+  it('UI-57-71: rebuilding state A after building a different state B reproduces A exactly', async () => {
+    const bundle = referenceBundle({ items: [hat(), lamp()], exits: [] });
+    const stateA = referenceState({ npcs: {}, inventory: [HAT] });
+    const stateB = referenceState({
+      npcs: {},
+      roomInventory: { [REF_ROOM]: [LAMP] },
+    });
+    const firstA = await buildReference(stateA, bundle);
+    await buildReference(stateB, bundle);
+    const rebuiltA = await buildReference(stateA, bundle);
+    has(firstA, EXAMINE);
+    expect(rebuiltA).toEqual(firstA);
+  });
+  it('UI-57-G03: a quiz with no current question or zero options offers no groups', async () => {
+    has(await scene({ quiz: quizState(), view: { quizActive: true } }), ANSWER);
+    const quizView = { quizActive: true } as const;
+    const noQQuiz = { ...quizState(), questionIds: [] };
+    const noQ = await scene({ quiz: noQQuiz, view: quizView });
+    expect(noQ.groups).toEqual([]);
+    expect(noQ.truncated).toBe(false);
+    const qs = [{ ...question(), options: [] }];
+    const zero = await scene({
+      questions: qs,
+      quiz: quizState(),
+      view: quizView,
+    });
+    expect(zero.groups).toEqual([]);
+  });
+  it('UI-57-G04: a targetedUses row feeds use only with a present source and a visible target', async () => {
+    const source = lamp({ targetedUses: [flagRow({ targetId: SLAB })] });
+    const items = [source, slab()];
+    const v = await scene({ room: [SLAB], otherRoom: [LAMP], items });
+    expect(commandsOf(v)).toEqual([EXAMINE, ...CORE]);
+    const w = await scene({ inv: [LAMP], otherRoom: [SLAB], items });
+    expect(commandsOf(w)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-G05: sealed contents of a closed transparent holder feed no take, use or put', async () => {
+    const defs = [
+      box({ transparent: true }),
+      lamp({ initialRoom: BOX, useText: { success: 'The lamp lights.' } }),
+      slab({ targetedPuts: [{ itemId: LAMP, roomId: REF_ROOM }] }),
+    ];
+    const v = await scene({
+      room: [BOX, SLAB],
+      items: defs,
+      held: { [BOX]: [LAMP] },
+    });
+    expect(commandsOf(v)).toEqual([EXAMINE, OPEN, ...CORE]);
+  });
+  it('UI-57-G06: a carried locked lockable target with its carried key offers unlock', async () => {
+    const defs = [lbox({ unlockedBy: [HAT] }), hat()];
+    once(await scene({ inv: [BOX, HAT], items: defs }), UNLOCK);
+  });
+  it('UI-57-G07: a no-alias in-room actor alone offers no show', async () => {
+    const noAliasTopic = topic({
+      id: 'topic-ref-noalias-show',
+      actorId: NOALIAS,
+      isActive: { kind: 'in-room', roomId: REF_ROOM },
+      responses: ['No alias reply.'],
+    });
+    const v = await scene({
+      inv: [HAT],
+      items: [hat()],
+      npcs: { [NOALIAS]: npc() },
+      actors: [noAliasActor()],
+      topics: [noAliasTopic],
+    });
+    expect(commandsOf(v)).toEqual([EXAMINE, DROP, ...CORE]);
+  });
+  it('UI-57-G08: a non-portable key against a portable target offers no unlock', async () => {
+    const defs = [slab(), lamp({ lockable: true, unlockedBy: [SLAB] })];
+    const v = await scene({ inv: [SLAB], room: [LAMP], items: defs });
+    expect(commandsOf(v)).toEqual([EXAMINE, TAKE, DROP, ...CORE]);
   });
 });

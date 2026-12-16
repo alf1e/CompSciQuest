@@ -18,6 +18,26 @@ import {
 // §3.2). They are legal only on `items` entries.
 const LOCK_FIELDS = ['fixture', 'lockable', 'locked', 'unlockedBy'] as const;
 
+// §5.1: `transparent: true` is valid only on a non-portable container;
+// `transparent: false` never findings.
+function transparentFindings(
+  item: CardEntry,
+  declaringId: string,
+): readonly Finding[] {
+  if (item.data['transparent'] !== true) return [];
+  if (item.data['portable'] === false && item.data['fixture'] === 'container') {
+    return [];
+  }
+  return [
+    finding(
+      item.path,
+      item.entry,
+      `transparent on '${declaringId}' requires a non-portable fixture: container item`,
+      'content-ids',
+    ),
+  ];
+}
+
 // §3.2/§5.1: the bare-unlock nudge is a non-blank plain string and only an item
 // that declares `unlockedBy` may carry it (content-toolchain.md §4).
 function unlockNudgeFindings(item: CardEntry): readonly Finding[] {
@@ -94,6 +114,7 @@ function itemLockEntryFindings(
       `item '${declaringId}' declares lock state or owns contents but has no fixture; declare fixture: door or container`,
     );
   }
+  found.push(...transparentFindings(item, declaringId));
   return found;
 }
 
@@ -119,6 +140,20 @@ function nonItemLockFindings(
         path,
         entry,
         `unlockNudge on non-item entry '${entry}'; unlockNudge belongs on an item card that declares unlockedBy`,
+        'content-ids',
+      ),
+    );
+  }
+  // §5.1: `transparent` is item-only too. Like `unlockNudge` above, presence
+  // alone findings: a supplied `transparent: false` on a non-item still
+  // findings, because the unlockNudge check fires on `Object.hasOwn` for any
+  // supplied value, including an empty one.
+  if (Object.hasOwn(record, 'transparent')) {
+    found.push(
+      finding(
+        path,
+        entry,
+        `transparent on non-item entry '${entry}'; transparent belongs on an item card`,
         'content-ids',
       ),
     );

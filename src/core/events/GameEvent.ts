@@ -29,7 +29,13 @@ export type GameEvent =
       readonly reason: string;
     }
   | { readonly type: 'topic-completed'; readonly topicId: string }
-  | { readonly type: 'lives-changed'; readonly lives: number }
+  | {
+      readonly type: 'lives-changed';
+      readonly lives: number;
+      // Marked only on the area-completion restore (application-and-ui.md
+      // §3.2); ordinary life changes omit it.
+      readonly areaCompleted?: true;
+    }
   | {
       readonly type: 'game-over';
       readonly reason: string;

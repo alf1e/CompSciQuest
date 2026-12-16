@@ -27,7 +27,7 @@ cross-cutting reading list applies.
   `trigger` and `when` from the shared unions; `once` or `cooldownTurns`
   bounding a repeatable hazard; `schedule` only for a fuse the brief declares
   and names a room for. No `todo` placeholder and no stub.
-- **Playable.** Expand the telegraph and failure prose to full N4/N5 depth
+- **Playable.** Rewrite the telegraph and failure prose to full N4/N5 depth
   without changing IDs, flags, triggers or effects.
 - **Enrichment.** Texture only: no new hazards, triggers, flags, scores or
   coverage claims. New IDs are marked

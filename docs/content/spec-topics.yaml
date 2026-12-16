@@ -10,7 +10,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the relay engineer's switch lesson in `room-switch-gallery` and the stamped housing line in `room-relay-hall` keep the prologue at awareness depth. Retrieval — `quiz-relay-prologue` (`q-relay-pro-1` and `q-relay-pro-2`), unscored with no life loss, returning to the gallery. No transistor physics, thresholds or truth tables. `maxScore 0` so it is not double-scored against the parked `hardware-ethics-and-history` topic.
+      Teaching — the relay engineer's switch lesson at `topic-engineer-switch-lesson` in `room-switch-gallery`, with the training bit switch and the transistor card, keeps the prologue at awareness depth. Retrieval — `quiz-relay-prologue` (`q-relay-pro-1` and `q-relay-pro-2`), unscored and returning to the gallery. No transistor physics, thresholds or truth tables. `maxScore 0` so it is not double-scored against the parked `hardware-ethics-and-history` topic.
     roomIds: [room-switch-gallery]
     maxScore: 0
 
@@ -21,7 +21,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — five labelled bins in `room-relay-hall` with `item-type-legend` and the bin warden's lesson at `topic-warden-types-lesson`. Retrieval — `quiz-relay-types` (`q-relay-typ-1` to `q-relay-typ-4`). Application — `puzzle-bin-the-values` after the legend sort sets `type-sorted` and the Boolean quest link sets `boolean-bit-linked`. Each kind is paired with its spec example.
+      Teaching — five labelled bins in `room-relay-hall` with `item-type-legend` and the bin warden's lesson at `topic-warden-types-lesson`. Retrieval — `quiz-relay-types` (`q-relay-typ-1` to `q-relay-typ-4`). Application — `puzzle-bin-the-values` after the legend sort sets `type-sorted`. The quiz pairs each kind with its spec example; the legend and the warden give the definitions.
     roomIds: [room-relay-hall]
     maxScore: 2
 
@@ -32,9 +32,9 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the carry lamp and tally rod in `room-counting-deck` with the surveyor's conversion lesson at `topic-surveyor-conversion-lesson`. Retrieval — `quiz-relay-conversion` (`q-relay-con-1` to `q-relay-con-4`). Application — `puzzle-tally-the-carries` after the carry action sets `counting-done` and the integer quest link sets `integer-binary-linked`. Shift, overflow and underflow stay qualitative with no invented result.
+      Teaching — the carry lamp and tally rod in `room-counting-deck` with the surveyor's conversion lesson at `topic-surveyor-conversion-lesson`. Retrieval — `quiz-relay-conversion` (`q-relay-con-1` to `q-relay-con-7`). Application — `puzzle-tally-the-carries` after the carry action sets `counting-done`, and `puzzle-shift-the-tally` after the marker move sets `shift-demonstrated`; the hall east arch requires both. Shift, overflow and underflow stay qualitative with no invented result.
     roomIds: [room-counting-deck]
-    maxScore: 6
+    maxScore: 3
 
   - id: character-representation
     title: Character representation
@@ -43,9 +43,9 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the glyph tile and registrar at `room-mark-racks` with `topic-registrar-characters-lesson`. Retrieval — `quiz-relay-characters` (`q-relay-cha-1` to `q-relay-cha-4`), including the character data type question backed by spec line 587. Application — `puzzle-verify-the-glyphs` after verification and the character quest link, then the `puzzle-file-the-marks` sign off writing `marks-done`. No character set membership and no `ŵ` key is fixed.
+      Teaching — the glyph tile and registrar at `room-mark-racks` with `topic-registrar-characters-lesson`. Retrieval — `quiz-relay-characters` (`q-relay-cha-1` to `q-relay-cha-4`), including the character data type question backed by spec line 587. Application — `puzzle-verify-the-glyphs` after the tile is stamped (`glyphs-verified`) and laid beside the tally rod on the counting deck (`character-code-binary`); the mosaic frame then requires both. No character set membership and no `ŵ` key is fixed.
     roomIds: [room-mark-racks]
-    maxScore: 3
+    maxScore: 2
 
   - id: graphics-representation
     title: Graphics representation
@@ -54,9 +54,9 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the mosaic frame and framer at `room-mark-racks` with `topic-framer-graphics-lesson`, covering resolution, bit depth and colour depth in bits per channel. Retrieval — `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-4`). Application — `puzzle-frame-the-mosaic` after framing and the pixel quest link. Colour depth is taught in bits per channel; 24 bits per pixel appears only as the derived calculation figure (8 + 8 + 8) in the guidance worked example.
+      Teaching — the mosaic frame and framer at `room-mark-racks` with `topic-framer-graphics-lesson`, covering resolution, bit depth and colour depth in bits per channel, and the quality and file-size effects of each. Retrieval — `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-5`). Application — the frame action sets `mosaic-framed` and writes `marks-done` after the stamped, numbered tile is set, and the bare frame read sets `storage-units-image` for the picture-size chain. The decision at the frame tests the character rule (a tile needs a number and a set name); the graphics quality and storage assessment is carried by `quiz-relay-graphics`. Colour depth is taught in bits per channel and bit depth as bits for the whole pixel; 24 bits per pixel appears only as the derived 8 + 8 + 8 figure.
     roomIds: [room-mark-racks]
-    maxScore: 4
+    maxScore: 2
 
   - id: sound-representation
     title: Sound representation
@@ -65,9 +65,9 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the sound bench and sampler at `room-signal-vault` with `topic-sampler-sound-lesson`, covering the sample definition, sample rate and bit depth. Retrieval — `quiz-relay-sound` (`q-relay-sou-1` to `q-relay-sou-4`). Application — `puzzle-sample-the-wave` after sampling and the depth quest link, then the `puzzle-sign-the-signals` sign off writing `signals-done`. No Nyquist, aliasing or codec internals appear.
+      Teaching — the sound bench and sampler at `room-signal-vault` with `topic-sampler-sound-lesson`, covering the sample definition, sample rate and bit depth. Retrieval — `quiz-relay-sound` (`q-relay-sou-1` to `q-relay-sou-5`). Application — `puzzle-sample-the-wave` after sampling sets `wave-sampled`. `puzzle-climb-the-ladder` writes `signals-done` after the storage seal. No Nyquist, aliasing or codec internals appear.
     roomIds: [room-signal-vault]
-    maxScore: 3
+    maxScore: 2
 
   - id: data-storage-units
     title: Data storage units
@@ -76,9 +76,9 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the capacity ladder and auditor at `room-signal-vault` with `topic-auditor-capacity-lesson`, using the base 2 prose chain with 1 KB as 1,024 bytes. Retrieval — `quiz-relay-capacity` (`q-relay-cap-1` to `q-relay-cap-4`). Application — `puzzle-climb-the-ladder` after sealing and the storage quest link. Figures based on 1000 appear only as rejected wrong options, never as the taught chain.
+      Teaching — the capacity ladder and auditor at `room-signal-vault` with `topic-auditor-capacity-lesson`, using the base 2 prose chain with 1 KB as 1,024 bytes. Retrieval — `quiz-relay-capacity` (`q-relay-cap-1` to `q-relay-cap-4`). Application — `puzzle-climb-the-ladder` after sealing sets `capacity-sealed` and `signals-done`; the framed picture in the racks sets `storage-units-image`, and the bare ladder read sets `ratio-size-units`. Figures based on 1000 appear only as rejected wrong options, never as the taught chain.
     roomIds: [room-signal-vault]
-    maxScore: 3
+    maxScore: 2
 
   - id: data-compression
     title: Data compression
@@ -87,9 +87,9 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the bale press and packer at `room-archive-loft` with `topic-packer-compression-lesson`, separating lossless from lossy and stating the ratio as original size divided by compressed size. Retrieval — `quiz-relay-compression` (`q-relay-com-1` to `q-relay-com-5`). Application — `puzzle-bale-the-archive` after baling and the ratio quest link. No codec internals appear.
+      Teaching — the bale press and packer at `room-archive-loft` with `topic-packer-compression-lesson`, separating lossless from lossy and stating the ratio as original size divided by compressed size. Retrieval — `quiz-relay-compression` (`q-relay-com-1` to `q-relay-com-5`). Application — `puzzle-bale-the-archive` after baling sets `archive-packed`; the bale cord on the rejected bales is a refused wrong choice that teaches the lossless test. No codec internals appear.
     roomIds: [room-archive-loft]
-    maxScore: 3
+    maxScore: 2
 
   - id: ai-ethics-and-implications
     title: AI ethics and implications
@@ -128,10 +128,13 @@ topics:
     codeLocation: ''
     status: not started
     evidence: >-
-      Reserved for section 1.4.1 — no cards, rooms or assessment exist for this
-      topic yet.
+      Draft strand in `1-4-1-programming-constructs` covers sequence,
+      selection, iteration, counts and rogue values only. Identifiers,
+      subroutines, input/output as a strand, string handling, operations,
+      local and global variables and arrays are not taught there. No covered
+      claim is made until Pass 5 evidence is accepted.
     roomIds: []
-    maxScore: 0
+    maxScore: 7
 
   - id: tutorial-mechanics
     title: Game orientation
@@ -467,11 +470,21 @@ topics:
     codeLocation: ''
     status: covered
     evidence: >-
-      The Boole Study cards teach the AND, OR, NOT and XOR truth tables and
-      their Boolean notation (the study's truth table and the operators' trial
-      clues), assess them in seven quizzes (24 questions) and apply them in ten
-      puzzles. The full prose and PCK reviews passed and the V4 trace records
-      the completion path in walkthrough.md section 8.
+      Teaching — each operator's trial clue teaches its table in household
+      form (both bell cords for AND, one lit burner for OR, turn the sign and
+      claim the shut door for NOT, one course for XOR), consolidated by the
+      study truth table with A . B, A + B, NOT A and A ⊕ B notation and
+      aware-depth Boolean history. Retrieval — quiz-and, quiz-or, quiz-not,
+      quiz-xor (3 questions each), quiz-testimony (3), quiz-compound-rows (4)
+      and the AI's closing quiz-final-demonstration (9): seven quizzes, 28
+      questions. Application — eleven puzzles: the four trials,
+      puzzle-testimony-table, puzzle-pantry-row, puzzle-operator-portraits,
+      puzzle-compound-rows, puzzle-stamp-notation,
+      puzzle-press-system-prompt (completes at the confession's end) and
+      puzzle-settle-the-study. The Upper Landing is navigation-only and
+      excluded. Passing quiz-final-demonstration last completes the win set
+      for this topic; maxScore 20 is the natural total (puzzles 12, quizzes
+      8). The V4 trace records the completion path in walkthrough.md §6.
     roomIds:
       [
         room-entrance-hall,
@@ -482,7 +495,7 @@ topics:
         room-notation-cabinet,
         room-prompt-press,
       ]
-    maxScore: 19
+    maxScore: 20
 
   - id: operating-systems
     title: Operating systems

@@ -96,8 +96,16 @@ const COLLECTION_KEYS: readonly string[] = [
   'puzzles',
   'hazards',
   'hintSequences',
+  'quests',
   'topics',
 ];
+
+// `room` is an authoring key on other kinds, where a puzzle's room lives
+// in its authoring block, and a required field on a quest node
+// (quests.md §4). The exemption is scoped to `kind: quest` cards at the
+// `quests` collection (quests-renderer plan §4), so a stray `room`
+// elsewhere still reports.
+const QUEST_ENTRY_KEYS: ReadonlySet<string> = new Set(['room']);
 
 export function shapeFinding(
   path: string,
@@ -309,6 +317,31 @@ function retiredAliasFindings(
   return found;
 }
 
+// `specialDesc` is retired from actor states (npcs.md §2, §8): `stateDesc`
+// is the one examine text. One walk beside retiredAliasFindings rejects the
+// key so it cannot silently return; a null value stays with nullFindings as
+// any other omitted-not-null field.
+function retiredSpecialDescFindings(
+  path: string,
+  states: readonly unknown[],
+): readonly Finding[] {
+  const found: Finding[] = [];
+  for (const state of states) {
+    const record = asRecord(state);
+    const specialDesc = record?.['specialDesc'];
+    if (specialDesc === undefined || specialDesc === null) continue;
+    const label = String(record?.['id'] ?? 'actorStates');
+    found.push(
+      shapeFinding(
+        path,
+        label,
+        `Actor state '${label}' declares 'specialDesc', a retired key; remove the field`,
+      ),
+    );
+  }
+  return found;
+}
+
 function todoFindings(
   value: unknown,
   path: string,
@@ -352,9 +385,19 @@ function strayFindings(
   data: Record<string, unknown>,
 ): readonly Finding[] {
   const found: Finding[] = [];
-  const check = (record: Record<string, unknown>, entry: string): void => {
+  const check = (
+    record: Record<string, unknown>,
+    entry: string,
+    exemptKeys: ReadonlySet<string> | undefined,
+  ): void => {
     for (const key of Object.keys(record)) {
-      if (key === 'authoring' || !AUTHORING_KEYS.has(key)) continue;
+      if (
+        key === 'authoring' ||
+        exemptKeys?.has(key) ||
+        !AUTHORING_KEYS.has(key)
+      ) {
+        continue;
+      }
       found.push(
         shapeFinding(
           path,
@@ -364,18 +407,22 @@ function strayFindings(
       );
     }
   };
-  check(data, String(data['kind'] ?? path));
+  check(data, String(data['kind'] ?? path), undefined);
   const definition = asRecord(data['definition']);
   if (definition !== undefined) {
-    check(definition, String(definition['id'] ?? 'definition'));
+    check(definition, String(definition['id'] ?? 'definition'), undefined);
   }
   for (const key of COLLECTION_KEYS) {
     const collection = data[key];
     if (!Array.isArray(collection)) continue;
+    const exemptKeys =
+      key === 'quests' && data['kind'] === 'quest'
+        ? QUEST_ENTRY_KEYS
+        : undefined;
     for (const item of collection) {
       const record = asRecord(item);
       if (record === undefined) continue;
-      check(record, String(record['id'] ?? key));
+      check(record, String(record['id'] ?? key), exemptKeys);
     }
   }
   return found;
@@ -394,8 +441,13 @@ function schemaFindings(
         typeof segment === 'string' && VARIANT_PATH_SEGMENTS.has(segment),
     );
     // An alias array sits on a collection entry too, so its issue names that
-    // entry like a variant field.
-    const namesOwner = touchesVariant || issue.path.includes('aliases');
+    // entry like a variant field. So does a topic `strategy` field: it is not
+    // a variant text path, so it is named here rather than through the set
+    // above, which keeps that set's null-walk suppression scoped to variants.
+    const namesOwner =
+      touchesVariant ||
+      issue.path.includes('aliases') ||
+      issue.path.includes('strategy');
     // A null that is a record value is reported by nullFindings() alone; a
     // bare array-element null has no other reporter, so it stays a schema
     // finding. A string last segment marks the record-value position.
@@ -430,5 +482,6 @@ export function cardFindings(
     ...strayFindings(path, record),
     ...blockedTextFindings(path, asArray(record['rooms'])),
     ...retiredAliasFindings(path, asArray(record['rooms'])),
+    ...retiredSpecialDescFindings(path, asArray(record['actorStates'])),
   ];
 }

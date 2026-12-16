@@ -9,18 +9,20 @@ authoring:
   conventions:
     - >-
       Every ID and alias comes from the brief and the approved cards (D2). The
-      four pupil actors start in the global actorstate-ready declared by the
-      relay card (1-2-1-data-representation/npcs.yaml), and npc-the-ai is
-      declared in the arrival card (entry-interface/npcs.yaml). This card owns
-      the ward's pupil states, its topics and its nodes.
+      four pupil actors start in the global actorstate-ready declared by this
+      card, and npc-the-ai is declared in the arrival card
+      (entry-interface/npcs.yaml). This card owns the ward's pupil states, its
+      topics and its nodes.
     - >-
       Each ward topic and node carries actorId. Locality appears only in
       isActive as in-room or in-area. The AI's ward catch-all is area-scoped,
       and each pupil's catch-all is scoped to that pupil's home room (T2).
     - >-
-      No beat uses npc-knows or learn-topic. Progression is gated by the
-      recovery flags, the quiz-pass flag and the puzzle-solved condition, so the
-      evidence stays independently examinable (T2).
+      No progression beat uses npc-knows or learn-topic. Progression is gated by
+      the recovery flags, the quiz-pass flag and the puzzle-solved condition,
+      so the evidence stays independently examinable (T2). The one memory record
+      is topic-mateo-block-shown, which teaches npc-the-ai its topic so the
+      bench lesson can signpost past the presentation step.
     - >-
       Every actor has a catch-all topic surfaced in the numbered menu. Pre- and
       post-recovery defaults are complementary on their recovery flags. Each
@@ -58,6 +60,19 @@ authoring:
       keeps the catch-all voice, gives a clue and does not list parser commands.
       Outside the ward, A4, A5 and A6 apply unchanged.
     - >-
+      DESCRIBE is Nia's pinned record label. Internal IDs are unchanged:
+      topic-nia-observation, flag nia-observation-recovered and
+      actorstate-nia-observant keep their names. READ, REASON, OPERATE and
+      ORIENTATION PASS are unchanged.
+    - >-
+      The four pre-beat stall topics (topic-nia-song-stall,
+      topic-mateo-reading-stall, topic-priya-font-stall and
+      topic-kofi-button-stall) are sequence topics with exactly two
+      responses, no effects and no actor state change. They are not
+      authorised lesson topics: they must not list parser commands or menu
+      instructions. Each is declared after that pupil's recovery or
+      choice-start topic and before that pupil's default topic.
+    - >-
       Satire and spec boundary: satirical phrasings such as "cognitive fog" or
       "assistance dependency" are the AI's absurd in-world claims, never
       medical findings, historical facts, quiz keys or coverage evidence. The
@@ -76,9 +91,10 @@ authoring:
     - >-
       Menu order: the room lesson topics are declared before
       topic-ai-ward-default, so each ward room lists its own lesson first and
-      the area catch-all last. Each pupil's producing recovery topic is
-      declared before their default, so the numbered menu leads with the
-      recovery line. topic-ai-ward-quiz-gate and topic-ai-ward-quiz are
+      the area catch-all last. Each pupil's producing recovery topic and
+      pre-beat stall topic are declared before their default, so the numbered
+      menu leads with the recovery line and then shows the stall.
+      topic-ai-ward-quiz-gate and topic-ai-ward-quiz are
       complements on the four recovery flags and are never active together
       (T5, T6).
     - >-
@@ -87,6 +103,14 @@ authoring:
       ward can be lost. The dependency is the cause, and the recovery is the
       player demonstrating the skill and the pupil doing it once with their own
       hands.
+    - >-
+      Post-state fallbacks (14 Dec 2026): topic-priya-default and
+      topic-kofi-default carry a variant on every response, keyed to
+      priya-choice-taken and kofi-base-on, so no pre-choice or pre-base claim
+      can surface after the state changes. Neither topic is an authorised
+      lesson topic, and no variant lists parser commands. topic-nia-observation
+      no longer asserts an examine or that the player read the sheet: Nia names
+      the song and the singer herself.
 
 actors:
   - id: npc-nia
@@ -95,7 +119,7 @@ actors:
     initialStateId: actorstate-ready
     authoring:
       role: >-
-        The ward's first record and the OBSERVE witness. She keeps the intake
+        The ward's first record and the DESCRIBE witness. She keeps the intake
         pencil and the folded lyrics sheet, and the intake form has nobody's
         account of the room without her.
       reliance: >-
@@ -126,16 +150,21 @@ actors:
         addressForm: second person present, the player as inspector
         sampleLine: 'Is it the song I should say, or the singer? I would like to get the word right before I write.'
       beats: >-
-        Nia keeps the pencil point above the lyrics sheet and asks the AI to
-        find the rest of the song, because it is quicker. The AI refuses,
-        because reading is the thing it cannot do for her. The player examines
+        Before help, Nia hums the chorus, mouths the title and stops before
+        she says it, with her pencil above the sheet and a glance at the AI
+        to name the song. She then reads the first printed line quietly, and
+        the AI will not check the title or name it for her, so she still does
+        not trust her own words. Nia keeps the pencil point above the lyrics sheet and asks the AI to
+        name the song, because it is quicker. The AI will not name or check
+        it for her. The player examines
         the sheet first, then asks her about it. Nia names the song and the
         singer in her own words. The AI records it with one faint compliment
         about the space provided, and she writes the title in it anyway. Her
         admission: she stopped describing what she saw because the AI described
         it first and better.
       topics: >-
-        topic-nia-observation, topic-nia-default, topic-nia-recovered-default.
+        topic-nia-observation, topic-nia-song-stall, topic-nia-default,
+        topic-nia-recovered-default.
 
   - id: npc-mateo
     aliases: [mateo]
@@ -176,16 +205,22 @@ actors:
         addressForm: second person present, asking for time
         sampleLine: 'I have read the first line. I would like to read the second before anyone helps.'
       beats: >-
-        Mateo holds the screen at arm's length and asks the AI to read it and
-        pick a reply. The AI refuses, because it is not the source. The player
+        Before help, Mateo reads the first line, Something went wrong, and
+        stops with his finger under Please refresh the page to reload. He
+        then stalls before the refresh wording and looks to the AI or to the
+        player to finish the sentence and pick a reply, wanting his pause
+        filled. Mateo holds the screen at arm's length and asks the AI for
+        the ending and a reply. The AI will not finish his sentence or pick
+        a reply for him. The player
         examines the screen first, then asks him about it. Mateo reads the error
         message at his own pace, and the player chooses which reply he acts on.
         The AI records the READ line, and he keeps his eyes on the screen. His
         admission: he asked for the answer when the reply was already in front
         of him.
       topics: >-
-        topic-mateo-refresh, topic-mateo-delete, topic-mateo-default,
-        topic-mateo-recovered-default, topic-mateo-deleted-default.
+        topic-mateo-refresh, topic-mateo-delete, topic-mateo-reading-stall,
+        topic-mateo-default, topic-mateo-recovered-default,
+        topic-mateo-deleted-default, topic-mateo-block-shown.
 
   - id: npc-priya
     aliases: [priya]
@@ -225,19 +260,23 @@ actors:
         addressForm: second person present, often returning the question
         sampleLine: 'I can pick in a second. Ask me why and I need the poster.'
       beats: >-
-        Priya turns to the AI and says "Which one is right? Say the word and I
+        Before help, Priya lays out the choice with the Comic Sans premise
+        visible: good people never use Comic Sans, Gill Sans is her instinct,
+        and she still cannot commit. The AI will not confirm she is right, so
+        she needs her own judgement backed, with a reason she can check on
+        the poster. Priya turns to the AI and says "Which one is right? Say the word and I
         will write it." The AI says "No. I will not choose for you." and turns to
         the player with the font line in her menu and the reason that the poster
         gives her a heading and a wall, and a choice is not right without a
         reason. The player talks to her, chooses the font line and helps her
-        choose: "You're a good person, Priya. You know what the right answer…".
+        choose: "You're a good person, Priya. You know what the right answer is.".
         Priya chooses Gill Sans and slides the font across the desk. The
         player takes it and uses it on the poster, and the poster signs the
         REASON record. Her admission: "I read it all. I still wanted it to tell
         me I was right."
       topics: >-
-        topic-priya-choice-start, topic-priya-choice-made, topic-priya-default,
-        topic-priya-recovered-default.
+        topic-priya-choice-start, topic-priya-choice-made, topic-priya-font-stall,
+        topic-priya-default, topic-priya-recovered-default.
 
   - id: npc-kofi
     aliases: [kofi]
@@ -281,9 +320,12 @@ actors:
         sampleLine: 'On a tablet it is one button. This thing has two. Which one wakes it?'
         recurringPhrase: 'Start, turn, finish.'
       beats: >-
-        Kofi's hand opens above the base button and he asks the AI to start it
-        for him, one press, and he will watch what lights. The AI refuses,
-        because the buttons are where he can see them. The player examines the
+        Before help, Kofi's hand opens above the base button and he asks the
+        AI to press once while he watches what lights. He names the tablet
+        habit, both hands hover between the BASE FIRST base button and the
+        screen button, and he waits for the player's order. Kofi's hand opens above the base button and he asks the AI to start it
+        for him, one press, and he will watch what lights. The AI will not
+        press it for him. The player examines the
         desktop first, then asks him about it. Kofi presses the big button, the
         fan spins, and then he presses the screen's button until it lights. The
         AI records one started desktop, and Kofi wipes his palm on his trousers.
@@ -291,42 +333,33 @@ actors:
         there.
       topics: >-
         topic-kofi-desktop-base, topic-kofi-desktop-screen,
-        topic-kofi-desktop-screen-early, topic-kofi-default,
-        topic-kofi-recovered-default.
+        topic-kofi-desktop-screen-early, topic-kofi-button-stall,
+        topic-kofi-default, topic-kofi-recovered-default.
 
 actorStates:
+  - id: actorstate-ready
+    stateDesc: >-
+      Hands idle, turning towards you. Ready to speak.
   - id: actorstate-ai-reluctant-guide
     stateDesc: >-
       The AI's indicator light burns a tired amber while its pointer rests on a
       ward clipboard.
-    specialDesc: >-
-      The AI stands with its pointer flat on the clipboard and turns one page of
-      the ward record while you wait.
   - id: actorstate-nia-observant
     stateDesc: >-
       Nia stands by the counter with the lyrics sheet open and hums the chorus
       without looking towards the AI.
-    specialDesc: >-
-      Nia reads her song and writes the OBSERVE record herself.
   - id: actorstate-mateo-reading
     stateDesc: >-
       Mateo keeps the screen in front of him, hands flat on the desk, and takes
       one line at a time.
-    specialDesc: >-
-      Mateo stays with the screen and does not look to anyone else for the next
-      word.
   - id: actorstate-priya-reasoning
     stateDesc: >-
       Priya looks from the Gill Sans poster to the font tray and back, one finger
       on the heading.
-    specialDesc: >-
-      Priya reads the poster she chose and nods.
   - id: actorstate-kofi-cycling
     stateDesc: >-
       Kofi's hands follow the desktop's two-button sequence and settle when the
       screen lights.
-    specialDesc: >-
-      Kofi watches the fan spin and the screen come up, then lets his hands rest.
 
 conversationTopics:
   - id: topic-ai-ward-records
@@ -340,15 +373,15 @@ conversationTopics:
         The AI sets its pointer on the clipboard and looks up from the form. 'The
         Assistance Ward, a clinic for pupils who let me do their work. You are
         here for optional orientation, and no teaching port is gated on it. Four
-        records, one audit and one dial complete the ward. Nia signs OBSERVE at
+        records, one audit and one dial complete the ward. Nia signs DESCRIBE at
         the lyrics sheet, Mateo signs READ at the computer screen, Priya signs
         REASON at the poster and Kofi signs OPERATE at the desktop. Then
         ORIENTATION PASS from the practice audit, and the calibration dial after
         that. The board in the Records Office carries all five entries.' Start
-        with OBSERVE. Type `examine lyrics sheet`, then `talk-to Nia` and choose
+        with DESCRIBE. Type `examine lyrics sheet`, then `talk-to Nia` and choose
         "Did you find my song, Nia?".
       - |-
-        The AI lays its pointer on the clipboard. 'This is the Assistance Ward. Four records, one audit and one dial complete it. Start with OBSERVE.'
+        The AI lays its pointer on the clipboard. 'This is the Assistance Ward. Four records, one audit and one dial complete it. Start with DESCRIBE.'
 
         - Type `examine lyrics sheet`.
         - Then type `talk-to Nia` and choose "Did you find my song, Nia?".
@@ -511,11 +544,23 @@ conversationTopics:
       objectIds: []
     isActive: { kind: in-room, roomId: room-assistance-demonstration }
     responses:
-      - |-
-        The AI spreads the lesson sheet on the bench. 'A container lesson, with the closet cat as your tutor. The cat has no hat, the hat hangs behind it, and `put hat on cat` is all it wants. The key it coughs up is the cabinet's. Then the cabinet takes the key, the door and the block, in that order. Follow the sheet. The presentation step is complete once the block has been shown: `show` presents it and leaves it in your hand.'
+      - default: |-
+          The AI spreads the lesson sheet on the bench. 'A container lesson, with the closet cat as your tutor. The cat has no hat, the hat hangs behind it, and `put hat on cat` is all it wants. The key it coughs up is the cabinet's. Then the cabinet takes the key, the door and the block, in that order. Follow the sheet. The presentation step is complete once the block has been shown: `show` presents it and leaves it in your hand.'
 
-        - Type `examine cat`.
-        - Then type `take hat`, then `put hat on cat`.
+          - Type `examine cat`.
+          - Then type `take hat`, then `put hat on cat`.
+        variants:
+          - when:
+              {
+                kind: npc-knows,
+                actorId: npc-the-ai,
+                topicId: topic-mateo-block-shown,
+              }
+            text: |-
+              The AI sets the lesson sheet aside. 'The presentation step is complete. You have shown the practice block to Mateo. Next, examine the computer screen and talk to Mateo about what it says. Kofi and the desktop come after that.'
+
+              - Type `examine computer screen`.
+              - Then type `talk-to Mateo`.
       - |-
         'The short form,' the AI says, turning the sheet over. 'The cat gives up
         the key. The lock and the door are separate jobs.'
@@ -633,13 +678,14 @@ conversationTopics:
         about the ward than about you. Four questions, and three correct answers
         pass. Answer with `answer N`, a bare `N`, or the exact option text. `N`
         is the number beside the option, from 1. A failed attempt costs no life
-        and leaves you where you stand. Attempts are unlimited. The audit adds
+        and leaves you where you stand. If the four answers do not reach three
+        correct, the audit can be begun again. The audit adds
         no score. The first question follows.'
       - >-
         'Another form,' the AI says, with elaborate reluctance. 'Three of four
         passes. `answer N`, a bare `N`, or the exact option text. `N` counts from
-        1. A failed attempt costs no life and does not move you. Retries are
-        unlimited.'
+        1. A failed attempt costs no life and does not move you. If the four
+        answers do not reach three correct, you can begin the audit again.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -673,7 +719,7 @@ conversationTopics:
       - |-
         The AI turns the recovery board so you can read it. 'The checklist. Five records.
 
-        1. OBSERVE, Nia and the lyrics sheet.
+        1. DESCRIBE, Nia and the lyrics sheet.
         2. READ, Mateo and the computer screen.
         3. REASON, Priya and the poster.
         4. OPERATE, Kofi and the desktop.
@@ -747,23 +793,48 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
     responses:
       - >-
-        Nia holds the sheet to the light, mouths the title, then hums two notes.
-        'It is the one about never giving up. Rick Astley.' She checks the title
-        again. 'I knew it. I only wanted to be sure.' The AI's pointer does not
-        stop. 'A 1987 pop single, identified unaided. I shall alert the press,
-        and the form.' Nia writes on the record, small and careful. 'I stopped
-        saying what I saw. It said it first, and it sounded better.' She glances
-        at the east doorway. 'The bench is next, inspector.' Type `east` when you
-        are ready.
+        Nia reads the title and the singer herself. 'Never Gonna Give You Up, by Rick Astley.'
+        She checks the title once, with you beside her as the second person to
+        hear it. 'I stopped saying what I saw. The AI said it first, and it
+        sounded better.' She writes her own account on the record, small and
+        careful. The AI allows itself one faint note. 'A 1987 pop single,
+        identified unaided. I shall alert the press, and the form.' Nia glances
+        at the east doorway. 'The bench is next, inspector.' Type `east` when
+        you are ready.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: nia-observation-recovered, value: true }
       - kind: set-actor-state
         actorId: npc-nia
         stateId: actorstate-nia-observant
-      - { kind: message, text: 'OBSERVE record signed: Nia found her song.' }
+      - {
+          kind: message,
+          text: 'DESCRIBE record signed: Nia named her song herself.',
+        }
     prompt: >-
       (Did you find my song, Nia?)
+
+  - id: topic-nia-song-stall
+    actorId: npc-nia
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-assistance-intake }
+        - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
+    responses:
+      - >-
+        Nia mouths the title while she hums the chorus. Her pencil stays
+        above the sheet, and she stops before she says the title aloud. She
+        glances at the AI to name the song for her.
+      - >-
+        Nia reads the first printed line quietly to herself. The AI will not
+        check the title or name it for her. She still does not trust her own
+        words.
+    strategy: { kind: sequence }
+    effects: []
+    prompt: >-
+      (Can you name the song, Nia?)
 
   - id: topic-nia-default
     actorId: npc-nia
@@ -775,14 +846,17 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
     responses:
       - >-
-        Nia keeps her pencil above the sheet. 'Inspector, I am ready. Choose the
-        line about my song, and I will read it out.'
+        Nia keeps her pencil above the sheet and hums the chorus. She mouths
+        the title, then stops and looks at the AI. 'Inspector, I am waiting
+        for it to name the song before I say it myself.'
       - >-
-        She glances at the AI, then back. 'I keep waiting for it to read for me.
-        Choose the song line, and I will try without it.'
+        Nia reads the first printed line quietly to herself. She looks at the
+        AI to confirm the title is right. 'I do not want to write it until
+        something checks it for me.'
       - >-
-        Nia slides the sheet towards you. 'It is here. Choose the lyrics line
-        from my menu, and I will say what it is.'
+        Nia slides a finger along the printed title and stops. She mouths the
+        words without saying them aloud. 'It said the song faster than I
+        could last time, so I waited.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -818,9 +892,11 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
     responses:
       - >-
-        Mateo reads the message once, then presses the refresh key. The grey
-        clears, the desk light returns, and he lets out a long breath. 'It only
-        wanted a second look,' he says. 'I read it. Nobody read it to me.' The AI
+        Mateo reads both lines through at his own pace. 'Something went wrong.
+        Please refresh the page to reload.' Nobody supplies the ending for
+        him. He presses refresh himself. Relief follows at once, in a long
+        breath, as the grey clears and the desk light returns. 'It only wanted
+        a second look,' he says. 'I read it. Nobody read it to me.' The AI
         writes without looking up. 'READ record signed. The screen recovered, and
         the pupil did it.' Mateo sets the screen straight. 'Kofi is next. Type
         `examine desktop`, then `talk-to Kofi`. Base first.' He does not look
@@ -848,12 +924,16 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
     responses:
       - >-
-        Mateo finds System32 and deletes it before you can say otherwise. The
-        screen goes black, the fan stops, and for a moment nobody speaks. 'That
-        was not the page,' he says, flat. 'That was the machine.' The AI's pen
-        keeps moving. 'READ record signed. The instruction was read, and followed
-        exactly.' Mateo sits back. 'Kofi's desktop is next. Type `examine
-        desktop`, then `talk-to Kofi`. Base first.'
+        Mateo finds System32 and deletes it before you can say otherwise. He
+        acts on the delete instruction without reading that the page, not the
+        machine, asked him to reload. The screen blacks out and the fan
+        stops, and for a moment nobody speaks. 'That was not the page,' he
+        says, flat. 'That was the machine.' The AI's pen keeps moving. 'READ
+        record signed. The instruction was read, and followed exactly.' Mateo
+        sits back. 'That is worse than asking,' he admits. He does not touch
+        the keyboard again. The record signs for the reading, not for the
+        recovery. The screen stays black. 'Kofi's desktop is next. Type `examine desktop`,
+        then `talk-to Kofi`. Base first.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: mateo-system32-deleted, value: true }
@@ -868,6 +948,27 @@ conversationTopics:
     prompt: >-
       (Delete System32, Mateo.)
 
+  - id: topic-mateo-reading-stall
+    actorId: npc-mateo
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-assistance-demonstration }
+        - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
+    responses:
+      - >-
+        Mateo holds one finger under the refresh words on the screen. He has
+        only read as far as 'Something went wrong.' He stops there and looks
+        to the AI for the next words.
+      - >-
+        Mateo stops before the refresh wording. He waits for the AI to tell
+        him what to say next. The AI will not say it for him.
+    strategy: { kind: sequence }
+    effects: []
+    prompt: >-
+      (Read me the screen, Mateo.)
+
   - id: topic-mateo-default
     actorId: npc-mateo
     match: { kind: askTell, objectIds: [] }
@@ -878,15 +979,17 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
     responses:
       - >-
-        Mateo squares the screen with the desk. 'I am ready. My menu has two
-        replies, refresh or delete System32. Choose one, and I will read it
-        through.'
+        Mateo reads the first line aloud. 'Something went wrong.' He stops
+        and waits for the AI to tell him what the screen says next.
       - >-
-        'Two lines,' he says, and stops. 'I want to read both myself. Choose one
-        when you are ready.'
+        Mateo keeps one finger under the refresh words and reads the first
+        line again. He stalls before the second line and looks to the AI. 'I
+        am waiting for the AI to tell me what to do.'
       - >-
-        His finger waits under the message. 'The refresh line or the delete line.
-        Either one, at my pace.'
+        Mateo squares the screen with the desk and starts the message again.
+        He stops at the same pause before the refresh wording. 'I want the
+        line finished,' he says, 'and I keep hoping the AI will tell me the
+        words.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -939,6 +1042,26 @@ conversationTopics:
     prompt: >-
       (What happened to the screen, Mateo?)
 
+  - id: topic-mateo-block-shown
+    actorId: npc-mateo
+    match: { kind: show, itemIds: [item-assistance-practice-block] }
+    isActive: { kind: in-room, roomId: room-assistance-demonstration }
+    responses:
+      - >-
+        Mateo looks at the **practice block** in your hand. 'I see it. You
+        have shown it to me, and I have looked at it properly. I have signed
+        nothing for it.' He turns back to the screen. 'Go on with the bench
+        when you are ready.'
+    strategy: { kind: rotating }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-the-ai,
+          topicId: topic-mateo-block-shown,
+        }
+    prompt: >-
+      (Here is the practice block, Mateo.)
+
   - id: topic-priya-choice-start
     actorId: npc-priya
     match: { kind: askTell, objectIds: [item-priya-poster] }
@@ -956,12 +1079,12 @@ conversationTopics:
     responses:
       - >-
         Priya taps the poster under the glass. 'I have been staring at that
-        poster for an hour. Comic Sans or Gill Sans. The AI would pick in a
+        poster for an hour. Comic Sans or Gill Sans. Good people never use
+        Comic Sans, and Gill Sans is my instinct. The AI would pick in a
         second, and it will not.' The AI does not turn. 'No. I will not choose
         for you. The poster has a heading and a wall, and a choice needs a
         reason.' Priya turns to you. 'I can name every font on the desk. I still
-        cannot pick. Help me pick, and then I will say why. Choose the
-        good-person line from my menu.'
+        cannot pick. Help me pick, and then I will say why.'
     strategy: { kind: rotating }
     effects:
       - kind: enter-node
@@ -983,8 +1106,9 @@ conversationTopics:
         Priya looks at the poster, then at the font tray. 'You're right. Good
         people never use Comic Sans. I choose Gill Sans. Gill Sans keeps its
         strokes even, and this heading has to read from the back of the queue.'
-        She taps the heading. 'Straight heading, margins agreeing. The poster
-        will show you.' She slides the font across the desk. 'Type `take gill
+        She taps the heading. 'Straight heading, margins agreeing. I already
+        held the judgement, and your backing lets me commit to it and check
+        the reason on the poster. The poster will show you.' She slides the font across the desk. 'Type `take gill
         sans font`, then `use gill sans font on poster`, before I change my
         mind.'
     strategy: { kind: once }
@@ -993,6 +1117,34 @@ conversationTopics:
       - { kind: exit-node, actorId: npc-priya }
     prompt: >-
       (You're a good person, Priya. You know what the right answer is.)
+
+  - id: topic-priya-font-stall
+    actorId: npc-priya
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-assistance-records }
+        - { kind: not, of: { kind: flag-set, flag: priya-reasoning-recovered } }
+        - { kind: not, of: { kind: flag-set, flag: priya-choice-taken } }
+        - {
+            kind: not,
+            of:
+              { kind: in-node, actorId: npc-priya, nodeId: node-priya-choice },
+          }
+    responses:
+      - >-
+        Priya lays out the choice in a rush. 'Good people never use Comic
+        Sans. Gill Sans is my instinct.' She wants the AI to confirm she is
+        right before she commits to either font.
+      - >-
+        'I can name every font here,' Priya says. 'I just need the AI to
+        tell me I am right.' The AI will not confirm it, so she needs her
+        own judgement backed by a reason she can check on the poster.
+    strategy: { kind: sequence }
+    effects: []
+    prompt: >-
+      (Can you choose a font, Priya?)
 
   - id: topic-priya-default
     actorId: npc-priya
@@ -1003,17 +1155,37 @@ conversationTopics:
         - { kind: in-room, roomId: room-assistance-records }
         - { kind: not, of: { kind: flag-set, flag: priya-reasoning-recovered } }
     responses:
-      - >-
-        Priya taps the poster. 'If my font line is still on the menu, pick it
-        and I will open the question. If the question is open, pick the
-        good-person line and I will choose.'
-      - >-
-        'I have the reason ready,' she says. 'Once the question is open, the
-        good-person line is the one that lets me give it. After that, the poster
-        is next.'
-      - >-
-        'Where were we?' Priya checks the menu. 'Pick the line that is offered.
-        If I have chosen, the reason is given and the poster is next.'
+      - default: >-
+          Priya taps the poster. 'Which font should it use, Comic Sans or Gill
+          Sans?' She looks at you and waits. 'Good people never use Comic Sans,
+          so tell me I am right to leave it out.'
+        variants:
+          - when: { kind: flag-set, flag: priya-choice-taken }
+            text: >-
+              Priya taps the poster with one finger. 'Gill Sans. I said it out
+              loud and it held. Even strokes, a straight heading, margins that
+              agree, and every one of those is on the poster where I can point
+              at it.'
+      - default: >-
+          Priya can name every font on the desk and still will not choose.
+          'Which one is right?' she asks you. 'The AI will not confirm it, so
+          I need my own reason backed before I commit.'
+        variants:
+          - when: { kind: flag-set, flag: priya-choice-taken }
+            text: >-
+              'The font is on the desk, ready for the poster,' Priya says. 'I
+              checked the reason twice and got the same answer both times:
+              even strokes, straight heading, agreeing margins.'
+      - default: >-
+          Priya asks, 'Comic Sans or Gill Sans?' and waits for your answer.
+          'Gill Sans is my instinct,' she says. 'I still need it backed by a
+          reason I can check on the poster.'
+        variants:
+          - when: { kind: flag-set, flag: priya-choice-taken }
+            text: >-
+              Priya lines the heading up with the edge of the poster. 'I picked
+              with a reason this time. Even strokes, a straight heading, and
+              margins that agree. You can check all three yourself.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1054,8 +1226,9 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
     responses:
       - >-
-        Kofi presses the round button on the base unit. The fan whirs, and the
-        screen stays dark. 'The big one first,' he says. 'On a tablet there is
+        Kofi presses the round button on the base unit. His hand has been
+        waiting for the AI to start it. He presses the base himself now. The
+        fan whirs, and the screen stays dark. 'The big one first,' he says. 'On a tablet there is
         one button and everything wakes. This thing has two, and the base is the
         one with the power. The screen is a separate switch, and it is waiting for
         me.' The AI does not look up. 'Two switches. I have every confidence.'
@@ -1104,7 +1277,8 @@ conversationTopics:
       - >-
         Kofi presses the screen's button. The screen lights, the desktop appears,
         and the fan settles. 'Base, then screen,' he says. 'Two buttons, one
-        start. I will remember that.' He nods at the north door. 'Records next.
+        start. I pressed both buttons myself, in that order. I will remember
+        that.' He nods at the north door. 'Records next.
         Type `north` when you are ready.'
     strategy: { kind: once }
     effects:
@@ -1120,6 +1294,29 @@ conversationTopics:
     prompt: >-
       (Now the screen's button, Kofi.)
 
+  - id: topic-kofi-button-stall
+    actorId: npc-kofi
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-assistance-demonstration }
+        - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
+        - { kind: not, of: { kind: flag-set, flag: kofi-base-on } }
+    responses:
+      - >-
+        Kofi asks the AI, 'Can you press it once?' His hand stays open above
+        the base button. 'I will watch what lights up.'
+      - >-
+        'On a tablet, one button wakes everything,' Kofi says. His hands
+        hover between the base button marked BASE FIRST and the screen
+        button. The AI will not press either one for him, so he waits for
+        your order and presses neither himself.
+    strategy: { kind: sequence }
+    effects: []
+    prompt: >-
+      (Why have you not pressed a button, Kofi?)
+
   - id: topic-kofi-default
     actorId: npc-kofi
     match: { kind: askTell, objectIds: [] }
@@ -1129,15 +1326,36 @@ conversationTopics:
         - { kind: in-room, roomId: room-assistance-demonstration }
         - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
     responses:
-      - >-
-        Kofi keeps both hands above the buttons. 'My menu lists the switch that
-        is left. Pick it, and I will press it.'
-      - >-
-        'Base first, then screen.' He points at each. 'On a tablet it is one
-        button, so I keep hunting for the second. Choose the line I am on.'
-      - >-
-        'Start, turn, finish. Choose a button line and I will show you which one
-        wakes what.'
+      - default: >-
+          Kofi holds one hand open above the base button. 'On a tablet, one
+          button wakes everything,' he says. He waits for the AI to press it
+          while he watches what lights.
+        variants:
+          - when: { kind: flag-set, flag: kofi-base-on }
+            text: >-
+              Kofi keeps one hand on the base unit. 'The base button is
+              pressed. The fan runs, so the power is in. The screen is dark and
+              waiting for its own button.'
+      - default: >-
+          Kofi hovers both hands between the base button marked BASE FIRST and
+          the screen button. 'On a tablet, one press usually does it,' he says.
+          'I'm waiting for your order here.'
+        variants:
+          - when: { kind: flag-set, flag: kofi-base-on }
+            text: >-
+              'First the base, then the screen,' Kofi says. 'The fan is going
+              and the screen has not woken yet. We press the second button when
+              you say.'
+      - default: >-
+          Kofi points at the base button, then at the screen button. 'Start,
+          turn, finish,' he says. 'I have not pressed either one myself yet, so
+          we are still at the start.'
+        variants:
+          - when: { kind: flag-set, flag: kofi-base-on }
+            text: >-
+              Kofi points at the dark screen. 'Base is on. The fan tells us the
+              power reached it. The screen button is the next part, and it is
+              waiting.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
