@@ -1,7 +1,7 @@
 // Extra rooms and items for the expanded player-facing render fixtures: the
-// single-chain group's alcove, the side room's observation block, and the
-// malformed and nameless card data that must print no block, no fallback name
-// and no ID (plan §7 malformed cases, PF-30 and PF-37). Split from the main
+// alcove scene, the side room's observation block, and the malformed and
+// nameless card data that must print no block, no fallback name and no ID
+// (plan §7 malformed cases, PF-30 and PF-37). Split from the main
 // rooms card to stay under the max-lines cap; no prose contains a semicolon or
 // a dash, and no ID appears in prose.
 import type { Data } from './questRender';

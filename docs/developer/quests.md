@@ -975,8 +975,9 @@ passed**` and the `onPass` effect prose print, then `**If failed**` and the
 
 9. **Any-order note.** A multi-chain group prints the plain line
    `Chains may be completed in any order.` before its first scene, in full-area
-   and `--group` renders. A single-chain group and a `--step` render print no
-   note.
+   and `--group` renders. A `--step` render prints no note. Every valid group
+   holds at least two chains, a depth violation below, so the note prints for
+   every rendered group.
 
 Reading labels are bold lead-ins and reading aids, never card copy. The mode
 prints only the item field labels above, `**Action**`, `**Reply**`, `**Reply

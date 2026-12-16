@@ -60,7 +60,8 @@ function sceneBlock(
 }
 
 // A multi-chain group is readable in any order, so its first scene gains one
-// plain reading line. A single-chain group and a step render never print it.
+// plain reading line. Every valid group holds at least two chains, so this
+// covers only a defensive case; a step render never prints the line.
 function noteBlocks(chains: number): readonly PlayerBlock[] {
   return chains > 1 ? [{ kind: 'note' }] : [];
 }
