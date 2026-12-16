@@ -1396,10 +1396,13 @@ placement is unchanged. `.title-overlay` offers Continue and New Game.
 
 On desktop widths from 48.0625rem the `.window` fills the viewport height with
 `calc(100vh - 4rem)`, using the 2rem margin above and below set by `#app`. The
-workspace and transcript absorb the spare height. While a dialogue, quiz or
-hint panel is open that panel keeps its natural height and the transcript gives
-up space, so the titlebar stays visible without page scroll. Narrow viewports
-keep the stacked, scrollable layout and the transcript keeps a `20rem` minimum.
+workspace and transcript absorb the spare height, and `#help-panel` does the
+same as a flex child of `.window` (`flex: 1; min-height: 0`), scrolling its own
+overflow so the whole manual is reachable without page scroll. While a
+dialogue, quiz or hint panel is open that panel keeps its natural height and the
+transcript gives up space, so the titlebar stays visible without page scroll.
+Narrow viewports keep the stacked, scrollable layout and the transcript keeps a
+`20rem` minimum.
 
 While `.title-overlay` is visible, every chrome element behind it is inert for
 pointer and keyboard: the titlebar (including the theme toggle), the tab bar,
@@ -1426,13 +1429,16 @@ Switching a tab toggles `hidden` on the three ARIA panels and updates
 `aria-selected` and `tabIndex`. The overlay stays above the tabs until it
 dismisses.
 
-The Game tab keeps the score visible. The Help tab hides the `aside`. The Saves
-tab hides `ScorePanel` while revealing the save controls and slot list.
-`ScorePanel` remains in the game view and does not move into the Saves tab. The
-Saves tab also hides `CommandReferencePanel`, with the same mask as
-`ScorePanel`. `GameWindow` tracks the active tab and reapplies that mask on
-every panel refresh, including when relocation has moved the panel into
-`main`, out of the hidden `aside`.
+The Game tab keeps the score visible. On the Help tab the whole `.workspace`,
+including the `aside`, is hidden, so the manual takes the full window height.
+Switching to Game or Saves reveals it. The workspace stays hidden behind the
+title overlay until the first published batch dismisses it, even though the tab
+callback runs at construction. The Saves tab hides `ScorePanel` while revealing
+the save controls and slot list. `ScorePanel` remains in the game view and does
+not move into the Saves tab. The Saves tab also hides `CommandReferencePanel`,
+with the same mask as `ScorePanel`. `GameWindow` tracks the active tab and
+reapplies that mask on every panel refresh, including when relocation has moved
+the panel into `main`, out of the hidden `aside`.
 
 The Help tab is read only. It is an illustrated manual, not a copy of
 `helpText()`. `HelpPanel` builds one section per heading: How to play, Reading
@@ -1483,6 +1489,16 @@ The choice is written to browser storage under `compsciquest:theme:v1` and
 stays out of game saves and the JSON export. With no stored choice the app opens
 in light mode, and the toggle tolerates storage that is absent or failing. All text
 surfaces use a fixed width font stack defined in the stylesheet.
+
+`OutputLog` and `HelpPanel` both put the `reading-surface` class on their root
+element. It is the single owner of the reading typography they share:
+`line-height: 1.5`, `<h2>` at `calc(1.15em + 1pt)` and weight 700, paragraphs
+with `0 0 0.75rem` margins plus `0.75rem` above a following paragraph and no
+bottom margin on the last, and `0.25rem` between successive Markdown block
+wrappers on both surfaces (`.markdown-block + .markdown-block`). Rules unique
+to one surface stay on that surface: the transcript's geometry,
+`var(--reading-fg)` foreground, dark-mode bold underline, entity spans and
+empty-entry height; Help's figure framing and wrapped table cells.
 
 Panels are mounted once at bootstrap and toggled from the view model, the event
 stream or tab selection. They are never destroyed and recreated during a turn.

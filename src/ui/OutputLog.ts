@@ -16,7 +16,7 @@ export class OutputLog {
 
   constructor() {
     this.element = document.createElement('div');
-    this.element.className = 'output-log';
+    this.element.className = 'output-log reading-surface';
     // Announce each appended line to assistive technology (§7.1). The log role
     // gives the transcript its semantic shape; polite live updates read output
     // without interrupting the player. No content parsing happens here.

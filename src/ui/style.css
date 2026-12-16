@@ -166,7 +166,6 @@ a:focus-visible {
 }
 
 #help-panel {
-  max-height: 32rem;
   overflow-y: auto;
 }
 
@@ -263,6 +262,10 @@ aside[hidden],
     max-height: none;
   }
 
+  #help-panel {
+    flex: 1;
+    min-height: 0;
+  }
   .workspace .output-log {
     min-height: 0;
     max-height: none;
@@ -323,8 +326,7 @@ aside[hidden],
   /* Rich content scrolls inside its own wrapper, never inside the page. */
   .output-log,
   .table-scroll,
-  .output-log pre,
-  .help-panel pre {
+  .reading-surface pre {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
@@ -362,12 +364,15 @@ aside[hidden],
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--reading-fg);
-  line-height: 1.5;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-/* Transcript typography: paragraphs breathe inside an entry while entries
+/* One typography owner for the transcript and the Help manual. */
+.reading-surface {
+  line-height: 1.5;
+}
+/* Reading typography: paragraphs breathe inside an entry while entries
    stay close together. The documented blank entry keeps one line of height. */
 .output-log > div {
   max-width: 100%;
@@ -377,19 +382,19 @@ aside[hidden],
   min-height: 1.5em;
 }
 
-.output-log > div + div {
+.reading-surface .markdown-block + .markdown-block {
   margin-top: 0.25rem;
 }
 
-:is(.output-log, .help-panel) p {
-  margin: 0 0 0.5rem;
+.reading-surface p {
+  margin: 0 0 0.75rem;
 }
 
-:is(.output-log, .help-panel) p + p {
-  margin-top: 0.5rem;
+.reading-surface p + p {
+  margin-top: 0.75rem;
 }
 
-:is(.output-log, .help-panel) p:last-child {
+.reading-surface p:last-child {
   margin-bottom: 0;
 }
 
@@ -409,8 +414,7 @@ aside[hidden],
    italics. NPC names alone are bold, and only dark mode adds an accent
    tinted underline to them. The name itself carries the meaning; the
    styling is an extra cue only. */
-.output-log .entity-npc,
-.output-log .entity-item {
+.output-log :is(.entity-npc, .entity-item) {
   color: var(--accent);
   font-style: italic;
 }
@@ -427,46 +431,42 @@ aside[hidden],
 }
 
 /* Headings use the accent rather than colourless chrome, in both themes. */
-:is(.output-log, .help-panel) :is(h1, h2, h3, h4, h5, h6) {
+.reading-surface :is(h1, h2, h3, h4, h5, h6) {
   margin: 0.5rem 0 0.25rem;
   border-bottom: 1px solid var(--border);
   color: var(--accent);
   font-weight: bold;
 }
 
-:is(.output-log, .help-panel) :is(h5, h6) {
+.reading-surface :is(h5, h6) {
   font-size: 1em;
 }
 
-:is(.output-log, .help-panel) h1 {
+.reading-surface h1 {
   font-size: 1.25em;
 }
 
-:is(.output-log, .help-panel) h2 {
-  font-size: 1.15em;
-}
-
-.output-log h2 {
+.reading-surface h2 {
   font-size: calc(1.15em + 1pt);
   font-weight: 700;
 }
 
-:is(.output-log, .help-panel) h3 {
+.reading-surface h3 {
   font-size: 1.1em;
 }
 
-:is(.output-log, .help-panel) h4 {
+.reading-surface h4 {
   font-size: 1.05em;
 }
 
-:is(.output-log, .help-panel) :is(ol, ul) {
+.reading-surface :is(ol, ul) {
   margin: 0.25rem 0;
   padding-left: 1.75rem;
   list-style-position: outside;
 }
 
 /* One row rhythm for transcript and Help lists, matching the command box. */
-:is(.output-log, .help-panel) li + li {
+.reading-surface li + li {
   margin-top: 0.5rem;
 }
 
@@ -476,33 +476,33 @@ aside[hidden],
   margin: 0.5rem 0;
 }
 
-:is(.output-log, .help-panel) table {
+.reading-surface table {
   border-collapse: collapse;
   min-width: 100%;
   font-size: 0.95em;
 }
 
-:is(.output-log, .help-panel) :is(th, td) {
+.reading-surface :is(th, td) {
   border: 1px solid var(--border);
   padding: 0.25rem 0.5rem;
   text-align: left;
   white-space: nowrap;
 }
 
-:is(.output-log, .help-panel) thead th {
+.reading-surface thead th {
   background: var(--panel-bg);
   font-weight: bold;
 }
 
-:is(.output-log, .help-panel) .align-center {
+.reading-surface .align-center {
   text-align: center;
 }
 
-:is(.output-log, .help-panel) .align-right {
+.reading-surface .align-right {
   text-align: right;
 }
 
-:is(.command-reference-panel, .output-log, .help-panel) code {
+:is(.command-reference-panel, .reading-surface) code {
   padding: 0.05em 0.25em;
   border: 1px solid var(--border);
   border-radius: 0.2rem;
@@ -511,7 +511,7 @@ aside[hidden],
   font-size: 0.9em;
 }
 
-:is(.output-log, .help-panel) pre {
+.reading-surface pre {
   max-width: 100%;
   margin: 0.5rem 0;
   padding: 0.75rem;
@@ -526,21 +526,21 @@ aside[hidden],
   line-height: 1.4;
 }
 
-:is(.output-log, .help-panel) pre code {
+.reading-surface pre code {
   padding: 0;
   border: 0;
   background: transparent;
   font-size: inherit;
 }
 
-:is(.output-log, .help-panel) blockquote {
+.reading-surface blockquote {
   margin: 0.5rem 0;
   padding: 0.25rem 0.75rem;
   border-left: 3px solid var(--accent);
   background: var(--panel-bg);
 }
 
-:is(.output-log, .help-panel) blockquote p:last-child {
+.reading-surface blockquote p:last-child {
   margin-bottom: 0;
 }
 
@@ -573,14 +573,12 @@ aside[hidden],
   font-size: 0.9em;
 }
 
-.output-log a,
-.help-panel a,
-.window-footer a {
+:is(.reading-surface, .window-footer) a {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-:is(.output-log, .help-panel, .window-footer) a:is(:hover, :focus-visible) {
+:is(.reading-surface, .window-footer) a:is(:hover, :focus-visible) {
   text-decoration-thickness: 2px;
 }
 .command-reference-panel,

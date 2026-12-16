@@ -16,6 +16,7 @@ export function appendMarkdownBlock(
   text: string,
 ): HTMLElement {
   const wrapper = document.createElement('div');
+  wrapper.className = 'markdown-block';
   wrapper.append(...renderBlock(text));
   parent.append(wrapper);
   return wrapper;

@@ -47,7 +47,7 @@ export class HelpPanel {
   constructor() {
     this.element = document.createElement('div');
     this.element.id = 'help-panel';
-    this.element.className = 'help-panel';
+    this.element.className = 'help-panel reading-surface';
     for (const section of HELP_SECTIONS) {
       const element = document.createElement('section');
       const heading = document.createElement('h2');

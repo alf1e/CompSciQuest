@@ -155,6 +155,7 @@ export class GameWindow {
       (id) => {
         this.activeTabId = id;
         this.aside.hidden = id === 'tab-help';
+        this.workspace.hidden = !this.overlayDismissed || id === 'tab-help';
         this.scorePanel.element.hidden = id !== 'tab-game';
         this.applyCommandReferenceVisibility();
       },
@@ -511,7 +512,7 @@ export class GameWindow {
     this.overlayDismissed = true;
     this.titleScreen.element.remove();
     this.setChromeInert(false);
-    this.workspace.hidden = false;
+    this.workspace.hidden = this.activeTabId === 'tab-help';
     this.outputLog.scrollToLatest();
   }
 }
