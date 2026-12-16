@@ -29,7 +29,7 @@ reading list applies.
   `cooldownTurns` for explicit requests; `autoOfferAfter` only where genuine
   stuck evidence exists; `scorePenalty` omitted unless the brief opts in.
   Terse rungs, no `todo` placeholder and no stub.
-- **Playable.** Expand rung prose to full H2 depth without changing IDs,
+- **Playable.** Rewrite rung prose to full H2 depth without changing IDs,
   targets, unlock keys, thresholds or the level count.
 - **Enrichment.** Texture only: no new ladders, levels, targets, unlock keys,
   scores or coverage claims. New IDs are marked

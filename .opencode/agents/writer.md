@@ -109,13 +109,15 @@ brief asks for and name the rule IDs it depends on.
 The brief names the pass. You implement the pinned design: a new flag, topic,
 ID, clue location, character decision or structural change returns to the
 editor and user. One invariant governs every pass — IDs, flags, edges and
-coverage stay stable across them.
+coverage stay stable across them. Prose is outside that invariant: rewrite,
+don't patch. Where a field's existing prose fails the brief, replace the
+field whole rather than editing it sentence by sentence.
 
 - **Thin.** Structurally valid cards that pass all nine gates: terse but real
   prose, real IDs and dependencies, and no `todo` placeholder or stub. Prove
   the game logic works and the right elements happen in the right order; add
   no incidental content. The skill defines what complete means for the kind.
-- **Playable.** Expand prose to finished quality for the quest or topic in the
+- **Playable.** Rewrite prose to finished quality for the quest or topic in the
   brief only: NPCs, items, rooms, narrative and flair. Establish each actor's
   voice here. Add no incidental scenery, conversation or item, and change no
   IDs, flags, edges or coverage.

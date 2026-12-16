@@ -26,7 +26,7 @@ body's cross-cutting reading list applies.
   actor; `defaultTopicId` on every node; an unproduced node marked
   `authoring.reserved: true` with a reason; terse but in-voice responses; the
   ready state silent; no `todo` placeholder and no stub.
-- **Playable.** Expand responses to full A1–A6 depth without changing IDs,
+- **Playable.** Rewrite responses to full A1–A6 depth without changing IDs,
   flags, effects, gating or node membership.
 - **Enrichment.** Incidental conversation nodes and texture topics only: no
   new flags, quiz starts, spec-topic IDs, scores or coverage claims. New IDs

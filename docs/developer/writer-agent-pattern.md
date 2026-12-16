@@ -37,9 +37,12 @@ before any other action**; the brief never replaces it.
 
 The writer body owns the pass definitions — thin, playable and enrichment —
 and the invariant that IDs, flags, edges and coverage stay stable across them
-(`agents/writer.md`, "Passes"). Each skill states only what complete means for
+(`agents/writer.md`, "Passes"). The pass definitions also own the rewrite rule:
+where a field's existing prose fails the brief, the writer replaces the field
+whole rather than patching it. Each skill states only what complete means for
 its kind at each pass, citing the contract-doc rules those criteria rest on.
-Skills do not restate the pass definitions.
+Skills do not restate the pass definitions, so they inherit the rewrite rule
+from the writer body.
 
 ## Ideation briefs
 
