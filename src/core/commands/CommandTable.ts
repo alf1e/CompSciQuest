@@ -141,8 +141,9 @@ export const DIRECTIONS: readonly DirectionSpec[] = [
 ];
 
 // Spec §6.3: the legend is prose, not commands, so it is pinned here beside
-// helpText() rather than derived from COMMAND_TABLE. Each bullet has one source.
-const READING_THE_ROOM: readonly string[] = [
+// helpText() rather than derived from COMMAND_TABLE. Each bullet has one source,
+// shared by the `help` reply and the Help tab legend.
+export const READING_THE_ROOM: readonly string[] = [
   '- In a room, names in colour mark things you can examine or use and people you can talk to.',
   '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
   '- Elsewhere, ***bold italic*** marks someone you can talk to.',
@@ -205,12 +206,21 @@ function groupLines(group: HelpGroup): readonly string[] {
   return [`**${group}**`, ...commands, ...notes];
 }
 
+// The reference half of the `help` reply: the five command groups followed by
+// the single Pages footer link. The Help tab renders the same text, so the
+// allowlisted link stays the only URL in either surface.
+export function commandReferenceText(): string {
+  return [
+    ...GROUP_ORDER.flatMap((group) => [...groupLines(group), '']),
+    FOOTER_LINK,
+  ].join('\n');
+}
+
 export function helpText(): string {
   return [
     '**Reading the room**',
     ...READING_THE_ROOM,
     '',
-    ...GROUP_ORDER.flatMap((group) => [...groupLines(group), '']),
-    FOOTER_LINK,
+    commandReferenceText(),
   ].join('\n');
 }

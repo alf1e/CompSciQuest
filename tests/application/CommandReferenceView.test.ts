@@ -1,7 +1,7 @@
 // Red tests for the FS8 command-reference builder, item and room rows
 // (branch matrix FS8-01, FS8-04..FS8-15, FS8-23, FS8-24, FS8-26, plus the
-// FS8-29 actor-heavy demonstration-cabinet cap regression under priority
-// v3, playtest Finding 1 revision;
+// FS8-29 actor-heavy demonstration-cabinet regression under priority v3
+// dedup, playtest Finding 1 revision, and the HELP-PRIMER-01-07 uncapped list;
 // docs/feature-plans/first-steps-guidance.md#data). The builder is exercised
 // only through its pinned seam. Shared literal descriptions are pinned
 // exactly once in CommandReferenceGroups.test.ts (FS8-28); here expected
@@ -96,15 +96,14 @@ function actorHeavyCabinetState(flags: Readonly<Record<string, boolean>>) {
 
 describe('FS8 command reference builder: items and room (first-steps-guidance#data)', () => {
   it('FS8-01: builder returns grouped entries and Game.getViewData carries them without mutating state', async () => {
-    // Five eligible entries only (Here core 3 + carried examine/drop), so
-    // truncated is honestly false: this row pins field presence/shape,
-    // FS8-21/22 pin the cap itself.
+    // Five eligible entries only (Here core 2 + carried examine/drop), so this
+    // row pins field presence/shape; FS8-21/22 and HELP-PRIMER-01-07 pin the
+    // uncapped list itself.
     const bundle = referenceBundle({ items: [stripedHat()] });
     const state = referenceState({ npcs: {}, inventory: [HAT_ID] });
     const before = referenceSnapshot(state);
     const view = await buildReference(state, bundle);
     expect(referenceSnapshot(state), 'building mutates no state').toBe(before);
-    expect(view.truncated).toBe(false);
     expect(view.groups.length).toBeGreaterThan(0);
     for (const group of view.groups) {
       expect(group.heading.length).toBeGreaterThan(0);
@@ -131,7 +130,6 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
       referenceState({ npcs: {} }),
       referenceBundle({ items: [], actors: [], topics: [] }),
     );
-    expect(view.truncated).toBe(false);
     expect(view.groups.map((group) => group.heading)).toEqual(['Here']);
     expect(commandsOf(view)).toEqual([...REF_CORE]);
   });
@@ -285,9 +283,9 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
       expectNotOffered(view, 'open wooden box');
       expectNotOffered(view, 'close wooden box');
     }
-    // Actor-heavy locked stage: elevating open/close entries in the cap
-    // priority (FS8-29 v3) must not resurrect either entry for a locked
-    // target, and examine stays offered.
+    // Actor-heavy locked stage: the open/close tier (FS8-29 v3) must not
+    // resurrect either entry for a locked target, and every other eligible
+    // entry stays listed now that HELP-PRIMER-01-07 removes the cap.
     const lockedState = actorHeavyCabinetState({});
     const before = referenceSnapshot(lockedState);
     const locked = await buildReference(lockedState, actorHeavyCabinetBundle());
@@ -295,6 +293,8 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
       'talk-to guide',
       'talk-to ai',
       'talk-to outsider',
+      'look',
+      'inventory',
       'examine wooden box',
       'examine striped hat',
       'drop striped hat',
@@ -419,73 +419,149 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
   });
 
   // Playtest Finding 1 regression, actor-heavy v3 miniature: three present
-  // actors, one carried hat and one lockable cabinet. Under priority v2
-  // the guided open falls seventh, behind talk-to x3, the carried pair and
-  // examine cabinet. Under v3 (Talking, puts, open/close, carried,
-  // remaining visible, Here core) open takes the fourth slot, the carried
-  // pair follow, and examine cabinet plus every Here core entry are
-  // displaced. Groups render unchanged: open sits in Here.
-  it('FS8-29: demonstration cabinet open survives after unlock in an actor-heavy room', async () => {
+  // actors, one carried hat and one lockable cabinet. The tier order
+  // (Talking, puts, open/close, carried, remaining visible, Here core) now
+  // only deduplicates; HELP-PRIMER-01-07 lists every eligible entry, so the
+  // open and every Here core entry are offered. Groups render unchanged:
+  // open sits in Here.
+  it('FS8-29 / HELP-PRIMER-01-07: demonstration cabinet open is listed after unlock in an actor-heavy room', async () => {
     const state = actorHeavyCabinetState({ [`unlocked:${BOX_ID}`]: true });
     const before = referenceSnapshot(state);
     const view = await buildReference(state, actorHeavyCabinetBundle());
-    expect(view.truncated).toBe(true);
     expectOffered(view, 'talk-to guide');
     expectOffered(view, 'talk-to ai');
     expectOffered(view, 'talk-to outsider');
     expectOffered(view, 'open wooden box');
+    expectOffered(view, 'examine wooden box');
     expectOffered(view, 'examine striped hat');
     expectOffered(view, 'drop striped hat');
-    expectNotOffered(view, 'examine wooden box');
+    expectOffered(view, 'look');
+    expectOffered(view, 'inventory');
     expectNotOffered(view, 'close wooden box');
-    expectNotOffered(view, 'look');
-    expectNotOffered(view, 'inventory');
     expectNotOffered(view, 'help');
     expect(commandsOf(view)).toEqual([
       'talk-to guide',
       'talk-to ai',
       'talk-to outsider',
+      'look',
+      'inventory',
+      'examine wooden box',
       'open wooden box',
       'examine striped hat',
       'drop striped hat',
     ]);
-    expect(groupCommands(view, 'Here')).toEqual(['open wooden box']);
+    expect(groupCommands(view, 'Here')).toEqual([
+      'look',
+      'inventory',
+      'examine wooden box',
+      'open wooden box',
+    ]);
     expect(referenceSnapshot(state)).toBe(before);
   });
 
-  // Open stage of the same miniature: under v2 close is displaced behind
-  // talk-to x3, the put pair and both carried entries. Under v3 close
-  // takes the fifth slot (after the put), examine hat takes the sixth,
-  // and drop hat, examine cabinet and every Here core entry fall away.
-  it('FS8-29: demonstration cabinet close survives after opening in an actor-heavy room', async () => {
+  // Open stage of the same miniature: the tier order still deduplicates the
+  // put, close and carried entries, and HELP-PRIMER-01-07 lists every one of
+  // them plus the Here core.
+  it('FS8-29 / HELP-PRIMER-01-07: demonstration cabinet close is listed after opening in an actor-heavy room', async () => {
     const state = actorHeavyCabinetState({
       [`unlocked:${BOX_ID}`]: true,
       [`open:${BOX_ID}`]: true,
     });
     const before = referenceSnapshot(state);
     const view = await buildReference(state, actorHeavyCabinetBundle());
-    expect(view.truncated).toBe(true);
     expectOffered(view, 'talk-to guide');
     expectOffered(view, 'talk-to ai');
     expectOffered(view, 'talk-to outsider');
     expectOffered(view, 'put striped hat in wooden box');
     expectOffered(view, 'close wooden box');
+    expectOffered(view, 'examine wooden box');
     expectOffered(view, 'examine striped hat');
-    expectNotOffered(view, 'drop striped hat');
-    expectNotOffered(view, 'examine wooden box');
+    expectOffered(view, 'drop striped hat');
+    expectOffered(view, 'look');
+    expectOffered(view, 'inventory');
     expectNotOffered(view, 'open wooden box');
-    expectNotOffered(view, 'look');
-    expectNotOffered(view, 'inventory');
     expectNotOffered(view, 'help');
     expect(commandsOf(view)).toEqual([
       'talk-to guide',
       'talk-to ai',
       'talk-to outsider',
+      'look',
+      'inventory',
+      'examine wooden box',
       'close wooden box',
       'examine striped hat',
+      'drop striped hat',
       'put striped hat in wooden box',
     ]);
-    expect(groupCommands(view, 'Here')).toEqual(['close wooden box']);
+    expect(groupCommands(view, 'Here')).toEqual([
+      'look',
+      'inventory',
+      'examine wooden box',
+      'close wooden box',
+    ]);
     expect(referenceSnapshot(state)).toBe(before);
+  });
+});
+
+// HELP-PRIMER-01-08: the view model carries `groups` alone. The removed
+// `truncated` field is pinned out of the builder output, the command-reference
+// sources and the application tests, and the misleading capped helper name is
+// gone. The source scan stays on the command-reference path because
+// src/application/Game.ts has an unrelated text-truncation helper.
+describe('HELP-PRIMER-01-08 command reference view shape', () => {
+  const COMMAND_REFERENCE_SOURCES = [
+    '../../src/application/GameViewData.ts',
+    '../../src/application/game/viewBuilders.ts',
+  ] as const;
+
+  it('HELP-PRIMER-01-08: builder output carries groups alone, with no truncated field', async () => {
+    const view = await buildReference(
+      referenceState({ npcs: {}, roomInventory: { [REF_ROOM]: [LAMP_ID] } }),
+      referenceBundle({ items: [brassLamp()] }),
+    );
+    expect(Object.keys(view)).toEqual(['groups']);
+    expect('truncated' in view).toBe(false);
+  });
+
+  it('HELP-PRIMER-01-08: no command-reference source declares truncated and the capped helper is renamed', async () => {
+    const sources = import.meta.glob<string>('../../src/application/**/*.ts', {
+      query: '?raw',
+      import: 'default',
+    });
+
+    for (const path of COMMAND_REFERENCE_SOURCES) {
+      const load = sources[path];
+      if (load === undefined) {
+        expect.fail(`${path} must be part of the source scan`);
+      }
+      const source = await load();
+      expect(
+        source,
+        `${path} must not declare the removed command-reference field`,
+      ).not.toContain('truncated');
+      if (path.endsWith('viewBuilders.ts')) {
+        expect(
+          source,
+          'the capped helper must be renamed to a name that does not promise a cap',
+        ).not.toContain('cappedReferenceView');
+      }
+    }
+  });
+
+  it('HELP-PRIMER-01-08: no application test reads the removed truncated field', async () => {
+    // Assembled so this pin's own source does not match the scan.
+    const fieldAccess = ['.', 'truncated'].join('');
+    const sources = import.meta.glob<string>('./*.ts', {
+      query: '?raw',
+      import: 'default',
+    });
+
+    for (const [path, load] of Object.entries(sources)) {
+      const source = await load();
+      expect(
+        source.includes(fieldAccess),
+        `${path} must not read the removed command-reference field`,
+      ).toBe(false);
+    }
   });
 });

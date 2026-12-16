@@ -831,6 +831,15 @@ Entries are target-specific. A bare verb is never offered.
 
 - Cap the list at six entries. No truncation note is rendered; the Help tab and
   the `help` command own the full manual.
+
+  Revision (user decision, 2026-12-16): the six-entry cap is removed. The panel
+  lists every deduplicated eligible entry and scrolls inside the wide `aside`;
+  its narrow placement in `main` after `Terminal` is unchanged. There is no
+  truncation note and `CommandReferenceView` no longer carries a `truncated`
+  field. The tier order now decides only which copy of a repeated command is
+  counted once, not how many entries render. The Help tab and the `help`
+  command still own the full manual.
+
 - Group headings stay `Talking`, `Here`, `Carrying` in the view model but are not
   rendered in the panel.
 - Visibility and ownership come from the same single-owner core predicates the
@@ -1011,7 +1020,7 @@ code half (steps 5 to 9) is deferred to a later session (user decision,
   the container-pair `put <item> in <container>` row, including the negative
   case (one carried puzzle-protected item and one open container: no `put`
   entry), the panel hidden on the Help and Saves tabs, the matchMedia
-  narrow-viewport relocation, and the six-entry cap. The
+  narrow-viewport relocation, and the uncapped, deduplicated entry list. The
   terminal seam: `submit()` via the button click and via the Enter key, the
   disabled-when-empty guard, and click-to-fill setting the input value and
   focus without submitting. E2E: clicking the Enter button submits the typed
