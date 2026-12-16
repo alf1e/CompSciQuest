@@ -1,0 +1,940 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# area card for 1-4-1-programming-constructs
+# Applicable rules: D2, D3, D4, N6, V1
+kind: area
+areaId: 1-4-1-programming-constructs
+status: draft
+topicIds: [programming-constructs]
+
+definition:
+  id: area-1-4-1-programming-constructs
+  worldId: world-wjec-gcse-computer-science-2025-spec
+  name: The Market Lane
+  startRoomId: room-vine-archway
+  lives: 3
+  authoring:
+    pillar: >-
+      P-b leads, because the market lane is the mechanism of the world and
+      each stall task performs a programming construct. P-a follows, because
+      the sellers need the player to pay attention to stalls they have
+      watched fail every morning. P-c comes through the two gated exits.
+      P-d is the deadpan crossed routine. P-e is backgrounded here.
+    arc: >-
+      The market sellers want an ordinary trading morning back, but the
+      same crossed routine blocks each stall before dawn trade can move.
+      The player puts the bread order, the lemonade choice and the grape
+      samples in order, confirms the stalls in sequence and gives the real
+      vine bunch to Rogue Value in the hide. The lane ends with each stall
+      task settled and the cabinet room beyond the hide open to enter.
+    geography: >-
+      room-vine-archway south to room-1-4-concourse and north to
+      room-bread-stall. Bread north to room-lemonade-stall. Lemonade
+      north to room-grape-stall. Grape east to room-back-street-hide
+      gated by back-street-open. Hide east to room-market-cabinet gated
+      by handover-complete. Return runs back along the lane.
+    itemSeams: >-
+      Bread ticket flags are produced here by targeted chalk rows in dough,
+      oven, cart order, and peg-cart-set represents the loaded cart state
+      in this card, which the bread puzzle in the puzzles card reads.
+      Lemonade variation is produced here by the plain jug targeted row,
+      and lemonade-sampled plus one change-lives effect is produced by the
+      plain jug bare condition row. Grape sample flags are produced by
+      the grape seller sequence topics in the npcs card in order. The
+      vine bunch targeted take claims bunch-taken here. Flour sacks,
+      vinegar crates, vine curtain and boot prints read
+      count-one-confirmed, count-two-confirmed and count-three-confirmed
+      in their shifted variants, produced by the three seller
+      confirmation topics in the npcs card. Seller topics in the npcs
+      card also produce the duck-observed flags. Quizzes quiz-bread-early
+      and quiz-rogue-final are declared in the quizzes card, hint ladders
+      are declared in the hints card, and the duck hazard in the hazards
+      card consumes duck-hazard-fired, produced by the final duck topic
+      in the npcs card. Duck print items in this card set no flag
+      themselves.
+    gateProducersExpected: >-
+      back-street-open is produced by topic-grape-seller-count-three in
+      the npcs card, alongside count-three-confirmed. handover-complete
+      is produced by puzzle-rogue-handover in the puzzles card.
+      count-one-confirmed, count-two-confirmed and count-three-confirmed
+      are produced by the three seller confirmation topics in the npcs
+      card. None of these gate flags is produced inside this card.
+    implicationBoundary: >-
+      Gate 0 boundary. No player facing text in this card
+      confirms any connection between the handover, duck absence and the
+      cabinet object. The taxidermy duck text is an object description
+      only and never identifies it with the market duck. Gate blocked
+      texts name the physical blocker or missing condition only and never
+      name cabinet contents.
+
+rooms:
+  - id: room-vine-archway
+    title: Vine Archway
+    description: |-
+      Market lane. South arch to the House of Wisdom. Stalls ahead north. Bread stall first.
+
+      Covered here: 1.4.1 Programming constructs (sequence, selection, iteration, counts and rogue values).
+    topicIds: [programming-constructs]
+    exits:
+      - { direction: south, to: room-1-4-concourse }
+      - { direction: north, to: room-bread-stall }
+    score: 0
+    authoring:
+      interesting: >-
+        A vine covered entry arch between the madrasa concourse and a
+        morning market lane, with the spec signpost at the end of the
+        entry description.
+      note: >-
+        Entry beat for the area arc. The vine over this arch is plain
+        room prose. The declared grape vine and vine curtain items belong
+        to the grape stall.
+
+  - id: room-bread-stall
+    title: Bread Stall
+    description:
+      default: |-
+        Bread stall. ${npc:npc-bread-seller} here. ${npc:npc-market-duck} here, asking for grapes. ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf}, ${item:item-delivery-cart}, ${item:item-dough-peg}, ${item:item-oven-peg}, ${item:item-cart-peg} and ${item:item-loaf-paddle} on the post. ${item:item-sequence-recipe-card} pinned beside them. ${item:item-bread-duck-prints} by the cart. ${item:item-flour-sacks} by the side gate. North to lemonade stall. South to vine archway.
+      variants:
+        - when: { kind: flag-set, flag: handover-complete }
+          text: |-
+            Bread stall. ${npc:npc-bread-seller} here. ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf}, ${item:item-delivery-cart}, ${item:item-dough-peg}, ${item:item-oven-peg}, ${item:item-cart-peg} and ${item:item-loaf-paddle} on the post. ${item:item-sequence-recipe-card} pinned beside them. ${item:item-bread-duck-prints} by the cart. ${item:item-flour-sacks} by the side gate. North to lemonade stall. South to vine archway.
+    topicIds: [programming-constructs]
+    exits:
+      - { direction: south, to: room-vine-archway }
+      - { direction: north, to: room-lemonade-stall }
+    score: 0
+    authoring:
+      interesting: >-
+        A working bread stall at dawn with oven heat, rising dough,
+        cooling loaves and three tagged order tickets waiting for the chalk.
+      clues:
+        - The dough ticket tag shows risen dough.
+        - The oven ticket tag shows the hot oven.
+      note: >-
+        Sequence seam. The chalk rows set peg-dough-set, then
+        peg-oven-set, then peg-cart-set. Cart loaded state in this card is
+        the cart peg flag, which the bread puzzle in the puzzles card
+        reads.
+
+  - id: room-lemonade-stall
+    title: Lemonade Stall
+    description:
+      default: |-
+        Lemonade stall. ${npc:npc-lemonade-seller} here. ${npc:npc-market-duck} here, asking for grapes. ${item:item-mint-bunch}, ${item:item-lemon-crate}, ${item:item-plain-jug}, ${item:item-mint-jug} and ${item:item-lemonade-counter}. ${item:item-selection-note} on the shelf. ${item:item-lemonade-duck-prints} by the counter. ${item:item-vinegar-crates} by the lane. North to grape stall. South to bread stall.
+      variants:
+        - when: { kind: flag-set, flag: handover-complete }
+          text: |-
+            Lemonade stall. ${npc:npc-lemonade-seller} here. ${item:item-mint-bunch}, ${item:item-lemon-crate}, ${item:item-plain-jug}, ${item:item-mint-jug} and ${item:item-lemonade-counter}. ${item:item-selection-note} on the shelf. ${item:item-lemonade-duck-prints} by the counter. ${item:item-vinegar-crates} by the lane. North to grape stall. South to bread stall.
+    topicIds: [programming-constructs]
+    exits:
+      - { direction: south, to: room-bread-stall }
+      - { direction: north, to: room-grape-stall }
+    score: 0
+    authoring:
+      interesting: >-
+        A cold lemonade stall where the mint has wilted, the lemons are
+        low and the plain and mint jugs wait for a choice.
+      clues:
+        - The mint bunch hangs wilted with dark leaf edges.
+        - The plain jug stands pale and clear beside the clouded mint jug.
+      note: >-
+        Selection seam. Only the plain jug targeted row on the
+        counter sets lemonade-variation-confirmed. The mint jug targeted
+        row refuses and sets nothing. A bare use of the plain jug after
+        confirmation samples it once.
+
+  - id: room-grape-stall
+    title: Grape Stall
+    description:
+      default: |-
+        Grape stall. ${npc:npc-grape-seller} here. ${npc:npc-market-duck} at the stall edge, asking for lemonade. ${item:item-grape-vine}, ${item:item-vine-bunch} and ${item:item-sample-grapes}. ${item:item-iteration-card} on the front board. ${item:item-grape-duck-prints} by the south lane. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+      variants:
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: handover-complete }
+              - { kind: flag-set, flag: bunch-taken }
+          text: |-
+            Grape stall. ${npc:npc-grape-seller} here. ${item:item-grape-vine} and ${item:item-sample-grapes}. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+        - when: { kind: flag-set, flag: handover-complete }
+          text: |-
+            Grape stall. ${npc:npc-grape-seller} here. ${item:item-grape-vine} and ${item:item-sample-grapes}. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+        - when: { kind: flag-set, flag: bunch-taken }
+          text: |-
+            Grape stall. ${npc:npc-grape-seller} here. ${item:item-grape-vine} and ${item:item-sample-grapes}. ${npc:npc-market-duck} at the stall edge, asking for lemonade. ${item:item-iteration-card} on the front board. ${item:item-grape-duck-prints} by the south lane. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+    topicIds: [programming-constructs]
+    exits:
+      - { direction: south, to: room-lemonade-stall }
+      - direction: east
+        to: room-back-street-hide
+        conditions: [{ kind: flag-set, flag: back-street-open }]
+        blockedText: >-
+          The vine curtain stays shut across the back street mouth. The
+          lane past the stalls is not cleared yet.
+        stateText: { shut: Shut until the lane past the stalls is cleared }
+    score: 0
+    authoring:
+      interesting: >-
+        A theatrical grape stall under a real vine, with a sample bowl, a
+        tied bunch and the duck asking at the wrong stall.
+      clues:
+        - The vine curtain hangs shut across the east mouth to the back street.
+        - Boot prints head east into the shade behind the vine curtain.
+      note: >-
+        Iteration and selection seams. The sample grapes are a fixed
+        fixture here. The grape seller sequence topics in the npcs card
+        produce the counted sample flags. The vine bunch take claims
+        bunch-taken here. Room description variants cover the duck
+        absence after handover-complete and the cut twine loop after
+        bunch-taken, with the combined variant first so the duck-out text
+        wins after handover. The vine curtain room wording stays neutral
+        across count-three-confirmed. The east gate flag back-street-open
+        is produced by topic-grape-seller-count-three in the npcs card,
+        not in this card.
+
+  - id: room-back-street-hide
+    title: Shady Office
+    description:
+      default: |-
+        Shady office behind the grape stall. Desk, lamp, blinds drawn. ${npc:npc-rogue-value} at the desk. West to grape stall. East door to cabinet room, shut.
+      variants:
+        - when: { kind: flag-set, flag: handover-complete }
+          text: |-
+            Shady office behind the grape stall. Desk, lamp, blinds drawn. ${npc:npc-rogue-value} at the desk. West to grape stall. East door to cabinet room, ajar.
+    topicIds: [programming-constructs]
+    exits:
+      - { direction: west, to: room-grape-stall }
+      - direction: east
+        to: room-market-cabinet
+        conditions: [{ kind: flag-set, flag: handover-complete }]
+        blockedText: >-
+          The east door stays shut on its heavy latch. The latch has not
+          been released from the office yet.
+        stateText: { shut: Shut until the latch is released }
+    score: 0
+    authoring:
+      interesting: >-
+        A low hiding place behind the market lane, with Rogue Value
+        waiting in the shade and a latched door in the east wall.
+      clues:
+        - The east door stands shut on a heavy latch.
+        - No handle turns from the hide side of the east door.
+      note: >-
+        Discovery beat. Rogue Value is present here as declared in the
+        npcs card. The east gate flag handover-complete is produced by
+        puzzle-rogue-handover in the puzzles card, not in this card. The
+        handover-complete description variant shows the east door ajar on
+        its released latch. The blocked text names the latch only.
+
+  - id: room-market-cabinet
+    title: Market Cabinet
+    description: |-
+      Cabinet room. ${item:item-market-cabinet} here. West to the shady office.
+    topicIds: []
+    exits:
+      - { direction: west, to: room-back-street-hide }
+    score: 0
+    authoring:
+      interesting: >-
+        A narrow cabinet room beyond the hide, entered only after the
+        handover gate opens.
+      note: >-
+        navigation-only. topicIds is empty, so the room carries no
+        teaching claim here. The cabinet fixture
+        is present as a container seam. Player facing text names no
+        cabinet contents and confirms no connection with the handover.
+
+items:
+  - id: item-vine-bunch
+    name: vine bunch
+    aliases:
+      [vine bunch, bunch of grapes, { name: bunch, scope: room-grape-stall }]
+    portable: true
+    description: >-
+      Tied vine bunch.
+    useText:
+      success: >-
+        Vine bunch taken.
+      blocked:
+        default: >-
+          Tied bunch under the vine leaves.
+        variants:
+          - when: { kind: flag-set, flag: bunch-taken }
+            text: >-
+              Vine bunch already claimed.
+    initialRoom: room-grape-stall
+    targetedTakes:
+      - roomId: room-grape-stall
+        effects:
+          - { kind: set-flag, flag: bunch-taken, value: true }
+    authoring:
+      useNotes: >-
+        Portable bunch starting in room-grape-stall. TAKE in
+        room-grape-stall claims bunch-taken through its targetedTakes
+        row, whose sole effect is that claim. The targetedTakes shape
+        carries roomId and the sole set-flag effect only and names no
+        prerequisite field, and none is invented here. Early possession
+        solves nothing. puzzle-rogue-handover in the puzzles card
+        requires bunch-taken and grapes-given-to-rogue with
+        lemonade-variation-confirmed, grape-sample-complete and the
+        final quiz pass before it sets handover-complete. The
+        bunch-taken description variant describes the tied bunch without
+        a hanging claim, and the blocked default describes the tied
+        bunch under the leaves without claiming the seller refuses the
+        take.
+      clues:
+        - The bunch hangs tied under the grape vine leaves.
+
+  - id: item-sample-grapes
+    name: sample grapes
+    aliases: [sample grapes, { name: loose grapes, scope: room-grape-stall }]
+    portable: false
+    refusalText: >-
+      Sample bowl fixed here.
+    description: >-
+      Bowl of loose sample grapes.
+    initialRoom: room-grape-stall
+    authoring:
+      useNotes: >-
+        Fixed sample bowl fixture in room-grape-stall with a short
+        description only. It carries no bare-use rows and sets no flag.
+        The grape seller sequence topics in the npcs card produce
+        grape-sample-1, grape-sample-2, grape-sample-3 and
+        grape-sample-complete in order.
+      clues:
+        - The seller counts the tasted grapes aloud one at a time.
+
+  - id: item-grape-vine
+    name: grape vine
+    aliases: [grape vine, { name: vine, scope: room-grape-stall }]
+    portable: false
+    refusalText: >-
+      Vine fixed here.
+    description:
+      default: >-
+        Grape vine over the stall.
+      variants:
+        - when: { kind: flag-set, flag: bunch-taken }
+          text: >-
+            Grape vine over the stall. Cut twine loop empty.
+    initialRoom: room-grape-stall
+    authoring:
+      useNotes: >-
+        Fixed vine fixture over the grape stall. Examining it sets no
+        flag. Its bunch-taken variant removes the tied bunch from the
+        prose once the bunch claim flag is set.
+
+  - id: item-bread-duck-prints
+    name: bread duck prints
+    aliases:
+      [
+        bread duck prints,
+        { name: duck prints, scope: room-bread-stall },
+        { name: prints, scope: room-bread-stall },
+      ]
+    portable: false
+    refusalText: >-
+      Prints stay in the dust.
+    description: >-
+      Duck prints by the delivery cart.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-bread-stall. Examining it sets no
+        flag. duck-observed-bread is produced by the bread seller topic
+        in the npcs card, not here.
+
+  - id: item-lemonade-duck-prints
+    name: lemonade duck prints
+    aliases:
+      [
+        lemonade duck prints,
+        { name: duck prints, scope: room-lemonade-stall },
+        { name: prints, scope: room-lemonade-stall },
+      ]
+    portable: false
+    refusalText: >-
+      Prints stay in the dust.
+    description: >-
+      Duck prints by the lemonade counter.
+    initialRoom: room-lemonade-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-lemonade-stall. Examining it sets no
+        flag. duck-observed-lemonade is produced by the lemonade seller
+        topic in the npcs card, not here.
+
+  - id: item-grape-duck-prints
+    name: grape duck prints
+    aliases:
+      [
+        grape duck prints,
+        { name: duck prints, scope: room-grape-stall },
+        { name: prints, scope: room-grape-stall },
+      ]
+    portable: false
+    refusalText: >-
+      Prints stay in the dust.
+    description: >-
+      Duck prints by the grape stall.
+    initialRoom: room-grape-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-grape-stall. Examining it sets no
+        flag. duck-observed-grape is produced by the grape seller topic
+        in the npcs card, not here.
+
+  - id: item-dough-peg
+    name: dough ticket
+    aliases: [dough ticket, { name: dough tag, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Dough ticket pinned here.
+    description: >-
+      Dough ticket. Tag shows risen dough.
+    useText:
+      success: >-
+        Dough ticket ticked.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed target of the chalk stick row, which sets peg-dough-set.
+        Examining it sets no flag. Its tag is the dough clue for the
+        bread sequence.
+      clues:
+        - The dough ticket tag shows dough risen.
+
+  - id: item-oven-peg
+    name: oven ticket
+    aliases: [oven ticket, { name: oven tag, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Oven ticket pinned here.
+    description: >-
+      Oven ticket. Tag shows hot oven.
+    useText:
+      success: >-
+        Oven ticket ticked.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed target of the chalk stick row, which sets peg-oven-set
+        after peg-dough-set. Examining it sets no flag. Its tag is the
+        oven clue for the bread sequence.
+      clues:
+        - The oven ticket tag shows the hot oven.
+
+  - id: item-cart-peg
+    name: cart ticket
+    aliases: [cart ticket, { name: cart tag, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Cart ticket pinned here.
+    description: >-
+      Cart ticket. Tag shows delivery cart.
+    useText:
+      success: >-
+        Cart ticket ticked.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed target of the chalk stick row, which sets peg-cart-set
+        after peg-dough-set and peg-oven-set. Examining it sets no flag.
+        Its tag is the cart clue for the bread sequence. In this card
+        the cart peg flag represents the loaded cart state.
+      clues:
+        - The cart ticket tag shows the delivery cart.
+
+  - id: item-loaf-paddle
+    name: chalk stick
+    aliases: [chalk stick, { name: chalk, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Chalk stick fixed here.
+    description: >-
+      Chalk stick for the order board.
+    useText:
+      success: >-
+        Chalk ready.
+      blocked:
+        default: >-
+          Wrong ticket. Dough comes first.
+        variants:
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: peg-dough-set }
+                - { kind: flag-set, flag: peg-oven-set }
+            text: >-
+              Wrong ticket. Cart comes last.
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: peg-dough-set }
+                - kind: not
+                  of: { kind: flag-set, flag: peg-oven-set }
+            text: >-
+              Wrong ticket. Oven comes next.
+    initialRoom: room-bread-stall
+    targetedUses:
+      - targetId: item-dough-peg
+        roomId: room-bread-stall
+        effects:
+          - kind: message
+            text: >-
+              Dough ticket ticked. Dough first.
+          - { kind: set-flag, flag: peg-dough-set, value: true }
+      - targetId: item-oven-peg
+        roomId: room-bread-stall
+        requires: [peg-dough-set]
+        effects:
+          - kind: message
+            text: >-
+              Oven ticket ticked. Oven next.
+          - { kind: set-flag, flag: peg-oven-set, value: true }
+      - targetId: item-cart-peg
+        roomId: room-bread-stall
+        requires: [peg-dough-set, peg-oven-set]
+        effects:
+          - kind: message
+            text: >-
+              Cart ticket ticked. Cart last.
+          - { kind: set-flag, flag: peg-cart-set, value: true }
+    authoring:
+      useNotes: >-
+        Fixed chalk stick at the bread stall. Targeted chalk rows in
+        room-bread-stall set peg-dough-set on the dough peg, then
+        peg-oven-set on the oven peg after peg-dough-set, then
+        peg-cart-set on the cart peg after both earlier peg flags. A
+        wrong peg use sets no step flag and resets nothing, because a
+        wrong peg cannot be set out of order. It speaks the blocked
+        chalk text for the current ticket state only. In this card
+        peg-cart-set represents the loaded cart state, which the bread
+        puzzle in the puzzles card reads.
+      clues:
+        - The dough ticket tag shows risen dough first.
+        - The oven ticket tag shows the hot oven next.
+
+  - id: item-bread-oven
+    name: bread oven
+    aliases: [bread oven, { name: oven, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Oven fixed here.
+    description:
+      default: >-
+        Bread oven. Hot mouth.
+      variants:
+        - when: { kind: flag-set, flag: peg-oven-set }
+          text: >-
+            Bread oven. Hot mouth. Oven ticket ticked.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed clue fixture in room-bread-stall. Target of no targeted
+        row in this card. Examining it sets no flag. Its peg-oven-set
+        variant shows the oven heat the oven peg marks.
+
+  - id: item-dough-trough
+    name: dough trough
+    aliases: [dough trough, { name: trough, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Dough trough fixed here.
+    description:
+      default: >-
+        Dough trough. Dough under cloth.
+      variants:
+        - when: { kind: flag-set, flag: peg-dough-set }
+          text: >-
+            Dough trough. Dough risen.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed clue fixture in room-bread-stall. Target of no targeted
+        row in this card. Examining it sets no flag. Its peg-dough-set
+        variant shows the risen dough the dough peg marks.
+
+  - id: item-loaf-shelf
+    name: loaf shelf
+    aliases: [loaf shelf, { name: shelf, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Loaf shelf fixed here.
+    description: >-
+      Loaf shelf with cooling loaves.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed clue fixture in room-bread-stall. Examining it sets no
+        flag and it is the target of no targeted row in this card.
+
+  - id: item-delivery-cart
+    name: delivery cart
+    aliases: [delivery cart, { name: cart, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Delivery cart fixed here.
+    description:
+      default: >-
+        Delivery cart. Empty bed.
+      variants:
+        - when: { kind: flag-set, flag: peg-cart-set }
+          text: >-
+            Delivery cart. Loaded bed.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed clue fixture in room-bread-stall. Examining it sets no
+        flag and it is the target of no targeted row in this card. Its
+        peg-cart-set variant shows the loaded state that the cart peg
+        flag represents in this card.
+
+  - id: item-mint-bunch
+    name: mint bunch
+    aliases: [mint bunch, { name: mint, scope: room-lemonade-stall }]
+    portable: true
+    description: >-
+      Mint bunch. Leaves wilted.
+    initialRoom: room-lemonade-stall
+    authoring:
+      useNotes: >-
+        Portable examinable stock in room-lemonade-stall. Taking or
+        examining it sets no flag. Its wilted leaves are
+        the condition clue for the lemonade selection seam.
+      clues:
+        - The mint bunch hangs wilted with darkened leaves.
+
+  - id: item-lemon-crate
+    name: lemon crate
+    aliases: [lemon crate]
+    portable: false
+    refusalText: >-
+      Lemon crate fixed here.
+    description: >-
+      Lemon crate. Few lemons left.
+    initialRoom: room-lemonade-stall
+    authoring:
+      useNotes: >-
+        Fixed stock fixture in room-lemonade-stall. Examining it sets no
+        flag. Its low lemons support the lemonade stock condition.
+        It is not the vinegar crates item.
+
+  - id: item-plain-jug
+    name: plain jug
+    aliases: [plain jug, plain lemonade jug]
+    portable: false
+    refusalText: >-
+      Plain jug fixed here.
+    description: >-
+      Plain lemonade jug. No mint.
+    useText:
+      success: >-
+        Plain jug ready.
+      blocked:
+        default: >-
+          Set plain jug on counter first.
+        variants:
+          - when: { kind: flag-set, flag: lemonade-sampled }
+            text: >-
+              Plain jug already tasted once.
+    initialRoom: room-lemonade-stall
+    targetedUses:
+      - targetId: item-lemonade-counter
+        roomId: room-lemonade-stall
+        effects:
+          - kind: message
+            text: >-
+              Plain jug on counter. Variation confirmed.
+          - { kind: set-flag, flag: lemonade-variation-confirmed, value: true }
+      - roomId: room-lemonade-stall
+        condition:
+          all: [lemonade-variation-confirmed]
+          none: [lemonade-sampled]
+        effects:
+          - kind: message
+            text: >-
+              Fiercely sour. Head cleared.
+          - { kind: set-flag, flag: lemonade-sampled, value: true }
+          - { kind: change-lives, delta: 1, reason: lemonade sample }
+    authoring:
+      useNotes: >-
+        Fixed jug in room-lemonade-stall. Targeted USE plain jug on
+        lemonade counter sets lemonade-variation-confirmed and is the
+        only row on either jug that sets it. Bare USE plain jug in this
+        room after confirmation matches the bare condition row, sets
+        lemonade-sampled and applies one change-lives effect with delta
+        1. The none lemonade-sampled condition makes the life change
+        once only, because a later bare use fails the condition and
+        speaks blocked text with no effect. The positive life shape
+        follows the admitted Effect union change-lives kind used by the
+        chute reward row in the Boole Study card, carried here on a bare
+        condition row whose effects are the sole state writers on
+        success.
+      clues:
+        - The plain jug stands pale and clear with no mint leaves.
+
+  - id: item-mint-jug
+    name: mint jug
+    aliases: [mint jug, mint lemonade jug]
+    portable: false
+    refusalText: >-
+      Mint jug fixed here.
+    description: >-
+      Mint lemonade jug. Mint wilted.
+    useText:
+      success: >-
+        Mint jug not ready.
+    initialRoom: room-lemonade-stall
+    targetedUses:
+      - targetId: item-lemonade-counter
+        roomId: room-lemonade-stall
+        effects:
+          - kind: message
+            text: >-
+              Mint wilted. Plain jug is ready today.
+    authoring:
+      useNotes: >-
+        Fixed jug in room-lemonade-stall. Targeted USE mint jug on
+        lemonade counter refuses with the wilted mint clue and sets no
+        flag. It never sets lemonade-variation-confirmed.
+      clues:
+        - Mint leaves float wilted and dark in the mint jug.
+
+  - id: item-lemonade-counter
+    name: lemonade counter
+    aliases: [lemonade counter, { name: counter, scope: room-lemonade-stall }]
+    portable: false
+    refusalText: >-
+      Counter fixed here.
+    description:
+      default: >-
+        Lemonade counter.
+      variants:
+        - when: { kind: flag-set, flag: lemonade-variation-confirmed }
+          text: >-
+            Lemonade counter. Plain jug on it.
+    initialRoom: room-lemonade-stall
+    authoring:
+      useNotes: >-
+        Fixed target fixture in room-lemonade-stall. Target of the plain
+        jug row, which sets lemonade-variation-confirmed, and of the
+        mint jug refusal row, which sets nothing. Examining it sets no
+        flag.
+
+  - id: item-flour-sacks
+    name: flour sacks
+    aliases: [flour sacks, flour sack, { name: sacks, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Flour sacks fixed here.
+    description:
+      default: >-
+        Flour sacks by the side gate.
+      variants:
+        - when: { kind: flag-set, flag: count-one-confirmed }
+          text: >-
+            Flour sacks moved aside. Side gate clear.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-bread-stall. Examining it sets no
+        flag. Its shifted variant reads count-one-confirmed, produced by
+        topic-bread-seller-count-one in the npcs card and not here. The
+        base item text stays truthful before that flag, and the room
+        wording stands stacked beside the side gate in both states.
+
+  - id: item-vinegar-crates
+    name: vinegar crates
+    aliases:
+      [
+        vinegar crates,
+        vinegar crate,
+        { name: crates, scope: room-lemonade-stall },
+      ]
+    portable: false
+    refusalText: >-
+      Vinegar crates fixed here.
+    description:
+      default: >-
+        Vinegar crates at the lane mouth.
+      variants:
+        - when: { kind: flag-set, flag: count-two-confirmed }
+          text: >-
+            Vinegar crates moved. Lane mouth clear.
+    initialRoom: room-lemonade-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-lemonade-stall. Examining it sets no
+        flag. Its shifted variant reads count-two-confirmed, produced by
+        topic-lemonade-seller-count-two in the npcs card and not here.
+        The base item text stays truthful before that flag, and the room
+        wording stands stacked beside the lane in both states.
+
+  - id: item-vine-curtain
+    name: vine curtain
+    aliases: [vine curtain, { name: curtain, scope: room-grape-stall }]
+    portable: false
+    refusalText: >-
+      Vine curtain fixed here.
+    description:
+      default: >-
+        Vine curtain across back street mouth.
+      variants:
+        - when: { kind: flag-set, flag: count-three-confirmed }
+          text: >-
+            Vine curtain tied back. Hide lane clear.
+    initialRoom: room-grape-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-grape-stall. Examining it sets no
+        flag. Its shifted variant reads count-three-confirmed, produced
+        by topic-grape-seller-count-three in the npcs card and not here.
+        The base item text stays truthful before that flag, and the room
+        wording frames the curtain at the mouth in both states.
+
+  - id: item-boot-prints
+    name: boot prints
+    aliases: [boot prints, hunter boot prints]
+    portable: false
+    refusalText: >-
+      Boot prints stay in the mud.
+    description:
+      default: >-
+        Boot prints toward the vine curtain.
+      variants:
+        - when: { kind: flag-set, flag: count-three-confirmed }
+          text: >-
+            Boot prints lead east into the hide.
+    initialRoom: room-grape-stall
+    authoring:
+      useNotes: >-
+        Fixed scenery item in room-grape-stall. Examining it sets no
+        flag. Its led-to-hide variant reads count-three-confirmed,
+        produced by topic-grape-seller-count-three in the npcs card and
+        not here. The base item text stays truthful before that flag,
+        and the room wording crosses the prints toward the mouth in both
+        states.
+
+  - id: item-market-cabinet
+    name: market cabinet
+    aliases: [market cabinet, { name: cabinet, scope: room-market-cabinet }]
+    portable: false
+    fixture: container
+    refusalText: >-
+      Market cabinet fixed here.
+    description: >-
+      Tall market cabinet.
+    initialRoom: room-market-cabinet
+    authoring:
+      useNotes: >-
+        Fixed container fixture in room-market-cabinet, following the
+        ornament box unlock free container pattern in the Boole Study.
+        OPEN sets open:item-market-cabinet and reveals its contents
+        through the engine reveal line. It sets no other flag itself.
+        Player facing text in this card never names its contents before
+        that reveal and never confirms any connection with the handover
+        or duck absence.
+
+  - id: item-wax-grapes
+    name: wax grapes
+    aliases: [wax grapes, { name: wax fruit, scope: room-market-cabinet }]
+    portable: false
+    refusalText: >-
+      Wax grapes stay on tray.
+    description: >-
+      Wax grapes on a display tray.
+    initialRoom: item-market-cabinet
+    authoring:
+      useNotes: >-
+        Fixed cabinet contents item starting inside
+        item-market-cabinet. Examining it after the cabinet opens sets
+        no flag, gives no score and gates nothing.
+
+  - id: item-taxidermy-duck
+    name: taxidermy duck
+    aliases: [taxidermy duck, stuffed duck]
+    portable: true
+    collection: duck
+    description: >-
+      Taxidermy duck on a wooden base. Blank brass plate.
+    initialRoom: item-market-cabinet
+    authoring:
+      form: >-
+        A taxidermy duck on a round wooden base. The area collectible
+        duck, kept to a short object description only.
+      delivery: >-
+        Hidden inside item-market-cabinet. OPEN reveals it through the
+        engine container reveal seam, then TAKE collects it. First
+        acquisition counts permanently.
+      useNotes: >-
+        TAKE transfers it to your inventory and writes
+        collected:item-taxidermy-duck on first acquisition. It has no
+        other function and no other function is briefed
+        for it. It gates nothing, scores nothing, is no quiz or hint
+        target and carries no course fact. No text in this card
+        identifies it with the market duck.
+
+  - id: item-sequence-recipe-card
+    name: recipe card
+    aliases:
+      [recipe card, recipe, { name: sequence card, scope: room-bread-stall }]
+    portable: false
+    refusalText: >-
+      Recipe card pinned to the post.
+    description: >-
+      Baker's recipe card. Sequence means instructions run one after
+      another, and each step finishes before the next starts. Recipe:
+      1 knead the dough, 2 heat the oven, 3 load the cart. The stall
+      morning order is this recipe.
+    initialRoom: room-bread-stall
+    authoring:
+      useNotes: >-
+        Fixed teaching note in room-bread-stall. Proposed ID, needs
+        editor approval (D2). Examining it sets no flag. It carries the
+        full sequence explanation with the worked recipe example that
+        the stall order tickets mirror.
+      clues:
+        - The recipe lists dough, oven, cart in numbered order.
+
+  - id: item-selection-note
+    name: jug note
+    aliases: [jug note, { name: selection note, scope: room-lemonade-stall }]
+    portable: false
+    refusalText: >-
+      Jug note pinned to the shelf.
+    description: >-
+      Seller's note. Selection means the next instruction is chosen by
+      a condition. If the mint is fresh, serve mint lemonade. If the
+      mint is wilted, serve plain. Check the mint first, then choose
+      the jug.
+    initialRoom: room-lemonade-stall
+    authoring:
+      useNotes: >-
+        Fixed teaching note in room-lemonade-stall. Proposed ID, needs
+        editor approval (D2). Examining it sets no flag. It carries the
+        full selection explanation with the if/else jug example that the
+        wilted mint and the two jugs mirror.
+      clues:
+        - The note names the mint condition and both jug outcomes.
+
+  - id: item-iteration-card
+    name: tasting card
+    aliases: [tasting card, { name: count card, scope: room-grape-stall }]
+    portable: false
+    refusalText: >-
+      Tasting card pinned to the front board.
+    description: >-
+      Seller's card. Iteration means repeating a step while a condition
+      holds, or until a count is reached. Taste one sample grape, add
+      one to the count, repeat. Stop when the count reaches three.
+    initialRoom: room-grape-stall
+    authoring:
+      useNotes: >-
+        Fixed teaching note in room-grape-stall. Proposed ID, needs
+        editor approval (D2). Examining it sets no flag. It carries the
+        full iteration explanation with the counted tasting example that
+        the sample bowl mirrors.
+      clues:
+        - The card names the repeat step, the count and the stop count
+          of three.

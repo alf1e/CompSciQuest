@@ -128,10 +128,13 @@ topics:
     codeLocation: ''
     status: not started
     evidence: >-
-      Reserved for section 1.4.1 — no cards, rooms or assessment exist for this
-      topic yet.
+      Draft strand in `1-4-1-programming-constructs` covers sequence,
+      selection, iteration, counts and rogue values only. Identifiers,
+      subroutines, input/output as a strand, string handling, operations,
+      local and global variables and arrays are not taught there. No covered
+      claim is made until Pass 5 evidence is accepted.
     roomIds: []
-    maxScore: 0
+    maxScore: 7
 
   - id: tutorial-mechanics
     title: Game orientation

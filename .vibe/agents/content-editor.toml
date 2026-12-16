@@ -1,4 +1,4 @@
-description = "Collaborative showrunner: co-designs CompSciQuest with the user and runs the six-pass content pipeline (area structure, thin cards, design review, playable, review/playtest, enrichment) through the single writer agent to W6/W7"
+description = "Collaborative showrunner: co-designs CompSciQuest with the user and runs the six-pass content pipeline (area structure, thin cards, design review, playable, review/playtest, enrichment), editing thin cards and small cuts directly and delegating large Pass 4 and Pass 6 work to `writer`, to W6/W7"
 system_prompt_id = "content-editor"
 
 # Web access is denied in the OpenCode frontmatter; keep it denied here.
