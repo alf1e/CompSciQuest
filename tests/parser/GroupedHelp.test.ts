@@ -4,7 +4,11 @@
 import { describe, expect, it } from 'vitest';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
-import { hasCommandToken, loadCommandTable } from '../fixtures/commandTable';
+import {
+  hasCommandToken,
+  loadCommandTable,
+  type CommandTableModule,
+} from '../fixtures/commandTable';
 import { CONVERSATION_TOPIC_NOTE_TEXT } from '../fixtures/help';
 import { loadVerbTable, makeTurnContext } from '../fixtures/parser';
 
@@ -22,6 +26,13 @@ const LEGEND_BULLETS = [
   '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
   '- Elsewhere, ***bold italic*** marks someone you can talk to.',
   '- On a location line, *italic* is a note about that way.',
+] as const;
+
+// The last two bullets complete the six READING_THE_ROOM entries; the first
+// four are shared with the MD-HELP pins above.
+const LEGEND_TAIL = [
+  '- **Bold** marks a direction in the exits list.',
+  '- 🔓 marks a way that is open now, and 🔒 marks a way that is shut.',
 ] as const;
 
 // spec §6.3 GAP resolution: these five meta actions come from SAVE_ACTIONS,
@@ -65,6 +76,29 @@ async function helpReply(): Promise<string> {
     .map((effect) => effect.text);
   expect(messages, 'help must emit exactly one message').toHaveLength(1);
   return messages[0] ?? '';
+}
+
+// HELP-PRIMER-01-06 seam: the legend and the command reference are exported
+// separately, and helpText() is their composition (design-brief §Shared text
+// seams). The loader reuses the existing command-table seam and names any
+// missing export instead of failing on a raw import error.
+interface HelpTextSeam extends CommandTableModule {
+  readonly READING_THE_ROOM: readonly string[];
+  readonly commandReferenceText: () => string;
+}
+
+async function loadHelpTextSeam(): Promise<HelpTextSeam> {
+  const table = await loadCommandTable();
+  const seam = table as HelpTextSeam;
+  expect(
+    seam.READING_THE_ROOM,
+    'READING_THE_ROOM must be exported from CommandTable.ts (design-brief §Shared text seams)',
+  ).toBeDefined();
+  expect(
+    seam.commandReferenceText,
+    'commandReferenceText must be exported from CommandTable.ts (design-brief §Shared text seams)',
+  ).toBeTypeOf('function');
+  return seam;
 }
 
 describe('MD-HELP grouped generated help', () => {
@@ -225,6 +259,39 @@ describe('MD-HELP grouped generated help', () => {
       nextNonEmpty,
       'the conversation note must be the last line of the People group',
     ).toBe('**Progress**');
+  });
+});
+
+// HELP-PRIMER-01-06: the `help` reply must stay byte-identical while its text
+// becomes two exported seams. The six legend bullets are pinned here once as
+// the export value; the assembled helpText() byte-identity stays with MD-HELP.
+describe('HELP-PRIMER-01 help text seams', () => {
+  it('HELP-PRIMER-01-06: helpText() is the Reading the room legend and commandReferenceText() joined unchanged', async () => {
+    const { helpText, READING_THE_ROOM, commandReferenceText } =
+      await loadHelpTextSeam();
+    const text = helpText();
+    const reference = commandReferenceText();
+
+    expect(READING_THE_ROOM).toEqual([...LEGEND_BULLETS, ...LEGEND_TAIL]);
+    expect(text).toBe(
+      ['**Reading the room**', ...READING_THE_ROOM, '', reference].join('\n'),
+    );
+
+    const headings = [
+      '**Movement**',
+      '**Looking and handling**',
+      '**People**',
+      '**Progress**',
+      '**Saves**',
+    ] as const;
+    assertInOrder(reference, headings);
+    const referenceLines = reference
+      .split('\n')
+      .filter((line) => line.trim() !== '');
+    expect(referenceLines[0]).toBe(headings[0]);
+    expect(referenceLines.at(-1)).toBe(FOOTER_LINK);
+    expect(reference.match(/https?:\/\//g) ?? []).toHaveLength(1);
+    expect(reference).not.toContain('**Reading the room**');
   });
 });
 

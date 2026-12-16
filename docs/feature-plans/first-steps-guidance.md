@@ -706,8 +706,8 @@ item-assistance-striped-hat`, `roomId: room-assistance-demonstration`,
   the hat and unbearably pleased after.
 - The practice key keeps its cabinet job. The cabinet, the block practice,
   CLIVE inside it and the quiz's unlock/open question are unchanged.
-- The command reference offers the bare `put` template when the cat row is
-  live, as it does for any gated put row.
+- The command reference should offer the authored pair when the cat row is
+  live, not only a container pair.
 - The mechanism that hides the key until the put is the writer's proposal, and
   it must meet the constraints above. It is reviewed with the card.
 
@@ -800,67 +800,108 @@ the response as the player's line rather than as a suggestion above the menu.
 
 ### Data
 
-The panel reads the optional `commandReference` field on `GameViewData`,
-built by `Game.getViewData()` on every call from current state, never from
-the event stream. [application-and-ui.md §7.2](../developer/application-and-ui.md#72-view-data)
-owns the builder contract. The panel computes no entries, resolves no
-names and submits nothing; its buttons only fill the terminal input.
+The panel reads a new optional `commandReference` field on `GameViewData`,
+built by `Game.getViewData()` from current state, never from the event stream.
+It never computes entries, resolves names or submits a command itself; phase-two
+buttons only fill the terminal input.
 
-The panel is a pure verb index. It offers no concrete entity command and
-no item or actor name: one template per available verb. Transitive verbs
-fill as the verb plus one trailing space. Intransitive entries fill as
-exact words: `look`, `inventory`, `bye`, each direction and each select
-range. Availability collapses the concrete candidate pool by verb, plus
-unlock, show and `targetedUses` existence checks that mirror the handler
-gates and reuse the single-owner predicates the handlers use. Nothing is
-derived from the last examined object. Sealed contents of a closed
-transparent holder feed no take, use or put template. `give`, `hint`,
-`help` and `score` are deliberately not offered. Descriptions in the view
-data are builder-owned per-verb glosses; the panel renders command strings
-only.
+```ts
+export interface CommandReferenceEntry {
+  readonly command: string;
+  readonly description: string;
+}
 
-| Mode         | Entries                                                                                      |
-| ------------ | -------------------------------------------------------------------------------------------- |
-| Conversation | `1-<n>` select range (only when topics exist), then `bye`                                    |
-| Quiz         | `1-<n>` select range (no group when the question has no options), then the `answer` template |
-| Normal play  | One template per available verb                                                              |
-| Won or lost  | `look`, `inventory`                                                                          |
+export interface CommandReferenceGroup {
+  readonly heading: string;
+  readonly entries: readonly CommandReferenceEntry[];
+}
+```
 
-- Normal play follows the fixed order talk-to, examine, take, use, put,
-  unlock, open, close, show, drop, directions, look, inventory.
-  Directions appear per exit in authored exit order, only when
-  `world.canTraverse` passes for that exit.
-- The existence checks mirror the handler gates. Unlock needs a visible
-  locked effectively lockable target and a carried key accepted under
-  `unlockedBy` (a declared list narrows; an omitted list accepts any
-  carried item), excluding the non-portable-key/portable-target nudge
-  pair. Show needs a carried item and an in-room aliased actor. A
-  `targetedUses` row feeds `use` by row matching alone (current room,
-  visible source with carried items counting as visible and, when present,
-  visible target or visible scenery; prerequisites unread,
-  `useInteraction` never called).
-- One group per mode in the view data: `Talking` for conversation and
-  quiz, `Here` otherwise. Group headings are not rendered in the panel.
-- Cap the list at six entries, with `truncated` set in the view data when
-  more are available. No truncation note is rendered; the Help tab and the
-  `help` command own the full manual.
+Entries are target-specific. A bare verb is never offered.
+
+| Context        | Entries                                                                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Conversation   | `1-<n>` select a line, `bye` end the conversation, `look` see the room                                                                                       |
+| Quiz           | a bare `1-<n>` or `answer <n>` answers the current question; the topic menu is suppressed then                                                               |
+| Room           | `look`, `inventory`, plus `examine <scenery name>` for examinable room scenery                                                                               |
+| Visible actor  | `talk-to <name>`                                                                                                                                             |
+| Visible item   | `examine <name>`, plus `take <name>` when portable, not carried and not take-blocked, `open`/`close <name>` when openable, `use <name>` when it has use text |
+| Carried item   | `drop <name>`                                                                                                                                                |
+| Container pair | `put <item> in <container>` only when exactly one carried item and one open container make the command real and the put gates allow it                       |
+
+- Cap the list at six entries. No truncation note is rendered; the Help tab and
+  the `help` command own the full manual.
+
+  Revision (user decision, 2026-12-16): the six-entry cap is removed. The panel
+  lists every deduplicated eligible entry and scrolls inside the wide `aside`;
+  its narrow placement in `main` after `Terminal` is unchanged. There is no
+  truncation note and `CommandReferenceView` no longer carries a `truncated`
+  field. The tier order now decides only which copy of a repeated command is
+  counted once, not how many entries render. The Help tab and the `help`
+  command still own the full manual.
+
+- Group headings stay `Talking`, `Here`, `Carrying` in the view model but are not
+  rendered in the panel.
+- Visibility and ownership come from the same single-owner core predicates the
+  parser and handlers use, never re-derived from definition fields in the view
+  layer: `itemVisibility.visibleInRoom(state, bundle)` and
+  `itemVisibility.ownerOf(state, itemId)` for items
+  (`src/core/commands/ItemVisibility.ts`, the seam `NameResolver.ts` uses),
+  `state.npcs[actor.id]` for actors, `state.player.inventory` for carried
+  items. `visibleInRoom` includes the inventory, so the `take <name>` entry is
+  offered only for a visible item whose `ownerOf` is not `player` (`takeGate`
+  refuses an already-carried item). Take eligibility also passes
+  `takeInteraction({ kind: 'take', itemId }, context)`
+  (`src/core/commands/InteractionRules.ts`): when it returns `blocked` — a
+  claimed group flag, for example the second dish of the one-course group —
+  the entry is not offered, because `takeGate` refuses through that block.
+- Open/close eligibility is `isOpenable` / `isUnlocked` / `flagPrefix`
+  (`src/core/commands/verbs/shared.ts`), the same predicates the open/close
+  handlers call, with the current `container-open:` / `door-open:` flag
+  deciding which of `open`/`close` is offered. `isOpenable` accepts doors by
+  name, containers with flag keys and non-portable fixtures holding contents,
+  so a flag-only check would under-offer. Those predicates take a `TurnContext`;
+  the view builder supplies a read-only one (or code-lead refactors them to
+  `(state, bundle)` signatures — that is an implementation choice; single-owner
+  reuse is the contract). `use <name>` is offered when the item's `useText`
+  resolves.
+- The container-pair `put` row is offered only when the exported single-owner
+  put gates allow it: `putInteraction({ kind: 'put', itemId, targetId },
+context)` (`src/core/commands/InteractionRules.ts`) plus
+  `isItemRequiredByUnsolvedPuzzle(context, id)`
+  (`src/core/commands/PuzzleItemProtection.ts`) false for every item the put
+  would remove — the same guarded set `putRefusal` computes in
+  `src/core/commands/verbs/itemHandlers.ts`. code-lead may instead export one
+  `isPutAllowed(command, context)` predicate owning the whole gate; the view
+  builder calls it and never re-derives the guarded set. The exported name is
+  `isPutAllowed`, the consistent boolean predicate form.
+- Actor entries use `displayNameOf` (`application-and-ui.md` §5.3); item
+  entries use the authored `name` verbatim (the §5.3 article rule
+  `withArticle` is for generated prose, not for command strings). The command
+  string is the bare resolver-matched name (`item.name` or an actor alias),
+  which the parser accepts as typed. The panel therefore cannot promise a
+  command the current state cannot accept.
 - While a quiz is active a bare number is an answer, not a topic pick
-  (`application-and-ui.md` §5.2 precedence), so the panel shows the quiz
-  forms and never duplicates the quiz panel.
+  (`application-and-ui.md` §5.2 precedence), so the panel shows answer forms and
+  never duplicates the quiz panel.
+- No entry is derived from the last examined object. That is transcript
+  history, not state, and it would drift.
 
 ### Accessibility
 
-- The panel is a labelled region with a `Commands` heading. Entries are
-  buttons holding only their command in `<code>`; there are no bullets,
-  rendered descriptions or group headings.
-- No `aria-live`. The buttons change with state, and announcing every
-  change would interrupt play.
-- Each entry is a `<button type="button">` that inserts its command into
-  the terminal input through `Terminal.setText(command)` and focuses the
-  input; the player then submits with the Enter key or the command-bar
-  Enter button. Click-fill, not click-submit. The conversation menu keeps
-  its direct-submit buttons, because a menu number is not a command the
-  player is meant to learn to type.
+- The panel is a labelled region with a heading. Entries are buttons holding
+  only their command in `<code>`; there are no bullets, descriptions or group
+  headings.
+- No `aria-live`. The buttons change with state, and announcing every change
+  would interrupt play.
+- Phase one renders text only.
+- Phase two makes each entry a `<button type="button">` that inserts its command
+  into the terminal input through a new `Terminal.setText(command)` API and
+  focuses the input; the player then submits with the Enter key or the
+  command-bar Enter button. Decision (user-approved): click-to-fill, not
+  click-to-run. The conversation menu keeps its existing direct-submit
+  buttons, because a menu number is not a command the player is meant to learn
+  to type.
 
 ## UI: command bar Enter button
 
@@ -973,14 +1014,13 @@ code half (steps 5 to 9) is deferred to a later session (user decision,
 - Unit coverage: the prompt suppression, hint visibility with and without a
   conversation and during a quiz, and the reference builder for a conversation,
   a quiz (answer forms, not topic picks), an empty room, a portable item, an
-  openable item, a usable item, an actor, a carried item (`drop` template
-  offered and `take` template not offered for it), a visible portable item
-  whose `takeInteraction` group flag is already claimed (`take` template not
-  offered), a gated `put` row (targeted route or container pair), including
-  the negative case (one carried puzzle-protected item and one open
-  container: no `put` template), the panel hidden on the Help and Saves
-  tabs, the matchMedia narrow-viewport relocation, and the six-entry cap in
-  fixed verb order. The
+  openable item, a usable item, an actor, a carried item (`drop <name>` offered
+  and `take <name>` not offered for it), a visible portable item whose
+  `takeInteraction` group flag is already claimed (`take <name>` not offered),
+  the container-pair `put <item> in <container>` row, including the negative
+  case (one carried puzzle-protected item and one open container: no `put`
+  entry), the panel hidden on the Help and Saves tabs, the matchMedia
+  narrow-viewport relocation, and the uncapped, deduplicated entry list. The
   terminal seam: `submit()` via the button click and via the Enter key, the
   disabled-when-empty guard, and click-to-fill setting the input value and
   focus without submitting. E2E: clicking the Enter button submits the typed

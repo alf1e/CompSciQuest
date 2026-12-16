@@ -126,10 +126,10 @@ export interface HelpStyles {
 
 export async function helpStyles(page: Page): Promise<HelpStyles> {
   return page.evaluate(() => {
-    const label = document.querySelector('#help-panel p > strong');
+    const label = document.querySelector('.help-reference p > strong');
     const link = document.querySelector('#help-panel a');
     if (!(label instanceof HTMLElement) || !(link instanceof HTMLElement))
-      throw new TypeError('missing Help bold label or link');
+      throw new TypeError('missing Help reference group label or link');
     return {
       weight: getComputedStyle(label).fontWeight,
       line: getComputedStyle(label).textDecorationLine,

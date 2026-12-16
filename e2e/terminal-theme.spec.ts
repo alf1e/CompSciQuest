@@ -236,13 +236,16 @@ test.describe('terminal theme shell', () => {
     await expectActiveTab(page, 'Saves');
   });
 
-  test('THEME-04 — Help renders the exact grouped helpText() and the allowlisted Pages link', async ({
+  test('THEME-04 — Help renders the illustrated primer and the exact command reference', async ({
     page,
   }) => {
     await startNewGame(page);
     await page.getByRole('tab', { name: 'Help', exact: true }).click();
     await expect(page.locator('#help-panel')).toBeVisible();
 
+    // The primer adds worked-example code of its own, so scope the generated
+    // reference assertions to .help-reference. helpText() still generates the
+    // same inline-code list: the legend before the reference has no backticks.
     const expectedCode: readonly string[] = Array.from(
       helpText().matchAll(/`([^`]+)`/gu),
       (match) => match[1] ?? '',
@@ -251,11 +254,11 @@ test.describe('terminal theme shell', () => {
       expectedCode.length,
       'generated help has inline-code syntax',
     ).toBeGreaterThan(0);
-    await expect(page.locator('#help-panel code')).toHaveText([
+    await expect(page.locator('.help-reference code')).toHaveText([
       ...expectedCode,
     ]);
-    await expect(page.locator('#help-panel p > strong')).toHaveText([
-      'Reading the room',
+    // The legend heading is a primer h2, not a reference paragraph label.
+    await expect(page.locator('.help-reference p > strong')).toHaveText([
       'Movement',
       'Looking and handling',
       'People',
@@ -269,9 +272,9 @@ test.describe('terminal theme shell', () => {
     await expect(link).toHaveAttribute('href', PAGES_LINK);
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(
-      page.locator('#help-panel img, #help-panel script'),
-    ).toHaveCount(0);
+    await expect(page.locator('#help-panel script')).toHaveCount(0);
+    await expect(page.locator('#help-panel figure.help-figure')).toHaveCount(3);
+    await expect(page.locator('#help-panel figure img')).toHaveCount(3);
   });
 
   test('THEME-05 — the Saves tab holds the five buttons and the slot rows', async ({

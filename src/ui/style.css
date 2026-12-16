@@ -275,6 +275,10 @@ aside[hidden],
 
   .workspace > aside > .command-reference-panel {
     flex: 1;
+    /* The uncapped command list scrolls inside the aside while the transcript
+       keeps its height; the narrow layout in main grows with the page. */
+    min-height: 0;
+    overflow-y: auto;
   }
 }
 
@@ -543,6 +547,35 @@ aside[hidden],
 
 :is(.output-log, .help-panel) blockquote p:last-child {
   margin-bottom: 0;
+}
+
+/* Help tables wrap their cells so the worked examples fit a narrow viewport.
+   Transcript tables keep their single-line rows. */
+.help-panel :is(th, td) {
+  white-space: normal;
+}
+
+/* Primer figures are bundled light-mode screenshots, framed so they stay
+   distinct from the prose in both palettes. The image keeps its natural size
+   until the column is narrower than it, so the small Commands crop is never
+   upscaled. */
+.help-figure {
+  margin: 0.75rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+}
+
+.help-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.help-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9em;
 }
 
 .output-log a,
