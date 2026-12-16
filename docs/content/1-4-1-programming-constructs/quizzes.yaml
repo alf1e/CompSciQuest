@@ -24,8 +24,8 @@ authoring:
       D2 proposed IDs. The quiz IDs quiz-bread-early and quiz-rogue-final
       and the actor and topic IDs are allocated in the brief and the NPC
       card. The question IDs q-bread-early-1 to q-bread-early-4 and
-      q-rogue-final-1 to q-rogue-final-4 are proposed and need editor
-      approval.
+      q-rogue-final-1 to q-rogue-final-4 were ratified with the approved
+      thin-card design, 2026-12-16 (D2).
 
 quizzes:
   - id: quiz-bread-early
@@ -43,7 +43,9 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          One after another. Sequence and selection stand answered plain.
+          One after another. Sequence goes down the list one line at a time,
+          and selection reads the condition before it picks a branch. You gave
+          me both plain, so that's the pair answered.
     onFail:
       - kind: change-lives
         delta: -1
@@ -56,47 +58,68 @@ quizzes:
           mouth.
       - kind: message
         text: >-
-          One after another. Talk to the bread seller again and retry the
-          early questions.
+          One after another, and the order slipped somewhere. Read each
+          question to the end before you answer. Come back to my counter when
+          you're ready and we'll run the early questions from the top.
     hintSequenceId: hint-bread-early-quiz
     authoring:
       teachingIntent: >-
         Owner topic and room. Topic programming-constructs. Actor
         npc-bread-seller in room-bread-stall, where the conversation topic
-        topic-bread-seller-quiz-early starts this quiz. AO1 facts. Sequence
-        is a set of instructions processed one after another. Selection
-        means the next instruction is executed based on a condition. AO2
-        facts. A fresh training card order trace picks the second
-        instruction in a listed order. A fresh shelf stock condition trace
-        picks the instruction chosen when the stated condition is met.
+        topic-bread-seller-quiz-early starts this quiz after all three stall
+        observations. AO1 facts. Sequence is a set of instructions processed
+        one after another. Selection means the next instruction is executed
+        based on a condition. AO2 facts. A fresh training card order trace
+        picks the second instruction in a listed order. A fresh shelf stock
+        condition trace picks the instruction chosen when the stated
+        condition is met. Q1 frames sequence with a counter card and Q2
+        frames selection with a slicing condition, so both AO1 prompts are
+        scenarios rather than bare definitions. Q3 traces a four line order
+        and Q4 tests a threshold where the stated stock is below the stated
+        number. Each explanation names the rule, checks the scenario and
+        says why the other options fail. The explanations carry the
+        guidance's own depth: the two input example for sequence and the if
+        and switch forms for selection.
       dialoguePlan:
         resident: >-
           npc-bread-seller in room-bread-stall. He wants his morning order
-          worked in sequence and stands ready for plain questions.
+          worked in sequence and stands ready for plain questions. This is
+          his early retrieval beat, after the player has watched the duck at
+          all three stalls.
         voice: >-
           Matter of fact and dry, in short plain sentences. Recurring
-          phrase One after another.
+          phrase One after another. A practical Valleys baker: contractions
+          common, at most a "mind" of idiom, never phonetic caricature. He
+          frames with one stall image at most, never a gesture on every
+          prompt.
         handoff: >-
           Scored. Failure loses one life and returns the player to
           room-vine-archway with progress intact. The actor returns to
           actorstate-bread-seller-ready, the initial state, when the quiz
-          ends.
+          ends. The pass message stops at the pair answered, with no relief
+          before the handover.
       framing: >-
         N3 diegetic framing. The bread seller asks at his own stall.
         Misconception distractors. Sequence confused with selection,
         iteration, reverse order or simultaneous running. Selection
         confused with sequence, iteration or reverse order. Order traces
-        confused by first or last step picks and by inverting the stated
-        condition. Fresh scenarios. The order trace uses a shutter, a tray
-        and a bell on a training card. The stock trace uses two rolls on a
-        shelf against a threshold of four. Neither copies the peg order,
-        the jug outcome, the sample count or any seller line as its answer.
+        confused by first or last step picks and by reading importance into
+        a step. Condition traces confused by inverting the stated condition
+        or running both branches. Fresh scenarios. Q1 uses a counter card of
+        wrapping, change and a farewell. Q2 uses a slicing condition. Q3
+        uses a shutter, a tray and a bell on a training card. Q4 uses two
+        rolls on a shelf against a threshold of four. None copies the peg
+        order, the jug outcome, the sample count or any seller line as its
+        answer.
       note: >-
         Leakage check. Prompts, options, explanations and effect messages
         mention no duck fate, no delivery, no eating outcome, no cabinet
         contents and no connection between any handover and a cabinet. No
-        stall answer is copied into a key. Keys and explanations cite the
-        Teacher guidance definitions at §1.4.1 L1253 and L1255.
+        stall answer is copied into a key: the counter card, the slicing
+        condition, the training card and the side shelf are not the morning
+        ticket board, the lemonade jugs or the grape samples. Keys and
+        explanations cite the Teacher guidance definitions at §1.4.1 L1253
+        and L1255.
 
   - id: quiz-rogue-final
     actorId: npc-rogue-value
@@ -114,7 +137,8 @@ quizzes:
       - kind: message
         text: >-
           Plain names, plain answers. Iteration, count and rogue value
-          stand answered.
+          stand answered. The loop closed on a value that did not belong,
+          and that is a clean close.
     onFail:
       - kind: change-lives
         delta: -1
@@ -128,51 +152,69 @@ quizzes:
           mouth.
       - kind: message
         text: >-
-          Plain answers first. Talk to Rogue Value again and retry the
-          final questions.
+          One life lighter, and the lane puts you back at the archway. The
+          desk keeps your progress, so come back when you are ready. Ask
+          again and I run the three names from the top.
     hintSequenceId: hint-rogue-final-quiz
     authoring:
       teachingIntent: >-
         Owner topic and room. Topic programming-constructs. Actor
         npc-rogue-value in room-back-street-hide, where the conversation
-        topic topic-rogue-value-final-quiz starts this quiz. AO1 facts.
-        Iteration is repeating instructions based on a condition, either a
-        set number of loops or until a condition is met. A rogue value is
-        an abnormal entered value that terminates a loop and would not
-        normally arise. AO2 facts. A fresh count trace increments by one
-        from 0 to a set number of 4. A fresh condition loop trace repeats
-        on unchanged normal entries until an abnormal terminating value
-        enters.
+        topic topic-rogue-value-final-quiz starts this quiz. This is the
+        final retrieval beat, after the formal iteration, count and rogue
+        value teaching. AO1 facts. Iteration is repeating instructions
+        based on a condition, by a set number of loops or until a condition
+        is met, and a loop may exit by a count or a rogue value. A rogue
+        value is an entered value that terminates a loop and would not
+        normally arise, with grade = -1 as the guidance example. AO2 facts.
+        A counted loop starts at 0 and increments by one, written
+        count = count + 1, until it reaches its set number. A loop over
+        normal entries repeats even when an entry is unchanged, and ends
+        when an abnormal entry arrives without being shown. The four
+        questions trace the duck loop, a grape entry loop, the sample count
+        and a three-entry counted pass as separate traces, each with
+        numbers chosen for the question rather than a story total. No
+        answer copies the tasting, a stall count or a seller line.
       dialoguePlan:
         resident: >-
           npc-rogue-value in room-back-street-hide. She wants the formal
-          names answered plain before the final test closes.
+          names answered plain before the handover, and she sets the final
+          questions herself. This is her last retrieval beat.
         voice: >-
-          Laconic and plain, with short sentences while formal teaching
-          lines stay complete.
+          Laconic hardboiled reportage, with short fragments and short
+          declarations, and sparse period nouns from the office, the desk,
+          the lamp, the blinds and the latch. Formal teaching sentences
+          stay plain and complete, so the terms survive the manner, and
+          the definition comes first in plain words. She addresses the
+          player as a runner on an errand. Contractions are sparse and the
+          wit stays dry.
         handoff: >-
           Scored. Failure loses one life and returns the player to
-          room-vine-archway with progress intact. The actor returns to
-          actorstate-rogue-value-ready, the initial state, when the quiz
-          ends.
+          room-vine-archway with topic and puzzle progress intact (P5). The
+          actor returns to actorstate-rogue-value-ready, the initial state,
+          when the quiz ends. Passing completes programming-constructs and
+          sets quiz-passed:quiz-rogue-final, and the give handover stays a
+          separate story action.
       framing: >-
         N3 diegetic framing. Rogue Value asks in the office by the desk.
         Misconception distractors. Iteration confused with sequence or a
-        single selection. Rogue value confused with a normal loop input,
-        with a count, with a set count, or with any final wanted input.
-        Count traces slipped by one at the start or the finish. Condition
-        loop traces that stop when an entry repeats, display the rogue
-        value as normal, or reverse the entry order. Fresh scenarios. The
-        count trace uses four checks on a training counter. The loop trace
-        uses repeated score entries of 35 and a rogue value of 999 against
-        a stated normal range of 0 to 100. Neither copies the peg order,
-        the jug outcome, the sample total of three, seller lines or stall
-        answers, and the loop trace narrates no market outcome.
+        single selection, or reduced to a count. Rogue value confused with
+        a normal entry, with a count, with a set count, or with any final
+        wanted entry. Count traces slipped by one at the start or the
+        finish, or reset at the set number. Loop display traces that stop
+        on a repeated entry, show the rogue value as normal, or reverse the
+        entry order. Fresh scenarios. The duck loop uses a crossed answer
+        that repeats. The grape loop uses entries from 1 to 40 with 99 as
+        the abnormal entry. The sample count starts at 0 with four
+        increments. The counted pass shows three normal entries of 45
+        against a normal range of 0 to 100, then 250. None copies the peg
+        order, the jug outcome, the sample total of three, a stall count or
+        a seller line, and no prompt narrates a market outcome.
       note: >-
         Leakage check. Prompts, options, explanations and effect messages
         mention no duck fate, no delivery, no eating outcome, no cabinet
         contents and no connection between any handover and a cabinet. The
-        rogue value question frames abnormality against the normal inputs
+        rogue value question frames abnormality against the normal entries
         stated in its own prompt, not as a wanted item. Keys and
         explanations cite the Teacher guidance at §1.4.1 L1257, L1259 and
         L1261.
@@ -180,7 +222,9 @@ quizzes:
 questions:
   - id: q-bread-early-1
     prompt: >-
-      What does sequence mean in an algorithm?
+      The seller works down his counter card: wrap the loaf, count the
+      change, wish the customer well. You watch him finish each line before he
+      starts the next. What does sequence mean in an algorithm?
     options:
       - Instructions repeat until a condition is met
       - Instructions are chosen based on a condition
@@ -188,10 +232,12 @@ questions:
       - Instructions all run at the same time
     correctOptionIds: [2]
     explanation: >-
-      Sequence is a set of instructions processed one after another. Each
-      instruction finishes before the next instruction starts. A condition
-      does not choose the next instruction in sequence, and sequence does
-      not repeat an instruction.
+      Sequence is a set of instructions processed one after another, so each
+      line finishes before the next begins. Asking for two pieces of data
+      works the same way, and so does the card, with the change counted after
+      the loaf is wrapped. Nothing there repeats or tests a condition, so it
+      is neither iteration nor selection, and the lines cannot all run at
+      once.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -201,11 +247,14 @@ questions:
         Some learners think every instruction runs at the same time.
       spec: >-
         §1.4.1 Teacher guidance L1253. Sequence is a set of instructions
-        processed one after another.
+        processed one after another, including the guidance's two input
+        example, applied to a counter card of three steps.
 
   - id: q-bread-early-2
     prompt: >-
-      What does selection mean in an algorithm?
+      The seller checks one thing before he acts: if the customer wants the
+      loaf sliced, slice it, otherwise bag it whole. You hear both choices
+      before he moves. What does selection mean in an algorithm?
     options:
       - The next instruction is chosen based on a condition
       - Instructions are processed one after another with no choice
@@ -213,9 +262,12 @@ questions:
       - Instructions are processed in reverse order
     correctOptionIds: [0]
     explanation: >-
-      Selection is decision making. The next instruction is executed based
-      on a certain condition. Selection often uses an if statement to make
-      that choice.
+      Selection is decision making, so the next instruction depends on a
+      condition, here whether the customer wants the loaf sliced. Sequence
+      runs every line in turn with no choice, iteration repeats lines, and
+      reverse order is only an order with no condition in it. Selection is
+      normally written with an if statement, or a switch such as case
+      select.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -225,13 +277,14 @@ questions:
         instructions repeat. Some learners reverse the instruction order.
       spec: >-
         §1.4.1 Teacher guidance L1255. Selection means the next instruction
-        is executed based on a certain condition.
+        is executed based on a certain condition, normally with if or switch
+        statements, applied to a slicing condition.
 
   - id: q-bread-early-3
     prompt: >-
-      A card lists instructions in order. First lift the shutter. Second
-      slide the tray out. Third ring the small bell. Fourth close the
-      shutter. The helper follows the card from the top. Which instruction
+      The seller hands you a training card, not his real morning card. It
+      reads: first lift the shutter, second slide the tray out, third ring the
+      small bell, fourth close the shutter. Follow it from the top. Which move
       runs second?
     options:
       - Lift the shutter
@@ -240,10 +293,11 @@ questions:
       - Close the shutter
     correctOptionIds: [1]
     explanation: >-
-      Instructions in sequence are processed one after another in the
-      listed order. Lift the shutter runs first. Slide the tray out runs
-      second. Ring the small bell runs third and close the shutter runs
-      fourth.
+      Sequence runs down the list in order, so the second line is the second
+      move. Lift the shutter is first, slide the tray out is second, the bell
+      is third and closing the shutter is fourth. The bell sounds like the
+      important move, but its position on the card decides, not how it
+      sounds.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -253,14 +307,15 @@ questions:
         tracing the listed order.
       spec: >-
         §1.4.1 Teacher guidance L1253. Sequence order is applied to a
-        fresh four instruction training card.
+        fresh four instruction training card with a shutter, a tray and a
+        bell.
 
   - id: q-bread-early-4
     prompt: >-
-      A shelf holds two rolls. Rule: if the shelf holds fewer than four
-      rolls, bring more rolls. Otherwise, leave the shelf as it is. The
-      helper checks the shelf and follows the rule. What does the helper
-      do next?
+      The seller checks a side shelf that holds two rolls, and you read the
+      rule above it: if the shelf holds fewer than four rolls, bring more
+      rolls, otherwise leave the shelf as it is. He follows the rule. What
+      does he do next?
     options:
       - Leave the shelf as it is
       - Bring more rolls to the shelf
@@ -268,10 +323,11 @@ questions:
       - Wait until the shelf is empty
     correctOptionIds: [1]
     explanation: >-
-      Two rolls is fewer than four rolls, so the stated condition is met.
-      Selection means the next instruction is based on a condition. The
-      helper therefore brings more rolls to the shelf and does not take
-      the otherwise instruction.
+      Selection is decision making, so the next instruction runs based on
+      the condition. Two rolls is fewer than four, so the condition is met
+      and the bring more rolls line runs instead of the otherwise line.
+      The two lines never run together, and an empty shelf is not the
+      condition the rule states.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -285,17 +341,23 @@ questions:
 
   - id: q-rogue-final-1
     prompt: >-
-      What does iteration mean in an algorithm?
+      Rogue Value sets a loop on the desk and you watch it run. It keeps
+      asking the duck one question while the answer stays crossed, and it
+      would stop only when the answer changes. Which sentence states what
+      iteration means in an algorithm?
     options:
-      - Instructions are processed one after another with no repeat
+      - Each instruction is processed once, in order, with nothing repeated
       - Instructions repeat based on a condition or a set count
-      - The next instruction is chosen based on a condition only once
+      - One condition chooses the next instruction a single time
       - A counted value rises by one and then stops
     correctOptionIds: [1]
     explanation: >-
       Iteration is the process of repeating instructions based on a
-      condition. The loop can run for a set number of loops, or it can
-      repeat until a condition is met.
+      condition, either for a set number of loops or until a condition is
+      met. The crossed answers meet the condition, so the question repeats.
+      You can rule out option 1, which is sequence with no repeat, option 3,
+      which is selection, and option 4, which names a count but leaves out
+      the repeat.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -306,23 +368,26 @@ questions:
         a count alone.
       spec: >-
         §1.4.1 Teacher guidance L1257. Iteration is repeating instructions
-        based on a condition, by set count or until a condition is met.
+        based on a condition, by set count or until a condition is met,
+        applied to the duck loop.
 
   - id: q-rogue-final-2
     prompt: >-
-      A loop reads entered scores. Normal scores are whole numbers from 0
-      to 100. What is a rogue value for this loop?
+      You watch a loop read grape entries at the market. Normal entries are
+      whole numbers from 1 to 40, and it reads 12, 7 and 31 before it reads
+      99, which ends the loop. Which entry is the rogue value?
     options:
-      - A normal score from 0 to 100 that keeps the loop going
-      - A counted score that rises by one each time
-      - An abnormal entered value that terminates the loop
-      - The set number of scores the loop must read
+      - 12, a normal entry that keeps the loop going
+      - 7, the smallest normal entry
+      - 99, an abnormal entered value that terminates the loop
+      - The set number of entries the loop must read
     correctOptionIds: [2]
     explanation: >-
-      A rogue value is the value entered into a loop for it to terminate.
-      It must be a value which would not normally arise. A score outside
-      the normal range from 0 to 100 is abnormal relative to the normal
-      loop inputs stated here.
+      A rogue value is the value entered into a loop for it to terminate,
+      and it must be a value which would not normally arise. Entries from 1
+      to 40 are normal, so the loop keeps going, while 99 is outside that
+      set and ends it. Options 1 and 2 are only normal entries, and option
+      4 is a set count, the other way a loop can end.
     authoring:
       assessmentObjective: AO1
       difficulty: medium
@@ -333,58 +398,61 @@ questions:
       spec: >-
         §1.4.1 Teacher guidance L1261. A rogue value is entered to
         terminate a loop and would not normally arise, with grade equals
-        minus 1 as the guidance example.
+        minus 1 as the guidance example, applied to grape entries from 1
+        to 40 and an abnormal 99.
 
   - id: q-rogue-final-3
     prompt: >-
-      A counter starts at 0. Each check sets count = count + 1. The set
-      number is 4 checks. The counter runs until count reaches the set
-      number. What is count when the checks finish?
+      You watch a bowl of 4 samples. Each sample lifted adds one to the
+      count, written count = count + 1, and the count starts at 0. The loop
+      ends when the count reaches 4, so what is count when it ends?
     options:
-      - 3 after three increments of one
-      - 5 after five increments of one
-      - 0 because the counter resets at the set number
-      - 4 after four increments of one
+      - 3, after three increments of one
+      - 5, after five increments of one
+      - 0, because the count resets at the set number
+      - 4, after four increments of one
     correctOptionIds: [3]
     explanation: >-
-      The count starts at 0 and increments by one each time. It moves to
-      1, then to 2, then to 3, then to 4. The count finishes at the set
-      number of 4.
+      The count starts at 0 and increments by one for each sample, so you
+      see it read 1, 2, 3, then 4. The loop ends when the count reaches the
+      set number of 4. Option 1 stops one sample early, option 2 runs one
+      sample late, and option 3 treats the set number as a reset rather than
+      a finish.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
       misconception: >-
-        Learners stop one check early or run one check late, or reset the
-        count at the set number instead of finishing on it.
+        Learners stop one sample early or run one sample late, or reset
+        the count at the set number instead of finishing on it.
       spec: >-
         §1.4.1 Teacher guidance L1259 on an incremental count shown as
         count = count + 1, applied to a fresh set number of 4.
 
   - id: q-rogue-final-4
     prompt: >-
-      A loop displays each normal entered score. Normal scores run from 0
-      to 100. The entries are 35, 35, 35, 999. What does the loop display
-      before it ends?
+      You watch a counted pass show each normal entry as it goes. Normal
+      entries are whole numbers from 0 to 100, and the entries are 45, 45,
+      45, then 250. What does the pass show before it ends?
     options:
-      - 35 once, then it ends because the entry has not changed
-      - 35 three times, then 999 displayed as a normal score
-      - 35 three times, then it ends at the rogue value 999
-      - 999, then 35 three times
+      - 45 once, then it ends because the entry has not changed
+      - 45 three times, then 250 shown as a normal entry
+      - 45 three times, then it ends at the rogue value 250
+      - 250, then 45 three times
     correctOptionIds: [2]
     explanation: >-
-      Each entered score of 35 is normal, so the loop displays 35 each
-      time. The entry stays unchanged, so the ending condition is not met
-      and the instruction repeats. The rogue value 999 is abnormal
-      relative to the normal scores and terminates the loop without being
-      displayed.
+      Each 45 is normal, so it is shown each time, and a repeated entry
+      alone does not end the pass. The entry 250 is outside the normal
+      range from 0 to 100, so it is the rogue value that ends the loop
+      without being shown. Option 1 ends too early, option 2 shows the
+      rogue value as normal, and option 4 reverses the order.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
       misconception: >-
         Learners think an unchanged entry ends the loop or displays only
-        once. Others treat the rogue value as a normal displayed score, or
+        once. Others treat the rogue value as a normal displayed entry, or
         reverse the order of the entries.
       spec: >-
         §1.4.1 Teacher guidance L1257 on iteration until a condition is
         met and L1261 on a rogue value terminating a loop, applied to
-        fresh entries of 35, 35, 35 and 999.
+        fresh entries of 45, 45, 45 and 250.

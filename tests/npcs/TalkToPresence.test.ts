@@ -49,6 +49,13 @@ const ENTER_FLAG = 'absent-actor-entered';
 const PRESENT_TOPIC_ID = 'topic-present-room';
 const PRESENT_REPLY = 'The fixture speaker answers the present topic.';
 const NO_TOPICS = 'There are no topics to choose from.';
+const HANDOVER_FLAG = 'fixture-handover-complete';
+const HANDOVER_TOPIC_ID = 'topic-after-handover';
+const HANDOVER_REPLY =
+  'The fixture speaker must not be heard after the handover.';
+const INACTIVE_FLAG = 'fixture-topic-inactive';
+const INACTIVE_TOPIC_ID = 'topic-inactive-by-flag';
+const INACTIVE_REPLY = 'The fixture speaker must not be heard while flagged.';
 
 function enterFlagStates() {
   return [
@@ -91,6 +98,51 @@ function defaultScopedTo(roomId: string) {
     isActive: { kind: 'in-room', roomId },
     responses: [DEFAULT_REPLY],
     strategy: { kind: 'sequence' },
+  });
+}
+
+// npcs.md §4 step 3: presence is read from the topics that can answer. This
+// topic is room-scoped like a market actor's, but a negated non-room flag can
+// switch it off, the duck after the handover: still in the player's room, no
+// longer selectable.
+function handoverTopicBundle() {
+  return sessionBundle({
+    topics: [
+      topic({
+        id: HANDOVER_TOPIC_ID,
+        actorId: FIRST_ACTOR_ID,
+        match: { kind: 'ask', objectIds: ['item-handover'] },
+        isActive: {
+          kind: 'all',
+          of: [
+            { kind: 'in-room', roomId: 'room-stub-start' },
+            { kind: 'not', of: { kind: 'flag-set', flag: HANDOVER_FLAG } },
+          ],
+        },
+        responses: [HANDOVER_REPLY],
+        strategy: { kind: 'sequence' },
+      }),
+    ],
+  });
+}
+
+// npcs.md §4 step 3: no in-room gate at all, so no room evidence exists, and
+// the only topic is inactive because of a negated non-room condition.
+function inactiveByFlagBundle() {
+  return sessionBundle({
+    topics: [
+      topic({
+        id: INACTIVE_TOPIC_ID,
+        actorId: FIRST_ACTOR_ID,
+        match: { kind: 'ask', objectIds: ['item-flagged'] },
+        isActive: {
+          kind: 'not',
+          of: { kind: 'flag-set', flag: INACTIVE_FLAG },
+        },
+        responses: [INACTIVE_REPLY],
+        strategy: { kind: 'sequence' },
+      }),
+    ],
   });
 }
 
@@ -350,6 +402,78 @@ describe('talk-to presence and absence (npcs.md §3, §4 step 3)', () => {
       'the refusal counts no topic use for the absent actor',
     ).toBe(usesBefore);
     expect(snapshot(live), 'the refusal changes no gameplay state').toBe(
+      beforeTurn,
+    );
+  });
+
+  // npcs.md §4 step 3: a matching in-room gate on a topic that is switched off
+  // by a negated non-room flag is no presence evidence. The actor is gone, so
+  // the address is refused with the one absence line instead of an empty
+  // session.
+  it('NPC-PRESENCE-05: an actor whose in-room topics are all inactive after the handover gets the one absence line', () => {
+    const bundle = handoverTopicBundle();
+    const state = sessionState({ flags: { [HANDOVER_FLAG]: true } });
+    const { game, state: live } = sessionGame({ bundle, state });
+    const beforeTurn = snapshot(live);
+    const usesBefore = JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses);
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(
+      messagesOf(events),
+      'the absence line replaces the empty session',
+    ).toEqual([ABSENCE]);
+    expect(eventTypesOf(events)).toEqual(['message']);
+    expect(conversationOf(live)).toBeUndefined();
+    expect(spokenOf(events), 'the inactive topic speaks nothing').toEqual([]);
+    expect(
+      JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses),
+      'the absence branch counts no topic use',
+    ).toBe(usesBefore);
+    expect(snapshot(live), 'the absence branch changes no gameplay state').toBe(
+      beforeTurn,
+    );
+  });
+
+  // Guard control: expected green before and after the fix. The same
+  // room-scoped topic with the negated flag unset is selectable, so the actor
+  // is genuinely present and must never be treated as absent.
+  it('NPC-PRESENCE-06: a present actor with a selectable topic is not treated as absent', () => {
+    const bundle = handoverTopicBundle();
+    const state = sessionState();
+    const { game, state: live } = sessionGame({ bundle, state });
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(eventTypesOf(events)).toContain('conversation-started');
+    expect(messagesOf(events)).not.toContain(ABSENCE);
+    expect(conversationOf(live)?.actorId).toBe(FIRST_ACTOR_ID);
+
+    const pick = game.submit('1');
+
+    expect(spokenOf(pick)).toEqual([HANDOVER_REPLY]);
+    expect(messagesOf(pick)).not.toContain(ABSENCE);
+  });
+
+  // npcs.md §4 step 3: with no in-room gate there is no matching room evidence,
+  // so a topic switched off by a negated non-room condition leaves the actor
+  // absent rather than opening an empty session.
+  it('NPC-PRESENCE-07: an actor whose only topics are inactive by a negated non-room condition gets the one absence line', () => {
+    const bundle = inactiveByFlagBundle();
+    const state = sessionState({ flags: { [INACTIVE_FLAG]: true } });
+    const { game, state: live } = sessionGame({ bundle, state });
+    const beforeTurn = snapshot(live);
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(
+      messagesOf(events),
+      'the absence line replaces the empty session',
+    ).toEqual([ABSENCE]);
+    expect(eventTypesOf(events)).toEqual(['message']);
+    expect(conversationOf(live)).toBeUndefined();
+    expect(spokenOf(events), 'the inactive topic speaks nothing').toEqual([]);
+    expect(snapshot(live), 'the absence branch changes no gameplay state').toBe(
       beforeTurn,
     );
   });

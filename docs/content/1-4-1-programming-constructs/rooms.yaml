@@ -93,11 +93,15 @@ rooms:
     title: Bread Stall
     description:
       default: |-
-        Bread stall. ${npc:npc-bread-seller} here. ${npc:npc-market-duck} here, asking for grapes. ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf}, ${item:item-delivery-cart}, ${item:item-dough-peg}, ${item:item-oven-peg}, ${item:item-cart-peg} and ${item:item-loaf-paddle} on the post. ${item:item-sequence-recipe-card} pinned beside them. ${item:item-bread-duck-prints} by the cart. ${item:item-flour-sacks} by the side gate. North to lemonade stall. South to vine archway.
+        Canvas shades the first stall in the lane, and the boards smell of warm bread. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and keeping one eye on the queue, while the ${npc:npc-market-duck} plants itself at the front, head turned up the lane toward the grapes and away from every loaf offered to it. Behind them the ${item:item-bread-oven} glows at the mouth, and the ${item:item-dough-trough} stands under its warmth. The ${item:item-loaf-shelf} holds the cooling loaves in a golden line, and the ${item:item-delivery-cart} waits nearby with its handles down.
+
+        Three tickets hang on the post: a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}. Each tag is lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
       variants:
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
-            Bread stall. ${npc:npc-bread-seller} here. ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf}, ${item:item-delivery-cart}, ${item:item-dough-peg}, ${item:item-oven-peg}, ${item:item-cart-peg} and ${item:item-loaf-paddle} on the post. ${item:item-sequence-recipe-card} pinned beside them. ${item:item-bread-duck-prints} by the cart. ${item:item-flour-sacks} by the side gate. North to lemonade stall. South to vine archway.
+            Canvas shades the first stall in the lane, and the boards smell of warm bread. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and calling the next order. Behind him the ${item:item-bread-oven} glows at the mouth, and the ${item:item-dough-trough} stands under its warmth. The ${item:item-loaf-shelf} holds the cooling loaves in a golden line, and the ${item:item-delivery-cart} waits nearby with its handles down.
+
+            Three tickets hang on the post: a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}. Each tag is lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-vine-archway }
@@ -115,16 +119,51 @@ rooms:
         peg-oven-set, then peg-cart-set. Cart loaded state in this card is
         the cart peg flag, which the bread puzzle in the puzzles card
         reads.
+      sensory: >-
+        Sight: market morning light under canvas, flour dust, warm oven
+        glow. Sound: the oven's draw, the cooling queue, webbed feet on
+        boards. Smell: warm bread. Texture: floury wood, folded sacking,
+        rough twine.
+      spatial: >-
+        First stall in the lane. The post with three tickets and the chalk
+        stands at the front, the oven and dough trough behind the counter,
+        the loaf shelf and delivery cart to the side, the flour sacks by
+        the side gate. North to the lemonade stall, south to the vine
+        archway.
+      atmosphere: >-
+        Comic and whimsical, delivered deadpan. Trade is stuck behind a duck
+        that asks for grapes and refuses bread, and the seller keeps
+        working through it.
+      motifs: >-
+        The duck's crossed request, the cooling queue, the three tagged
+        tickets, the chalk, the numbered recipe.
+      tone: >-
+        Practical and dry, in the bread seller's workmanlike voice.
+      arcBeat: >-
+        Pressure beat of the bread line: the morning order is blocked, so
+        loaves cool in the queue while the duck asks for grapes.
+      teaching: >-
+        Sequence: the stall order is dough, then oven, then cart, each step
+        finished before the next begins. The recipe card carries the full
+        explanation.
+      readability: >-
+        Two paragraphs of about 194 words for a 12 year old reader,
+        British English. Every interactable is marked on first mention and
+        the exits stay plain.
 
   - id: room-lemonade-stall
     title: Lemonade Stall
     description:
       default: |-
-        Lemonade stall. ${npc:npc-lemonade-seller} here. ${npc:npc-market-duck} here, asking for grapes. ${item:item-mint-bunch}, ${item:item-lemon-crate}, ${item:item-plain-jug}, ${item:item-mint-jug} and ${item:item-lemonade-counter}. ${item:item-selection-note} on the shelf. ${item:item-lemonade-duck-prints} by the counter. ${item:item-vinegar-crates} by the lane. North to grape stall. South to bread stall.
+        Canvas shades the second stall in the lane, and the boards are damp with spilled lemonade. The ${npc:npc-lemonade-seller} keeps the stall, sleeves rolled and jaw set, wiping the same glass ring twice. She opens before dawn with this stock, and the morning queue waits behind a ${npc:npc-market-duck} that refuses every jug, its head turned north toward the grapes while its feet stamp once on the cobbles. A ${item:item-mint-bunch} hangs by its twine, leaves drooping. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready, one pale and clear, one clouded green.
+
+        The ${item:item-lemonade-counter} fronts the stall, scrubbed pale except where the jugs have stood. The seller's ${item:item-selection-note} is pinned to the shelf edge, and ${item:item-lemonade-duck-prints} freckle the dust by the counter. ${item:item-vinegar-crates} stand behind you, sharp on the air. South, the bread stall's oven glow warms the boards. North, the lane climbs to the grape stall's hanging vine.
       variants:
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
-            Lemonade stall. ${npc:npc-lemonade-seller} here. ${item:item-mint-bunch}, ${item:item-lemon-crate}, ${item:item-plain-jug}, ${item:item-mint-jug} and ${item:item-lemonade-counter}. ${item:item-selection-note} on the shelf. ${item:item-lemonade-duck-prints} by the counter. ${item:item-vinegar-crates} by the lane. North to grape stall. South to bread stall.
+            Canvas shades the second stall in the lane, and the boards are damp with spilled lemonade. The ${npc:npc-lemonade-seller} keeps the stall, sleeves rolled, wiping the same glass ring twice and watching the lane. She opens before dawn with this stock, and her sour face has eased by one degree. A ${item:item-mint-bunch} hangs by its twine, leaves drooping. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready, one pale and clear, one clouded green.
+
+            The ${item:item-lemonade-counter} fronts the stall, scrubbed pale except where the jugs have stood. The seller's ${item:item-selection-note} is pinned to the shelf edge, and ${item:item-lemonade-duck-prints} freckle the dust by the counter. ${item:item-vinegar-crates} stand behind you, sharp on the air. South, the bread stall's oven glow warms the boards. North, the lane climbs to the grape stall's hanging vine.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-bread-stall }
@@ -137,17 +176,58 @@ rooms:
       clues:
         - The mint bunch hangs wilted with dark leaf edges.
         - The plain jug stands pale and clear beside the clouded mint jug.
+        - The jug note names the mint condition and both jug outcomes.
       note: >-
         Selection seam. Only the plain jug targeted row on the
         counter sets lemonade-variation-confirmed. The mint jug targeted
         row refuses and sets nothing. A bare use of the plain jug after
-        confirmation samples it once.
+        confirmation samples it once. Selection applied here: after the
+        duck delay the mint is wilted, so the mint jug is the dead branch
+        and the plain jug is the live branch. The sample is extremely sour
+        and invigorating, grants one extra life through the once-only
+        life-gain seam, and a repeat sample adds nothing. The seller owns
+        the variation guidance, the sample reaction and count two. Her
+        sugar joke stays in her sample reaction topic in the npcs card.
+      sensory: >-
+        Sight: canvas shade, jug rings on damp wood, clouded mint drink
+        beside pale plain lemonade. Sound: the lane's trade and the duck's
+        feet on the cobbles. Smell: lemon peel and stale mint. Texture:
+        cold glass, damp boards.
+      spatial: >-
+        Second stall in the lane, north of the bread stall and south of
+        the grape stall. The counter fronts the stall, the two jugs and
+        the jug note stand at the back, and the vinegar crates stack at
+        the lane mouth. North to room-grape-stall, south to
+        room-bread-stall.
+      atmosphere: >-
+        Comic and whimsical, delivered deadpan. The duck refuses the
+        lemonade and asks for grapes while the seller defends the stock she
+        prepared before dawn.
+      motifs: >-
+        The crossed request, the two jugs, the wilted mint, the once-only
+        sample sting.
+      tone: >-
+        Sour and dry, in the lemonade seller's short tart sentences.
+      arcBeat: >-
+        Turn beat of the lemonade line (N11): the mint condition is read
+        from live stock and the plain branch is the one that can serve, so
+        the player turns from the duck's refusal to the jug choice.
+      teaching: >-
+        Selection: the next instruction depends on a condition, with the
+        wilted mint and the two jug outcomes as the worked example. The jug
+        note carries the full explanation.
+      readability: >-
+        Two paragraphs of about 171 words for a 12 year old reader, British
+        English. Every interactable is marked on first mention and the exits
+        stay plain.
 
   - id: room-grape-stall
     title: Grape Stall
     description:
       default: |-
-        Grape stall. ${npc:npc-grape-seller} here. ${npc:npc-market-duck} at the stall edge, asking for lemonade. ${item:item-grape-vine}, ${item:item-vine-bunch} and ${item:item-sample-grapes}. ${item:item-iteration-card} on the front board. ${item:item-grape-duck-prints} by the south lane. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+        Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} leans at the counter with a dark bunch balanced in one hand and a grape leaf fanning his brow with the other, every part of the display his own work since before dawn. 'Behold,' he declares, the whole lane his audience, 'a stall grown, picked and dressed by these hands alone, with no servant in sight.' At the stall edge ${npc:npc-market-duck} stamps one webbed foot, turns its head toward the lemonade side of the lane and refuses the grapes with a curt wing flick. ${item:item-grape-vine} hangs above in a warm tangle, and ${item:item-vine-bunch} swings from it on a short tied stem.
+
+        The ${item:item-sample-grapes} wait on the front counter, loose and dusty, and the ${item:item-iteration-card} is pinned to the board beside them. ${item:item-grape-duck-prints} dent the dust by the south lane, and ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
       variants:
         - when:
             kind: all
@@ -155,13 +235,19 @@ rooms:
               - { kind: flag-set, flag: handover-complete }
               - { kind: flag-set, flag: bunch-taken }
           text: |-
-            Grape stall. ${npc:npc-grape-seller} here. ${item:item-grape-vine} and ${item:item-sample-grapes}. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+            Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and trade moving again at last.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm. ${item:item-grape-vine} hangs above him in a warm tangle, its cut twine loop empty.
+
+            The ${item:item-sample-grapes} sit on the front counter, loose and dusty, and the boards around them have been swept clean. ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down between the stalls to the lemonade stall.
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
-            Grape stall. ${npc:npc-grape-seller} here. ${item:item-grape-vine} and ${item:item-sample-grapes}. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+            Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall where trade moves again, and every grape in its place.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm. ${item:item-grape-vine} hangs above him in a warm tangle, its leaves stirring in the lane air.
+
+            The ${item:item-sample-grapes} sit on the front counter, loose and dusty, and the boards around them have been swept clean. ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
         - when: { kind: flag-set, flag: bunch-taken }
           text: |-
-            Grape stall. ${npc:npc-grape-seller} here. ${item:item-grape-vine} and ${item:item-sample-grapes}. ${npc:npc-market-duck} at the stall edge, asking for lemonade. ${item:item-iteration-card} on the front board. ${item:item-grape-duck-prints} by the south lane. ${item:item-boot-prints} toward ${item:item-vine-curtain} east. South to lemonade stall.
+            Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} leans at the counter with a dark bunch balanced in one hand and a grape leaf fanning his brow with the other, the pyramid of dark grapes rebuilt and gleaming. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and a bunch gone to its errand.' At the stall edge ${npc:npc-market-duck} stamps one webbed foot, turns its head toward the lemonade side of the lane and refuses the grapes with a curt wing flick. ${item:item-grape-vine} hangs above in a warm tangle, its cut twine loop empty.
+
+            The ${item:item-sample-grapes} wait on the front counter, loose and dusty, and the ${item:item-iteration-card} is pinned to the board beside them. ${item:item-grape-duck-prints} dent the dust by the south lane, and ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-lemonade-stall }
@@ -191,16 +277,55 @@ rooms:
         across count-three-confirmed. The east gate flag back-street-open
         is produced by topic-grape-seller-count-three in the npcs card,
         not in this card.
+      sensory: >-
+        Sight: broad vine leaves, dark grapes, dust, the green curtain.
+        Sound: stamping webbed feet and the seller's declamations. Smell:
+        crushed grapes and dust. Texture: twine, warm leaves, mud.
+      spatial: >-
+        Third stall in the lane, north of the lemonade stall, under the
+        vine. The counter faces south, the sample bowl and tasting card at
+        the front, the tied bunch beneath the vine, duck prints by the
+        south lane and boot prints east toward the curtain. East to
+        room-back-street-hide when back-street-open is set, south to
+        room-lemonade-stall.
+      atmosphere: >-
+        Comic and whimsical, delivered deadpan, with the seller's
+        theatrical register. The duck refuses grapes under a grape vine
+        while the seller declaims to the lane.
+      motifs: >-
+        The crossed request, the sample count one, two, three, the tied
+        bunch, the curtain and the boot prints.
+      tone: >-
+        Flamboyant and dramatic in the seller's declamations, plain in his
+        teaching lines. The duck is nonverbal, all stamps, head turns and
+        wing flicks.
+      arcBeat: >-
+        Confrontation beat of the grape line: true stock is crossed by the
+        duck's demand, and the counted sample loop proves the repeat before
+        the real bunch can be taken. After handover the seller serves a
+        buyer again, showing relief without a word about the duck.
+      teaching: >-
+        Iteration and counts: the tasting step repeats while the count stays
+        below the set number, count = count + 1, and the loop ends when the
+        count reaches three. The tasting card carries the full explanation.
+      readability: >-
+        Two paragraphs per variant, about 150 to 190 words, for a 12 year
+        old reader, British English. Every interactable is marked on first
+        mention and the exits stay plain.
 
   - id: room-back-street-hide
     title: Shady Office
     description:
       default: |-
-        Shady office behind the grape stall. Desk, lamp, blinds drawn. ${npc:npc-rogue-value} at the desk. West to grape stall. East door to cabinet room, shut.
+        The vine curtain drops shut behind you, and the market lane goes muffled like a fair heard through a wall. The office is low and close, worn boards underfoot, crate shadows stacked in the corners, and a desk that has sat in the same place long enough to leave a pale square on the floor. A lamp burns on it under a green glass shade, and the blinds are drawn tight across the one window, so the lamp does the morning's work alone. ${npc:npc-rogue-value} is behind the desk, boots planted, hat brim low, one hand flat on a folded paper and her eyes on you from the moment you come in.
+
+        The smell is dust, old paper and lamp oil, and the desk edge is worn smooth where a hand rests. West, past the curtain, the grape stall glows warm and green. East, a heavy door stands shut in the wall, its latch a slab of dark iron, and no handle shows on this side of it.
       variants:
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
-            Shady office behind the grape stall. Desk, lamp, blinds drawn. ${npc:npc-rogue-value} at the desk. West to grape stall. East door to cabinet room, ajar.
+            The vine curtain hangs loose behind you, and the lane beyond it carries on with its trade, calls and cart wheels and a stall getting back to work. The office is low and close, worn boards underfoot and crate shadows in the corners, and the desk has been cleared to a square of bare wood. The lamp burns under its green glass shade, and the blinds stay drawn across the one window, so the room keeps its shade whatever the hour. ${npc:npc-rogue-value} keeps the desk, hat brim low and boots planted, one hand flat on the cleared wood, a hunter with one job behind her and her eyes already on the next.
+
+            East, the heavy door stands ajar on its released latch, and a strip of thin morning light lies across the boards from the cabinet room beyond. West, the curtain shifts with the draught from the lane. The papers on the desk are squared and the lamp wick has been trimmed, and the place has the settled air of a desk ready for the next name.
     topicIds: [programming-constructs]
     exits:
       - { direction: west, to: room-grape-stall }
@@ -214,8 +339,10 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        A low hiding place behind the market lane, with Rogue Value
-        waiting in the shade and a latched door in the east wall.
+        A low back-street office behind the grape stall's vine curtain,
+        with Rogue Value waiting under the lamp and a latched door in the
+        east wall. It is her workplace: desk, lamp, drawn blinds and crate
+        shadows, hardboiled in manner without turning the room grim.
       clues:
         - The east door stands shut on a heavy latch.
         - No handle turns from the hide side of the east door.
@@ -225,11 +352,43 @@ rooms:
         puzzle-rogue-handover in the puzzles card, not in this card. The
         handover-complete description variant shows the east door ajar on
         its released latch. The blocked text names the latch only.
+        Gate 0 boundary: no line here connects the handover, the duck's
+        absence or the cabinet object, and the office prose never names
+        cabinet contents.
+      sensory: >-
+        Sight: lamp glow under a green shade, drawn blinds, crate shadows,
+        worn boards. Sound: the lane muffled behind the vine curtain, the
+        lamp ticking. Smell: dust, old paper and lamp oil. Texture: worn
+        desk wood and the cold iron of the latch.
+      spatial: >-
+        Behind the grape stall, entered from the west through the vine
+        curtain. The desk fills the middle of the floor, the lamp stands on
+        it, the blinds cross the one window, and the heavy east door leads
+        to room-market-cabinet once the latch is released. West to
+        room-grape-stall.
+      atmosphere: >-
+        Comic and whimsical world, wry and hardboiled in shade. A hunter's
+        office played straight, never grim and never softened.
+      motifs: >-
+        The lamp, the drawn blinds, the folded paper, the heavy latch and
+        the hunter's hat.
+      tone: >-
+        Deadpan. Rogue Value is laconic and hardboiled, and the room prose
+        stays plain around her.
+      arcBeat: >-
+        Discovery beat, then aftermath in the handover variant: the latch
+        is released and the cabinet room lies beyond the east door.
+      readability: >-
+        Two paragraphs per variant, about 150 to 200 words, for a 12 year
+        old reader, British English. Every interactable is marked on first
+        mention and the exits stay plain.
 
   - id: room-market-cabinet
     title: Market Cabinet
     description: |-
-      Cabinet room. ${item:item-market-cabinet} here. West to the shady office.
+      The cabinet room is narrow and cold, more storeroom than shop, with a bare board floor and a long shelf running the wall under a coat of dust. Thin morning light comes in grey above the door, enough to show the grain in the panelling and the brass handle of the ${item:item-market-cabinet} that stands at the far end of the room. The air smells of polish and dust, with a dry undertone of paper and old cloth.
+
+      The market cabinet is tall, taller than a person, and its doors are shut on a seam that gives nothing away. A worn place on the floor shows where it has stood for years, shifted only when the boards were cleaned under it. West, the door back to the office stands open, and the lamp's warm light reaches a little way in from it. Nothing moves in here but the dust in the thin light.
     topicIds: []
     exits:
       - { direction: west, to: room-back-street-hide }
@@ -237,12 +396,28 @@ rooms:
     authoring:
       interesting: >-
         A narrow cabinet room beyond the hide, entered only after the
-        handover gate opens.
+        handover gate opens, with one tall market cabinet standing in thin
+        morning light. The room gives the cabinet its object presence and
+        nothing more: no label, no contents in the room prose and no hint
+        of where the cabinet came from.
       note: >-
         navigation-only. topicIds is empty, so the room carries no
-        teaching claim here. The cabinet fixture
-        is present as a container seam. Player facing text names no
-        cabinet contents and confirms no connection with the handover.
+        teaching claim here. The cabinet fixture is present as a container
+        seam. Player facing text names no cabinet contents and confirms no
+        connection with the handover or the duck's absence. Gate 0
+        boundary: the wax grapes and the taxidermy duck are object
+        descriptions only.
+      sensory: >-
+        Sight: thin grey morning light, dust on the shelf, dark wood and
+        brass on the cabinet. Smell: polish, dust and old cloth. Texture:
+        bare boards and the worn grip of the cabinet handle.
+      atmosphere: >-
+        Still and wry. An afterbeat room that holds a tall cabinet giving
+        nothing away until it is opened.
+      readability: >-
+        Two paragraphs of about 150 words, for a 12 year old reader,
+        British English. The cabinet is marked on first mention and the
+        exit stays plain.
 
 items:
   - id: item-vine-bunch
@@ -251,7 +426,8 @@ items:
       [vine bunch, bunch of grapes, { name: bunch, scope: room-grape-stall }]
     portable: true
     description: >-
-      Tied vine bunch.
+      Tied vine bunch. Dark grapes crowd the stem, dusted pale, and the
+      twine bites into the stalk where the seller knotted it.
     useText:
       success: >-
         Vine bunch taken.
@@ -271,7 +447,9 @@ items:
       useNotes: >-
         Portable bunch starting in room-grape-stall. TAKE in
         room-grape-stall claims bunch-taken through its targetedTakes
-        row, whose sole effect is that claim. The targetedTakes shape
+        row, whose sole effect is that claim. The later handover holding
+        check reads the possession this row proves, and the gate records
+        it as provable only by the give topic's transfer seam. The targetedTakes shape
         carries roomId and the sole set-flag effect only and names no
         prerequisite field, and none is invented here. Early possession
         solves nothing. puzzle-rogue-handover in the puzzles card
@@ -284,6 +462,11 @@ items:
         take.
       clues:
         - The bunch hangs tied under the grape vine leaves.
+      interesting: >-
+        The real bunch under the real vine. The gate words Tied vine bunch
+        stay in the description before the take, and the blocked default
+        names the leaves rather than a refusal, so the seller never reads
+        as stopping a take he wants.
 
   - id: item-sample-grapes
     name: sample grapes
@@ -292,7 +475,9 @@ items:
     refusalText: >-
       Sample bowl fixed here.
     description: >-
-      Bowl of loose sample grapes.
+      A shallow bowl of loose sample grapes, dark and dusty, piled in a
+      small hill. The rim is sticky, and one grape has rolled onto the
+      counter.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
@@ -303,6 +488,10 @@ items:
         grape-sample-complete in order.
       clues:
         - The seller counts the tasted grapes aloud one at a time.
+      interesting: >-
+        The counted loop's working surface. Each taste is one repetition
+        and the seller speaks the rising count, so the bowl carries the
+        iteration beat without a use row of its own.
 
   - id: item-grape-vine
     name: grape vine
@@ -312,17 +501,25 @@ items:
       Vine fixed here.
     description:
       default: >-
-        Grape vine over the stall.
+        The grape vine runs over the stall in a heavy tangle of warm
+        leaves, its tendrils wrapped round the crossbeam. A short tied stem
+        hangs beneath it, dark with grapes.
       variants:
         - when: { kind: flag-set, flag: bunch-taken }
           text: >-
-            Grape vine over the stall. Cut twine loop empty.
+            The grape vine runs over the stall in a heavy tangle of warm
+            leaves. The cut twine loop hangs empty, and a bare stem turns in
+            the lane air.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
         Fixed vine fixture over the grape stall. Examining it sets no
         flag. Its bunch-taken variant removes the tied bunch from the
         prose once the bunch claim flag is set.
+      interesting: >-
+        The stall's living roof, warm and heavy over the boards. The cut
+        twine loop in its bunch-taken variant pays off the targeted take
+        without claiming the seller refused anything.
 
   - id: item-bread-duck-prints
     name: bread duck prints
@@ -336,13 +533,18 @@ items:
     refusalText: >-
       Prints stay in the dust.
     description: >-
-      Duck prints by the delivery cart.
+      The webbed prints cross the flour dust by the delivery cart, coming
+      in from the lane and stopping at the counter. Each one is small and
+      sharp.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
         Fixed scenery item in room-bread-stall. Examining it sets no
         flag. duck-observed-bread is produced by the bread seller topic
         in the npcs card, not here.
+      interesting: >-
+        The duck's route made visible in the flour. The prints set no flag
+        and sit by the cart, where the duck blocks the delivery.
 
   - id: item-lemonade-duck-prints
     name: lemonade duck prints
@@ -356,13 +558,17 @@ items:
     refusalText: >-
       Prints stay in the dust.
     description: >-
-      Duck prints by the lemonade counter.
+      Webbed duck prints cross the dust by the counter, small and sharp. They
+      come in from the lane, turn a tight circle and stop at the shelf.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
         Fixed scenery item in room-lemonade-stall. Examining it sets no
         flag. duck-observed-lemonade is produced by the lemonade seller
         topic in the npcs card, not here.
+      interesting: >-
+        The duck's route made visible. The prints circle the counter while
+        the duck refuses the lemonade, and they set no flag.
 
   - id: item-grape-duck-prints
     name: grape duck prints
@@ -376,13 +582,19 @@ items:
     refusalText: >-
       Prints stay in the dust.
     description: >-
-      Duck prints by the grape stall.
+      Webbed duck prints cross the dust by the stall edge, small and
+      sharp. They come in from the lane and circle once before fading
+      under the counter.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
         Fixed scenery item in room-grape-stall. Examining it sets no
         flag. duck-observed-grape is produced by the grape seller topic
         in the npcs card, not here.
+      interesting: >-
+        The duck's route made visible at the stall where it refuses
+        grapes. The prints set no flag and stay in the dust in every
+        state where they appear.
 
   - id: item-dough-peg
     name: dough ticket
@@ -391,10 +603,11 @@ items:
     refusalText: >-
       Dough ticket pinned here.
     description: >-
-      Dough ticket. Tag shows risen dough.
+      The dough ticket is pinned to the post, its tag lettered in a careful
+      hand: risen dough. The top corner curls with the damp.
     useText:
       success: >-
-        Dough ticket ticked.
+        Dough ticket stays pinned on the post.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
@@ -403,6 +616,10 @@ items:
         bread sequence.
       clues:
         - The dough ticket tag shows dough risen.
+      interesting: >-
+        The tag names the first stage only, risen dough, never the whole
+        order. The card stays legible after the tick so the clue is not
+        spent.
 
   - id: item-oven-peg
     name: oven ticket
@@ -411,10 +628,11 @@ items:
     refusalText: >-
       Oven ticket pinned here.
     description: >-
-      Oven ticket. Tag shows hot oven.
+      The oven ticket hangs beside the dough ticket, its tag lettered hot
+      oven. The card is smoke-stained at one edge and the pin is bent.
     useText:
       success: >-
-        Oven ticket ticked.
+        Oven ticket stays pinned on the post.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
@@ -423,6 +641,9 @@ items:
         oven clue for the bread sequence.
       clues:
         - The oven ticket tag shows the hot oven.
+      interesting: >-
+        The tag names the second stage only, hot oven. It sits beside the
+        dough ticket so the two clues are read together before any tick.
 
   - id: item-cart-peg
     name: cart ticket
@@ -431,10 +652,11 @@ items:
     refusalText: >-
       Cart ticket pinned here.
     description: >-
-      Cart ticket. Tag shows delivery cart.
+      The cart ticket is the last on the post, its tag lettered delivery
+      cart. The card is creased where a thumb has checked it.
     useText:
       success: >-
-        Cart ticket ticked.
+        Cart ticket stays pinned on the post.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
@@ -444,6 +666,10 @@ items:
         the cart peg flag represents the loaded cart state.
       clues:
         - The cart ticket tag shows the delivery cart.
+      interesting: >-
+        The tag names the last stage, delivery cart. The order reaches it
+        only after dough and oven, and the cart item's loaded variant pays
+        it off.
 
   - id: item-loaf-paddle
     name: chalk stick
@@ -452,7 +678,8 @@ items:
     refusalText: >-
       Chalk stick fixed here.
     description: >-
-      Chalk stick for the order board.
+      A stub of chalk on a twine loop, kept for the order board. Its tip is
+      flat from use, and its dust whitens the post below.
     useText:
       success: >-
         Chalk ready.
@@ -514,6 +741,10 @@ items:
       clues:
         - The dough ticket tag shows risen dough first.
         - The oven ticket tag shows the hot oven next.
+      interesting: >-
+        The chalk carries the blocked guidance, naming the next ticket when
+        one is ticked early, so the order stays fair without a menu. Each
+        blocked variant stands alone and names its own state.
 
   - id: item-bread-oven
     name: bread oven
@@ -523,17 +754,24 @@ items:
       Oven fixed here.
     description:
       default: >-
-        Bread oven. Hot mouth.
+        The bread oven squats at the back of the stall, its brick face warm
+        to the hand and its mouth glowing orange. Heat rolls out in slow
+        waves, smelling of crust and wood ash.
       variants:
         - when: { kind: flag-set, flag: peg-oven-set }
           text: >-
-            Bread oven. Hot mouth. Oven ticket ticked.
+            The oven's mouth glows orange and its brick face is warm to the
+            hand. The oven ticket is ticked, and the heat rolls out in slow
+            waves, smelling of crust and wood ash.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
         Fixed clue fixture in room-bread-stall. Target of no targeted
         row in this card. Examining it sets no flag. Its peg-oven-set
         variant shows the oven heat the oven peg marks.
+      interesting: >-
+        The heat is the visual payoff of the oven ticket. The variant reads
+        as a consequence of the chalk row, never as a second clue.
 
   - id: item-dough-trough
     name: dough trough
@@ -543,17 +781,25 @@ items:
       Dough trough fixed here.
     description:
       default: >-
-        Dough trough. Dough under cloth.
+        A deep wooden trough stands under the oven's warmth, a folded cloth
+        over the dough inside. Flour dusts the rim, and the cloth is tucked
+        in at one corner.
       variants:
         - when: { kind: flag-set, flag: peg-dough-set }
           text: >-
-            Dough trough. Dough risen.
+            The cloth is folded back, and risen dough swells over the rim of
+            the wooden trough, soft and pale. Flour dusts the boards around
+            it.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
         Fixed clue fixture in room-bread-stall. Target of no targeted
         row in this card. Examining it sets no flag. Its peg-dough-set
         variant shows the risen dough the dough peg marks.
+      interesting: >-
+        The cloth is the visible state: tucked while the batch waits,
+        folded back once the dough ticket is ticked. Base and variant each
+        stand alone.
 
   - id: item-loaf-shelf
     name: loaf shelf
@@ -562,12 +808,17 @@ items:
     refusalText: >-
       Loaf shelf fixed here.
     description: >-
-      Loaf shelf with cooling loaves.
+      The cooling loaves lie in a row on the shelf, each one golden and
+      split along the top. The board is dusted with flour, and the warm
+      smell is strongest here.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
         Fixed clue fixture in room-bread-stall. Examining it sets no
         flag and it is the target of no targeted row in this card.
+      interesting: >-
+        Every loaf on the shelf is a sale waiting on the stalled order, so
+        the shelf carries the pressure of the queue without a word of it.
 
   - id: item-delivery-cart
     name: delivery cart
@@ -577,11 +828,15 @@ items:
       Delivery cart fixed here.
     description:
       default: >-
-        Delivery cart. Empty bed.
+        The delivery cart waits by the stall, handles resting on the
+        cobbles and bed empty. A folded sack covers one wheel, and the back
+        board hangs open.
       variants:
         - when: { kind: flag-set, flag: peg-cart-set }
           text: >-
-            Delivery cart. Loaded bed.
+            The delivery cart's bed is loaded with stacked loaves wrapped in
+            cloth, and the back board is shut on them. The handles rest on
+            the cobbles, ready to lift.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
@@ -589,13 +844,17 @@ items:
         flag and it is the target of no targeted row in this card. Its
         peg-cart-set variant shows the loaded state that the cart peg
         flag represents in this card.
+      interesting: >-
+        Empty bed then loaded bed. The variant reads peg-cart-set, so the
+        cart shows the loaded state the cart ticket represents.
 
   - id: item-mint-bunch
     name: mint bunch
     aliases: [mint bunch, { name: mint, scope: room-lemonade-stall }]
     portable: true
     description: >-
-      Mint bunch. Leaves wilted.
+      A bunch of mint tied with garden twine. Leaves wilted and dark at the
+      edges, and the stems smell sharp and stale.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
@@ -604,6 +863,13 @@ items:
         the condition clue for the lemonade selection seam.
       clues:
         - The mint bunch hangs wilted with darkened leaves.
+      interesting: >-
+        The mint is the live stock condition. Its wilted leaves are the
+        visible reason the mint branch is dead today, so the player reads
+        the condition before choosing.
+      sensory: >-
+        Sight: dark, curled leaf edges. Smell: stale mint. Texture: dry
+        stems and rough twine.
 
   - id: item-lemon-crate
     name: lemon crate
@@ -612,13 +878,17 @@ items:
     refusalText: >-
       Lemon crate fixed here.
     description: >-
-      Lemon crate. Few lemons left.
+      A slatted lemon crate, its straw mostly empty. Three lemons roll loose
+      at the bottom, and the peel smell is sharp on the morning air.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
         Fixed stock fixture in room-lemonade-stall. Examining it sets no
         flag. Its low lemons support the lemonade stock condition.
         It is not the vinegar crates item.
+      interesting: >-
+        The few lemons back the stock condition: little is left to prepare
+        while the duck holds the queue.
 
   - id: item-plain-jug
     name: plain jug
@@ -627,7 +897,8 @@ items:
     refusalText: >-
       Plain jug fixed here.
     description: >-
-      Plain lemonade jug. No mint.
+      A plain glass jug of lemonade, pale and clear. No mint leaves cloud it,
+      and the cold glass is beaded with condensation.
     useText:
       success: >-
         Plain jug ready.
@@ -673,6 +944,10 @@ items:
         success.
       clues:
         - The plain jug stands pale and clear with no mint leaves.
+      interesting: >-
+        The live branch. Pale and clear with no mint, and the only jug whose
+        counter row succeeds. Its bare condition row is the once-only
+        sample, so repeat use adds nothing.
 
   - id: item-mint-jug
     name: mint jug
@@ -681,7 +956,8 @@ items:
     refusalText: >-
       Mint jug fixed here.
     description: >-
-      Mint lemonade jug. Mint wilted.
+      A jug of mint lemonade, clouded green. Mint wilted and dark at the rim,
+      and the drink smells stale.
     useText:
       success: >-
         Mint jug not ready.
@@ -700,6 +976,10 @@ items:
         flag. It never sets lemonade-variation-confirmed.
       clues:
         - Mint leaves float wilted and dark in the mint jug.
+      interesting: >-
+        The dead branch. Clouded with wilted mint, and its counter row
+        refuses in the seller's voice without setting anything. It never
+        reads as fresh.
 
   - id: item-lemonade-counter
     name: lemonade counter
@@ -709,11 +989,14 @@ items:
       Counter fixed here.
     description:
       default: >-
-        Lemonade counter.
+        A scrubbed wooden counter, damp in old rings and marked where jugs
+        have stood. A stub of chalk sits in the corner.
       variants:
         - when: { kind: flag-set, flag: lemonade-variation-confirmed }
           text: >-
-            Lemonade counter. Plain jug on it.
+            A scrubbed wooden counter. The plain jug stands on it, pale
+            lemonade catching the morning light, and a stub of chalk sits in
+            the corner.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
@@ -721,6 +1004,10 @@ items:
         jug row, which sets lemonade-variation-confirmed, and of the
         mint jug refusal row, which sets nothing. Examining it sets no
         flag.
+      interesting: >-
+        The decision point. The plain jug row sets the variation flag and
+        the mint jug row refuses, so the counter shows which branch the
+        morning took.
 
   - id: item-flour-sacks
     name: flour sacks
@@ -730,11 +1017,13 @@ items:
       Flour sacks fixed here.
     description:
       default: >-
-        Flour sacks by the side gate.
+        Flour sacks are stacked by the side gate, tops folded and tied. A
+        dusting of white marks the cobbles around them.
       variants:
         - when: { kind: flag-set, flag: count-one-confirmed }
           text: >-
-            Flour sacks moved aside. Side gate clear.
+            The flour sacks are shifted aside, and the side gate stands
+            clear behind them. A dusting of white marks where they rested.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
@@ -743,6 +1032,10 @@ items:
         topic-bread-seller-count-one in the npcs card and not here. The
         base item text stays truthful before that flag, and the room
         wording stands stacked beside the side gate in both states.
+      interesting: >-
+        The sacks are the visible obstruction at the side gate. The variant
+        clears them in prose only, matching the seller's count-one line,
+        and it stands alone without the base text.
 
   - id: item-vinegar-crates
     name: vinegar crates
@@ -757,11 +1050,13 @@ items:
       Vinegar crates fixed here.
     description:
       default: >-
-        Vinegar crates at the lane mouth.
+        Vinegar crates stacked at the lane mouth, sharp enough to sting the
+        nose. The top crate is stencilled in faded letters.
       variants:
         - when: { kind: flag-set, flag: count-two-confirmed }
           text: >-
-            Vinegar crates moved. Lane mouth clear.
+            The vinegar crates are shifted aside, and the lane mouth is
+            clear. The sharp smell hangs over the cobbles.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
@@ -770,6 +1065,10 @@ items:
         topic-lemonade-seller-count-two in the npcs card and not here.
         The base item text stays truthful before that flag, and the room
         wording stands stacked beside the lane in both states.
+      interesting: >-
+        The lane obstruction. Its shifted variant reads count two, which the
+        lemonade seller confirms in the npcs card, so the prose and the
+        count agree.
 
   - id: item-vine-curtain
     name: vine curtain
@@ -779,11 +1078,15 @@ items:
       Vine curtain fixed here.
     description:
       default: >-
-        Vine curtain across back street mouth.
+        The vine curtain hangs across the back street mouth, a dense
+        green fall of leaves and twisted stems. The shade behind it is deep
+        and still.
       variants:
         - when: { kind: flag-set, flag: count-three-confirmed }
           text: >-
-            Vine curtain tied back. Hide lane clear.
+            The vine curtain is tied back at one side, and the hide lane
+            runs clear into the shade behind it. A few cut tendrils curl on
+            the cobbles.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
@@ -792,6 +1095,10 @@ items:
         by topic-grape-seller-count-three in the npcs card and not here.
         The base item text stays truthful before that flag, and the room
         wording frames the curtain at the mouth in both states.
+      interesting: >-
+        The east gate's landmark. Shut across the mouth at first, tied
+        back once count three is confirmed, and the room wording stays
+        neutral between those states so the item carries the change.
 
   - id: item-boot-prints
     name: boot prints
@@ -801,11 +1108,14 @@ items:
       Boot prints stay in the mud.
     description:
       default: >-
-        Boot prints toward the vine curtain.
+        Hunter boot prints press deep into the mud, heading east toward
+        the vine curtain. Their soles carry a cross-hatched tread no market
+        shoe leaves.
       variants:
         - when: { kind: flag-set, flag: count-three-confirmed }
           text: >-
-            Boot prints lead east into the hide.
+            Hunter boot prints lead east through the parted curtain and
+            into the hide, their cross-hatched tread sharp in the mud.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
@@ -815,6 +1125,10 @@ items:
         not here. The base item text stays truthful before that flag,
         and the room wording crosses the prints toward the mouth in both
         states.
+      interesting: >-
+        The second clue to the east gate. The prints head toward the
+        curtain before it parts and into the hide after count three,
+        matching the grape seller's count-three line.
 
   - id: item-market-cabinet
     name: market cabinet
@@ -824,7 +1138,9 @@ items:
     refusalText: >-
       Market cabinet fixed here.
     description: >-
-      Tall market cabinet.
+      Tall market cabinet of dark old wood, its glass doors shut on a dark
+      seam. The brass handle is worn bright, and the base is scuffed from
+      years of being shifted about the floor.
     initialRoom: room-market-cabinet
     authoring:
       useNotes: >-
@@ -834,7 +1150,11 @@ items:
         through the engine reveal line. It sets no other flag itself.
         Player facing text in this card never names its contents before
         that reveal and never confirms any connection with the handover
-        or duck absence.
+        or duck absence. Its description keeps to the cabinet itself: dark
+        wood, glass doors, worn brass handle and a scuffed base.
+      interesting: >-
+        The container seam with object presence only. Its shut seam gives
+        nothing away, and nothing in its text points at what is inside.
 
   - id: item-wax-grapes
     name: wax grapes
@@ -843,13 +1163,17 @@ items:
     refusalText: >-
       Wax grapes stay on tray.
     description: >-
-      Wax grapes on a display tray.
+      A tray of wax grapes, dark and dusted pale, each one shaped and
+      painted by hand. The stems are dipped green, and the tray is lined
+      with faded cloth.
     initialRoom: item-market-cabinet
     authoring:
       useNotes: >-
         Fixed cabinet contents item starting inside
         item-market-cabinet. Examining it after the cabinet opens sets
-        no flag, gives no score and gates nothing.
+        no flag, gives no score and gates nothing. Its description is an
+        object description only: wax fruit on its tray, with no link to
+        the market duck, the grape stall or the handover.
 
   - id: item-taxidermy-duck
     name: taxidermy duck
@@ -857,12 +1181,14 @@ items:
     portable: true
     collection: duck
     description: >-
-      Taxidermy duck on a wooden base. Blank brass plate.
+      Taxidermy duck on a round wooden base, its feathers smooth and its
+      glass eyes bright. The small brass plate beneath it is blank.
     initialRoom: item-market-cabinet
     authoring:
       form: >-
-        A taxidermy duck on a round wooden base. The area collectible
-        duck, kept to a short object description only.
+        A taxidermy duck on a round wooden base with a blank brass plate.
+        The area collectible duck, kept to a short object description
+        only, two sentences at most.
       delivery: >-
         Hidden inside item-market-cabinet. OPEN reveals it through the
         engine container reveal seam, then TAKE collects it. First
@@ -883,19 +1209,30 @@ items:
     refusalText: >-
       Recipe card pinned to the post.
     description: >-
-      Baker's recipe card. Sequence means instructions run one after
-      another, and each step finishes before the next starts. Recipe:
-      1 knead the dough, 2 heat the oven, 3 load the cart. The stall
-      morning order is this recipe.
+      Baker's recipe card. Sequence is a set of instructions processed one
+      after another, each step finished before the next begins. A program
+      asking for two pieces of data to be inputted works the same way: the
+      first answer arrives before the second. Recipe: 1 knead the dough,
+      2 heat the oven, 3 load the cart.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
-        Fixed teaching note in room-bread-stall. Proposed ID, needs
-        editor approval (D2). Examining it sets no flag. It carries the
+        Fixed teaching note in room-bread-stall. ID signed off by the user,
+        2026-12-16 (D2). Examining it sets no flag. It carries the
         full sequence explanation with the worked recipe example that
         the stall order tickets mirror.
       clues:
         - The recipe lists dough, oven, cart in numbered order.
+      evidence: >-
+        Teaches wjec-unit1.md 1.4.1 sequence guidance (L1253): a set of
+        instructions processed one after another, with the guidance's own
+        two-input example kept. The dough, oven, cart recipe is the stall's
+        worked example and matches the ticket tags. No guidance text is
+        garbled here, so nothing is corrected.
+      interesting: >-
+        The card is the teaching surface for sequence: definition, the
+        spec's input example, then the numbered trade recipe the tickets
+        mirror. It stays in the baker's voice and never leaks the peg order.
 
   - id: item-selection-note
     name: jug note
@@ -904,19 +1241,30 @@ items:
     refusalText: >-
       Jug note pinned to the shelf.
     description: >-
-      Seller's note. Selection means the next instruction is chosen by
-      a condition. If the mint is fresh, serve mint lemonade. If the
-      mint is wilted, serve plain. Check the mint first, then choose
+      Seller's note, in a sharp hand. Selection is decision making: the next
+      instruction follows a condition, written as an if statement or a switch
+      statement with cases. If the mint is fresh, serve mint lemonade. If the
+      mint is wilted, serve plain lemonade. Check the mint first, then choose
       the jug.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
-        Fixed teaching note in room-lemonade-stall. Proposed ID, needs
-        editor approval (D2). Examining it sets no flag. It carries the
+        Fixed teaching note in room-lemonade-stall. ID signed off by the user,
+        2026-12-16 (D2). Examining it sets no flag. It carries the
         full selection explanation with the if/else jug example that the
         wilted mint and the two jugs mirror.
       clues:
         - The note names the mint condition and both jug outcomes.
+      evidence: >-
+        Teaches wjec-unit1.md 1.4.1 selection guidance (L1255): selection is
+        decision making where the next instruction follows a condition, done
+        with if statements or switch statements such as case select. The mint
+        condition and both jug outcomes are the worked example. The guidance's
+        wording is loose, not garbled, so no correction is recorded.
+      interesting: >-
+        The teaching surface for selection: definition, the if and switch
+        forms, then the mint condition with both jug outcomes. It stays in
+        the seller's sharp voice and never names which jug is on the counter.
 
   - id: item-iteration-card
     name: tasting card
@@ -925,16 +1273,33 @@ items:
     refusalText: >-
       Tasting card pinned to the front board.
     description: >-
-      Seller's card. Iteration means repeating a step while a condition
-      holds, or until a count is reached. Taste one sample grape, add
-      one to the count, repeat. Stop when the count reaches three.
+      Seller's card. Iteration repeats instructions based on a condition,
+      a set number of loops or until a condition is met, with for and
+      while loops. A count is a variable rising by one each repeat:
+      count = count + 1. A loop ends at its count, or at a rogue value,
+      an abnormal value that ends it. Taste one sample grape, add one to
+      the count, repeat. Stop at three.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
-        Fixed teaching note in room-grape-stall. Proposed ID, needs
-        editor approval (D2). Examining it sets no flag. It carries the
+        Fixed teaching note in room-grape-stall. ID signed off by the user,
+        2026-12-16 (D2). Examining it sets no flag. It carries the
         full iteration explanation with the counted tasting example that
         the sample bowl mirrors.
       clues:
         - The card names the repeat step, the count and the stop count
           of three.
+      evidence: >-
+        Teaches wjec-unit1.md 1.4.1 iteration and counts guidance (L1257,
+        L1259): repetition by condition, the set-count and until-condition
+        forms, for and while loops, loop exit by count or rogue value, and
+        an incremental count written count = count + 1. The sample tasting
+        is the stall's worked example and matches the seller's count
+        topics. The guidance's wording is loose, not garbled, so nothing is
+        corrected.
+      interesting: >-
+        The teaching surface for iteration and counts: the definition, the
+        loop forms, the increment and the exit values, then the tasting
+        example the seller's count topics perform. It stays in the
+        seller's plain card voice and states the stop count the loop
+        reaches.
