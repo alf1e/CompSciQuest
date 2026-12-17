@@ -15,7 +15,8 @@ import { walkQuestModel } from './render/model.ts';
 import { parseCardSet } from './schema.ts';
 
 export const RENDER_USAGE =
-  'usage: content:render <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]';
+  'usage: content:render <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]\n' +
+  'Run as: npm run content:render -- <area-id> [flags]. The -- is required. Area id comes first, then flags in any order with space-separated values.';
 
 export interface RenderArguments {
   readonly areaId: string;

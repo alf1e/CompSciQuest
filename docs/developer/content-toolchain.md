@@ -477,6 +477,8 @@ finding behaviour.
 - **Deterministic.** Output follows declaration order in the cards, with a
   step's effective-room `targetedUses` rows first, carries no timestamps,
   and is identical for identical input.
+- **Help.** `-- --help` (`npm run content:render -- --help`) prints the usage
+  and help text to stdout and exits 0; the `--` separator is still required.
 
 A render failure exits 1 without writing output, printing `quest-content`
 findings for an absent or unresolved card and the parse findings for an

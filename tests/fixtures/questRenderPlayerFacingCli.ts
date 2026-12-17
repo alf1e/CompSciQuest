@@ -49,12 +49,15 @@ export const CLI_STEP_A1 = 'step-pf-cli-a1';
 export const CLI_STEP_A2 = 'step-pf-cli-a2';
 export const CLI_STEP_B1 = 'step-pf-cli-b1';
 
-// The contract's updated usage line (quests.md §8 synopsis). Asserted as a
-// literal, never against the imported RENDER_USAGE constant: at HEAD that
-// constant lacks the new flag, so a constant-to-constant check would pass
-// vacuously.
+// The contract's corrected two-line usage text (quests.md §8 synopsis,
+// content-toolchain.md §9). Asserted as a literal, never against the imported
+// RENDER_USAGE constant: at HEAD that constant still holds only the single-line
+// syntax with no npm guidance, so a constant-to-constant check would pass
+// vacuously. The two lines are joined by a newline and delivered as ONE
+// stderr or stdout entry.
 export const UPDATED_RENDER_USAGE =
-  'usage: content:render <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]';
+  'usage: content:render <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]\n' +
+  'Run as: npm run content:render -- <area-id> [flags]. The -- is required. Area id comes first, then flags in any order with space-separated values.';
 
 export const NO_PLAYER_FACING_SCENES =
   'No player-facing scenes authored for this area.';

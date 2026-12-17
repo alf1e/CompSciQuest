@@ -588,7 +588,10 @@ npm run content:render -- <area-id> [--step <id> | --group <id>] [--player-facin
 `--outline-only`. `--player-facing` composes with `--step` and `--group`, and
 is mutually exclusive with `--refs-only` and `--outline-only`. A conflict
 between flags, an unknown flag, a missing value or a missing area ID prints the
-usage line to stderr and exits 1. `--refs-only` and `--outline-only` ignore a
+usage line to stderr and exits 1. `npm run content:render -- --help` prints the
+usage and help text to stdout and exits 0; the `--` separator is still required,
+and the help states that the area ID comes first, then flags in any order with
+space-separated values. `--refs-only` and `--outline-only` ignore a
 slice flag: the whole area renders in that mode, whatever `--step` or
 `--group` names.
 

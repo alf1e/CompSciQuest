@@ -39,7 +39,7 @@ const CONTENT_ROOT = nodePath.join(ROOT, 'docs', 'content');
 const SPEC_TOPICS_PATH = 'spec-topics.yaml';
 const GRAPH_PATH = 'graphify-out/interactions/graph.json';
 const USAGE =
-  'usage: content:validate | content:scaffold | content:generate | content:graph';
+  'usage: content:validate | content:scaffold | content:generate | content:graph | content:render';
 
 // --out resolution lives in exactly one place (quests-renderer plan §5.1):
 // absolute paths pass through, relative paths resolve against the root the
@@ -277,7 +277,9 @@ export function runCli(
   }
 
   if (command === 'render') {
-    return renderCommand(io, areaId, flags);
+    return areaId === '--help' || flags.includes('--help')
+      ? { stdout: [RENDER_USAGE], stderr: [], exitCode: 0 }
+      : renderCommand(io, areaId, flags);
   }
 
   if (command === 'graph' || command === 'generate') {
