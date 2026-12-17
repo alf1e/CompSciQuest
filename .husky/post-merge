@@ -1,0 +1,59 @@
+#!/usr/bin/env sh
+# Regenerate the Markdown reading views after a local merge. An area is any
+# directory under docs/content/ that owns a quests.yaml. Each area gets a full
+# render and a player-facing render, both formatted with Prettier so the files
+# pass the repository's markdown and format gates. Files are written to the
+# working tree for review and commit; this hook does not stage or commit them.
+set -eu
+
+root=$(git rev-parse --show-toplevel) || {
+  printf '%s\n' 'post-merge: cannot locate the repository root' >&2
+  exit 1
+}
+
+cd "$root" || {
+  printf 'post-merge: cannot enter %s\n' "$root" >&2
+  exit 1
+}
+
+content_root=docs/content
+PATH="$root/node_modules/.bin:${PATH:-}"
+export PATH
+
+if ! command -v prettier >/dev/null 2>&1; then
+  printf '%s\n' 'post-merge: prettier is missing; run npm install' >&2
+  exit 1
+fi
+
+if [ ! -d "$content_root" ]; then
+  printf 'post-merge: %s is missing; nothing to render\n' "$content_root" >&2
+  exit 1
+fi
+
+find "$content_root" -mindepth 2 -maxdepth 2 -type f -name quests.yaml \
+  -exec sh -c '
+    set -eu
+    for quest do
+      dir=$(dirname "$quest")
+      area_id=${dir##*/}
+      full="$dir/full-render.md"
+      player="$dir/player-facing-render.md"
+
+      printf "post-merge: rendering %s\n" "$area_id"
+
+      if ! npm run content:render -- "$area_id" --out "$full" >/dev/null; then
+        printf "post-merge: full render failed for %s\n" "$area_id" >&2
+        exit 1
+      fi
+      if ! npm run content:render -- "$area_id" --player-facing --out "$player" >/dev/null; then
+        printf "post-merge: player-facing render failed for %s\n" "$area_id" >&2
+        exit 1
+      fi
+      if ! prettier --write "$full" "$player" >/dev/null; then
+        printf "post-merge: prettier failed for %s\n" "$area_id" >&2
+        exit 1
+      fi
+    done
+  ' sh {} +
+
+printf '%s\n' 'post-merge: render regeneration finished'
