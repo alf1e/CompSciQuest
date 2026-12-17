@@ -17,22 +17,49 @@ definition:
     pillar: >-
       P-b leads, because the market lane is the mechanism of the world and
       each stall task performs a programming construct. P-a follows, because
-      the sellers need the player to pay attention to stalls they have
-      watched fail every morning. P-c comes through the two gated exits.
-      P-d is the deadpan crossed routine. P-e is backgrounded here.
+      the sellers need the player to pay attention to a duck they have
+      watched ask the wrong thing all morning. P-c comes through the two
+      gated exits. P-d is the deadpan Duck Song loop and the crossed
+      demand. P-e is backgrounded here.
     arc: >-
-      The market sellers want an ordinary trading morning back, but the
-      same crossed routine blocks each stall before dawn trade can move.
-      The player puts the bread order, the lemonade choice and the grape
-      samples in order, confirms the stalls in sequence and gives the real
-      vine bunch to Rogue Value in the hide. The lane ends with each stall
-      task settled and the cabinet room beyond the hide open to enter.
+      A play on The Duck Song. The morning market lane is stuck in a loop:
+      a market duck waddles from stall to stall all morning asking each
+      seller for the wrong stock. At the bread stall and the lemonade
+      stall he plants his webbed feet and asks, 'Hey! Got any grapes?' At
+      the grape stall under the heavy vine he asks, 'Hey! Got any
+      lemonade?' He refuses whatever each stall actually sells, holding up
+      each morning queue in turn, and at the grape stall he digs in and
+      stays, so that queue stays stopped. Every seller is exasperated
+      rather than puzzled, because it is clearly not the first time, and
+      the lemonade seller has already tried the obvious cure once: she
+      walked him to the grape stall to get grapes, and he refused them
+      there and asked for lemonade. The duck is a he, speaks only his
+      repeated demand and short refusals in a flat, cheerful voice, and
+      never teaches, quizzes or accepts anything. His physical beats are
+      stamping, head turns, wing flicks and blocking the stall front. The
+      lane stays stuck in the loop until the player's stall work, counted
+      confirmations, formal names and handover break it.
+
+      The sellers want an ordinary trading morning back. The player
+      arrives at the lane mouth, sees the square and the stalled queues,
+      follows the duck up the lane, and puts the bread order, the lemonade
+      choice and the grape samples in order. The lane counts are then
+      confirmed one, two and three in lane order, the formal names are
+      learned from Rogue Value in the hide, the final test is passed, and
+      the real vine bunch is handed to Rogue Value. The loop ends, the
+      east latch is released and trade starts moving again. The lane ends
+      with each stall task settled and the cabinet room beyond the hide
+      open to enter.
     geography: >-
-      room-vine-archway south to room-1-4-concourse and north to
-      room-bread-stall. Bread north to room-lemonade-stall. Lemonade
-      north to room-grape-stall. Grape east to room-back-street-hide
-      gated by back-street-open. Hide east to room-market-cabinet gated
-      by handover-complete. Return runs back along the lane.
+      room-vine-archway (Market Square) south to room-1-4-concourse and
+      north to room-bread-stall. Bread north to room-lemonade-stall and
+      south to the square, both gated by duck-observed-bread. Lemonade
+      north to room-grape-stall and south to the bread stall, both gated
+      by duck-observed-lemonade. Grape south to the lemonade stall is
+      open, and east to room-back-street-hide is gated by
+      back-street-open. Hide east to room-market-cabinet gated by
+      handover-complete. Return runs back along the lane once the
+      seller accounts are heard.
     itemSeams: >-
       Bread ticket flags are produced here by targeted chalk rows in dough,
       oven, cart order, and peg-cart-set represents the loaded cart state
@@ -46,7 +73,8 @@ definition:
       count-one-confirmed, count-two-confirmed and count-three-confirmed
       in their shifted variants, produced by the three seller
       confirmation topics in the npcs card. Seller topics in the npcs
-      card also produce the duck-observed flags. Quizzes quiz-bread-early
+      card also produce the duck-observed flags, which gate both exits of
+      the bread and lemonade stalls. Quizzes quiz-bread-early
       and quiz-rogue-final are declared in the quizzes card, hint ladders
       are declared in the hints card, and the duck hazard in the hazards
       card consumes duck-hazard-fired, produced by the final duck topic
@@ -56,6 +84,10 @@ definition:
       back-street-open is produced by topic-grape-seller-count-three in
       the npcs card, alongside count-three-confirmed. handover-complete
       is produced by puzzle-rogue-handover in the puzzles card.
+      duck-observed-bread and duck-observed-lemonade, which gate both
+      exits of the bread and lemonade stalls, are produced by
+      topic-bread-seller-sequence-pass and
+      topic-lemonade-seller-selection-pass in the npcs card.
       count-one-confirmed, count-two-confirmed and count-three-confirmed
       are produced by the three seller confirmation topics in the npcs
       card. None of these gate flags is produced inside this card.
@@ -69,11 +101,28 @@ definition:
 
 rooms:
   - id: room-vine-archway
-    title: Vine Archway
-    description: |-
-      Market lane. South arch to the House of Wisdom. Stalls ahead north. Bread stall first.
+    title: Market Square
+    description:
+      default: |-
+        A small cobbled market square sits just inside the vine archway. Three canvas stalls stand along the lane ahead: bread first, then lemonade, then grapes under a heavy vine. Each stall has a queue. At the bread stall, a duck stands at the front, webbed feet planted, bill lifted to the baker. The baker's face darkens. The same duck has worked the row since dawn, waddling from stall to stall and holding up each queue in turn, and every seller has turned him away. South, the archway leads back to the House of Wisdom. North, the lane runs past the bread stall.
 
-      Covered here: 1.4.1 Programming constructs (sequence, selection, iteration, counts and rogue values).
+        Covered here: 1.4.1 Programming constructs (sequence, selection, iteration, counts and rogue values).
+      variants:
+        - when: { kind: flag-set, flag: handover-complete }
+          text: |-
+            A small cobbled market square sits just inside the vine archway. Three canvas stalls stand along the lane ahead: bread first, then lemonade, then grapes under a heavy vine. All three queues are moving and the lane is loud with trade. South, the archway leads back to the House of Wisdom. North, the lane runs past the bread stall.
+
+            Covered here: 1.4.1 Programming constructs (sequence, selection, iteration, counts and rogue values).
+        - when: { kind: flag-set, flag: duck-observed-lemonade }
+          text: |-
+            A small cobbled market square sits just inside the vine archway. Three canvas stalls stand along the lane ahead: bread first, then lemonade, then grapes under a heavy vine. The bread and lemonade queues shuffle forward. At the far stall under the heavy vine, a duck stands at the front, webbed feet planted, bill turned down the lane toward the lemonade. South, the archway leads back to the House of Wisdom. North, the lane runs past the bread stall.
+
+            Covered here: 1.4.1 Programming constructs (sequence, selection, iteration, counts and rogue values).
+        - when: { kind: flag-set, flag: duck-observed-bread }
+          text: |-
+            A small cobbled market square sits just inside the vine archway. Three canvas stalls stand along the lane ahead: bread first, then lemonade, then grapes under a heavy vine. The bread queue shuffles forward. At the lemonade stall, a duck stands at the front, webbed feet planted, bill lifted to the seller. South, the archway leads back to the House of Wisdom. North, the lane runs past the bread stall.
+
+            Covered here: 1.4.1 Programming constructs (sequence, selection, iteration, counts and rogue values).
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-1-4-concourse }
@@ -81,31 +130,92 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        A vine covered entry arch between the madrasa concourse and a
-        morning market lane, with the spec signpost at the end of the
-        entry description.
+        A small cobbled market square at the lane mouth with the queues
+        held up and one duck working the row since dawn. The spec signpost
+        closes the entry description. Variants follow the duck's progress:
+        at bread, at lemonade, at the grape stall, and trade moving after
+        handover.
       note: >-
-        Entry beat for the area arc. The vine over this arch is plain
-        room prose. The declared grape vine and vine curtain items belong
-        to the grape stall.
+        Entry beat for the Duck Song arc. The room title is Market Square;
+        the room ID stays room-vine-archway as the approved ID (D2). The
+        vine archway is the plain landmark on the south side. The duck and
+        sellers named here are in view at the stalls, not addressable in
+        this room. Variants follow the duck's position by the seller
+        observation flags; the stall exit gates make those flags advance
+        in lane order, so the square agrees with the stall rooms on later
+        entries. The declared grape vine and vine curtain items belong to
+        the grape stall.
+      sensory: >-
+        Sight: a small cobbled square, three canvas stalls along the lane,
+        the vine archway behind you. Sound: a queue shuffling, a duck's
+        raised demand. Smell: warm bread from the first stall. Texture:
+        cobbles and canvas shade.
+      spatial: >-
+        Lane mouth. The vine archway stands south to room-1-4-concourse
+        and the lane runs north past the bread stall toward lemonade and
+        grape.
+      atmosphere: >-
+        Comic and whimsical, delivered deadpan. An ordinary morning market
+        has been held up since dawn because one duck keeps asking for the
+        wrong thing.
+      motifs: >-
+        The held-up queues, the duck working the row, the three stalls ahead.
+      tone: >-
+        Dry and practical, in second person present.
+      arcBeat: >-
+        Wrongness and pressure beat of the arc (N11): the square shows the
+        queues held up and the duck working the row before any seller
+        speaks, so the player can say what is wrong with the lane and why
+        it matters.
+      readability: >-
+        About 115 words including the spec signpost for the default, and 70
+        to 95 words for the three variants, for a 12 year old reader,
+        British English. Every variant closes with the Covered here line
+        and the exits stay plain.
 
   - id: room-bread-stall
     title: Bread Stall
     description:
       default: |-
-        Canvas shades the first stall in the lane, and the boards smell of warm bread. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and keeping one eye on the queue, while the ${npc:npc-market-duck} plants itself at the front, head turned up the lane toward the grapes and away from every loaf offered to it. Behind them the ${item:item-bread-oven} glows at the mouth, and the ${item:item-dough-trough} stands under its warmth. The ${item:item-loaf-shelf} holds the cooling loaves in a golden line, and the ${item:item-delivery-cart} waits nearby with its handles down.
+        You reach the bread stall behind a queue of morning customers. At the front, the ${npc:npc-market-duck} plants his webbed feet and asks the ${npc:npc-bread-seller}:
 
-        A ${scenery:scenery-bread-ticket-post} at the front holds three pinned tickets in a row. They are a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}, each lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
+        'Hey! Got any grapes?'
+
+        The baker's face darkens. It is clearly not the first time.
+
+        'No! I don't sell grapes, as you well know. Buy some bread or be off with you.'
+
+        The duck waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles forward.
+
+        The ${scenery:scenery-bread-ticket-post} at the front holds the ${item:item-dough-peg}, ${item:item-oven-peg} and ${item:item-cart-peg}, lettered risen dough, hot oven and delivery cart. The ${item:item-loaf-paddle} hangs beside them, and the ${item:item-sequence-recipe-card} is pinned where the baker can see it. The ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf} and ${item:item-delivery-cart} fill the stall. The ${item:item-flour-sacks} stand by the side gate, and the ${item:item-bread-duck-prints} cross the flour dust. The lane north to the lemonade stall and the way back south to the market square stay shut until the baker has told you why the duck refused his bread.
       variants:
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
-            Canvas shades the first stall in the lane, and the boards smell of warm bread. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and calling the next order. Behind him the ${item:item-bread-oven} glows at the mouth, and the ${item:item-dough-trough} stands under its warmth. The ${item:item-loaf-shelf} holds the cooling loaves in a golden line, and the ${item:item-delivery-cart} waits nearby with its handles down.
+            The bread stall is moving again. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and calling the next order, and the queue behind you shuffles forward.
 
-            A ${scenery:scenery-bread-ticket-post} at the front holds three pinned tickets in a row. They are a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}, each lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
+            The ${scenery:scenery-bread-ticket-post} at the front holds the ${item:item-dough-peg}, ${item:item-oven-peg} and ${item:item-cart-peg}, lettered risen dough, hot oven and delivery cart. The ${item:item-loaf-paddle} hangs beside them, and the ${item:item-sequence-recipe-card} is pinned where the baker can see it. The ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf} and ${item:item-delivery-cart} fill the stall. The ${item:item-flour-sacks} stand by the side gate, and the ${item:item-bread-duck-prints} cross the flour dust. North lies the lemonade stall. South, the market square leads back toward the House of Wisdom.
+        - when: { kind: flag-set, flag: duck-observed-bread }
+          text: |-
+            The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and calling the next order.
+
+            The ${scenery:scenery-bread-ticket-post} at the front holds the ${item:item-dough-peg}, ${item:item-oven-peg} and ${item:item-cart-peg}, lettered risen dough, hot oven and delivery cart. The ${item:item-loaf-paddle} hangs beside them, and the ${item:item-sequence-recipe-card} is pinned where the baker can see it. The ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf} and ${item:item-delivery-cart} fill the stall. The ${item:item-flour-sacks} stand by the side gate, and the ${item:item-bread-duck-prints} cross the flour dust. North lies the lemonade stall. South, the market square leads back toward the House of Wisdom.
     topicIds: [programming-constructs]
     exits:
-      - { direction: south, to: room-vine-archway }
-      - { direction: north, to: room-lemonade-stall }
+      - direction: south
+        to: room-vine-archway
+        conditions: [{ kind: flag-set, flag: duck-observed-bread }]
+        blockedText: >-
+          The baker holds up a floury hand. 'Hold on, mind. You heard that
+          duck ask me for grapes. You'll hear why he would not touch my
+          bread before you wander back.'
+        stateText: { shut: Shut until the baker has explained the refusal }
+      - direction: north
+        to: room-lemonade-stall
+        conditions: [{ kind: flag-set, flag: duck-observed-bread }]
+        blockedText: >-
+          The baker taps the counter. 'Hear why that duck turned from my
+          bread first, then follow him up the lane.'
+        stateText: { shut: Shut until the baker has explained the refusal }
     score: 0
     scenery:
       - id: scenery-bread-ticket-post
@@ -116,8 +226,10 @@ rooms:
           careful hand.
     authoring:
       interesting: >-
-        A working bread stall at dawn with oven heat, rising dough,
-        cooling loaves and three tagged order tickets waiting for the chalk.
+        A suspended bread stall at dawn, with the duck asking the baker
+        for grapes and waddling on, the queue shuffling forward, and the
+        tickets waiting for the chalk. Once he has moved on, the variant
+        shows the stall serving without him.
       clues:
         - The dough ticket tag shows risen dough.
         - The oven ticket tag shows the hot oven.
@@ -127,61 +239,100 @@ rooms:
         the cart peg flag, which the bread puzzle in the puzzles card
         reads. Scenery-bread-ticket-post (aliases ticket post, order post,
         post, tickets, order tickets) is approved by content-editor under
-        D2 at W7 finding F3 so the room's collective nouns resolve.
+        D2 at W7 finding F3 so the room's collective nouns resolve. Both
+        exits are gated on duck-observed-bread, so the player cannot pass
+        north to the lemonade stall or step back south until the baker's
+        sequence account sets it. The default prose names the shut ways,
+        the blocked texts and state note name the refusal account, and the
+        waiting reply points to it.
       sensory: >-
-        Sight: market morning light under canvas, flour dust, warm oven
-        glow. Sound: the oven's draw, the cooling queue, webbed feet on
-        boards. Smell: warm bread. Texture: floury wood, folded sacking,
-        rough twine.
+        Sight: queue stuck behind the duck, flour dust, warm oven glow.
+        Sound: the duck's demand and waddle, the oven's draw, the queue.
+        Smell: warm bread. Texture: floury wood, folded sacking, rough
+        twine.
       spatial: >-
         First stall in the lane. The post with three tickets and the chalk
         stands at the front, the oven and dough trough behind the counter,
         the loaf shelf and delivery cart to the side, the flour sacks by
-        the side gate. North to the lemonade stall, south to the vine
-        archway.
+        the side gate. North to the lemonade stall, south to the market
+        square.
       atmosphere: >-
         Comic and whimsical, delivered deadpan. Trade is stuck behind a duck
-        that asks for grapes and refuses bread, and the seller keeps
-        working through it.
+        who asks for grapes at a bread stall and waddles on when refused,
+        and the baker keeps working through it.
       motifs: >-
-        The duck's crossed request, the cooling queue, the three tagged
+        The duck's repeated demand, the stuck queue, the three tagged
         tickets, the chalk, the numbered recipe.
       tone: >-
         Practical and dry, in the bread seller's workmanlike voice.
       arcBeat: >-
-        Pressure beat of the bread line: the morning order is blocked, so
-        loaves cool in the queue while the duck asks for grapes.
+        Pressure beat of the bread line: the queue waits while the duck
+        asks for grapes and waddles on, and the morning order stays
+        unfinished.
       teaching: >-
         Sequence: the stall order is dough, then oven, then cart, each step
         finished before the next begins. The recipe card carries the full
         explanation.
       readability: >-
-        Two paragraphs of about 194 words for a 12 year old reader,
-        British English. Every interactable is marked on first mention and
-        the exits stay plain.
+        About 155 words with newline dialogue on first entry, about 110
+        words once the duck has moved on and about 105 words for the
+        handover variant, for a 12 year old reader, British English. Every
+        interactable is marked on first mention and the exits stay plain.
 
   - id: room-lemonade-stall
     title: Lemonade Stall
     description:
       default: |-
-        Canvas shades the second stall in the lane, and the boards are damp with spilled lemonade. The ${npc:npc-lemonade-seller} keeps the stall, sleeves rolled and jaw set, wiping the same glass ring twice. She opens before dawn with this stock, and the morning queue waits behind a ${npc:npc-market-duck} that refuses every jug, its head turned north toward the grapes while its feet stamp once on the cobbles. A ${item:item-mint-bunch} hangs by its twine, leaves drooping. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready, one pale and clear, one clouded green.
+        You reach the lemonade stall behind another queue. At the front, the ${npc:npc-market-duck} plants his webbed feet and asks the ${npc:npc-lemonade-seller}:
 
-        The ${item:item-lemonade-counter} fronts the stall, scrubbed pale except where the jugs have stood. The seller's ${item:item-selection-note} is pinned to the shelf edge, and ${item:item-lemonade-duck-prints} freckle the dust by the counter. ${item:item-vinegar-crates} stand behind you, sharp on the air. South, the bread stall's oven glow warms the boards. North, the lane climbs to the grape stall's hanging vine.
+        'Hey! Got any grapes?'
+
+        The seller's jaw sets. She has heard this before.
+
+        'No! I sell lemonade, as you well know. I have walked you to the grape stall once already. Buy a jug or be off with you.'
+
+        The duck waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles forward.
+
+        The ${item:item-mint-bunch} hangs wilted by its twine, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready behind the ${item:item-lemonade-counter}, one pale and clear, one clouded green. The ${item:item-selection-note} is pinned to the shelf edge. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-vinegar-crates} stand behind you. The ${item:item-lemonade-duck-prints} freckle the dust by the counter. The way back south to the bread stall and the lane north up to the grape stall's hanging vine stay shut until the lemonade seller has told you why the duck refused her lemonade.
       variants:
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
-            Canvas shades the second stall in the lane, and the boards are damp with spilled lemonade. The ${npc:npc-lemonade-seller} keeps the stall, sleeves rolled, wiping the same glass ring twice and watching the lane. She opens before dawn with this stock, and her sour face has eased by one degree. A ${item:item-mint-bunch} hangs by its twine, leaves drooping. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready, one pale and clear, one clouded green.
+            The lemonade stall is serving again. The ${npc:npc-lemonade-seller} keeps the stall, sleeves rolled, and the queue moves forward with real buyers at the counter. Her sour face has eased by one degree.
 
-            The ${item:item-lemonade-counter} fronts the stall, scrubbed pale except where the jugs have stood. The seller's ${item:item-selection-note} is pinned to the shelf edge, and ${item:item-lemonade-duck-prints} freckle the dust by the counter. ${item:item-vinegar-crates} stand behind you, sharp on the air. South, the bread stall's oven glow warms the boards. North, the lane climbs to the grape stall's hanging vine.
+            A ${item:item-mint-bunch} hangs by its twine, leaves drooping, and the ${item:item-lemon-crate} holds mostly empty straw. The ${item:item-lemonade-counter} fronts the stall, with the ${item:item-plain-jug} and ${item:item-mint-jug} behind it, one pale and clear, one clouded green. The ${item:item-selection-note} is pinned to the shelf edge. The ${item:item-lemonade-duck-prints} freckle the dust by the counter, and the ${item:item-vinegar-crates} stand behind you, sharp on the air. South, the bread stall's oven glow warms the boards. North, the lane climbs to the grape stall's hanging vine.
+        - when: { kind: flag-set, flag: duck-observed-lemonade }
+          text: |-
+            The duck has waddled on up the lane, and the queue at the lemonade stall shuffles forward. The ${npc:npc-lemonade-seller} keeps the stall, sleeves rolled, wiping the same glass ring twice.
+
+            The ${item:item-mint-bunch} hangs wilted by its twine, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready behind the ${item:item-lemonade-counter}, one pale and clear, one clouded green. The ${item:item-selection-note} is pinned to the shelf edge. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-vinegar-crates} stand behind you. The ${item:item-lemonade-duck-prints} freckle the dust by the counter. South, the bread stall's oven glow warms the boards. North, the lane climbs to the grape stall's hanging vine.
     topicIds: [programming-constructs]
     exits:
-      - { direction: south, to: room-bread-stall }
-      - { direction: north, to: room-grape-stall }
+      - direction: south
+        to: room-bread-stall
+        conditions: [{ kind: flag-set, flag: duck-observed-lemonade }]
+        blockedText: >-
+          The lemonade seller plants a hand flat on the counter. 'Not so
+          fast. That duck asked me for grapes right in front of you. Before
+          you step back down the lane, hear why my lemonade did not please
+          him.'
+        stateText:
+          { shut: Shut until the lemonade seller has explained the refusal }
+      - direction: north
+        to: room-grape-stall
+        conditions: [{ kind: flag-set, flag: duck-observed-lemonade }]
+        blockedText: >-
+          The lemonade seller does not move from her counter. 'That duck
+          turned away from my jugs, and I've the reason why. Hear it before
+          you climb to the grape stall.'
+        stateText:
+          { shut: Shut until the lemonade seller has explained the refusal }
     score: 0
     authoring:
       interesting: >-
-        A cold lemonade stall where the mint has wilted, the lemons are
-        low and the plain and mint jugs wait for a choice.
+        A cold lemonade stall where the duck asks for grapes and waddles on,
+        the mint has wilted, the lemons are low and the plain and mint jugs
+        wait for a choice. Once he has moved on, the variant shows the
+        queue shuffling forward without him.
       clues:
         - The mint bunch hangs wilted with dark leaf edges.
         - The plain jug stands pale and clear beside the clouded mint jug.
@@ -197,10 +348,15 @@ rooms:
         life-gain seam, and a repeat sample adds nothing. The seller owns
         the variation guidance, the sample reaction and count two. Her
         sugar joke stays in her sample reaction topic in the npcs card.
+        Both exits are gated on duck-observed-lemonade, so the player
+        cannot climb to the grape stall or step back south until the
+        lemonade seller's selection account sets it. The default prose
+        names the shut ways, and the blocked texts and state note name the
+        refusal account.
       sensory: >-
-        Sight: canvas shade, jug rings on damp wood, clouded mint drink
-        beside pale plain lemonade. Sound: the lane's trade and the duck's
-        feet on the cobbles. Smell: lemon peel and stale mint. Texture:
+        Sight: queue stuck behind the duck, jug rings on damp wood, clouded
+        mint drink beside pale plain lemonade. Sound: the duck's demand and
+        waddle, the lane's trade. Smell: lemon peel and stale mint. Texture:
         cold glass, damp boards.
       spatial: >-
         Second stall in the lane, north of the bread stall and south of
@@ -209,34 +365,43 @@ rooms:
         the lane mouth. North to room-grape-stall, south to
         room-bread-stall.
       atmosphere: >-
-        Comic and whimsical, delivered deadpan. The duck refuses the
-        lemonade and asks for grapes while the seller defends the stock she
-        prepared before dawn.
+        Comic and whimsical, delivered deadpan. The duck asks her for grapes
+        and waddles on while the seller defends the stock she prepared
+        before dawn.
       motifs: >-
-        The crossed request, the two jugs, the wilted mint, the once-only
-        sample sting.
+        The duck's repeated demand, the stuck queue, the two jugs, the
+        wilted mint, the once-only sample sting.
       tone: >-
         Sour and dry, in the lemonade seller's short tart sentences.
       arcBeat: >-
         Turn beat of the lemonade line (N11): the mint condition is read
         from live stock and the plain branch is the one that can serve, so
-        the player turns from the duck's refusal to the jug choice.
+        the player turns from the duck's demand to the jug choice.
       teaching: >-
         Selection: the next instruction depends on a condition, with the
         wilted mint and the two jug outcomes as the worked example. The jug
         note carries the full explanation.
       readability: >-
-        Two paragraphs of about 171 words for a 12 year old reader, British
-        English. Every interactable is marked on first mention and the exits
-        stay plain.
+        About 160 words with newline dialogue on first entry, about 100
+        words once the duck has moved on and about 110 words for the
+        handover variant, for a 12 year old reader, British English. Every
+        interactable is marked on first mention and the exits stay plain.
 
   - id: room-grape-stall
     title: Grape Stall
     description:
       default: |-
-        Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} leans at the counter with a dark bunch balanced in one hand and a grape leaf fanning his brow with the other, every part of the display his own work since before dawn. 'Behold,' he declares, the whole lane his audience, 'a stall grown, picked and dressed by these hands alone, with no servant in sight.' At the stall edge ${npc:npc-market-duck} stamps one webbed foot, turns its head toward the lemonade side of the lane and refuses the grapes with a curt wing flick. ${item:item-grape-vine} hangs above in a warm tangle, and ${item:item-vine-bunch} swings from it on a short tied stem.
+        You reach the grape stall behind a third queue. At the front, the ${npc:npc-market-duck} plants his webbed feet and asks the ${npc:npc-grape-seller}:
 
-        The ${item:item-sample-grapes} wait on the front counter, loose and dusty, and the ${item:item-iteration-card} is pinned to the board beside them. ${item:item-grape-duck-prints} dent the dust by the south lane, and ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
+        'Hey! Got any lemonade?'
+
+        The seller's smile tightens. He has heard this before too.
+
+        'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
+
+        The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away. The queue waits.
+
+        The ${item:item-sample-grapes} sit on the front counter with the ${item:item-iteration-card} beside them. The ${item:item-grape-vine} hangs overhead, and the ${item:item-vine-bunch} swings from it on a tied stem. The ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain}. The ${item:item-grape-duck-prints} dent the dust by the south lane. South, the lane runs back down to the lemonade stall.
       variants:
         - when:
             kind: all
@@ -244,27 +409,35 @@ rooms:
               - { kind: flag-set, flag: handover-complete }
               - { kind: flag-set, flag: bunch-taken }
           text: |-
-            Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and trade moving again at last.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm. ${item:item-grape-vine} hangs above him in a warm tangle, its cut twine loop empty.
+            The grape stall is trading again, and the queue moves forward. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and trade moving again at last.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm.
 
-            The ${item:item-sample-grapes} sit on the front counter, loose and dusty, and the boards around them have been swept clean. ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down between the stalls to the lemonade stall.
+            The ${item:item-sample-grapes} sit on the front counter, and the ${item:item-grape-vine} hangs above him in a warm tangle, its cut twine loop empty. The ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain}. South, the lane runs back down between the stalls to the lemonade stall.
         - when:
             kind: all
             of:
               - { kind: flag-set, flag: handover-complete }
               - { kind: not, of: { kind: flag-set, flag: bunch-taken } }
           text: |-
-            Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall where trade moves again, and every grape in its place.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm. ${item:item-grape-vine} hangs above him in a warm tangle, its leaves stirring in the lane air.
+            The grape stall is trading again, and the queue moves forward. ${npc:npc-grape-seller} stands at the counter holding a grape up to the light, turning it like a jeweller before eating it. 'Behold,' he declares, the whole lane his audience, 'a stall where trade moves again, and every grape in its place.' A buyer with an empty basket waits at the corner, and he serves with a grand sweep of one arm.
 
-            The ${item:item-sample-grapes} sit on the front counter, loose and dusty, and the boards around them have been swept clean. ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
+            The ${item:item-sample-grapes} sit on the front counter, and the ${item:item-grape-vine} hangs above him in a warm tangle, its leaves stirring in the lane air. The ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain}. South, the lane runs back down between the stalls to the lemonade stall.
         - when:
             kind: all
             of:
               - { kind: flag-set, flag: bunch-taken }
               - { kind: not, of: { kind: flag-set, flag: handover-complete } }
           text: |-
-            Morning light falls through the heavy vine over the third stall, and its broad leaves shift shadows across the boards. The smell of crushed grapes hangs in the warm air around you. ${npc:npc-grape-seller} leans at the counter with a dark bunch balanced in one hand and a grape leaf fanning his brow with the other, the pyramid of dark grapes rebuilt and gleaming. 'Behold,' he declares, the whole lane his audience, 'a stall that provides, and a bunch gone to its errand.' At the stall edge ${npc:npc-market-duck} stamps one webbed foot, turns its head toward the lemonade side of the lane and refuses the grapes with a curt wing flick. ${item:item-grape-vine} hangs above in a warm tangle, its cut twine loop empty.
+            You reach the grape stall behind a third queue. At the front, the ${npc:npc-market-duck} plants his webbed feet and asks the ${npc:npc-grape-seller}:
 
-            The ${item:item-sample-grapes} wait on the front counter, loose and dusty, and the ${item:item-iteration-card} is pinned to the board beside them. ${item:item-grape-duck-prints} dent the dust by the south lane, and ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain} that covers the back street mouth. South, the lane runs back down to the lemonade stall.
+            'Hey! Got any lemonade?'
+
+            The seller's smile tightens. He has heard this before too.
+
+            'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
+
+            The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away. The queue waits.
+
+            The ${item:item-sample-grapes} sit on the front counter with the ${item:item-iteration-card} beside them. The ${item:item-grape-vine} hangs overhead in a warm tangle, its cut twine loop empty. The ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain}. The ${item:item-grape-duck-prints} dent the dust by the south lane. South, the lane runs back down to the lemonade stall.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-lemonade-stall }
@@ -278,8 +451,8 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        A theatrical grape stall under a real vine, with a sample bowl, a
-        tied bunch and the duck asking at the wrong stall.
+        A theatrical grape stall under a real vine, with the duck asking for
+        lemonade and refusing the grapes, a sample bowl and a tied bunch.
       clues:
         - The vine curtain hangs shut across the east mouth to the back street.
         - Boot prints head east into the shade behind the vine curtain.
@@ -296,8 +469,9 @@ rooms:
         not in this card.
       sensory: >-
         Sight: broad vine leaves, dark grapes, dust, the green curtain.
-        Sound: stamping webbed feet and the seller's declamations. Smell:
-        crushed grapes and dust. Texture: twine, warm leaves, mud.
+        Sound: the duck's repeated demand, stamping webbed feet and the
+        seller's declamations. Smell: crushed grapes and dust. Texture:
+        twine, warm leaves, mud.
       spatial: >-
         Third stall in the lane, north of the lemonade stall, under the
         vine. The counter faces south, the sample bowl and tasting card at
@@ -307,28 +481,30 @@ rooms:
         room-lemonade-stall.
       atmosphere: >-
         Comic and whimsical, delivered deadpan, with the seller's
-        theatrical register. The duck refuses grapes under a grape vine
-        while the seller declaims to the lane.
+        theatrical register. The duck asks for lemonade under a grape vine
+        and refuses the grapes while the seller declaims to the lane.
       motifs: >-
-        The crossed request, the sample count one, two, three, the tied
-        bunch, the curtain and the boot prints.
+        The duck's repeated demand, the sample count one, two, three, the
+        tied bunch, the curtain and the boot prints.
       tone: >-
         Flamboyant and dramatic in the seller's declamations, plain in his
-        teaching lines. The duck is nonverbal, all stamps, head turns and
-        wing flicks.
+        teaching lines. The duck speaks only his repeated demand, with
+        stamps, head turns and wing flicks as his physical beats.
       arcBeat: >-
         Confrontation beat of the grape line: true stock is crossed by the
-        duck's demand, and the counted sample loop proves the repeat before
-        the real bunch can be taken. After handover the seller serves a
-        buyer again, showing relief without a word about the duck.
+        duck's demand for lemonade, and the counted sample loop proves the
+        repeat before the real bunch can be taken. After handover the
+        seller serves a buyer again, showing relief without a word about
+        the duck.
       teaching: >-
         Iteration and counts: the tasting step repeats while the count stays
         below the set number, count = count + 1, and the loop ends when the
         count reaches three. The tasting card carries the full explanation.
       readability: >-
-        Two paragraphs per variant, about 150 to 190 words, for a 12 year
-        old reader, British English. Every interactable is marked on first
-        mention and the exits stay plain.
+        About 130 words with newline dialogue for the default and the
+        bunch-taken variant, and about 115 words for the two handover
+        variants, for a 12 year old reader, British English. Every
+        interactable is marked on first mention and the exits stay plain.
 
   - id: room-back-street-hide
     title: Shady Office
@@ -561,7 +737,8 @@ items:
         in the npcs card, not here.
       interesting: >-
         The duck's route made visible in the flour. The prints set no flag
-        and sit by the cart, where the duck blocks the delivery.
+        and show where he came in from the lane to ask for grapes at the
+        counter.
 
   - id: item-lemonade-duck-prints
     name: lemonade duck prints
@@ -584,8 +761,8 @@ items:
         flag. duck-observed-lemonade is produced by the lemonade seller
         topic in the npcs card, not here.
       interesting: >-
-        The duck's route made visible. The prints circle the counter while
-        the duck refuses the lemonade, and they set no flag.
+        The duck's route made visible. The prints circle the counter where
+        he asks for grapes and refuses the lemonade, and they set no flag.
 
   - id: item-grape-duck-prints
     name: grape duck prints
@@ -609,9 +786,9 @@ items:
         flag. duck-observed-grape is produced by the grape seller topic
         in the npcs card, not here.
       interesting: >-
-        The duck's route made visible at the stall where it refuses
-        grapes. The prints set no flag and stay in the dust in every
-        state where they appear.
+        The duck's route made visible at the stall where he refuses
+        grapes and asks for lemonade. The prints set no flag and stay in
+        the dust in every state where they appear.
 
   - id: item-dough-peg
     name: dough ticket

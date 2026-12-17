@@ -10203,6 +10203,34 @@
       }
     },
     {
+      "id": "content_duck_observed_bread",
+      "label": "duck-observed-bread",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L46",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-4-1-programming-constructs/npcs.yaml",
+        "area_id": "1-4-1-programming-constructs",
+        "namedBy": "isActive"
+      }
+    },
+    {
+      "id": "content_duck_observed_lemonade",
+      "label": "duck-observed-lemonade",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L47",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "1-4-1-programming-constructs/npcs.yaml",
+        "area_id": "1-4-1-programming-constructs",
+        "namedBy": "isActive"
+      }
+    },
+    {
       "id": "content_back_street_open",
       "label": "back-street-open",
       "source_file": "src/content/authored/conversation-topics.ts",
@@ -10256,34 +10284,6 @@
         "card_path": "1-2-1-data-representation/npcs.yaml",
         "area_id": "1-2-1-data-representation",
         "namedBy": "effects"
-      }
-    },
-    {
-      "id": "content_duck_observed_bread",
-      "label": "duck-observed-bread",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L46",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-4-1-programming-constructs/npcs.yaml",
-        "area_id": "1-4-1-programming-constructs",
-        "namedBy": "isActive"
-      }
-    },
-    {
-      "id": "content_duck_observed_lemonade",
-      "label": "duck-observed-lemonade",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L47",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "1-4-1-programming-constructs/npcs.yaml",
-        "area_id": "1-4-1-programming-constructs",
-        "namedBy": "isActive"
       }
     },
     {
@@ -12293,7 +12293,26 @@
       "metadata": {
         "direction": "south",
         "targetRoomId": "room-vine-archway",
-        "preconditions": []
+        "preconditions": [
+          {
+            "kind": "flag-set",
+            "flag": "duck-observed-bread"
+          }
+        ],
+        "blockedText": "The baker holds up a floury hand. 'Hold on, mind. You heard that duck ask me for grapes. You'll hear why he would not touch my bread before you wander back.'"
+      }
+    },
+    {
+      "source": "content_room_bread_stall",
+      "target": "content_duck_observed_bread",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "duck-observed-bread"
       }
     },
     {
@@ -12307,7 +12326,13 @@
       "metadata": {
         "direction": "north",
         "targetRoomId": "room-lemonade-stall",
-        "preconditions": []
+        "preconditions": [
+          {
+            "kind": "flag-set",
+            "flag": "duck-observed-bread"
+          }
+        ],
+        "blockedText": "The baker taps the counter. 'Hear why that duck turned from my bread first, then follow him up the lane.'"
       }
     },
     {
@@ -12321,7 +12346,26 @@
       "metadata": {
         "direction": "south",
         "targetRoomId": "room-bread-stall",
-        "preconditions": []
+        "preconditions": [
+          {
+            "kind": "flag-set",
+            "flag": "duck-observed-lemonade"
+          }
+        ],
+        "blockedText": "The lemonade seller plants a hand flat on the counter. 'Not so fast. That duck asked me for grapes right in front of you. Before you step back down the lane, hear why my lemonade did not please him.'"
+      }
+    },
+    {
+      "source": "content_room_lemonade_stall",
+      "target": "content_duck_observed_lemonade",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "duck-observed-lemonade"
       }
     },
     {
@@ -12335,7 +12379,13 @@
       "metadata": {
         "direction": "north",
         "targetRoomId": "room-grape-stall",
-        "preconditions": []
+        "preconditions": [
+          {
+            "kind": "flag-set",
+            "flag": "duck-observed-lemonade"
+          }
+        ],
+        "blockedText": "The lemonade seller does not move from her counter. 'That duck turned away from my jugs, and I've the reason why. Hear it before you climb to the grape stall.'"
       }
     },
     {
@@ -23454,32 +23504,6 @@
     },
     {
       "source": "content_topic_duck_default",
-      "target": "content_room_bread_stall",
-      "relation": "requires-room",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L91",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "in-room",
-        "roomId": "room-bread-stall"
-      }
-    },
-    {
-      "source": "content_topic_duck_default",
-      "target": "content_room_lemonade_stall",
-      "relation": "requires-room",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L91",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "in-room",
-        "roomId": "room-lemonade-stall"
-      }
-    },
-    {
-      "source": "content_topic_duck_default",
       "target": "content_room_grape_stall",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -32592,7 +32616,7 @@
       "metadata": {
         "effectKind": "move-player",
         "roomId": "room-vine-archway",
-        "reason": "returned to the vine archway after the duck demand loop"
+        "reason": "returned to the market square after the duck demand loop"
       }
     },
     {
@@ -35239,7 +35263,7 @@
       "metadata": {
         "effectKind": "move-player",
         "roomId": "room-vine-archway",
-        "reason": "A failed attempt sends you back to the vine archway at the lane mouth."
+        "reason": "A failed attempt sends you back to the market square at the lane mouth."
       }
     },
     {
@@ -35342,7 +35366,7 @@
       "metadata": {
         "effectKind": "move-player",
         "roomId": "room-vine-archway",
-        "reason": "A failed attempt sends you back to the vine archway at the lane mouth."
+        "reason": "A failed attempt sends you back to the market square at the lane mouth."
       }
     },
     {
@@ -36408,6 +36432,45 @@
       "metadata": {
         "conditionKind": "has-item",
         "itemId": "item-bale-cord"
+      }
+    },
+    {
+      "source": "content_room_vine_archway",
+      "target": "content_handover_complete",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "handover-complete"
+      }
+    },
+    {
+      "source": "content_room_vine_archway",
+      "target": "content_duck_observed_lemonade",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "duck-observed-lemonade"
+      }
+    },
+    {
+      "source": "content_room_vine_archway",
+      "target": "content_duck_observed_bread",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "duck-observed-bread"
       }
     },
     {

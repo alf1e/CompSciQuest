@@ -619,7 +619,7 @@ The Market Lane's cards are the seven files under
 (`quest-market-lane`) is the ordered reading view; scene prose is cited from
 `npm run content:render -- 1-4-1-programming-constructs --player-facing` and,
 where a step is named below, `--step <step-id> --player-facing`. The area's
-`startRoomId` is `room-vine-archway`, titled Vine Archway. On the canonical
+`startRoomId` is `room-vine-archway`, titled Market Square. On the canonical
 path the Market Lane is played after §2 step 20 and before §6 step 19: from
 `room-network-hub` take `north` to `room-1-4-concourse` and `north` again
 through the open vine archway. Returning south reaches the hub again.
@@ -648,15 +648,17 @@ before the end state, and §6 step 34 remains the whole-game win step.
 
 ### 7.2 Ordered path, continued (steps 35–54)
 
-- **35 — House of Wisdom and the lane mouth** (`step-enter-vine-archway`).
+- **35 — House of Wisdom and the Market Square** (`step-enter-vine-archway`).
   From `room-network-hub`, `north` → `room-1-4-concourse` (The House of
   Wisdom), then `north` through the open archway → `room-vine-archway` (area
-  change; the area's `startRoomId`). The room prints the `Covered here`
-  signpost. Exits: `south` back to the concourse, `north` to the bread stall.
-  No gate. Scene: `--step step-enter-vine-archway`.
+  change; the area's `startRoomId`, titled Market Square). The room prints the
+  `Covered here` signpost. Its variants show the duck at the lemonade stall,
+  at the grape stall, or trade moving after `handover-complete`. Exits:
+  `south` back to the concourse, `north` to the bread stall. No gate. Scene:
+  `--step step-enter-vine-archway`.
 - **36 — Bread stall and the crossed request** (`step-bread-duck-observation`).
   `north` → `room-bread-stall`. Talk to `npc-bread-seller`:
-  `topic-bread-seller-sequence-pass` "(Why does the duck refuse your bread?)"
+  `topic-bread-seller-sequence-pass` "(Why did the duck refuse your bread?)"
   sets `duck-observed-bread`. Examine `item-bread-duck-prints`; the ticket
   post (`scenery-bread-ticket-post`, aliases ticket post, order post, post,
   tickets and order tickets), recipe card and stall fixtures stand in the
@@ -665,26 +667,39 @@ before the end state, and §6 step 34 remains the whole-game win step.
   set. `topic-bread-seller-quiz-waiting` is the rotating waiting line until
   all three stalls are observed. `topic-bread-seller-give-bunch`,
   `topic-bread-seller-show-bunch` and `topic-bread-seller-default` are
-  reachable here. No gate.
+  reachable here. On first entry the room shows the duck's exchange. Both
+  exits, north to `room-lemonade-stall` and south to `room-vine-archway`,
+  require `duck-observed-bread`, with `blockedText` in the baker's voice and
+  `stateText` `Shut until the baker has explained the refusal`. The account
+  opens them;
+  later entries show the stall after the duck has waddled on.
   Scene: `--step step-bread-duck-observation`.
 - **37 — Lemonade stall** (`step-lemonade-duck-observation`). `north` →
-  `room-lemonade-stall`. `topic-lemonade-seller-selection-pass` "(Why does
+  `room-lemonade-stall`. `topic-lemonade-seller-selection-pass` "(Why did
   the duck refuse your lemonade?)" sets `duck-observed-lemonade`. Examine
   `item-lemonade-duck-prints`; `item-mint-bunch`, `item-lemon-crate`,
   `item-plain-jug`, `item-mint-jug`, `item-lemonade-counter` and
   `item-selection-note` are in the room. `topic-lemonade-seller-give-bunch`,
   `topic-lemonade-seller-show-bunch` and `topic-lemonade-seller-default` are
-  reachable here. No gate.
+  reachable here. On first entry the room shows the duck's exchange. Both
+  exits, north to `room-grape-stall` and south to `room-bread-stall`,
+  require `duck-observed-lemonade`, with `blockedText` in the seller's voice
+  and `stateText` `Shut until the lemonade seller has explained the refusal`.
+  The account opens them; later entries show the stall after the duck has
+  waddled on.
   Scene: `--step step-lemonade-duck-observation`.
 - **38 — Grape stall and the duck warning** (`step-grape-duck-observation`).
-  `north` → `room-grape-stall`. `topic-grape-seller-duck-pass` "(Why does
-  the duck refuse your grapes?)" sets `duck-observed-grape`. Then
-  `topic-grape-seller-duck-warning` "(Should I try to reason with the duck?)"
-  sets `duck-warning-heard`, the pre-trigger warning for the duck hazard. The
-  stall's vine, bunch, samples, tasting card, prints and curtain are in the
-  room. `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch` and
-  `topic-grape-seller-default` are reachable here, as are `topic-duck-give-refusal` and
-  `topic-duck-show-refusal` on the duck. No gate.
+  `north` → `room-grape-stall` (the lemonade north exit opens at step 37).
+  `topic-grape-seller-duck-pass` "(Why does the duck refuse your grapes?)"
+  sets `duck-observed-grape`. Then `topic-grape-seller-duck-warning`
+  "(Should I try to reason with the duck?)" sets `duck-warning-heard`, the
+  pre-trigger warning for the duck hazard. The stall's vine, bunch, samples,
+  tasting card, prints and curtain are in the room.
+  `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch` and
+  `topic-grape-seller-default` are reachable here, as are
+  `topic-duck-give-refusal` and `topic-duck-show-refusal` on the duck. The
+  grape stall's south exit is ungated; its east exit is gated by
+  `back-street-open`.
   Scene: `--step step-grape-duck-observation`.
 - **39 — The duck demand loop (optional hazard)** (`step-duck-demand-loop`).
   `talk-to duck`: `topic-duck-demand-one` "(What do you want?)" sets
@@ -695,7 +710,9 @@ before the end state, and §6 step 34 remains the whole-game win step.
   `topic-duck-walk-away` "(Walk away from the duck.)" and
   `topic-duck-default` "(Duck?)". Choosing `topic-duck-frustration-final`
   sets `duck-hazard-fired` and triggers `hazard-duck-demand-loop` once: its
-  message, −1 life and move to `room-vine-archway`. `topic-duck-walk-away`
+  message, −1 life and move to `room-vine-archway`. The bread and lemonade
+  exits are already open on that return because `duck-observed-bread` and
+  `duck-observed-lemonade` are set. `topic-duck-walk-away`
   exits the node and is active until `duck-loop-3`; the canonical path leaves
   by it and loses no life. After the handover the duck is absent from the
   grape stall and unaddressable there.
@@ -837,8 +854,9 @@ confirmed`; `puzzle-lemonade-variation` (requires
   Scene: `--step step-market-cabinet`.
 
 **Aftermath (reachable in play, not quest steps).** After step 53 the room
-variants at the three stalls and the office switch to their `handover-complete`
-texts; the duck is absent from the grape stall and unaddressable there; the
+variants at the three stalls, the Market Square and the office switch to their
+`handover-complete` texts; the duck is absent from the grape stall and
+unaddressable there; the
 sellers' `give-bunch` and `show-bunch` topics become inactive. On the walk
 back south the once topics `topic-bread-seller-relief`,
 `topic-lemonade-seller-relief` and `topic-grape-seller-relief` answer
@@ -854,6 +872,8 @@ Headline gates; full conditions are in the cards.
 | Gate                                   | Condition                                                                                                          | Satisfied at                                         |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | Archway entry to the lane              | none                                                                                                               | step 35                                              |
+| Bread stall exits                      | north to `room-lemonade-stall` and south to `room-vine-archway` both require `duck-observed-bread`                 | step 36 (opens both)                                 |
+| Lemonade stall exits                   | north to `room-grape-stall` and south to `room-bread-stall` both require `duck-observed-lemonade`                  | step 37 (opens both)                                 |
 | Bread ticket ticks                     | `peg-dough-set`, then `peg-oven-set` (`peg-dough-set`), then `peg-cart-set` (both) via `item-loaf-paddle`          | steps 42                                             |
 | `puzzle-bread-peg-order`               | `bread-pegs-introduced` AND all three peg flags                                                                    | step 42                                              |
 | Lemonade variation                     | `lemonade-condition-introduced` AND `lemonade-variation-confirmed` via `item-plain-jug` on the counter             | step 43                                              |
@@ -885,14 +905,14 @@ same order as the quest steps.
 | `room-vine-archway` (area `startRoomId`)                      | step 35                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `room-bread-stall`, `room-lemonade-stall`, `room-grape-stall` | steps 36–38, revisited 40–49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `room-back-street-hide` (Shady Office), `room-market-cabinet` | steps 50–53, 54                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Exits                                                         | archway south/north and lane south/north ungated at steps 35–38; grape stall east gated by `back-street-open` (step 48, used 50); hide east gated by `handover-complete` (step 53, used 54); west returns from hide and cabinet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Exits                                                         | archway south/north ungated at step 35; bread stall north and south both gated by `duck-observed-bread` (set at step 36; open for steps 37–49 and on hazard or quiz returns); lemonade stall north and south both gated by `duck-observed-lemonade` (set at step 37; open for steps 38–49 and on hazard or quiz returns); grape stall south ungated; grape stall east gated by `back-street-open` (step 48, used 50); hide east gated by `handover-complete` (step 53, used 54); west returns from hide and cabinet                                                                                                                                                                                                                                                                      |
 | Scenery                                                       | `scenery-bread-ticket-post` (aliases include ticket post, tickets and post) at the bread stall, examine-only, steps 36–49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Items (29 declared)                                           | bread room: `item-bread-duck-prints`, `item-dough-peg`, `item-oven-peg`, `item-cart-peg`, `item-loaf-paddle`, `item-bread-oven`, `item-dough-trough`, `item-loaf-shelf`, `item-delivery-cart`, `item-flour-sacks`, `item-sequence-recipe-card` (steps 36, 41–42, 46); lemonade room: `item-lemonade-duck-prints`, `item-mint-bunch`, `item-lemon-crate`, `item-plain-jug`, `item-mint-jug`, `item-lemonade-counter`, `item-vinegar-crates`, `item-selection-note` (steps 37, 43–44, 47); grape room: `item-vine-bunch`, `item-sample-grapes`, `item-grape-vine`, `item-grape-duck-prints`, `item-vine-curtain`, `item-boot-prints`, `item-iteration-card` (steps 38, 45, 48–50); cabinet room: `item-market-cabinet` with contents `item-wax-grapes` and `item-taxidermy-duck` (step 54) |
 | `npc-bread-seller` and its topics                             | `topic-bread-seller-sequence-pass` step 36; `topic-bread-seller-quiz-waiting` before step 40 and `topic-bread-seller-quiz-early` step 40; `topic-bread-seller-pegs` step 41; `topic-bread-seller-count-one` step 46; `topic-bread-seller-give-bunch`, `topic-bread-seller-show-bunch`, `topic-bread-seller-default` steps 36–49; `topic-bread-seller-relief` aftermath after step 53                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `npc-lemonade-seller` and its topics                          | `topic-lemonade-seller-selection-pass` step 37; `topic-lemonade-seller-variation-guidance` step 43; `topic-lemonade-seller-sample-reaction` step 44; `topic-lemonade-seller-count-two` step 47; `topic-lemonade-seller-give-bunch`, `topic-lemonade-seller-show-bunch`, `topic-lemonade-seller-default` steps 37–49; `topic-lemonade-seller-relief` aftermath                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `npc-grape-seller` and its topics                             | `topic-grape-seller-duck-pass` step 38; `topic-grape-seller-duck-warning` step 38; `topic-grape-seller-sample-one`, `topic-grape-seller-sample-two`, `topic-grape-seller-sample-three`, `topic-grape-seller-sample-complete`, `topic-grape-seller-bunch-ready` step 45; `topic-grape-seller-count-three` step 48; `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch`, `topic-grape-seller-default` steps 38–49; `topic-grape-seller-relief` aftermath                                                                                                                                                                                                                                                                                                                      |
 | `npc-rogue-value` and its topics                              | `topic-rogue-value-iteration`, `topic-rogue-value-count`, `topic-rogue-value-meaning` step 51; `topic-rogue-value-final-quiz` step 52; `topic-rogue-value-give-bunch` step 53; `topic-rogue-value-promise-confirmation` after step 53; `topic-rogue-value-give-early-formal`, `topic-rogue-value-give-early-quiz`, `topic-rogue-value-default` steps 50–52                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `npc-market-duck`, `node-duck-demand` and duck topics         | `topic-duck-default` steps 36–38; `topic-duck-give-refusal` and `topic-duck-show-refusal` steps 38–39; `topic-duck-demand-one` step 39; `node-duck-demand` holds `topic-duck-demand-two`, `topic-duck-demand-three`, `topic-duck-frustration-final`, `topic-duck-walk-away`, `topic-duck-default`; unaddressable after handover                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `npc-market-duck`, `node-duck-demand` and duck topics         | `topic-duck-default` steps 38–39; `topic-duck-give-refusal` and `topic-duck-show-refusal` steps 38–39; `topic-duck-demand-one` step 39; `node-duck-demand` holds `topic-duck-demand-two`, `topic-duck-demand-three`, `topic-duck-frustration-final`, `topic-duck-walk-away`, `topic-duck-default`; unaddressable after handover                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Quizzes                                                       | `quiz-bread-early` step 40; `quiz-rogue-final` step 52                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Puzzles and PDG                                               | `puzzle-bread-peg-order` step 42; `puzzle-lemonade-variation` step 43; `puzzle-grape-sample-count` step 45; `puzzle-market-count-route` step 49; `puzzle-rogue-handover` step 53. Chain: peg order → lemonade variation → grape sample count → market count route → rogue handover                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Hazard trigger                                                | `hazard-duck-demand-loop` at step 39 if `topic-duck-frustration-final` is chosen after `duck-loop-3`; once, −1 life, move to `room-vine-archway`; avoided on the canonical path by `topic-duck-walk-away`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |

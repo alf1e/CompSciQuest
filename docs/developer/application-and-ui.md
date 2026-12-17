@@ -1019,14 +1019,15 @@ Guardrails:
 
 Where each format belongs:
 
-- **Room description:** paragraphs by default; ID markers for interactables and
+- **Room description:** paragraphs, with dialogue on separate lines or
+  paragraphs where it aids readability; ID markers for interactables and
   scenery markers, with `**bold**` scenery as the unmigrated-prose form; inline
   code sparingly; authored headings start at `###`. Keep the presumption against
   lists: a flat list with one idea per item is allowed only where it genuinely
   improves clarity, such as where the alternative would be a comma-separated
   run or a series of very short sentences. The allowance applies to every room
   description. No tables, fences or links. The
-  [N8](areas.md#write-the-room-first) length limit still applies.
+  [N8](areas.md#write-the-room-first) word-count rule still applies.
 - **Generated location line:** no paragraphs; `**Direction:**` labels, a plain
   destination and an optional italic note. It is an index, not prose, so italic
   here is not a way through. No inline code, lists, tables, fences or links.
