@@ -488,3 +488,13 @@ findings for an absent or unresolved card and the parse findings for an
 unparseable `quests.yaml`. An authored empty `quests:` list instead renders
 `# <area-id>` and `No quests authored for this area.`; a slice flag against
 it fails as an unknown slice ID.
+
+### Post-merge regeneration
+
+`.husky/post-merge` regenerates the reading views after a local merge. It
+visits every area under `docs/content/` that owns a `quests.yaml` and writes
+`<area>/full-render.md` and `<area>/player-facing-render.md`, each formatted
+with Prettier. Areas without a `quests.yaml` are skipped. The hook runs on
+local merges only: a merge made on GitHub does not run local hooks, and CI
+does not generate these files. Generated files appear as working-tree
+changes for review and commit.
