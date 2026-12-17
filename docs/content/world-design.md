@@ -118,8 +118,9 @@ a de facto gate clue, and gate clues must not carry the arc.
 there, a player can say what is wrong with this place and why they should care,
 without being told what the first gate wants.
 
-An unbuilt area records its arc in its topic file at the design stage, before
-any card is briefed. A built area records it in the area card's
+An unbuilt area records its arc in the framework quests card created after
+Gate 0 and its zone design in its topic file at the design stage, before any
+other card is briefed. A built area records it in the area card's
 `definition.authoring` (an `arc:` note beside `pillar:`); the generator drops
 `authoring:` wholesale (D4), so no runtime shape changes.
 

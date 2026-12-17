@@ -2,9 +2,11 @@
 
 Content writing uses three layers: the single `writer` body plus one skill per
 kind, loaded one at a time; one contract document per kind owning every rule
-for that kind; and cross-cutting documents holding only shared rules. This doc
-owns the structure and templates; the
-[style guide](documentation-style-guide.md) owns general writing rules.
+for that kind; and cross-cutting documents holding only shared rules. The
+editor's workflow skills follow the same ownership split: its body holds
+always-on limits and routes phases to editor workflow skills. This doc owns the
+structure and templates; the [style guide](documentation-style-guide.md) owns
+general writing rules.
 
 ## The three layers
 
@@ -44,11 +46,33 @@ its kind at each pass, citing the contract-doc rules those criteria rest on.
 Skills do not restate the pass definitions, so they inherit the rewrite rule
 from the writer body.
 
+## Editor workflow skills
+
+The `content-editor` body keeps only always-on rules: hard limits, records and
+precedence, rule owners, finding tools, the workflow map, per-task status files
+and escalation. It routes phases to the editor workflow skills in
+`.agents/skills/`:
+
+| Skill                     | Phase                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `content-design`          | Gate 0, the five W1–W2 design stages and the topic-file lifecycle                                                           |
+| `writer-briefing`         | Writer briefs for design ideation, Pass 4 and Pass 6                                                                        |
+| `thin-cards`              | Passes 1–3: area structure, thin cards, terse prose and design review                                                       |
+| `playable-and-enrichment` | Pass 4 playable content and optional Pass 6 enrichment                                                                      |
+| `full-review-handoff`     | Pass 5 full review, trace, coverage and W6 handoff                                                                          |
+| `review-and-acceptance`   | Findings, deletion test, approval gate, focused revision, acceptance and playtest dispatch                                  |
+| `quest-writing`           | `quests.yaml`, the area's first card after Gate 0, fleshed out at Pass 2 ([quests.md §10](quests.md#10-authoring-workflow)) |
+
+`quest-writing` is the editor's kind skill, not a writer skill. Editor phase
+skills own procedure only: they link the owning contract docs and carry the
+phase checklist or finish conditions. A rule table stays in its contract doc,
+and the editor body remains the always-on boundary.
+
 ## Ideation briefs
 
 The editor runs the area design stages
-([`content-editor.md`](../../agents/content-editor.md#design-stages-w1w2)) and
-briefs the writer with the stage's skill. The writer body owns the ideation
+([content-design skill](../../.agents/skills/content-design/SKILL.md#design-stages-w1w2))
+and briefs the writer with the stage's skill. The writer body owns the ideation
 rule (`agents/writer.md`, "Ideation briefs") — no output path, no edits, no ID
 allocation; the editor curates, the user selects, the editor pins. Skills do
 not restate it. A stage may depend on an earlier one (the profile stage

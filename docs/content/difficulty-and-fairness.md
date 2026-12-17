@@ -206,7 +206,7 @@ reachability, and a W7 content playability and effectiveness review for runtime
 behaviour, difficulty and fairness against this document
 ([content-toolchain.md §4](../developer/content-toolchain.md#4-validation);
 [content-editor.md](../../agents/content-editor.md) Pass 5 and
-[Playtest dispatch](../../agents/content-editor.md#playtest-dispatch)).
+[Playtest dispatch](../../.agents/skills/review-and-acceptance/SKILL.md#playtest-dispatch)).
 
 - A W7 content playability and effectiveness review assesses runtime behaviour,
   difficulty and fairness against this document.

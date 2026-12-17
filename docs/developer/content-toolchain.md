@@ -152,9 +152,11 @@ graph to find declared topics and never invent one.
 Cards and `spec-topics.yaml` are the record of what the game does. A card's
 `authoring:` block is the canonical home for the intent implemented in it
 (role, voice, area detail, fairness and evidence notes).
-`docs/content/topics/<spec-section>.md` holds approved zone design only until
-the area's first card exists; after that the card wins and a topic file is not
-a second copy of card prose, IDs, flags, hint levels or profiles.
+`docs/content/topics/<spec-section>.md` holds approved zone design until the
+area's quests card is fleshed out at the Pass 2 thin-card stage; the framework
+quests card created after Gate 0 does not retire it. After that the cards win
+and a topic file is not a second copy of card prose, IDs, flags, hint levels
+or profiles.
 `world-design.md` holds only material true across the whole game.
 
 When sources disagree, resolve in this order:
@@ -165,7 +167,8 @@ When sources disagree, resolve in this order:
    `docs/content/spec-topics.yaml`.
 3. Implemented content and intent → the owning YAML card.
 4. Game-wide narrative frame → `docs/content/world-design.md`.
-5. Zone design for an area with no cards → the owning topic file.
+5. Zone design until the area's quests card is fleshed out at Pass 2 → the
+   owning topic file.
 6. Data shape, runtime behaviour and authoring practice → the subsystem
    documents and `shared-rules.md`; creative choices → the owning card's
    `authoring:` block.
@@ -210,7 +213,10 @@ generation before validation passes) is stated in §4.
 Refusal is all-or-nothing: if any target exists, nothing is written and the
 refused files are listed, unless `--force` is given. The rooms card seeds
 `todo` placeholders for names, descriptions and a start room; the other six
-are empty collections annotated with their required fields and rule IDs.
+are empty collections annotated with their required fields and rule IDs. A
+new area whose framework `quests.yaml` already exists creates its other cards
+at Pass 2 in the contract card formats rather than rerunning the scaffold over
+it.
 
 Two optional flags describe a world explicitly:
 
@@ -373,7 +379,7 @@ keeping a topic's optional binding.
 
 | Artefact                                                | Owner                                                                             |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `docs/content/<area-id>/*.yaml` cards                   | `writer` via `content-editor`                                                     |
+| `docs/content/<area-id>/*.yaml` cards                   | `writer` via `content-editor`; `quests.yaml` by `content-editor`                  |
 | `docs/content/spec-topics.yaml` coverage facts          | `content-editor`; `docs` may edit the file, never the coverage decision           |
 | `docs/content/**` documentation                         | `docs`                                                                            |
 | `tools/content/**`                                      | `code-implementer`                                                                |

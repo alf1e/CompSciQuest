@@ -21,7 +21,7 @@ under [review labels](content-toolchain.md#review-labels).
 The puzzle goals are settled and pinned before the cast and the key items are
 designed, so the card's requirements name an action that exists by the time it
 is written. See the
-[design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
+[design stages](../../.agents/skills/content-design/SKILL.md#design-stages-w1w2).
 
 Apply the rules in this reading order: N7; N6 and
 [P1/P2](coverage-rules.md#p1-topic-registration); action flags (§3); canonical

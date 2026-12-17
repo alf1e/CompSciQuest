@@ -28,7 +28,7 @@ N1/N2/N3/N11; D2/D3/D4. N3 is owned by
 favour of the rule earlier in that order.
 
 A brief missing the premise items listed under design stages (W1) in
-[content-editor.md](../../agents/content-editor.md#design-stages-w1w2) is
+[content-design skill](../../.agents/skills/content-design/SKILL.md#design-stages-w1w2) is
 `BLOCKED` (§9.2).
 
 | ID  | Test                   | MUST                                                                                                                                                 | SHOULD                                                                                                                           | MUST NOT                                                                   | Related |

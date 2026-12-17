@@ -21,7 +21,7 @@ an update here. Section-level ownership is in the owns lines in
 | Persistence                                   | `storage-schema.md`                                                           |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md`                                                             |
 | Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md`, `quests.md` (draft quest card contract) — each owns its kind's authoring rules |
-| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `agents/content-editor.md`, reviewer rubrics in `agents/content-critic.md`, `agents/pck-reviewer.md` and `agents/narrative-reviewer.md` |
+| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `agents/content-editor.md` and its phase skills under `.agents/skills/`, reviewer rubrics in `agents/content-critic.md`, `agents/pck-reviewer.md` and `agents/narrative-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
 | Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); coverage rules in `coverage-rules.md`                             |
 | Documentation writing rules                   | `docs/developer/documentation-style-guide.md`                                 |

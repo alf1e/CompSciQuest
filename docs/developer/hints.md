@@ -10,7 +10,7 @@ Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 
 A ladder is designed last, after the puzzle or quiz it targets is pinned,
 where it targets one. See the
-[design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
+[design stages](../../.agents/skills/content-design/SKILL.md#design-stages-w1w2).
 
 Rule map: [write the ladder first](#write-the-ladder-first),
 [card format](#6-card-format), [review checks](#7-reviewer-and-playtest-checks)

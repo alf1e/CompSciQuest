@@ -91,8 +91,7 @@ express is a design smell to surface in review, not a field to add.
 
 ## 3. Card envelope
 
-One `quests.yaml` per area, beside the area's existing cards in
-`docs/content/<area-id>/`. The envelope follows
+One `quests.yaml` per area at `docs/content/<area-id>/`. The envelope follows
 [content-toolchain.md §2](content-toolchain.md#2-authoring-format), with one
 difference: spec topics live on each quest node as `specTopics:` (§4),
 because one file may hold several quests serving different topics.
@@ -121,6 +120,12 @@ be accepted while its file is absent (§10).
 The quest root carries the whole arc. Fields are written in this order:
 `premise`, then `goal`, then `outline`, then the three arc points. The
 renderer prints them in the same order.
+
+The framework card created after Gate 0 (§10) carries the root arc and a loose
+subplot outline. It omits the root `room`, `specTopics`, `teaching` and
+`completesWith` until the design stages pin them, and validation starts when
+the card is fleshed out at the thin-card stage (§9); the rules below state the
+fleshed-out card.
 
 | Field           | Required             | Rule                                                                                                 |
 | --------------- | -------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -1064,8 +1069,14 @@ A tenth authoring-only gate, `quest-content`, runs inside
 card generates nothing. Severity labels follow
 [content-toolchain.md](content-toolchain.md#review-labels).
 
-Errors at every status, including `draft`. The `quest-content` gate owns every
-rule below except the topic `strategy` shape:
+The framework card created after Gate 0 (§10) is not run through this gate
+until the Pass 2 thin-card stage. While it is a framework, required root and
+step fields may be missing or blank and refs stay empty; from the thin-card
+stage onward the rules below apply in full.
+
+Errors at every validated status, including `draft` once the card is fleshed
+out. The `quest-content` gate owns every rule below except the topic
+`strategy` shape:
 
 - A blank `title`, root narrative field, or group, chain or step `outline`,
   or a missing or invalid `narrativePoint` value.
@@ -1119,7 +1130,7 @@ Warnings:
 
 - An absent `quests.yaml` for an area that has cards (§3). Distinct from an
   authored empty list, which is an error case above.
-- `status: draft` with unfilled refs. Draft is the skeleton phase (§10), so
+- `status: draft` with unfilled refs. Draft is the framework phase (§10), so
   the reviewed-status errors on refs completeness, `completesWith`
   resolution and `teaching` warn at draft until the card is reviewed.
 - A room, item, scenery, actor, actor state, topic or node not referenced
@@ -1136,46 +1147,55 @@ Warnings:
 
 ## 10. Authoring workflow
 
-Authoring runs outline-first, in three states matching the card `status`:
+Authoring runs outline-first. The area's `quests.yaml` is its first card: the
+editor creates it as a framework immediately after Gate 0 approval and before
+the design stages, then fleshes it out at Pass 2. The three states match the
+card `status`:
 
-1. **Skeleton (`draft`).** Write the quest root fields in order (`title`,
-   `premise`, `goal`, `outline`, arc fields, `room`, `specTopics`), plus
-   `completesWith` once the puzzle or quiz IDs are allocated, and the group,
-   chain and step trace with `id` and `outline` per node, `narrativePoint`
-   authored where §5 requires it, and `room` where it differs from the
-   inherited room. Refs stay
-   empty, so `completesWith` resolution and
-   `teaching` are warnings at this status (§9). The skeleton is reviewed as
-   a story arc: premise poses a problem the goal resolves, step outlines
-   trace a believable route from starting point through midpoint to
-   payoff, and sequence seams are caught before any artefact is linked.
-   For a new area the skeleton is a design-stage output beside the puzzle
-   goals it shapes. For an existing area it is derived from the accepted
-   cards and the walkthrough trace.
-2. **Refs filled (`reviewed`).** Fill `refs` per step and the root
-   `teaching` from the cards. The gate's reviewed-status errors apply.
-   Briefs for kind writers carry the rendered sections for their steps
-   plus the root fields, never the whole area render.
+1. **Framework (`draft`).** Immediately after Gate 0 approval, before design
+   stage 1, create `quests.yaml` using the `quest-writing` skill. Write the
+   root arc fields in order (`title`, `premise`, `goal`, `outline`,
+   `startingPoint`, `midpoint`, `payoff`) and a loose group, chain and step
+   outline with `id`, terse `outline`, `narrativePoint` where §5 requires it,
+   and a per-node `room` where the opening room and beats are already known.
+   Leave `refs` empty, and leave the root `room`, `specTopics`, `teaching` and
+   `completesWith` absent until the design stages pin them. The framework is
+   not run through `content:validate`; it grounds design-stage ideation and
+   writer briefs in the intended arc and subplots. The topic file remains the
+   zone design record through the design stages and is retired when the card is
+   fleshed out
+   ([content-design skill](../../.agents/skills/content-design/SKILL.md#topic-file-lifecycle)).
+   For an existing area, derive the framework from the accepted cards and the
+   walkthrough trace.
+2. **Fleshed out (`reviewed`).** At Pass 2, after the other thin cards exist,
+   fill the root `room`, `specTopics`, `teaching` and `completesWith`, and
+   fill `refs` per step from the cards. Set `status: reviewed` and run
+   `content:validate`; validation starts at this stage and the gate's
+   reviewed-status errors apply. The card joins the other thin cards in the
+   Pass 3 design review, and the topic file is deleted in the same slice as
+   the design moves into the cards' `authoring:` blocks. Briefs for kind
+   writers carry the rendered sections for their steps plus the root fields,
+   never the whole area render.
 3. **Approved (`approved`).** All three content reviewers pass on the rendered
    trace and the cards. Any later change to a root field, a step outline or
    a ref reopens the affected node for focused review.
 
-Writer briefs quote the rendered step sections. A premise or step outline
-that cannot be written faithfully — because fulfilling it would break a
-named rule such as N6 reachability, contradict a pinned profile or voice, or
-only work by weakening the outline — is a design blocker, not a writing
-problem. The writer returns `BLOCKED: <step id> cannot be fulfilled because
-<evidence> — needs content-editor`, citing the rendered section, and does
-not shoehorn the writing or silently soften the outline. The editor reopens
-the owning design stage, revises the pin and re-briefs. Difficulty alone is
-not a blocker: the BLOCKED note must show the attempted mapping from
-premise to artefacts.
+Writer briefs quote the rendered step sections. At the framework stage they
+quote the root arc and subplot outlines. A premise or step outline that
+cannot be written faithfully — because fulfilling it would break a named rule
+such as N6 reachability, contradict a pinned profile or voice, or only work by
+weakening the outline — is a design blocker, not a writing problem. The
+writer returns `BLOCKED: <step id> cannot be fulfilled because <evidence> —
+needs content-editor`, citing the rendered section, and does not shoehorn the
+writing or silently soften the outline. The editor reopens the owning design
+stage, revises the pin and re-briefs. Difficulty alone is not a blocker: the
+BLOCKED note must show the attempted mapping from premise to artefacts.
 
 Existing areas are backfilled from their cards and walkthrough traces,
-skeleton first. Backfill order is per area: an area must carry a
+framework first. Backfill order is per area: an area must carry a
 `quests.yaml` before it is next accepted or materially changed, and new
-areas receive the file from the scaffold with their first cards. A
-`quests.yaml` for an area with a trivial sequence is a single-step quest.
-An area with no quest line carries an empty `quests:` list, and the
-completeness gate then guarantees the claim by failing on any puzzle,
-quiz, hazard or hint sequence not referenced by any step.
+areas create the file after Gate 0 as the framework. A `quests.yaml` for an
+area with a trivial sequence is a single-step quest. An area with no quest
+line carries an empty `quests:` list, and the completeness gate then
+guarantees the claim by failing on any puzzle, quiz, hazard or hint sequence
+not referenced by any step.
