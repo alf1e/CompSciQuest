@@ -1241,9 +1241,9 @@ states only builder-derivation rules.
   trailing space and intransitives (`look`, `inventory`, `bye`, directions,
   select ranges) as exact words. Normal play follows the fixed order
   talk-to, examine, take, use, put, unlock, open, close, show, drop,
-  directions, look, inventory, capped at six with `truncated` when more are
-  available; directions keep authored exit order and appear only when
-  `world.canTraverse` passes. One group per mode: `Talking` for conversation
+  directions, look, inventory, with every available template rendered and
+  no `truncated` field; directions keep authored exit order and appear only
+  when `world.canTraverse` passes. One group per mode: `Talking` for conversation
   (select range, only when topics exist, plus `bye`) and quiz (select range
   plus the `answer` template, no group when there are no options),
   `Here` otherwise, with won/lost showing only `look` and `inventory`.

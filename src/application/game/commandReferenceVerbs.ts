@@ -1,4 +1,4 @@
-// Templates, descriptions, fixed order and the six-entry cap for the
+// Templates, descriptions and fixed order for the
 // sidebar command reference. This module owns only how available verbs are
 // presented; which verbs are available is decided by the builder that feeds
 // it, reusing the single-owner predicates the handlers use.
@@ -30,7 +30,7 @@ type ReferenceVerb =
   | 'drop';
 
 // Fixed presentation order for normal play. Directions sit between drop
-// and look, in authored exit order, and each consumes one cap slot.
+// and look, in authored exit order.
 const VERB_ORDER: readonly ReferenceVerb[] = [
   'talk-to',
   'examine',
@@ -57,8 +57,6 @@ const VERB_DESCRIPTIONS: Readonly<Record<ReferenceVerb, string>> = {
   drop: 'drop something carried here',
 };
 
-const CAP = 6;
-
 function verbEntry(
   command: string,
   description: string,
@@ -73,7 +71,7 @@ function coreEntries(): CommandReferenceEntry[] {
   ];
 }
 
-function cappedNormalView(
+function normalView(
   available: ReadonlySet<string>,
   directions: readonly string[],
 ): CommandReferenceView {
@@ -88,11 +86,7 @@ function cappedNormalView(
   }
   entries.push(...coreEntries());
   return {
-    groups:
-      entries.length === 0
-        ? []
-        : [{ heading: 'Here', entries: entries.slice(0, CAP) }],
-    truncated: entries.length > CAP,
+    groups: entries.length === 0 ? [] : [{ heading: 'Here', entries }],
   };
 }
 
@@ -101,7 +95,6 @@ export function verbIndexView(mode: ReferenceMode): CommandReferenceView {
     case 'ended': {
       return {
         groups: [{ heading: 'Here', entries: coreEntries() }],
-        truncated: false,
       };
     }
     case 'conversation': {
@@ -112,12 +105,11 @@ export function verbIndexView(mode: ReferenceMode): CommandReferenceView {
       entries.push(verbEntry('bye', 'end the conversation'));
       return {
         groups: [{ heading: 'Talking', entries }],
-        truncated: false,
       };
     }
     case 'quiz': {
       if (mode.optionCount <= 0) {
-        return { groups: [], truncated: false };
+        return { groups: [] };
       }
       return {
         groups: [
@@ -129,11 +121,10 @@ export function verbIndexView(mode: ReferenceMode): CommandReferenceView {
             ],
           },
         ],
-        truncated: false,
       };
     }
     case 'normal': {
-      return cappedNormalView(mode.available, mode.directions);
+      return normalView(mode.available, mode.directions);
     }
   }
 }

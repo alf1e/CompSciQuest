@@ -1,6 +1,6 @@
 // Red tests for verb-index-57: panel shape, fills, talk-to and put gates,
-// modes, fixed order and cap (UI-57-01, UI-57-03..09, UI-57-25..32,
-// UI-57-55..59, UI-57-62..64, UI-57-68, UI-57-69, UI-57-G01, UI-57-G02 (UI-57-70 lives in the View file for the line cap)). These replace
+// modes and fixed order (UI-57-01, UI-57-03..09, UI-57-25..32,
+// UI-57-55..59, UI-57-62..64, UI-57-68, UI-57-69, UI-57-G01, UI-57-G02 (UI-57-70 lives in the View file)). These replace
 // the superseded FS8 concrete-entry rows. Template constants below carry
 // exactly one trailing space (matrix notation: verb + ␣).
 import { describe, expect, it } from 'vitest';
@@ -88,7 +88,7 @@ const convTopics = (count: number) =>
     conversationTopic(`topic-ref-${index}`, GUIDE_ID),
   );
 
-describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () => {
+describe('verb-index-57 command reference: shape, talk-to, put, modes', () => {
   it('UI-57-01: exactly one group per mode and no Carrying group', async () => {
     const modes: Array<[View, string]> = [
       [await scene({ inv: [HAT_ID], items: [stripedHat()] }), 'Here'],
@@ -99,9 +99,7 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
       [await scene({ quiz: referenceQuizState(), view: QUIZ_VIEW }), 'Talking'],
     ];
     for (const [view, heading] of modes) {
-      expect(new Set(Object.keys(view))).toEqual(
-        new Set(['groups', 'truncated']),
-      );
+      expect(new Set(Object.keys(view))).toEqual(new Set(['groups']));
       expect(view.groups.map((g) => g.heading)).toEqual([heading]);
       expect(view.groups[0]?.entries.length).toBeGreaterThan(0);
     }
@@ -364,7 +362,6 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
     });
     expect(view.groups.map((g) => g.heading)).toEqual(['Talking']);
     expect(commandsOf(view)).toEqual(['1-3', 'bye']);
-    expect(view.truncated).toBe(false);
     notOffered(view, TALK);
   });
   it('UI-57-56: conversation with one topic offers exactly 1-1 and bye', async () => {
@@ -388,7 +385,6 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
     });
     expect(view.groups.map((g) => g.heading)).toEqual(['Talking']);
     expect(commandsOf(view)).toEqual(['1-2', 'bye']);
-    expect(view.truncated).toBe(false);
   });
   it('UI-57-58: quiz with four options offers only range and answer template in Talking', async () => {
     const view = await scene({
@@ -402,7 +398,6 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
     });
     expect(view.groups.map((g) => g.heading)).toEqual(['Talking']);
     expect(commandsOf(view)).toEqual(['1-4', ANSWER]);
-    expect(view.truncated).toBe(false);
     notOffered(view, 'bye');
   });
   it('UI-57-59: quiz forms win over conversation forms when both are active', async () => {
@@ -416,7 +411,7 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
     notOffered(view, '1-2');
     notOffered(view, 'bye');
   });
-  it('UI-57-62: fixed order head keeps the first six verbs and truncates the rest', async () => {
+  it('UI-57-62: fixed order head lists every available verb before the core', async () => {
     const view = await scene({
       ...guide,
       inv: [HAT_ID],
@@ -429,9 +424,18 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
         ironBox(),
       ],
     });
-    expect(commandsOf(view)).toEqual([TALK, EXAMINE, TAKE, USE, PUT, UNLOCK]);
-    expect(view.truncated).toBe(true);
-    notOffered(view, OPEN);
+    expect(commandsOf(view)).toEqual([
+      TALK,
+      EXAMINE,
+      TAKE,
+      USE,
+      PUT,
+      UNLOCK,
+      OPEN,
+      SHOW,
+      DROP,
+      ...CORE,
+    ]);
   });
   it('UI-57-63: fixed order tail pins examine, open, close, direction, look, inventory', async () => {
     const view = await scene({
@@ -441,7 +445,6 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
       exits: [referenceExit('north')],
     });
     expect(commandsOf(view)).toEqual([EXAMINE, OPEN, CLOSE, 'north', ...CORE]);
-    expect(view.truncated).toBe(false);
   });
   it('UI-57-64: fixed order middle pins open before show before drop before look', async () => {
     const view = await scene({
@@ -450,22 +453,24 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
       room: [BOX_ID],
       items: [stripedHat(), woodenBox()],
     });
-    expect(commandsOf(view)).toEqual([TALK, EXAMINE, OPEN, SHOW, DROP, 'look']);
-    expect(view.truncated).toBe(true);
-    notOffered(view, 'inventory');
+    expect(commandsOf(view)).toEqual([
+      TALK,
+      EXAMINE,
+      OPEN,
+      SHOW,
+      DROP,
+      ...CORE,
+    ]);
   });
-  it('UI-57-68: conversation, quiz, won and lost modes never truncate', async () => {
+  it('UI-57-68: conversation, quiz, won and lost modes offer only their mode entries', async () => {
     const topics = convTopics(2);
     const conversation = await scene({ ...guide, topics, view: conv() });
     expect(commandsOf(conversation)).toEqual(['1-2', 'bye']);
-    expect(conversation.truncated).toBe(false);
     const quiz = await scene({ quiz: referenceQuizState(), view: QUIZ_VIEW });
     expect(commandsOf(quiz)).toEqual(['1-4', ANSWER]);
-    expect(quiz.truncated).toBe(false);
     for (const status of ['won', 'lost'] as const) {
       const ended = await scene({ status });
       expect(commandsOf(ended), status).toEqual(CORE);
-      expect(ended.truncated, status).toBe(false);
     }
   });
   it('UI-57-69: building twice from a rich scene is pure and equal', async () => {
@@ -552,6 +557,5 @@ describe('verb-index-57 command reference: shape, talk-to, put, modes, cap', () 
     const view = await scene({ ...guide, topics: [], view: conv() });
     expect(view.groups.map((g) => g.heading)).toEqual(['Talking']);
     expect(commandsOf(view)).toEqual(['bye']);
-    expect(view.truncated).toBe(false);
   });
 });

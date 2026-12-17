@@ -1,8 +1,8 @@
 // Red tests for verb-index-57: builder seam, verb gates (examine, take,
-// use, unlock, open/close, show, drop, directions), won/lost modes, cap
-// recounts, purity and the G03..G08 resolutions (branch matrix UI-57-02,
+// use, unlock, open/close, show, drop, directions), won/lost modes,
+// uncapped order, purity and the G03..G08 resolutions (branch matrix UI-57-02,
 // UI-57-10..24, UI-57-33..54, UI-57-60, UI-57-61, UI-57-65..67, UI-57-70, UI-57-71,
-// UI-57-G03..G08; UI-57-G01 and UI-57-69 live in the Groups file for the line cap).
+// UI-57-G03..G08; UI-57-G01 and UI-57-69 live in the Groups file).
 // These replace the superseded FS8 item/room rows that lived in this file.
 // Template constants carry exactly one trailing space (verb + ␣).
 import { describe, expect, it } from 'vitest';
@@ -360,7 +360,6 @@ describe('verb-index-57 command reference: verb gates and modes', () => {
     const exits = [exit('south'), exit('north'), exit('east')];
     const v = await scene({ exits });
     expect(commandsOf(v)).toEqual(['south', 'north', 'east', ...CORE]);
-    expect(v.truncated).toBe(false);
   });
   it('UI-57-52: a flag-gated north exit with the flag unset is absent while east remains', async () => {
     const v = await scene({ exits: [exit('north', [GATE]), exit('east')] });
@@ -375,21 +374,18 @@ describe('verb-index-57 command reference: verb gates and modes', () => {
     const v = await scene();
     expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
     expect(commandsOf(v)).toEqual(CORE);
-    expect(v.truncated).toBe(false);
   });
   it('UI-57-60: won offers only look and inventory in Here', async () => {
     const v = await ended('won');
     expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
     expect(commandsOf(v)).toEqual(CORE);
-    expect(v.truncated).toBe(false);
   });
   it('UI-57-61: lost offers only look and inventory in Here', async () => {
     const v = await ended('lost');
     expect(v.groups.map((g) => g.heading)).toEqual(['Here']);
     expect(commandsOf(v)).toEqual(CORE);
-    expect(v.truncated).toBe(false);
   });
-  it('UI-57-65: exactly six available verbs are all shown in fixed order with no truncation', async () => {
+  it('UI-57-65: exactly six available entries are all shown in fixed order', async () => {
     const defs = [lamp(), hat()];
     const v = await scene({
       inv: [HAT],
@@ -398,9 +394,8 @@ describe('verb-index-57 command reference: verb gates and modes', () => {
       exits: [exit('north')],
     });
     expect(commandsOf(v)).toEqual([EXAMINE, TAKE, DROP, 'north', ...CORE]);
-    expect(v.truncated).toBe(false);
   });
-  it('UI-57-66: a seventh available entry (east) truncates inventory past the cap', async () => {
+  it('UI-57-66: a seventh available entry (east) is listed and inventory stays', async () => {
     const exits = [exit('north'), exit('east')];
     const defs = [lamp(), hat()];
     const v = await scene({ inv: [HAT], room: [LAMP], items: defs, exits });
@@ -410,11 +405,10 @@ describe('verb-index-57 command reference: verb gates and modes', () => {
       DROP,
       'north',
       'east',
-      'look',
+      ...CORE,
     ]);
-    expect(v.truncated).toBe(true);
   });
-  it('UI-57-67: each direction consumes a cap slot, truncating mid-directions', async () => {
+  it('UI-57-67: every direction is listed in authored order before the core', async () => {
     const exits = [exit('north'), exit('east'), exit('south')];
     const flags = { [`open:${BOX2}`]: true };
     const v = await scene({
@@ -431,8 +425,9 @@ describe('verb-index-57 command reference: verb gates and modes', () => {
       CLOSE,
       'north',
       'east',
+      'south',
+      ...CORE,
     ]);
-    expect(v.truncated).toBe(true);
   });
   it('UI-57-70: catalogue and inventory permutations yield byte-identical commands', async () => {
     const items = [useLamp(), slab(), hat()];
@@ -477,7 +472,6 @@ describe('verb-index-57 command reference: verb gates and modes', () => {
     const noQQuiz = { ...quizState(), questionIds: [] };
     const noQ = await scene({ quiz: noQQuiz, view: quizView });
     expect(noQ.groups).toEqual([]);
-    expect(noQ.truncated).toBe(false);
     const qs = [{ ...question(), options: [] }];
     const zero = await scene({
       questions: qs,

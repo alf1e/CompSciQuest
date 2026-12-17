@@ -69,7 +69,6 @@ export interface CommandReferenceGroup {
 
 export interface CommandReferenceView {
   readonly groups: readonly CommandReferenceGroup[];
-  readonly truncated: boolean;
 }
 
 export interface GameViewData {
