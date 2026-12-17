@@ -20,10 +20,11 @@ const CARD_PREFIX = '../../docs/content/';
 export const GENERATED_HEADER =
   '// GENERATED FILE — do not edit. Regenerate with npm run content:generate.';
 
-// The eleven room-backed spec topics declared by
+// The twelve room-backed spec topics declared by
 // docs/content/spec-topics.yaml, in card declaration order.
 // `ai-ethics-and-implications` is `in progress` but
-// room-backed (`room-arrival`) and canonical. `tutorial-mechanics` is the
+// room-backed (`room-arrival`) and canonical. `programming-constructs` is
+// `covered` and room-backed in Market Lane. `tutorial-mechanics` is the
 // approved non-assessed onboarding topic (`maxScore 0`, outside the win set).
 // The list stays room-backed: reserved entries with empty `roomIds` must never
 // be added here, and the list is a declared literal, not derived from the card
@@ -38,6 +39,7 @@ export const ZONE1_SPEC_TOPIC_IDS: readonly string[] = [
   'data-storage-units',
   'data-compression',
   'ai-ethics-and-implications',
+  'programming-constructs',
   'tutorial-mechanics',
   'logical-operators',
 ];

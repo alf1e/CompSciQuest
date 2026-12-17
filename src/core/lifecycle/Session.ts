@@ -4,10 +4,7 @@
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../GameState';
 import type { GameEvent } from '../events/GameEvent';
-import {
-  conversationOf,
-  setConversation,
-} from '../npcs/conversation-flow/ConversationState';
+import { closeConversation } from '../npcs/conversation-flow/ConversationState';
 import type { SessionStatus } from '../SessionStatus';
 import { winGatingQuizzes, winSetTopics } from '../scoring/WinSet';
 
@@ -52,20 +49,14 @@ export function createSession(
     (state as { status: SessionStatus }).status = status;
   };
 
-  const closeConversation = (reason: string, emitted: GameEvent[]): void => {
-    const actorId = conversationOf(state)?.actorId;
-    if (actorId === undefined) return;
-    setConversation(state, undefined);
-    emitted.push({ type: 'conversation-ended', actorId, reason });
-  };
-
   return {
     observe(events: readonly GameEvent[]): readonly GameEvent[] {
       const emitted = [...events];
       if (state.status !== 'playing') return emitted;
       if (state.player.lives <= 0) {
         setStatus('lost');
-        closeConversation('game over', emitted);
+        const ended = closeConversation(state, 'game over');
+        if (ended !== undefined) emitted.push(ended);
         emitted.push({
           type: 'game-over',
           reason: 'lives exhausted',
@@ -75,7 +66,8 @@ export function createSession(
       }
       if (isWon(state, bundle) && areQuizzesPassed(state, bundle, events)) {
         setStatus('won');
-        closeConversation('game won', emitted);
+        const ended = closeConversation(state, 'game won');
+        if (ended !== undefined) emitted.push(ended);
         emitted.push({ type: 'game-won', finalScore: state.score });
       }
       return emitted;

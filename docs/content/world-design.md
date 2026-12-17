@@ -128,15 +128,15 @@ any card is briefed. A built area records it in the area card's
 The world is **hub-and-spoke**. The Network Hub is the hub; every Unit 1.x zone
 attaches through its own concourse-type area — one room, navigation-only, no
 score, no topics — that links back to the hub and, once its zone is built,
-forward to the zone's entry room. The 1.4 concourse currently links back to the
-hub only and ends at its sealed archways. Each concourse and the first room on
+forward to the zone's entry room. The 1.4 concourse links back to the hub and
+its open fourth archway leads north into the Market Lane; its three sealed
+archways end it. Each concourse and the first room on
 entry into its teaching area ends its room description with a plain, explicit
 line naming the specification section number and heading name, in the form
 `Covered here: ...`. On a concourse the line names the specification of the
 zone reached through that room; the concourse itself teaches nothing and
 carries no topics. A concourse whose zone is not yet reachable through it
-(the 1.4 concourse, ending at its sealed archways) carries no such line until
-its zone is built. Areas that cover no WJEC specification topic (the Network
+carries no such line until its zone is built. Areas that cover no WJEC specification topic (the Network
 Hub, the Arrival Bay framing and the Assistance Ward tutorial) carry no such
 line. Inter-zone movement travels via the
 hub and the concourses, with one opening exception: the

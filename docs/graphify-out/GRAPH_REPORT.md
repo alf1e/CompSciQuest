@@ -1,580 +1,599 @@
-# Graph Report - docs  (2026-12-13)
+# Graph Report - docs  (2026-12-17)
 
 ## Corpus Check
-- 7 files · ~176,098 words
+- 72 files · ~315,848 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 1462 nodes · 2328 edges · 155 communities (84 shown, 71 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 115 edges (avg confidence: 0.83)
+- 1327 nodes · 2096 edges · 102 communities (97 shown, 5 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 97 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- Puzzle Area
-- Memory Storage
-- Quiz Relay
-- Demonstration Ward Practice
-- Software Attacks
-- Data Type
-- Quiz Hint
-- Lexicon Dome
-- Protocol Network
-- Relay Question
-- Shed Opener
-- Weft Tally
-- Selvedge Warden
-- Sort Search
-- Bobbin Lad
-- Selvedge Warden
-- Loomwright Topic
-- Pattern Confirmed
-- Learning Experience
-- Error Code
-- Item Relay
-- Topic Hub
-- Warp Topic
-- Orientation Quiz
-- Curriculum Wales
-- Stage Model
-- Gate Area
-- Item Hint
-- Item Hint
-- Relay Switch
-- Topic Default
-- Hazard Union
-- Save Restart
-- Sort Dimensional
-- Understanding Systems
-- Topic Default
-- Storage Memory
-- Based Spec
-- Order Threading
-- Selection Pick
-- Puzzle Area
-- Devices Spec
-- Topic Default
-- Room Puzzle
-- Startroomid Gamestate
-- Software Attacks
-- Weft Tally
-- Condition Until
-- Topic Default
-- Pattern Mill
-- Spec Assessment
-- Data Storage
-- Conversation Nia
-- Carry Deck
-- Room Puzzle
-- Development Spec
-- Operator Logical
-- Archive Bale
-- Finished Rail
-- Pattern Bureau
-- Selvedge Quiz
-- Count Dye
-- Rota Mill
-- Opencode Graphify
-- Analysis Code
-- Check Digit
-- Sequence Flag
-- Packet Network
-- Dimensional Arrays
-- Compsciquest Title
-- Topic Default
-- Puzzle Area
-- Digital Death
-- Phase React
-- Win Covered
-- Event Markdown
-- Module Responsibilities
-- Pages Concurrency
-- Conversation Npc
-- Contract Document
-- Cross Curricular
-- Arrival Bay
+- Assistance Ward
+- Relay Tower
 - Logical Operators
-- Boole Study Zone B
-- Agents Generated
-- Spec Topics
-- Fairness Acceptance
-- Puzzle Area
-- Puzzle Area
-- Puzzle Area
-- Puzzle Area
-- Boole Study NPC
-- Dependency Injection
-- Actordefinition Actor
-- Gamestatedto Single
-- Schema Version
-- Topic Predecessor
-- Duck Topic
-- Topic Default
-- Topic Default
-- Topic Default
-- Topic Default
-- Topic Default
-- Topic Default
-- Topic Default
-- Playability Principles
-- Actor State
-- Reserved Started
-- Puzzle Area
-- Puzzle Area
-- Garden Gate Area
-- Puzzle Area
-- Hazard Life
-- Room Puzzle
-- Room Puzzle
-- Hazard Life
-- Hazard Life
-- Hazard Life
-- Room Puzzle
-- Room Puzzle
-- Room Puzzle
-- Room Puzzle
-- Puzzle Area
-- Room Puzzle
-- Room Puzzle
-- Puzzle Area
-- Puzzle Area
-- Puzzle Area
-- Puzzle Area
-- Puzzle Area
-- Garden Gate Room
-- Back Stairs Room
-- Entrance Hall Room
-- Notation Cabinet Room
-- Pantry Room
-- Servants Hall Room
-- Skills Need
-- Vibe Agents
-- Layers Dependency
-- Flag Graph
-- Hazard Gate
-- Hint Gate
-- Npc Gate
-- Puzzle Graph
-- Quiz Gate
-- Flags Record
-- Quarantine
-- Slot Banks
-- E2e Sequencing
+- NPCs and Conversation
+- Design Principles
+- The Market Lane
+- Relay Deck
+- The Boole Study
+- Network Hardware
+- Character Registrar
+- The AI
+- The House of Wisdom
+- The Study
+- World Design
+- The Network Hub
+- Grape Stall
+- Legal and Ethical Considerations
+- Program Construction
+- NOT Operator
+- Assistance Intake
+- Narrative Principles
+- Rogue Value
+- Shared Rule Spine
+- Lemonade Seller
+- Bread Stall
+- OR Operator
+- XOR Operator
+- Spec Topics Catalogue
+- 1.1.1 Components
+- The Signal Vault
+- Areas Rooms and Items
+- Validation Gates
+- Authoring Format
+- Developer Documentation Index
+- 1.4 Algorithms
+- Game Window
+- Shady Office
+- The Back Stairs
+- The Servants' Hall
+- Difficulty and Fairness
+- Canonical Command Union
+- Content Toolchain
+- 1.2.1 Data Representation
+- The Switch Gallery
+- The Relay Hall
+- Walkthrough Trace
+- Player-facing Mode
+- Conversation Screen
+- The Mark Racks
+- Bread Seller
+- Lemonade Stall
+- AND Operator
+- Notation Press
+- Ordered Path
+- Area 1.1 Parked Design
+- Quests Card
+- Von Neumann Architecture
+- Primary Storage
+- The Archive Loft
+- The Lexicon Dome
+- Market Duck
+- Markdown Affordances
+- Content Bundle
+- Condition Entailment
+- Room First Writing
+- Quiz Combat
+- Puzzles and PDG
+- Storage Schema
+- 1.7.1 Operating Systems
+- World Specification
+- The Prompt Press
+- Card Format
+- 1.4.1 Algorithms Spec
+- Unit 1 Assessment
+- 1.3.1 Networks and Infrastructure
+- The Counting Deck
+- The Rule Machine
+- Agent Config Sync
+- Exits and Items
+- Hints and Ladders
+- Writer Skill
+- 1.3.2 Cybersecurity
+- Computer Components
+- Operating Systems
+- Title Screen
+- Teachable Interaction
+- CI and Pages Deploy
+- Coverage Rules
+- Testing Strategy
+- 1.2.1 Data Types
+- 1.2.3 Automated Systems
+- Protecting Against Threats
+- Relay Graphics Quiz
+- Compilation Process
+- Computer Architecture
+- Area Completion Life Restore
+- NameResolver and Tokenizer
+- 1.2.2 Data and File Structures
+- Unit 1 Assessment Weightings
+- 1.6 Logical Operations
+- Curriculum for Wales
+- Save Load Flow
 
 ## God Nodes (most connected - your core abstractions)
-1. `1.3.2 Cybersecurity and Personal Privacy` - 46 edges
-2. `1.3.1 Networks and Infrastructure` - 37 edges
-3. `Spec: WJEC Unit 1 section 1.2.1 Data Representation` - 36 edges
-4. `1.2.1 Data Types, Including Representation, Storage and Compression` - 36 edges
-5. `1.4.1 Algorithms` - 31 edges
-6. `1.1.1 Components` - 29 edges
-7. `Room: The Relay Hall (start room, hub)` - 27 edges
-8. `Task confirmation topics (17: quiz-complete, card-given, fix-complete)` - 23 edges
-9. `The AI` - 22 edges
-10. `1.2.3 Automated Systems` - 20 edges
+1. `npc-the-ai` - 41 edges
+2. `NPCs and conversation` - 29 edges
+3. `room-network-hub (The Network Hub)` - 26 edges
+4. `The Servants' Hall (room-servants-hall)` - 22 edges
+5. `logical-operators topic` - 22 edges
+6. `room-assistance-intake` - 22 edges
+7. `The Relay Hall` - 21 edges
+8. `quest-relay-tower` - 21 edges
+9. `The Back Stairs (room-back-stairs)` - 19 edges
+10. `npc-boole (the professor / George Boole persona)` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Spec topics registry (kind: spec-topics, status approved)` --implements--> `SpecTopic (id, title, specReference, codeLocation, status, evidence, roomIds, maxScore)`  [INFERRED]
-  content/spec-topics.yaml → developer/application-and-ui.md
-- `Section 10 Welsh References` --conceptually_related_to--> `Pattern Mill Welsh Glossary`  [INFERRED]
-  content/narrative-principles.md → content/1-4-programming-constructs/rooms.yaml
-- `Item: item-duck-clive (hidden collectable duck)` --references--> `ScorePanel (reads GameViewData, Ducks collected line, ward complete label)`  [INFERRED]
-  content/walkthrough.md → developer/application-and-ui.md
-- `Pattern Mill Spec Depth Notes` --cites--> `Section 2 Register and Technical Language`  [EXTRACTED]
-  content/1-4-programming-constructs/rooms.yaml → content/narrative-principles.md
-- `Pattern Mill Welsh Glossary` --cites--> `Section 2 Register and Technical Language`  [EXTRACTED]
-  content/1-4-programming-constructs/rooms.yaml → content/narrative-principles.md
-
-## Import Cycles
-- None detected.
+- `room-1-4-concourse (The House of Wisdom)` --semantically_similar_to--> `room-1-4-concourse (The House of Wisdom)`  [INFERRED] [semantically similar]
+  content/topics/1-4-algorithms.md → content/1-4-concourse/rooms.yaml
+- `Teach to the guidance depth` --conceptually_related_to--> `Spec topics catalogue`  [INFERRED]
+  content/teachable-interactions.md → content/spec-topics.yaml
+- `Cross room concept links` --conceptually_related_to--> `Spec topics catalogue`  [INFERRED]
+  content/pattern-log.md → content/spec-topics.yaml
+- `P-e Oversight matters` --references--> `Spec topics catalogue`  [EXTRACTED]
+  content/world-design.md → content/spec-topics.yaml
+- `Growth rule (zones and routes)` --references--> `Spec topics catalogue`  [EXTRACTED]
+  content/world-design.md → content/spec-topics.yaml
 
 ## Hyperedges (group relationships)
-- **Coverage evidence chain from registration to authority** — docs_developer_coverage_rules_p1_topic_registration, docs_developer_coverage_rules_p2_three_beats, docs_developer_coverage_rules_evidence_before_covered, docs_developer_coverage_rules_spec_topics_yaml, docs_developer_coverage_rules_coverage_graph [EXTRACTED 0.75]
-- **NPC conversation runtime stack** — docs_developer_npcs_dialogue_system, docs_developer_npcs_effect_applier, docs_developer_npcs_conversation_topic, docs_developer_npcs_conversation_node, docs_developer_npcs_npc_state_dto [EXTRACTED 0.75]
-- **Puzzle authoring rule set** — docs_developer_puzzles_puzzle, docs_developer_puzzles_action_flags_rule, docs_developer_puzzles_two_clue_rule, docs_developer_puzzles_puzzle_dependency_graph, docs_developer_puzzles_puzzle_graph_gate [EXTRACTED 0.75]
-- **Authoring validation pipeline** — docs_developer_content_toolchain_content_scaffold, docs_developer_content_toolchain_content_validate, docs_developer_content_toolchain_content_generate, docs_developer_content_toolchain_content_verify, docs_developer_content_toolchain_content_bundle [EXTRACTED 1.00]
-- **CPU Registers Participating in the Fetch-Decode-Execute Cycle** — docs_exam_specs_wjec_unit1_registers, docs_exam_specs_wjec_unit1_program_counter, docs_exam_specs_wjec_unit1_current_instruction_register, docs_exam_specs_wjec_unit1_accumulator, docs_exam_specs_wjec_unit1_memory_address_register, docs_exam_specs_wjec_unit1_memory_data_register, docs_exam_specs_wjec_unit1_fetch_decode_execute_cycle [EXTRACTED 1.00]
-- **Seven cross-room quest items linking storeys** — docs_content_1_2_1_data_representation_rooms_item_boolean_type_tag, docs_content_1_2_1_data_representation_rooms_item_integer_type_tag, docs_content_1_2_1_data_representation_rooms_item_character_code_slip, docs_content_1_2_1_data_representation_rooms_item_colour_code_chip, docs_content_1_2_1_data_representation_rooms_item_depth_comparison_card, docs_content_1_2_1_data_representation_rooms_item_capacity_comparison_slip, docs_content_1_2_1_data_representation_rooms_item_ratio_measure [EXTRACTED 1.00]
-- **Dierdre reward topic gated on all six mill fix flags** — docs_content_1_4_programming_constructs_npc_topic_weft_tally_dierdre, docs_content_1_4_programming_constructs_npc_flag_bell_mended, docs_content_1_4_programming_constructs_npc_flag_threading_ordered, docs_content_1_4_programming_constructs_npc_flag_colours_lifted, docs_content_1_4_programming_constructs_npc_flag_weft_counted, docs_content_1_4_programming_constructs_npc_flag_condition_plate_set, docs_content_1_4_programming_constructs_npc_flag_rogue_thread_filed [EXTRACTED 1.00]
-- **The four mended procedures joined in the Finished Rail's master cloth** — docs_content_1_4_programming_constructs_rooms_room_threading_order, docs_content_1_4_programming_constructs_rooms_room_colour_court, docs_content_1_4_programming_constructs_rooms_room_weft_counter, docs_content_1_4_programming_constructs_rooms_room_endless_selvedge, docs_content_1_4_programming_constructs_rooms_room_finished_rail [EXTRACTED 1.00]
-- **Lexicon Dome navigation-only scene: the AI greets beside the four desk notes, the section slate and the dark sockets** — docs_content_1_2_concourse_npcs_npc_the_ai, docs_content_1_2_concourse_rooms_room_1_2_concourse, docs_content_1_2_concourse_rooms_item_token_note, docs_content_1_2_concourse_rooms_item_neighbour_note, docs_content_1_2_concourse_rooms_item_learned_link_note, docs_content_1_2_concourse_rooms_item_follow_note, docs_content_1_2_concourse_rooms_item_section_slate, docs_content_1_2_concourse_rooms_item_dark_sockets [EXTRACTED 1.00]
-- **Malware Types** — docs_exam_specs_wjec_unit1_malware, docs_exam_specs_wjec_unit1_virus, docs_exam_specs_wjec_unit1_trojan_horse, docs_exam_specs_wjec_unit1_ransomware, docs_exam_specs_wjec_unit1_worm, docs_exam_specs_wjec_unit1_spyware [EXTRACTED 1.00]
-- **Network communication: types, topologies, hardware, protocols and switching** — docs_exam_specs_gcse_unit_1_computer_science_network_types, docs_exam_specs_gcse_unit_1_computer_science_network_topologies, docs_exam_specs_gcse_unit_1_computer_science_network_hardware, docs_exam_specs_gcse_unit_1_computer_science_network_protocols, docs_exam_specs_gcse_unit_1_computer_science_packet_switching [EXTRACTED 1.00]
-- **1.4 super-region: built Zone A plus draft Zones B, C and D under the slop cousin thread** — docs_content_topics_1_4_algorithms_pattern_mill, docs_content_topics_1_4_algorithms_zone_b_searching_sorting, docs_content_topics_1_4_algorithms_zone_c_maintainable_programs, docs_content_topics_1_4_algorithms_zone_d_validation_verification, docs_content_topics_1_4_algorithms_npc_slop_cousin [EXTRACTED 1.00]
-- **Delivery flow: four residents each file their stamped pattern card** — docs_content_1_4_programming_constructs_npc_topic_warp_dresser_give, docs_content_1_4_programming_constructs_npc_topic_shed_opener_give, docs_content_1_4_programming_constructs_npc_topic_weft_tally_give, docs_content_1_4_programming_constructs_npc_topic_selvedge_warden_give, docs_content_1_4_programming_constructs_npc_rationale_give_flow [EXTRACTED 1.00]
-- **Relay Hall hub-and-spoke room cluster** — docs_content_1_2_1_data_representation_rooms_room_relay_hall, docs_content_1_2_1_data_representation_rooms_room_relay_dock, docs_content_1_2_1_data_representation_rooms_room_switch_gallery, docs_content_1_2_1_data_representation_rooms_room_counting_deck, docs_content_1_2_1_data_representation_rooms_room_mark_racks, docs_content_1_2_1_data_representation_rooms_room_signal_vault, docs_content_1_2_1_data_representation_rooms_room_archive_loft [EXTRACTED 1.00]
-- **Relay Tower teaching cycle: eight residents plus the predecessor, one teaching quiz and one hint ladder per spec topic** — docs_content_1_2_1_data_representation_npcs_npc_relay_engineer, docs_content_1_2_1_data_representation_npcs_npc_bin_warden, docs_content_1_2_1_data_representation_npcs_npc_carry_surveyor, docs_content_1_2_1_data_representation_npcs_npc_character_registrar, docs_content_1_2_1_data_representation_npcs_npc_mosaic_framer, docs_content_1_2_1_data_representation_npcs_npc_wave_sampler, docs_content_1_2_1_data_representation_npcs_npc_capacity_auditor, docs_content_1_2_1_data_representation_npcs_npc_archive_packer, docs_content_1_2_1_data_representation_npcs_npc_predecessor, docs_content_1_2_1_data_representation_npcs_quiz_relay_prologue, docs_content_1_2_1_data_representation_npcs_quiz_relay_types, docs_content_1_2_1_data_representation_npcs_quiz_relay_conversion, docs_content_1_2_1_data_representation_npcs_quiz_relay_characters, docs_content_1_2_1_data_representation_npcs_quiz_relay_graphics, docs_content_1_2_1_data_representation_npcs_quiz_relay_sound, docs_content_1_2_1_data_representation_npcs_quiz_relay_capacity, docs_content_1_2_1_data_representation_npcs_quiz_relay_compression, docs_content_1_2_1_data_representation_hints_hint_bin_values, docs_content_1_2_1_data_representation_hints_hint_tally_carries, docs_content_1_2_1_data_representation_hints_hint_verify_glyphs, docs_content_1_2_1_data_representation_hints_hint_frame_mosaic, docs_content_1_2_1_data_representation_hints_hint_sample_wave, docs_content_1_2_1_data_representation_hints_hint_climb_ladder, docs_content_1_2_1_data_representation_hints_hint_sign_signals, docs_content_1_2_1_data_representation_hints_hint_bale_archive [EXTRACTED 1.00]
-- **Save, load and quarantine flow** — docs_developer_storage_schema_save_dto, docs_developer_storage_schema_save_manager, docs_developer_storage_schema_quarantine, docs_developer_storage_schema_restore_time_derivation, docs_developer_storage_schema_slot_banks [EXTRACTED 1.00]
-- **SDLC Models Taught in Unit 1** — docs_exam_specs_wjec_unit1_s1_8_1, docs_exam_specs_wjec_unit1_waterfall_model, docs_exam_specs_wjec_unit1_agile_model, docs_exam_specs_wjec_unit1_iterative_model, docs_exam_specs_wjec_unit1_spiral_model [EXTRACTED 1.00]
-- **Mending the endless selvedge: seat the condition plate and file the rogue thread** — docs_content_1_4_programming_constructs_rooms_room_endless_selvedge, docs_content_1_4_programming_constructs_rooms_item_condition_plate, docs_content_1_4_programming_constructs_rooms_item_rogue_thread, docs_content_1_4_programming_constructs_rooms_item_counterfoil_drawer, docs_content_1_4_programming_constructs_rooms_concept_condition_iteration [EXTRACTED 1.00]
-- **Six teaching puzzles each complete-topic programming-constructs on solve** — docs_content_1_4_programming_constructs_puzzles_puzzle_mend_the_bell, docs_content_1_4_programming_constructs_puzzles_puzzle_dress_the_warp, docs_content_1_4_programming_constructs_puzzles_puzzle_lift_the_shed, docs_content_1_4_programming_constructs_puzzles_puzzle_seat_the_ratchet, docs_content_1_4_programming_constructs_puzzles_puzzle_close_the_selvedge, docs_content_1_4_programming_constructs_puzzles_puzzle_file_the_rogue_thread, docs_content_1_4_programming_constructs_npc_concept_programming_constructs [EXTRACTED 1.00]
-- **Sorting algorithms taught in section 1.4.1** — docs_exam_specs_gcse_unit_1_computer_science_bubble_sort, docs_exam_specs_gcse_unit_1_computer_science_selection_sort, docs_exam_specs_gcse_unit_1_computer_science_insertion_sort [EXTRACTED 1.00]
-- **Three layers of content writing** — docs_developer_writer_agent_pattern_writer_agent, docs_developer_writer_agent_pattern_contract_document, docs_developer_writer_agent_pattern_cross_cutting_docs [EXTRACTED 1.00]
-- **Turn pipeline and UI rendering contract** — docs_developer_application_and_ui_game_facade, docs_developer_application_and_ui_composed_reaction, docs_developer_application_and_ui_game_event_union, docs_developer_application_and_ui_format_event, docs_developer_application_and_ui_game_view_data, docs_developer_application_and_ui_output_log, docs_developer_application_and_ui_score_panel [EXTRACTED 1.00]
-- **Von Neumann fetch-decode-execute execution** — docs_exam_specs_gcse_unit_1_computer_science_von_neumann_architecture, docs_exam_specs_gcse_unit_1_computer_science_cpu, docs_exam_specs_gcse_unit_1_computer_science_fetch_decode_execute_cycle, docs_exam_specs_gcse_unit_1_computer_science_control_unit, docs_exam_specs_gcse_unit_1_computer_science_arithmetic_logic_unit, docs_exam_specs_gcse_unit_1_computer_science_registers, docs_exam_specs_gcse_unit_1_computer_science_cache_memory [EXTRACTED 1.00]
-- **Quiz flow across systems** — docs_developer_combat_quiz_combat, docs_developer_hints_hint_ladder, docs_developer_shared_rules_random_port [INFERRED 0.75]
-- **Relay Tower nine-puzzle acyclic dependency chain** — docs_content_1_2_1_data_representation_puzzles_puzzle_bin_the_values, docs_content_1_2_1_data_representation_puzzles_puzzle_tally_the_carries, docs_content_1_2_1_data_representation_puzzles_puzzle_verify_the_glyphs, docs_content_1_2_1_data_representation_puzzles_puzzle_frame_the_mosaic, docs_content_1_2_1_data_representation_puzzles_puzzle_file_the_marks, docs_content_1_2_1_data_representation_puzzles_puzzle_sample_the_wave, docs_content_1_2_1_data_representation_puzzles_puzzle_climb_the_ladder, docs_content_1_2_1_data_representation_puzzles_puzzle_sign_the_signals, docs_content_1_2_1_data_representation_puzzles_puzzle_bale_the_archive [INFERRED 0.85]
-- **Shared rule spine** — docs_developer_shared_rules_turn_pipeline, docs_developer_shared_rules_condition, docs_developer_shared_rules_trigger, docs_developer_shared_rules_effect, docs_developer_shared_rules_effectapplier, docs_developer_shared_rules_scheduler, docs_developer_shared_rules_random_port, docs_developer_shared_rules_determinism [INFERRED 0.85]
-- **Ward recovery records** — docs_content_assistance_ward_npcs_npc_nia, docs_content_assistance_ward_npcs_npc_mateo, docs_content_assistance_ward_npcs_npc_priya, docs_content_assistance_ward_npcs_npc_kofi, docs_content_assistance_ward_rooms_item_assistance_recovery_board, docs_content_assistance_ward_rooms_item_assistance_calibration_dial [EXTRACTED 1.00]
-- **Pattern Mill construct loop** — docs_content_walkthrough_quiz_pattern_bureau, docs_content_walkthrough_quiz_threading_order, docs_content_walkthrough_quiz_colour_court, docs_content_walkthrough_quiz_weft_tally, docs_content_walkthrough_quiz_selvedge, docs_content_walkthrough_quiz_finished_rail, docs_content_walkthrough_puzzle_dress_the_warp, docs_content_walkthrough_puzzle_mend_the_bell, docs_content_walkthrough_puzzle_lift_the_shed, docs_content_walkthrough_puzzle_seat_the_ratchet, docs_content_walkthrough_puzzle_close_the_selvedge, docs_content_walkthrough_puzzle_file_the_rogue_thread, docs_content_walkthrough_flag_mill_fix_flags [EXTRACTED 1.00]
-- **Relay completion sources** — docs_content_walkthrough_quiz_relay_prologue, docs_content_walkthrough_quiz_relay_types, docs_content_walkthrough_quiz_relay_conversion, docs_content_walkthrough_quiz_relay_characters, docs_content_walkthrough_quiz_relay_graphics, docs_content_walkthrough_quiz_relay_sound, docs_content_walkthrough_quiz_relay_capacity, docs_content_walkthrough_quiz_relay_compression, docs_content_walkthrough_concept_win_set [EXTRACTED 1.00]
+- **Player-facing prose quality rules** — content_narrative_principles_prime_directive, content_narrative_principles_register_and_voice, content_narrative_principles_readability_check, content_narrative_principles_tonal_modes, content_narrative_principles_harm_floor, content_narrative_principles_fourth_wall [EXTRACTED 1.00]
+- **Covered spec topics with evidence** — content_spec_topics_switch_to_bit, content_spec_topics_data_types, content_spec_topics_number_conversion, content_spec_topics_character_representation, content_spec_topics_graphics_representation, content_spec_topics_sound_representation, content_spec_topics_data_storage_units, content_spec_topics_data_compression, content_spec_topics_programming_constructs, content_spec_topics_logical_operators [EXTRACTED 1.00]
+- **Playability and fairness principles** — content_difficulty_and_fairness_ground_rules, content_difficulty_and_fairness_balance_challenge, content_difficulty_and_fairness_logical_fairness, content_difficulty_and_fairness_interface_difficulty, content_difficulty_and_fairness_hints_design, content_difficulty_and_fairness_reward_partial_progress, content_difficulty_and_fairness_combat_readable, content_difficulty_and_fairness_failure_informative [EXTRACTED 1.00]
+- **House of Wisdom AI tour topics, node and room** — content_1_4_concourse_npcs_node_ai_1_4_concourse_tour, content_1_4_concourse_npcs_topic_ai_1_4_concourse_greeting, content_1_4_concourse_npcs_topic_ai_1_4_concourse_khwarizmi, content_1_4_concourse_npcs_topic_ai_1_4_concourse_archways, content_1_4_concourse_rooms_room_1_4_concourse, content_1_4_concourse_rooms_item_1_4_sealed_archways [EXTRACTED 1.00]
+- **Network Hub Custodian dialogue and room fixtures** — content_network_hub_npcs_npc_custodian, content_network_hub_npcs_topic_custodian_hub, content_network_hub_npcs_topic_custodian_help, content_network_hub_rooms_room_network_hub, content_network_hub_rooms_item_change_form, content_network_hub_rooms_item_tenancy_agreement [EXTRACTED 1.00]
+- **1.4 Rule Machine unbuilt zones and slop cousin arc** — content_topics_1_4_algorithms_npc_slop_cousin, content_topics_1_4_algorithms_zone_b_searching_and_sorting, content_topics_1_4_algorithms_zone_c_maintainable_programs, content_topics_1_4_algorithms_zone_d_validation_and_verification, content_1_4_concourse_rooms_item_1_4_sealed_archways [INFERRED 0.85]
+- **Relay Tower hub-and-spoke room graph** — content_1_2_1_data_representation_rooms_room_relay_dock, content_1_2_1_data_representation_rooms_room_switch_gallery, content_1_2_1_data_representation_rooms_room_relay_hall, content_1_2_1_data_representation_rooms_room_counting_deck, content_1_2_1_data_representation_rooms_room_mark_racks, content_1_2_1_data_representation_rooms_room_signal_vault, content_1_2_1_data_representation_rooms_room_archive_loft [EXTRACTED 1.00]
+- **Relay Tower puzzle item chain** — content_1_2_1_data_representation_rooms_item_clock_key, content_1_2_1_data_representation_rooms_item_type_legend, content_1_2_1_data_representation_rooms_item_tally_rod, content_1_2_1_data_representation_rooms_item_glyph_tile, content_1_2_1_data_representation_rooms_item_capacity_rule, content_1_2_1_data_representation_rooms_item_tone_wedge, content_1_2_1_data_representation_rooms_item_bale_cord [EXTRACTED 1.00]
+- **Data representation topic quizzes** — content_1_2_1_data_representation_quizzes_quiz_relay_prologue, content_1_2_1_data_representation_quizzes_quiz_relay_types, content_1_2_1_data_representation_quizzes_quiz_relay_conversion, content_1_2_1_data_representation_quizzes_quiz_relay_characters, content_1_2_1_data_representation_quizzes_quiz_relay_graphics, content_1_2_1_data_representation_quizzes_quiz_relay_sound, content_1_2_1_data_representation_quizzes_quiz_relay_capacity, content_1_2_1_data_representation_quizzes_quiz_relay_compression [EXTRACTED 1.00]
+- **Relay Tower teaching actors** — content_1_2_1_data_representation_npcs_npc_relay_engineer, content_1_2_1_data_representation_npcs_npc_bin_warden, content_1_2_1_data_representation_npcs_npc_carry_surveyor, content_1_2_1_data_representation_npcs_npc_character_registrar, content_1_2_1_data_representation_npcs_npc_mosaic_framer, content_1_2_1_data_representation_npcs_npc_wave_sampler, content_1_2_1_data_representation_npcs_npc_capacity_auditor, content_1_2_1_data_representation_npcs_npc_archive_packer, content_1_2_1_data_representation_npcs_npc_predecessor [EXTRACTED 1.00]
+- **Relay Tower linear puzzle chain** — content_1_2_1_data_representation_puzzles_puzzle_bin_the_values, content_1_2_1_data_representation_puzzles_puzzle_tally_the_carries, content_1_2_1_data_representation_puzzles_puzzle_shift_the_tally, content_1_2_1_data_representation_puzzles_puzzle_verify_the_glyphs, content_1_2_1_data_representation_puzzles_puzzle_frame_the_mosaic, content_1_2_1_data_representation_puzzles_puzzle_sample_the_wave, content_1_2_1_data_representation_puzzles_puzzle_climb_the_ladder, content_1_2_1_data_representation_puzzles_puzzle_bale_the_archive [EXTRACTED 1.00]
+- **Relay Tower hazards** — content_1_2_1_data_representation_hazards_hazard_relay_overheat, content_1_2_1_data_representation_hazards_hazard_carry_surge, content_1_2_1_data_representation_hazards_hazard_bit_rot, content_1_2_1_data_representation_hazards_hazard_relay_overheat_warning, content_1_2_1_data_representation_hazards_hazard_carry_surge_warning, content_1_2_1_data_representation_hazards_hazard_bit_rot_warning, content_1_2_1_data_representation_hazards_hazard_glyph_flake, content_1_2_1_data_representation_hazards_hazard_detention_bell [EXTRACTED 1.00]
+- **Programming Construct Stall Tasks** — content_1_4_1_programming_constructs_rooms_concept_sequence, content_1_4_1_programming_constructs_rooms_concept_selection, content_1_4_1_programming_constructs_rooms_concept_iteration, content_1_4_1_programming_constructs_rooms_room_bread_stall, content_1_4_1_programming_constructs_rooms_room_lemonade_stall, content_1_4_1_programming_constructs_rooms_room_grape_stall [EXTRACTED 1.00]
+- **Market Duck Demand and Walk Away Loop** — content_1_4_1_programming_constructs_npcs_npc_market_duck, content_1_4_1_programming_constructs_npcs_node_duck_demand, content_1_4_1_programming_constructs_npcs_topic_duck_demand_one, content_1_4_1_programming_constructs_npcs_topic_duck_demand_two, content_1_4_1_programming_constructs_npcs_topic_duck_demand_three, content_1_4_1_programming_constructs_npcs_topic_duck_frustration_final, content_1_4_1_programming_constructs_npcs_topic_duck_walk_away [EXTRACTED 1.00]
+- **Rogue Value Lesson Ladder and Handover** — content_1_4_1_programming_constructs_npcs_npc_rogue_value, content_1_4_1_programming_constructs_npcs_topic_rogue_value_iteration, content_1_4_1_programming_constructs_npcs_topic_rogue_value_count, content_1_4_1_programming_constructs_npcs_topic_rogue_value_meaning, content_1_4_1_programming_constructs_npcs_topic_rogue_value_final_quiz, content_1_4_1_programming_constructs_npcs_topic_rogue_value_give_bunch [EXTRACTED 1.00]
+- **Programming Constructs Puzzle Chain** — content_1_4_1_programming_constructs_puzzles_puzzle_bread_peg_order, content_1_4_1_programming_constructs_puzzles_puzzle_lemonade_variation, content_1_4_1_programming_constructs_puzzles_puzzle_grape_sample_count, content_1_4_1_programming_constructs_puzzles_puzzle_market_count_route, content_1_4_1_programming_constructs_puzzles_puzzle_rogue_handover [EXTRACTED 1.00]
+- **Programming Constructs Hint Ladders** — content_1_4_1_programming_constructs_hints_hint_bread_peg_order, content_1_4_1_programming_constructs_hints_hint_lemonade_variation, content_1_4_1_programming_constructs_hints_hint_grape_sample_count, content_1_4_1_programming_constructs_hints_hint_market_count_route, content_1_4_1_programming_constructs_hints_hint_bread_early_quiz, content_1_4_1_programming_constructs_hints_hint_rogue_final_quiz, content_1_4_1_programming_constructs_hints_hint_rogue_handover [EXTRACTED 1.00]
+- **Four-sigil notation gate and notation press** — content_1_6_logical_operators_rooms_item_sigil_dot, content_1_6_logical_operators_rooms_item_sigil_plus, content_1_6_logical_operators_rooms_item_sigil_negation, content_1_6_logical_operators_rooms_item_sigil_xor, content_1_6_logical_operators_rooms_item_notation_press, content_1_6_logical_operators_rooms_item_notation_ledger [EXTRACTED 1.00]
+- **Boole confession topic ladder** — content_1_6_logical_operators_npcs_topic_boole_confession, content_1_6_logical_operators_npcs_topic_boole_prompt_defined, content_1_6_logical_operators_npcs_topic_boole_who_was_boole, content_1_6_logical_operators_npcs_topic_boole_what_now, content_1_6_logical_operators_npcs_node_boole_confession [EXTRACTED 1.00]
+- **Four operator trials of the Boole household** — content_1_6_logical_operators_npcs_npc_and_operator, content_1_6_logical_operators_npcs_npc_or_operator, content_1_6_logical_operators_npcs_npc_xor_operator, content_1_6_logical_operators_npcs_npc_not_operator, content_1_6_logical_operators_rooms_item_truth_table [EXTRACTED 1.00]
+- **Four operator trials paired with their operator quizzes** — content_1_6_logical_operators_puzzles_puzzle_and_trial, content_1_6_logical_operators_puzzles_puzzle_or_trial, content_1_6_logical_operators_puzzles_puzzle_not_trial, content_1_6_logical_operators_puzzles_puzzle_xor_trial, content_1_6_logical_operators_quizzes_quiz_and, content_1_6_logical_operators_quizzes_quiz_or, content_1_6_logical_operators_quizzes_quiz_not, content_1_6_logical_operators_quizzes_quiz_xor [EXTRACTED 1.00]
+- **Five household record puzzles gating puzzle-press-system-prompt** — content_1_6_logical_operators_puzzles_puzzle_stamp_notation, content_1_6_logical_operators_puzzles_puzzle_testimony_table, content_1_6_logical_operators_puzzles_puzzle_pantry_row, content_1_6_logical_operators_puzzles_puzzle_operator_portraits, content_1_6_logical_operators_puzzles_puzzle_compound_rows, content_1_6_logical_operators_puzzles_puzzle_press_system_prompt [EXTRACTED 1.00]
+- **Bounded, telegraphed household hazards with close counterplay** — content_1_6_logical_operators_hazards_hazard_boiler_overheat, content_1_6_logical_operators_hazards_hazard_pop_quiz, content_1_6_logical_operators_hazards_hazard_rubbish_chute, content_1_6_logical_operators_hazards_once_cap, content_1_6_logical_operators_hazards_telegraph_and_counterplay [EXTRACTED 1.00]
+- **Assistance Ward pupil recovery records** — content_assistance_ward_npcs_npc_nia, content_assistance_ward_npcs_npc_mateo, content_assistance_ward_npcs_npc_priya, content_assistance_ward_npcs_npc_kofi, content_assistance_ward_npcs_topic_nia_observation, content_assistance_ward_npcs_topic_mateo_refresh, content_assistance_ward_npcs_topic_priya_choice_start, content_assistance_ward_npcs_node_kofi_desktop [INFERRED 0.85]
+- **Assistance Ward completion requirements** — content_assistance_ward_quizzes_quiz_assistance_orientation, content_assistance_ward_puzzles_puzzle_calibrate_assistance, content_assistance_ward_rooms_item_assistance_recovery_board, content_assistance_ward_rooms_item_assistance_calibration_dial, content_assistance_ward_hints_hint_assistance_orientation [EXTRACTED 1.00]
+- **Assistance Ward bench practice lesson flow** — content_assistance_ward_rooms_item_assistance_closet_cat, content_assistance_ward_rooms_item_assistance_striped_hat, content_assistance_ward_rooms_item_assistance_practice_key, content_assistance_ward_rooms_item_assistance_practice_cabinet, content_assistance_ward_rooms_item_assistance_practice_block, content_assistance_ward_npcs_topic_ai_ward_demonstration [EXTRACTED 1.00]
+- **Content authoring contracts and coverage rules** — developer_hazards_hazards, developer_puzzles_puzzles, developer_combat_quiz_combat, developer_hints_hints, developer_coverage_rules_coverage_rules [INFERRED 0.85]
+- **Shared rule spine primitives** — developer_shared_rules_condition, developer_shared_rules_trigger, developer_shared_rules_effect_and_effectapplier, developer_shared_rules_scheduler [EXTRACTED 1.00]
+- **Save, validation, quarantine and restore pipeline** — developer_storage_schema_savedto_envelope, developer_storage_schema_validation_contract, developer_storage_schema_restore_time_derivation, developer_storage_schema_quarantine, developer_storage_schema_flow [EXTRACTED 1.00]
+- **Core engine layer modules** — developer_architecture_gamestate, developer_architecture_world, developer_architecture_ruleengine, developer_architecture_eventbus, developer_architecture_scoretracker, developer_architecture_session [INFERRED 0.75]
+- **Content validation gates** — developer_content_toolchain_gate_content_ids, developer_content_toolchain_gate_quiz_content, developer_content_toolchain_gate_puzzle_graph, developer_content_toolchain_gate_world_graph, developer_content_toolchain_gate_hint_content, developer_content_toolchain_gate_hazard_content, developer_content_toolchain_gate_npc_content, developer_content_toolchain_gate_score_content, developer_content_toolchain_gate_flag_graph, developer_content_toolchain_gate_quest_content [EXTRACTED 1.00]
+- **NPC conversation runtime model** — developer_npcs_dialoguesystem, developer_npcs_actorstate, developer_npcs_topicmatch, developer_npcs_responsestrategy, developer_npcs_conversationtopic, developer_npcs_conversationnode, developer_npcs_npcstatedto [EXTRACTED 1.00]
+- **Quest authoring and validation pipeline** — developer_quests_quests_yaml, developer_quests_quest_model, developer_quests_quest_content_gate, developer_quests_renderer, developer_quests_authoring_workflow [INFERRED 0.85]
+- **Item verb resolution and refusal flow** — developer_application_and_ui_command_union, developer_application_and_ui_door_container_verbs, developer_application_and_ui_targeted_use_rows, developer_application_and_ui_protected_items, developer_application_and_ui_fixed_replies [INFERRED 0.85]
+- **Boot, turn and event rendering pipeline** — developer_application_and_ui_boot, developer_application_and_ui_game_facade, developer_application_and_ui_event_rendering, developer_application_and_ui_format_event, developer_application_and_ui_effect_event_mapping [INFERRED 0.85]
+- **Von Neumann CPU Architecture Components** — exam_specs_wjec_unit1_von_neumann_architecture, exam_specs_wjec_unit1_cpu, exam_specs_wjec_unit1_control_unit, exam_specs_wjec_unit1_alu, exam_specs_wjec_unit1_registers, exam_specs_wjec_unit1_cache_memory, exam_specs_wjec_unit1_system_buses, exam_specs_wjec_unit1_ram [EXTRACTED 1.00]
+- **Cybersecurity Threats and Protection Methods** — exam_specs_wjec_unit1_cybersecurity_privacy, exam_specs_wjec_unit1_security_protection_methods, exam_specs_wjec_unit1_firewalls, exam_specs_wjec_unit1_encryption, exam_specs_wjec_unit1_mfa, exam_specs_wjec_unit1_secure_by_design, exam_specs_wjec_unit1_penetration_testing, exam_specs_wjec_unit1_network_forensics [EXTRACTED 1.00]
+- **Systems Development Lifecycle Models** — exam_specs_wjec_unit1_systems_development_lifecycle, exam_specs_wjec_unit1_waterfall_model, exam_specs_wjec_unit1_agile_model, exam_specs_wjec_unit1_iterative_model, exam_specs_wjec_unit1_spiral_model [EXTRACTED 1.00]
+- **Unit 1 Topic Sections 1.1 to 1.8** — exam_specs_gcse_unit_1_computer_science_section_1_1_computer_architecture, exam_specs_gcse_unit_1_computer_science_section_1_2_how_systems_are_structured_and_function, exam_specs_gcse_unit_1_computer_science_section_1_3_how_systems_communicate, exam_specs_gcse_unit_1_computer_science_section_1_4_algorithms, exam_specs_gcse_unit_1_computer_science_section_1_5_software, exam_specs_gcse_unit_1_computer_science_section_1_6_logical_operations, exam_specs_gcse_unit_1_computer_science_section_1_7_operating_systems, exam_specs_gcse_unit_1_computer_science_section_1_8_systems_development_lifecycle [EXTRACTED 1.00]
+- **Storage Technology Family** — exam_specs_gcse_unit_1_computer_science_primary_storage_technologies, exam_specs_gcse_unit_1_computer_science_secondary_storage_media, exam_specs_gcse_unit_1_computer_science_cloud_storage [EXTRACTED 1.00]
+- **Algorithms Topic Family** — exam_specs_gcse_unit_1_computer_science_algorithm_design_constructs, exam_specs_gcse_unit_1_computer_science_search_and_sort_algorithms, exam_specs_gcse_unit_1_computer_science_data_validation_and_verification [EXTRACTED 1.00]
+- **Gameplay screen surface** — screenshots_arrival_bay_narrative_panel, screenshots_arrival_bay_status_hud, screenshots_arrival_bay_commands_panel, screenshots_arrival_bay_command_input [EXTRACTED 1.00]
+- **CompSciQuest two-column game UI layout** — screenshots_conversation_nia_game_output_pane, screenshots_conversation_nia_conversation_panel, screenshots_conversation_nia_commands_panel, screenshots_conversation_nia_status_panel, screenshots_conversation_nia_input_bar [INFERRED 0.85]
+- **Nia conversation and lyrics puzzle flow** — screenshots_conversation_nia_nia, screenshots_conversation_nia_conversation_panel, screenshots_conversation_nia_observe_record, screenshots_conversation_nia_input_bar [INFERRED 0.85]
+- **Title Screen Entry Controls** — screenshots_title_screen_game_title_heading, screenshots_title_screen_continue_button, screenshots_title_screen_new_game_button [INFERRED 0.75]
 
-## Communities (155 total, 71 thin omitted)
+## Communities (102 total, 5 thin omitted)
 
-### Community 0 - "Puzzle Area"
+### Community 0 - "Assistance Ward"
 Cohesion: 0.05
-Nodes (52): Pattern Log, Spec topic: AI ethics and implications (in progress, maxScore 0, framing only), Spec topic: Algorithms and pseudo-code (covered, maxScore 5), Spec topic: Character representation (covered, maxScore 3), Spec topic: Data compression (covered, maxScore 3), Spec topic: Data storage units (covered, maxScore 3), Spec topic: Data types (covered, maxScore 2), Spec topic: Graphics representation (covered, maxScore 4) (+44 more)
+Nodes (72): hint-assistance-demonstration, hint-assistance-orientation, actorstate-ai-reluctant-guide, actorstate-kofi-cycling, actorstate-mateo-reading, actorstate-nia-observant, actorstate-priya-reasoning, actorstate-ready (+64 more)
 
-### Community 1 - "Memory Storage"
+### Community 1 - "Relay Tower"
 Cohesion: 0.07
-Nodes (54): Accumulator (ACC), Arithmetic and Logic Unit (ALU), Braille Display, System Buses (Data, Address, Control), Cache Memory (L1, L2, L3), Clock Speed, Cloud Storage, Connectivity Ports (+46 more)
+Nodes (57): hazard-bit-rot, hazard-bit-rot-warning, hazard-detention-bell, hazard-relay-overheat, hazard-relay-overheat-warning, hint-bale-archive, hint-climb-ladder, hint-quiz-relay-sound (+49 more)
 
-### Community 2 - "Quiz Relay"
+### Community 2 - "Logical Operators"
+Cohesion: 0.10
+Nodes (48): hazard-boiler-overheat, hazard-pop-quiz, hazard-rubbish-chute, Telegraphed hazards with close counterplay, hint-and-trial ladder, hint-compound-rows ladder, hint-final-demonstration ladder, hint-not-trial ladder (+40 more)
+
+### Community 3 - "NPCs and Conversation"
 Cohesion: 0.05
-Nodes (47): Relay Tower hint card (1-2-1): nine ladders with fairness gates, Hint ladder: bale the archive (packer, 4 levels), Hint ladder: bin the values (warden, 4 levels, any-of unlock), Hint ladder: climb the ladder (auditor, 4 levels), Hint ladder: file the marks (framer, 3 levels, turns-since unlock), Hint ladder: frame the mosaic (framer, 4 levels), Hint ladder: sample the wave (sampler, 4 levels), Hint ladder: sign the signals (auditor, 3 levels, turns-since unlock) (+39 more)
+Nodes (41): ConditionalText, ItemText, Losing a life and winning flow, Session, TextSelection, A1 Tone and identity, A2 Goal and payoff, A3 Relevance (+33 more)
 
-### Community 3 - "Demonstration Ward Practice"
-Cohesion: 0.09
-Nodes (46): Kofi State: Cycling, Mateo State: Reading, Kofi Desktop Node (sticky), Kofi, Mateo, AI Topic: Five-step bench lesson, Kofi Topic: Button stall (pre-beat), Kofi Topic: Default (+38 more)
-
-### Community 4 - "Software Attacks"
-Cohesion: 0.08
-Nodes (41): Anti-Malware Software, Antivirus Software, Backups, Baiting, Brute Force Attacks, Computer Misuse Act 1990, Credential Stuffing, Cybersecurity (+33 more)
-
-### Community 5 - "Data Type"
-Cohesion: 0.09
-Nodes (41): Arithmetic Shift, ASCII, Binary (Base 2), Binary Addition, Bit, Bit Depth (Graphics), Bit Rate (Audio), Boolean Data Type (+33 more)
-
-### Community 6 - "Quiz Hint"
+### Community 4 - "Design Principles"
 Cohesion: 0.06
-Nodes (40): Fair puzzle three questions, Difficulty ground rules, Quiz pass mark, Quiz combat, Quiz events, Quiz / QuizQuestion interface, Coverage graph as derived evidence, Evidence before covered (V3) (+32 more)
+Nodes (26): Bootstrap (src/main.ts), Clock, ContentBundle, ConversationPanel, Layer dependency rule, CompSciQuest architecture, EventBus, formatEvent (+18 more)
 
-### Community 7 - "Lexicon Dome"
-Cohesion: 0.06
-Nodes (36): Lexicon Dome NPC card (1-2-concourse): AI conversation binding, no new actors, NPC: the AI (game-wide actor from entry-interface, greeter role in the dome), Topic: AI lexicon default (dome-scoped fallback), Topic: AI lexicon greeting (ask match, once, no effects), Area: The Lexicon Dome (1-2-concourse, navigation-only), Lexicon Dome area card (1-2-concourse): room, four AI notes, exits, Item: dark sockets (reserved for 1.2.2 and 1.2.3, no exits), Item: following note (examinable fixture, busiest threads) (+28 more)
-
-### Community 8 - "Protocol Network"
-Cohesion: 0.10
-Nodes (36): Border Gateway Protocol (BGP), Bridge, Bus Topology, Circuit Switching, Domain Name System (DNS), Evolution of Communication Networks, File Transfer Protocol (FTP), Gateway (+28 more)
-
-### Community 9 - "Relay Question"
-Cohesion: 0.10
-Nodes (35): NPC: Capacity Auditor (smug, I already checked), NPC: Carry Surveyor (overconfident, it is just a carry), NPC: Wave Sampler (deadpan, noted), Question q-relay-cap-1: one kilobyte is 1,024 bytes, Question q-relay-cap-2: unit order bit to petabyte, Question q-relay-cap-3: 3 KB is 3,072 bytes, Question q-relay-cap-4: 2 GB is 2,048 MB, Question q-relay-cha-1: ASCII and Unicode named on the case lid (+27 more)
-
-### Community 10 - "Shed Opener"
-Cohesion: 0.09
-Nodes (33): Hazard: pick avalanche, Hint ladder: Colour Court, State: Shed Opener dithering, State: Shed Opener sorted, case select, selection (construct), Flag: colours-lifted, the Shed Opener (+25 more)
-
-### Community 11 - "Weft Tally"
-Cohesion: 0.14
-Nodes (32): Hazard: dried dye pad, State: Weft Tally counting, State: Weft Tally exact, arrays (pigeonholes, first stitch at position zero), count-controlled iteration, incremental count, Flag: pad-checked, Flag: pass-count-predicted (+24 more)
-
-### Community 12 - "Selvedge Warden"
-Cohesion: 0.10
-Nodes (25): State: Selvedge Warden dismissed, State: Selvedge Warden looping, Flag: card-condition-given, Flag: card-count-given, Flag: card-selection-given, Flag: condition-plate-set, Flag: rogue-thread-filed, item-pattern-card-condition-iteration (+17 more)
-
-### Community 13 - "Sort Search"
+### Community 5 - "The Market Lane"
 Cohesion: 0.11
-Nodes (23): Algorithm, Binary Search, Bubble Sort, Counts, Double Keying (Entry Verification), Flowcharts, Global Variables, Insertion Sort (+15 more)
+Nodes (31): Hazard: Duck Demand Loop, Hint Ladder: Bread Early Quiz, Hint Ladder: Bread Peg Order, Hint Ladder: Grape Sample Count, Hint Ladder: Lemonade Variation, Hint Ladder: Market Count Route, Hint Ladder: Rogue Final Quiz, Hint Ladder: Rogue Handover (+23 more)
 
-### Community 14 - "Bobbin Lad"
-Cohesion: 0.15
-Nodes (21): Hint ladder: Bobbin Window, State: actorstate-ready (generic, cross-card), input and output, predict then weave, Flag: bell-mended, Bobbin Lad, Room: Bobbin Window, Topic: Bobbin Lad blank average beat (+13 more)
+### Community 6 - "Relay Deck"
+Cohesion: 0.18
+Nodes (26): hazard-carry-surge, hazard-carry-surge-warning, hint-bin-values, hint-quiz-relay-conversion, hint-shift-the-tally, hint-tally-carries, actorstate-surveyor-ready, actorstate-warden-ready (+18 more)
 
-### Community 15 - "Selvedge Warden"
-Cohesion: 0.17
-Nodes (20): Hint ladder: Endless Selvedge, condition-controlled iteration, rogue value, sequence (construct), Conversation node: Selvedge signal, Room: Endless Selvedge, Topic: Selvedge Warden default catch-all, Topic: Selvedge Warden rogue-value signal beat (+12 more)
+### Community 7 - "The Boole Study"
+Cohesion: 0.12
+Nodes (23): actorstate-boole-caught, actorstate-boole-disguise, actorstate-boole-gone, actorstate-boole-unmasked, node-boole-confession, npc-boole (the professor / George Boole persona), topic-boole-coal-fire, topic-boole-confession (+15 more)
 
-### Community 16 - "Loomwright Topic"
-Cohesion: 0.14
-Nodes (20): State: Loomwright complete, State: Loomwright witnessing, algorithms and pseudo-code, flowchart five shapes, Flag: master-demonstrated, Conversation node: Loomwright demonstration, the AI (cross-card cameo actor), the Loomwright (Bureau registrar) (+12 more)
+### Community 8 - "Network Hardware"
+Cohesion: 0.09
+Nodes (23): Border Gateway Protocol, Bridge, Bus Topology, Domain Name System, SMTP, POP3 and IMAP, Gateway, HTTP and HTTPS, Hub (+15 more)
 
-### Community 18 - "Learning Experience"
-Cohesion: 0.10
-Nodes (21): AI Impact Case Study Analysis (Learning Experience 3), Binary Number Game (Learning Experience 1), Breakout Room Scenario Analysis (Learning Experience 4), Code Debugging Challenge (Learning Experience 2), Collaborative Career Map (Learning Experience 6), Comparative Analysis of Existing Solutions (Learning Experience 4), Cyber Security Learning Escape Room Game (Learning Experience 1), Ethical Dilemma Role Play (Learning Experience 3) (+13 more)
-
-### Community 19 - "Error Code"
-Cohesion: 0.15
-Nodes (21): Assemblers, Assembly Language, Code Generation, Code Optimisation, Compilers, High-Level Languages, Interpreters, Lexical Analysis (+13 more)
-
-### Community 20 - "Item Relay"
-Cohesion: 0.15
-Nodes (20): Hazard: detention bell (comic sans cartridge use), Hint ladder: hint-bin-values, Puzzle: bin the values, NPC: Bin Warden (warm keeper of the five type bins), Question q-relay-typ-1: integer fits age = 15, Question q-relay-typ-2: Boolean fits if Valid = True, Question q-relay-typ-3: character then string (letter A, email), Question q-relay-typ-4: real fits temperature 36.4 (+12 more)
-
-### Community 21 - "Topic Hub"
-Cohesion: 0.14
-Nodes (20): Room 1.2 concourse (referenced from the hub), Room 1.4 concourse (referenced from the hub), Actor state: AI cold, Conversation node: AI respectable, The AI, AI topic: What should I do next? (global default), AI topic: What happens if I fail? (arrival), AI topic: Why is there no recycling bin? (+12 more)
-
-### Community 22 - "Warp Topic"
-Cohesion: 0.14
-Nodes (20): Hazard palette selection (ratified 2026-11-25), Hazard: slop worksheet (PATTERN WORKBOOK), item-slop-worksheet (PATTERN WORKBOOK), State: slop cousin beaming, State: Warp Dresser flustered, State: Warp Dresser orderly, Flag: threading-ordered, the slop cousin (recurring vandal) (+12 more)
-
-### Community 23 - "Orientation Quiz"
-Cohesion: 0.15
-Nodes (20): Assistance Ward hint card: three state-aware tutorial ladders, Hint ladder: demonstration (READ and OPERATE records, cabinet order), Hint ladder: intake (DESCRIBE record, Nia and the lyrics sheet), Hint ladder: ward orientation (completion-guarded, 3 levels, four targets), NPC: Kofi (Demonstration pupil, practice crank), NPC: Mateo (Demonstration pupil, instruction card), NPC: Nia (Intake pupil, observation card), NPC: Priya (Records, audit card) (+12 more)
-
-### Community 24 - "Curriculum Wales"
-Cohesion: 0.17
-Nodes (20): Actuators, Ethical, Social and Legal Implications of AI and Automation, Artificial Intelligence (AI), Automated Systems, Communication Networks (Automated Systems), Controllers/Processors, Opportunities for Embedding Elements of the Curriculum for Wales, Curriculum for Wales: Careers and Work-Related Experiences (+12 more)
-
-### Community 25 - "Stage Model"
-Cohesion: 0.22
-Nodes (19): Agile Model, Analysis Phase, Cross-curricular Skill: Numeracy, Data Protection Act 2018, Deployment Stage, Design Stage, Development and Implementation Stage, UK General Data Protection Regulation (GDPR) (+11 more)
-
-### Community 26 - "Gate Area"
-Cohesion: 0.13
-Nodes (18): Area agent acceptance, AreaDefinition, Duck collectible, Exit preconditions, rooms.yaml area card, Write the room first, ContentBundle, content:generate (+10 more)
-
-### Community 27 - "Item Hint"
-Cohesion: 0.24
-Nodes (17): Hazard: bit rot (vault entry), Hint ladder: hint-climb-ladder, Hint ladder: hint-sample-wave, Hint ladder: hint-sign-signals, Puzzle: climb the ladder, Puzzle: sample the wave, Puzzle: sign the signals, Item: capacity comparison slip (+9 more)
-
-### Community 28 - "Item Hint"
-Cohesion: 0.26
-Nodes (17): Hazard: glyph flake (unverified stamp pad use), Hint ladder: hint-file-marks, Hint ladder: hint-frame-mosaic, Hint ladder: hint-verify-glyphs, Puzzle: file the marks, Puzzle: frame the mosaic, Puzzle: verify the glyphs, Item: character code slip (+9 more)
-
-### Community 29 - "Relay Switch"
-Cohesion: 0.19
-Nodes (16): Hazard: relay overheat (gallery entry), NPC: Relay Engineer (brash sarcastic mechanic), Question q-relay-pro-1: early transistors replaced vacuum tubes, Question q-relay-pro-2: transistor acts as a tiny switch, Quiz: Relay Prologue (transistor awareness, unscored), Spec: WJEC Unit 1 section 1.1.1 (awareness scope), Area: The Relay Tower (1-2-1-data-representation), Item: interface plaque (+8 more)
-
-### Community 30 - "Topic Default"
-Cohesion: 0.24
-Nodes (16): AI State: Reluctant Guide, The AI, AI Topic: Sadistic streak (System32 deleted), AI Topic: Answer forms, AI Topic: Talk-to and menus, AI Topic: Ward catch-all (unauthorised), AI Topic: Failure terms, AI Topic: Hint command (+8 more)
-
-### Community 31 - "Hazard Union"
-Cohesion: 0.15
-Nodes (16): Informative and inexpensive failure, announce-hazard effect, H1b bounded harm rule, H1a counterplay rule, Hazard palette, HazardSystem, hazard-triggered event, H1 telegraph rule (+8 more)
-
-### Community 32 - "Save Restart"
+### Community 9 - "Character Registrar"
 Cohesion: 0.20
-Nodes (15): NPC: the AI (arrival, ward, dome, bureau cameo), ConversationPanel (Talking with X, numbered options), Display names in generated lines (displayName, article rule, §5.3), DOM layout: .window, tab bar, panels, aside (§7.1), EventBus (publish turn batch, subscribe), Game façade (submit, newGame, continueGame, restart, getViewData, save, download, importSave), GameViewData view model (§7.2), MetaAction union: save, load, save-slot, load-slot, download, import, restart (§4.1) (+7 more)
+Nodes (22): hazard-glyph-flake, hint-frame-mosaic, hint-quiz-relay-graphics, hint-verify-glyphs, actorstate-framer-ready, actorstate-registrar-ready, npc-character-registrar, npc-mosaic-framer (+14 more)
 
-### Community 33 - "Sort Dimensional"
-Cohesion: 0.18
-Nodes (15): One-Dimensional and Two-Dimensional Arrays, Binary Search, Bubble Sort, Data Validation (Type, Range, Presence, Format, Length Checks), Data Verification (Double Keying, Visual Checking), Flowcharts, Insertion Sort, Linear Search (+7 more)
+### Community 10 - "The AI"
+Cohesion: 0.15
+Nodes (21): topic-ai-ward-calibration, topic-ai-ward-default, topic-ai-ward-intake, topic-ai-ward-records, actorstate-ai-cold, actorstate-ai-grudging, ai-ethics-and-implications, node-ai-respectable (+13 more)
 
-### Community 34 - "Understanding Systems"
+### Community 11 - "The House of Wisdom"
+Cohesion: 0.11
+Nodes (20): node-ai-1-4-concourse-tour, topic-ai-1-4-concourse-archways, topic-ai-1-4-concourse-astrolabe, topic-ai-1-4-concourse-cipher, topic-ai-1-4-concourse-default, topic-ai-1-4-concourse-doors, topic-ai-1-4-concourse-greeting, topic-ai-1-4-concourse-khwarizmi (+12 more)
+
+### Community 12 - "The Study"
 Cohesion: 0.13
-Nodes (13): AO1: Demonstrate Knowledge and Understanding of Key Concepts (30%), AO2: Apply Knowledge and Understanding (15%), AO3: Analyse Problems in Computational Terms (5%), WJEC GCSE Computer Science Unit 1: Understanding Computer Science (Guidance for Teaching), Glossary for Unit 1, Qualification Structure (Unit 1 and Unit 2), 1.1 Computer Architecture, 1.3 How Systems Communicate (+5 more)
+Nodes (19): topic-boole-ornament-box, Check Dial (compound rows), Check Plate, Lever A, Lever B, Notation Ledger, Ornament Box, Press Plate (FOUR SOCKETS) (+11 more)
 
-### Community 35 - "Topic Default"
-Cohesion: 0.29
-Nodes (13): Priya State: Reasoning, Priya Choice Node (sticky), Priya, Priya Topic: Choice made, Priya Topic: Choice start, Priya Topic: Default, Priya Topic: Font stall (pre-beat), Priya Topic: Recovered default (+5 more)
+### Community 13 - "World Design"
+Cohesion: 0.16
+Nodes (12): Validation guidance, Authority and rule IDs, Teacher's duck collection, The five forms, Growth rule (zones and routes), The hook test, Key-node spine (N2), Premise (N1) (+4 more)
 
-### Community 36 - "Storage Memory"
-Cohesion: 0.26
-Nodes (14): Automated Systems (Sensors, Actuators, Controllers, HMI), Cache Memory (L1, L2, L3), Cloud Storage, Flash Memory, Magnetic Storage (HDD, Tape), Network Types (PAN, LAN, MAN, WAN, VPN), Optical Storage (CD, DVD, Blu-ray), Primary Storage (+6 more)
+### Community 14 - "The Network Hub"
+Cohesion: 0.15
+Nodes (18): actorstate-custodian-ready, npc-custodian, topic-ai-escape, topic-ai-hub-history, topic-ai-hub-spec, topic-custodian-change, topic-custodian-default, topic-custodian-delay (+10 more)
 
-### Community 37 - "Based Spec"
+### Community 15 - "Grape Stall"
+Cohesion: 0.15
+Nodes (17): Grape Seller Ready State, Grape Seller, Grape Seller Count Three, Grape Seller Default, Grape Seller Duck Warning, Grape Seller Give Bunch Refusal, Grape Seller Relief, Grape Seller Sample One (+9 more)
+
+### Community 16 - "Legal and Ethical Considerations"
+Cohesion: 0.15
+Nodes (17): Automated Systems Structure and Functions, Ethical, Social and Legal Implications of Automated Systems and AI, Opportunities for Embedding Curriculum for Wales, Glossary for Unit 1, Principles of Good Programming, Project Management Principles, SDLC Models, SDLC Phases (+9 more)
+
+### Community 17 - "Program Construction"
+Cohesion: 0.12
+Nodes (17): Agile Model, Stages of Compilation, High-Level and Low-Level Languages, Intellectual Property Legal and Ethical Considerations, Iterative Model, Principles of Good Programming, Professional Considerations and Industry Standards, 1.5.3 Program Construction (+9 more)
+
+### Community 18 - "NOT Operator"
+Cohesion: 0.13
+Nodes (16): actorstate-not-before, actorstate-not-recruited, actorstate-not-settled, npc-not-operator (NOT, the porter), topic-not-black-seal, topic-not-black-seal-after, topic-not-default, topic-not-door-closed (+8 more)
+
+### Community 19 - "Assistance Intake"
+Cohesion: 0.13
+Nodes (16): hint-assistance-intake, topic-ai-ward-answers, topic-ai-ward-conversation, topic-ai-ward-failure, topic-ai-ward-hints, topic-ai-ward-save, q-ao-01, q-ao-03 (+8 more)
+
+### Community 20 - "Narrative Principles"
+Cohesion: 0.23
+Nodes (3): Narrative principles, Tonal modes, Pattern log
+
+### Community 21 - "Rogue Value"
 Cohesion: 0.18
-Nodes (14): Brute Force Attacks (Dictionary, Hybrid, Reverse, Credential Stuffing), UK Data Protection and Computer Misuse Legislation (GDPR, DPA 2018, Computer Misuse Act 1990, TSA 2021, IPA 2016, Digital Economy Act 2017), Denial of Service Attacks (DDoS, Volume-Based, Protocol, Application-Layer), Encryption (Asymmetric and Symmetric), Malware (Viruses, Trojan Horses, Ransomware, Worms, Spyware), Operating System Functions (CPU, Multi-tasking, Interrupts, Memory, Backing Store, Peripherals, Interface, Security), Spec section 1.3 How Systems Communicate, Spec section 1.3.2 Cybersecurity and Personal Privacy (+6 more)
+Nodes (15): Rogue Value Ready State, Rogue Value, Grape Seller Sample Complete, Rogue Value Count Lesson, Rogue Value Default, Rogue Value Final Quiz Start, Rogue Value Early Give Refusal (formalisation), Rogue Value Early Give Refusal (quiz) (+7 more)
 
-### Community 38 - "Order Threading"
-Cohesion: 0.17
-Nodes (13): Hint ladder: Threading Order, flag: quiz-passed:quiz-threading-order, q-pc-05 (sequence is one after another), q-pc-06 (dry-run trace 2, 5, 10), q-pc-07 (output before input prints empty), q-pc-08 (input then output mends the crossed card), Quiz: Threading Order, Sequence (dressing order) (+5 more)
+### Community 22 - "Shared Rule Spine"
+Cohesion: 0.24
+Nodes (8): hazard-content gate, Hazard palette, Hazards, HazardSystem execution, Condition, Shared rule spine, Trigger, Counters and stuckness
 
-### Community 39 - "Selection Pick"
-Cohesion: 0.17
-Nodes (13): Input and Output, Selection (case select), Hazard: Pick Avalanche, Addressing Plate, Bell Wire, Selection Pattern Card, Pick Trolley, Postmark Album (+5 more)
+### Community 23 - "Lemonade Seller"
+Cohesion: 0.16
+Nodes (14): Lemonade Seller Ready State, Crossed Demand Routine, T5 Free Text Topic Overlap Proof, Lemonade Seller, Grape Seller Crossed Duck Pass, Lemonade Seller Count Two, Lemonade Seller Default, Lemonade Seller Give Bunch Refusal (+6 more)
 
-### Community 40 - "Puzzle Area"
-Cohesion: 0.21
-Nodes (13): Quest Group: The pupil recoveries, Quest: The Assistance Ward, The Assistance Ward (Area), Tally Token, Intake Bay, Spec topic: Game orientation (in progress, maxScore 0, non-assessed), Area: The Assistance Ward, Flag: tutorial-complete (ward calibration gate) (+5 more)
+### Community 24 - "Bread Stall"
+Cohesion: 0.19
+Nodes (14): Bread Seller Sequence Pass, Sequence Programming Construct, Bread Duck Prints, Bread Oven, Cart Ticket, Delivery Cart, Dough Ticket, Dough Trough (+6 more)
 
-### Community 41 - "Devices Spec"
-Cohesion: 0.27
-Nodes (13): Arithmetic and Logic Unit (ALU), Control Unit (CU), Central Processing Unit (CPU), Fetch-Decode-Execute Cycle, Glossary for Unit 1, Input Devices, Motherboard, Output Devices (+5 more)
+### Community 25 - "OR Operator"
+Cohesion: 0.15
+Nodes (14): actorstate-or-before, actorstate-or-recruited, actorstate-or-settled, npc-or-operator (OR, the cook), topic-or-default, topic-or-quiz, topic-or-quiz-done, topic-or-settled (+6 more)
 
-### Community 42 - "Topic Default"
-Cohesion: 0.30
-Nodes (12): Nia State: Observant, Nia, Nia Topic: Default, Nia Topic: Observation card (DESCRIBE), Nia Topic: Recovered default, Nia Topic: Song stall (pre-beat), Chain: Nia observation (DESCRIBE), Step: Nia lyrics sheet (+4 more)
+### Community 26 - "XOR Operator"
+Cohesion: 0.15
+Nodes (14): actorstate-xor-before, actorstate-xor-recruited, actorstate-xor-settled, npc-xor-operator (XOR, the housekeeper), topic-xor-default, topic-xor-no-dish, topic-xor-one-course, topic-xor-quiz (+6 more)
 
-### Community 43 - "Room Puzzle"
-Cohesion: 0.17
-Nodes (12): Six mill fix flags (bell-mended, threading-ordered, colours-lifted, weft-counted, condition-plate-set, rogue-thread-filed), Puzzle: puzzle-close-the-selvedge, Puzzle: puzzle-dress-the-warp, Puzzle: puzzle-file-the-rogue-thread, Puzzle: puzzle-lift-the-shed, Puzzle: puzzle-mend-the-bell, Puzzle: puzzle-seat-the-ratchet, Quiz: quiz-colour-court (6 questions, pass mark 5) (+4 more)
+### Community 27 - "Spec Topics Catalogue"
+Cohesion: 0.33
+Nodes (14): Algorithms and pseudo-code, Character representation, Data compression, Data storage units, Data types, Graphics representation, Logical operators, Number conversion (+6 more)
 
-### Community 44 - "Startroomid Gamestate"
-Cohesion: 0.21
-Nodes (12): AreaDefinition (startRoomId, lives reset value), ConditionEvaluator, ContentBundle catalogue shape (§3.1), GameState.createInitial() (resolves start by ID, never array position), ExitDefinition (preconditions, blockedText), Lives reset on gated area change (§3.2), loadContent() (assembles committed generated catalogues), RoomDefinition (+4 more)
-
-### Community 45 - "Software Attacks"
-Cohesion: 0.26
-Nodes (12): Backup Software, Disk Cleanup, Disk Defragmenter, File Compression/Archiving Software, Interrupts, Memory Management, Multi-tasking (Time-slicing), Operating System (OS) (+4 more)
-
-### Community 46 - "Weft Tally"
+### Community 28 - "1.1.1 Components"
 Cohesion: 0.18
-Nodes (11): Hint ladder: Weft Tally, flag: quiz-passed:quiz-weft-tally, q-pc-13 (for 1 to 10 is ten passes), q-pc-14 (count = count + 1 increments), q-pc-15 (26 MOD 4 is 2), q-pc-16 (running total with +2 reaches 20), q-pc-27 (for 1 to 8 is eight passes), q-pc-28 (2 to 6 is five passes) (+3 more)
+Nodes (14): Cloud Storage, CPU Performance Factors, Fetch-Decode-Execute Cycle, Legal, Ethical and Social Considerations in Computer Hardware, Historical Development of Computers and Materials, Input and Output Devices, Primary Storage Technologies, RAM and System Buses (+6 more)
 
-### Community 47 - "Condition Until"
-Cohesion: 0.24
-Nodes (11): Condition-Controlled Iteration (UNTIL), Rogue Value (-1), Condition Plate (UNTIL), Counterfoil Drawer, Dye Vat, Condition Pattern Card, Rogue Thread, Signing Board (+3 more)
-
-### Community 48 - "Topic Default"
-Cohesion: 0.38
-Nodes (11): AI Topic: Calibration checklist, AI Topic: Ward complete, Puzzle: Calibrate the Assistance Ward, Step: Calibrate dial, Step: Priya board, Calibration Dial, Gill Sans Font, Recovery Board (+3 more)
-
-### Community 49 - "Pattern Mill"
-Cohesion: 0.24
-Nodes (10): The Rule Machine Concourse, The Pattern Mill (Area 1.4), Carthen, Demonstration Book, Paned Mug, Pattern Leaflet (Five Shapes), Room 1-4 Concourse (exit target), The Pattern Bureau (+2 more)
-
-### Community 50 - "Spec Assessment"
-Cohesion: 0.29
-Nodes (9): WJEC GCSE Computer Science Unit 1 Guidance for Teaching, Assessment Objectives AO1 (30%), AO2 (15%), AO3 (5%), Qualification Structure: Unit 1 and Unit 2, each 50%, Records and Fields, Spec section 1.2 How Systems are Structured and Function, Spec section 1.2.2 Data and File Structures, Spec section 1.2.3 Automated Systems, Unit 1 Assessment: digital examination, 1 hour 30 minutes, 80 marks, 50% of qualification (+1 more)
-
-### Community 51 - "Data Storage"
-Cohesion: 0.31
-Nodes (9): Binary Addition, Standardised Character Sets (ASCII, Unicode), Data Compression (Lossy and Lossless) and Compression Ratios, Data Storage Units (bit to petabyte, base 2 prefixes), Data Types (Boolean, Character, Integer, Real, String), Digital Storage of Graphics (Vector, Raster, Resolution, Bit Depth, Colour Depth), Digital Storage of Sound (Sampling, Sample Rate, Bit Depth), Denary, Binary and Hexadecimal Number Systems and Conversions (+1 more)
-
-### Community 52 - "Conversation Nia"
-Cohesion: 0.27
-Nodes (10): Screenshot: Conversation with Nia, The Machine - The Assistance Ward (location), Conversation UI with numbered topic menu, Failure stakes: unsaved pupils sent to /dev/null, NPC-guided tutorial instructions, Inline command links embedded in transcript, Nia, Assistance Ward NPC, Observation card examination flow (+2 more)
-
-### Community 53 - "Carry Deck"
-Cohesion: 0.36
-Nodes (9): Hazard: carry surge (deck entry), Hint ladder: hint-tally-carries, Puzzle: tally the carries, NPC: Character Registrar (sweet surface, barbed underneath), NPC: Mosaic Framer (perfectionist, forgive the frame), Item: carry lamp, Item: carry token, Room: The Counting Deck (+1 more)
-
-### Community 54 - "Room Puzzle"
+### Community 29 - "The Signal Vault"
 Cohesion: 0.22
-Nodes (9): Trace-pinned verb-action rows P1–P10 (§8.6, W6 contract), Canonical Command union (§5), Door and container verbs: open, close, unlock, put (§5.1), ItemDefinition (portable, refusalText, useText, targetedUses, collection: duck), NameResolver (noun phrase resolution, no disambiguation prompt), QuizSystem (phase-3, returns Effect[]), targetedUses item-card seam for use <item> on <target>, TurnContext (+1 more)
+Nodes (11): Relay capacity quiz, Relay sound quiz, Data storage units, Capacity ladder, Capacity rule, Sound bench, Sampling wedge, Capacity auditor (+3 more)
 
-### Community 55 - "Development Spec"
+### Community 30 - "Areas Rooms and Items"
+Cohesion: 0.19
+Nodes (12): Agent acceptance (areas), Plan the area arc (N11), AreaDefinition, Areas, rooms and items, Confirmed patterns, Integration points, ItemDefinition (areas card), Ownership and worlds (+4 more)
+
+### Community 31 - "Validation Gates"
+Cohesion: 0.17
+Nodes (12): Areas content gates, interactionShapeProblems(), Authoring-only gates, D5 — Validate before review or generation, hazard-content gate, hint-content gate, puzzle-graph gate, quest-content gate (+4 more)
+
+### Community 32 - "Authoring Format"
+Cohesion: 0.18
+Nodes (11): Authoring format, D1 — YAML cards only, D3 — Runtime data shape, D4 — Authoring metadata is separate, content-ids gate, Lock-field checks, Prose scalars and markers, Review labels (+3 more)
+
+### Community 33 - "Developer Documentation Index"
+Cohesion: 0.19
+Nodes (7): Devcontainer environment, Formatting and Markdown linting, Graphify and OpenCode integration, Scope of documentation audits, Choose where a doc lives, Documentation style guide, Developer documentation index
+
+### Community 34 - "1.4 Algorithms"
+Cohesion: 0.15
+Nodes (13): 1.4.1 Algorithms, Binary Search, Bubble Sort, Flowcharts, Insertion Sort, Linear Search, Sequence, Selection and Iteration, Pseudocode (+5 more)
+
+### Community 35 - "Game Window"
+Cohesion: 0.18
+Nodes (13): Audio and Auto-read controls, The Arrival Bay room introduction, Command text input with Enter button, Commands quick-action panel, CompSciQuest game window, Ducks collected counter, Exits list with padlock icons, Footer links (Licences, Source code) (+5 more)
+
+### Community 36 - "Shady Office"
+Cohesion: 0.24
+Nodes (12): Duck Give Refusal, Grape Seller Bunch Ready, Rogue Value Accept Bunch Give, Gate 0 Implication Boundary, Market Cabinet, Taxidermy Duck, Vine Bunch, Wax Grapes (+4 more)
+
+### Community 37 - "The Back Stairs"
+Cohesion: 0.27
+Nodes (12): topic-not-trial-clue, Back Door (bolted door), Boiler, Boiler Gauge, Brass Valve, NOT Frame, XOR Frame, NOT Portrait (+4 more)
+
+### Community 38 - "The Servants' Hall"
+Cohesion: 0.27
+Nodes (12): Bell Board (ONE BELL RINGS NOTHING), AND Frame, OR Frame, Hand Bell, Left Bell Cord, AND Portrait, OR Portrait, Red Notice (EXAMINATION IN PROGRESS) (+4 more)
+
+### Community 39 - "Difficulty and Fairness"
+Cohesion: 0.21
+Nodes (3): Acceptance test after failure or hint, Difficulty and fairness, Practical difficulty model for CompSciQuest
+
+### Community 40 - "Canonical Command Union"
+Cohesion: 0.18
+Nodes (12): Canonical command union and verbs, Display names in generated lines, Door and container verbs, Fixed replies for item verbs, Game facade, Meta actions, Per-item verb aliases, Protected items (+4 more)
+
+### Community 41 - "Content Toolchain"
+Cohesion: 0.20
+Nodes (12): adapt.ts and normaliseExit(), Content toolchain, Coverage-graph extraction, flag-graph gate, Generation, Interaction graph, Interaction graph condition and effect hubs, Content toolchain ownership (+4 more)
+
+### Community 42 - "1.2.1 Data Representation"
+Cohesion: 0.17
+Nodes (12): Arithmetic Shift, Binary Addition, Standardised Character Sets, Data Compression, Data Storage Units, 1.2.1 Data Types, Representation, Storage and Compression, Digital Storage of Graphics, Lossless Compression (+4 more)
+
+### Community 43 - "The Switch Gallery"
+Cohesion: 0.25
+Nodes (11): Relay prologue quiz, The Relay Tower, Interface plaque, Winding key, Operating lever, Paper tape, Training bit switch, Relay engineer (+3 more)
+
+### Community 44 - "The Relay Hall"
+Cohesion: 0.24
+Nodes (11): Relay types quiz, Data types, Type bins, Coat pocket, Comic Sans cartridge, Compliance notice, QBIT duck, Type legend (+3 more)
+
+### Community 45 - "Walkthrough Trace"
 Cohesion: 0.31
-Nodes (9): Principles of Good Programming (Readability, Extensibility, Maintainability, Modularity), Project Management Principles (Initiation and Planning, Execution and Monitoring, Control and Evaluation), SDLC Models (Waterfall, Agile, Iterative, Spiral), Stages of Software Development (Planning and Analysis, Design, Development and Implementation, Testing, Deployment, Maintenance), Spec section 1.5 Software, Spec section 1.5.1 Principles of Programming, Spec section 1.5.2 Software Development Lifecycle (SDLC), Spec section 1.8 Systems Development Life Cycle (+1 more)
+Nodes (11): area-1-6-logical-operators (The Boole Study), area-1-4-1-programming-constructs (The Market Lane), Zone B The Boole Study, Gate conditions and their in-world satisfaction, House of Wisdom reachability proof, Lexicon Dome reachability proof, The Market Lane, Reachability tables (+3 more)
 
-### Community 56 - "Operator Logical"
-Cohesion: 0.44
-Nodes (9): AND Operator, Boolean Algebra, Logical Operations in Algorithms (AND, OR, NOT, XOR), Mathematical Operators (DIV, MOD, Comparisons), NOT Operator, OR Operator, 1.6.1 Logical Operators, Truth Tables (+1 more)
+### Community 46 - "Player-facing Mode"
+Cohesion: 0.27
+Nodes (11): Conditional text contract, selectText(), Traced entry-state derivation, Player-facing flag grammar, Player-facing guard rule, Renderer output structure, Player-facing mode, quests content renderer (+3 more)
 
-### Community 57 - "Archive Bale"
-Cohesion: 0.43
-Nodes (8): Hint ladder: hint-bale-archive, Puzzle: bale the archive, NPC: Archive Packer (gloomy, it will never fit), Item: baling cord, Item: bale press, Item: ratio measure, Room: The Archive Loft, Spec topic: data-compression
-
-### Community 58 - "Finished Rail"
+### Community 47 - "Conversation Screen"
 Cohesion: 0.25
-Nodes (8): Hint ladder: Finished Rail, flag: master-demonstrated, flag: quiz-passed:quiz-finished-rail, q-pc-21 (known count means a for loop), q-pc-22 (total = 1+2+3+4 = 10), q-pc-23 (input, compute, output order), q-pc-24 (average printed after totalling), Quiz: Finished Rail
+Nodes (10): Sound and Auto-read audio controls, Commands sidebar panel, Conversation panel (talking with Nia), Game transcript and output pane, Command input bar with Enter button, Game, Help and Saves navigation tabs, Nia (NPC conversation partner), OBSERVE record and lyrics sheet puzzle (+2 more)
 
-### Community 59 - "Pattern Bureau"
-Cohesion: 0.25
-Nodes (8): Hint ladder: Pattern Bureau, flag: demo-on-record, flag: quiz-passed:quiz-pattern-bureau, q-pc-01 (pseudo-code demands no strict syntax), q-pc-02 (parallelogram is input/output), q-pc-03 (call runs a declared subroutine), q-pc-04 (braces mark an annotation), Quiz: Pattern Bureau
+### Community 48 - "The Mark Racks"
+Cohesion: 0.31
+Nodes (9): Relay characters quiz, Character representation, ASCII sheet, Glyph tile, Mosaic frame, Spare tile, Stamp pad, Character registrar (+1 more)
 
-### Community 60 - "Selvedge Quiz"
-Cohesion: 0.25
-Nodes (8): flag: quiz-passed:quiz-selvedge, q-pc-17 (repeat-until tests after the body), q-pc-18 (-1 is a rogue value), q-pc-19 (AND needs both halves), q-pc-20 (while can run zero times), q-pc-31 (END is a rogue value), q-pc-32 (test for 0 and stop the loop), Quiz: Endless Selvedge
+### Community 49 - "Bread Seller"
+Cohesion: 0.20
+Nodes (10): Bread Seller Ready State, Bread Seller, Bread Seller Count One, Bread Seller Default, Bread Seller Give Bunch Refusal, Bread Seller Peg Guidance, Bread Seller Early Quiz Start, Bread Seller Quiz Waiting (+2 more)
 
-### Community 61 - "Count Dye"
-Cohesion: 0.32
-Nodes (8): Count-Controlled Iteration (ten passes), Hazard: Dye Pad, Counting Ratchet, Dierdre the Wool Duck, Dye Pad, Count Pattern Card, Slip Tooth, The Weft Counter
+### Community 50 - "Lemonade Stall"
+Cohesion: 0.24
+Nodes (10): Duck Show Refusal, Lemonade Seller Sample Reaction, Lemon Crate, Lemonade Counter, Lemonade Duck Prints, Mint Bunch, Mint Jug, Plain Jug (+2 more)
 
-### Community 62 - "Rota Mill"
-Cohesion: 0.32
-Nodes (8): Global and Local Variables, Two-Dimensional Array (rota 6 by 5), Mill Board, Mill Clock, Rota Board, Woven Door Label, The Finished Rail, The Warp Walk
+### Community 51 - "AND Operator"
+Cohesion: 0.20
+Nodes (10): actorstate-and-before, actorstate-and-recruited, actorstate-and-settled, npc-and-operator (AND, the under-butler), topic-and-black-seal, topic-and-default, topic-and-quiz, topic-and-quiz-done (+2 more)
 
-### Community 63 - "Opencode Graphify"
+### Community 52 - "Notation Press"
+Cohesion: 0.20
+Nodes (10): topic-not-compound-quiz, Notation Press, Dot Sigil Case, Negation Sigil Case, Plus Sigil Case, XOR Sigil Case, Dot Sigil (AND mark), Negation Sigil (NOT mark) (+2 more)
+
+### Community 53 - "Ordered Path"
+Cohesion: 0.27
+Nodes (10): AI ethics and implications, Tutorial mechanics, area-assistance-ward, area-entry-interface, area-network-hub, Assistance Ward checkpoint path, Boot chain, Ordered path from the world start to game-won (+2 more)
+
+### Community 54 - "Area 1.1 Parked Design"
+Cohesion: 0.36
+Nodes (10): Area 1.1 Computer Architecture (parked), puzzle-audit-hardware, puzzle-decode-fde, puzzle-map-the-bus, puzzle-match-peripheral, puzzle-partition-memory, puzzle-route-the-buses, puzzle-sort-storage (+2 more)
+
+### Community 55 - "Quests Card"
+Cohesion: 0.27
+Nodes (8): Quest authoring workflow, Quest card envelope, Group, chain and step fields, room and narrativePoint inheritance, Quest model, Quests card (quests.yaml), Root narrative fields, Boole Study worked example
+
+### Community 56 - "Von Neumann Architecture"
 Cohesion: 0.29
-Nodes (8): Host bind-mount directories for gh and opencode config, Change-check commands (dev, typecheck, test, lint), Devcontainer environment, GRAPHIFY_BACKEND=none offline graph builds, OpenCode project-scoped integration (MCP servers graphify-local, coverage-local, playwright), Tool pins (Node, opencode v2, Playwright, vite, vitest, gh, uv, graphify), TypeScript 7 native compiler with TS6 compatibility shim, Vite base path /CompSciQuest/ for GitHub Pages
+Nodes (10): Arithmetic and Logic Unit, Cache Memory, Clock Speed, Control Unit, Central Processing Unit, CPU Cores and Threading, Fetch-Decode-Execute Cycle, CPU Registers (+2 more)
 
-### Community 64 - "Analysis Code"
-Cohesion: 0.46
-Nodes (8): Assemblers, Compilation Process (Lexical Analysis, Syntax Analysis, Semantic Analysis, Code Generation, Code Optimisation), Compilers, High-Level Languages, Interpreters, Low-Level Languages (Machine Code, Assembly Language), Programming Errors (Logical, Runtime, Syntax, Linking, Rounding, Truncating), Spec section 1.5.3 Program Construction
+### Community 57 - "Primary Storage"
+Cohesion: 0.22
+Nodes (10): Cloud Storage, Flash Memory, Magnetic Storage, Optical Storage, Primary Storage, Random Access Memory, Read-Only Memory, Secondary Storage (+2 more)
 
-### Community 65 - "Check Digit"
+### Community 58 - "The Archive Loft"
+Cohesion: 0.36
+Nodes (7): Relay compression quiz, Data compression, Baling cord, Bale press, Rejected bales, Archive packer, The Archive Loft
+
+### Community 59 - "The Lexicon Dome"
+Cohesion: 0.22
+Nodes (9): topic-ai-lexicon-default, topic-ai-lexicon-greeting, item-dark-sockets, item-follow-note, item-learned-link-note, item-neighbour-note, item-section-slate, item-token-note (+1 more)
+
+### Community 60 - "Market Duck"
+Cohesion: 0.39
+Nodes (9): Market Duck Ready State, Duck Demand Conversation Node, Market Duck, Duck Default, Duck Demand One, Duck Demand Three, Duck Demand Two, Duck Final Frustration (+1 more)
+
+### Community 61 - "Markdown Affordances"
 Cohesion: 0.25
-Nodes (8): Check Digit, Format Check, Length Check, Lookup Table, Presence Check, Range Check, Type Check, Data Validation
+Nodes (9): Authored Markdown affordances (N10), Behavioural guarantees, Behavioural signatures, DOM layout, Effect to event mapping, Canonical event union and rendering, formatEvent(), Marked-based Markdown boundary (+1 more)
 
-### Community 66 - "Sequence Flag"
+### Community 62 - "Content Bundle"
+Cohesion: 0.33
+Nodes (8): Boot, title screen and session start, Catalogue, Content bundle and registration, loadContent() and validateContent, Title screen overlay, Clue route trace, quest-content gate, Step refs slots
+
+### Community 63 - "Condition Entailment"
+Cohesion: 0.25
+Nodes (9): ConditionContext, ConditionEntailment, ConditionValidation, VariantTextValidation, npc-content gate, literalKey and isExclusive in ConditionEntailment, npc-content gate (NPCs), T5 Topic overlap (+1 more)
+
+### Community 64 - "Room First Writing"
+Cohesion: 0.22
+Nodes (7): D4 Authoring metadata, N5 Feedback for every act, D2 IDs and aliases, N8 Prose length, N4 Voice, D3 Runtime shape, Scenery
+
+### Community 65 - "Quiz Combat"
+Cohesion: 0.36
+Nodes (5): Answer command forms, Quiz combat, quiz-content gate, Quiz flow, Quiz attempts record
+
+### Community 66 - "Puzzles and PDG"
+Cohesion: 0.33
+Nodes (4): flag-graph gate, Puzzle completion detection, puzzle-graph gate, Puzzles
+
+### Community 67 - "Storage Schema"
+Cohesion: 0.39
+Nodes (5): Storage and SaveManager API contracts, Save, autosave, boot, import, slot flow, GameStateDto persisted shape, SaveDto envelope and storage keys, Storage schema
+
+### Community 68 - "1.7.1 Operating Systems"
+Cohesion: 0.28
+Nodes (9): Cybersecurity Protection, Laws and Privacy, Cybersecurity Threats, Operating System Functions, Operating System Security, Legal and Privacy Considerations, Spec section 1.3.2 Cybersecurity and personal privacy, Spec section 1.3 How systems communicate, Spec section 1.7.1 Operating systems, Spec section 1.7 Operating systems (+1 more)
+
+### Community 69 - "World Specification"
+Cohesion: 0.25
+Nodes (8): Area 1.2 Concourse (The Lexicon Dome), Area 1.4 Concourse (The House of Wisdom), Area 1.6 Concourse quests (empty), Area 1.6 Concourse (The Garden Gate), room-1-6-concourse (The Garden Gate), Area entry-interface (The Arrival), world-wjec-gcse-computer-science-2025-spec, Area network-hub (The Network Hub)
+
+### Community 70 - "The Prompt Press"
+Cohesion: 0.29
+Nodes (8): npc-the-ai (game-wide AI actor, referenced), topic-ai-final-demonstration, Boole System Prompt Sheet, Iron Plate (SYSTEM PROMPT: BOOLE, GEORGE), Press Handle, Press Ledger, Prompt Press Container, The Prompt Press (room-prompt-press)
+
+### Community 71 - "Card Format"
+Cohesion: 0.29
+Nodes (8): Card format (rooms.yaml), Covered text and variants, Fixture lock fields, targetedPuts, targetedTakes, targetedUses, verbAliases, NPC card format (npcs.yaml)
+
+### Community 72 - "1.4.1 Algorithms Spec"
+Cohesion: 0.32
+Nodes (8): Algorithm Design and Constructs, Records and Arrays, Data Validation and Verification, Learning Experiences, Search and Sort Algorithms, Spec section 1.2.2 Data and file structures, Spec section 1.2 How systems are structured and function, Spec section 1.4.1 Algorithms
+
+### Community 73 - "Unit 1 Assessment"
+Cohesion: 0.25
+Nodes (8): Boolean Algebra and Historical Context, Logical Operators and Truth Tables, WJEC GCSE Computer Science Qualification Structure, Spec section 1.4 Algorithms, Spec section 1.6.1 Logical operators, Spec section 1.6 Logical operations, Spec section 1.8 Systems development lifecycle, Unit 1 Understanding Computer Science Assessment
+
+### Community 74 - "1.3.1 Networks and Infrastructure"
+Cohesion: 0.39
+Nodes (8): Evolution of Communication Networks, Network Characteristics and Types, Network Connectivity Hardware, Network Protocols, Network Topologies, Packet Switching and TCP/IP Packets, Routing Cost Calculation, Spec section 1.3.1 Networks and infrastructure
+
+### Community 75 - "The Counting Deck"
+Cohesion: 0.43
+Nodes (6): Relay conversion quiz, Carry lamp, Tally rod, Carry surveyor, Number conversion, The Counting Deck
+
+### Community 76 - "The Rule Machine"
+Cohesion: 0.52
+Nodes (7): item-1-4-sealed-archways, Area 1.4 Algorithms — The Rule Machine, room-1-4-concourse (The House of Wisdom), npc-slop-cousin, Zone B — Searching and sorting, Zone C — Reliable, maintainable programs, Zone D — Validation and verification
+
+### Community 77 - "Agent Config Sync"
+Cohesion: 0.52
+Nodes (7): Agent and config sync between OpenCode and Vibe, Canonical agent instructions (agents/<name>.md), Canonical shared config (opencode.json), Generated .opencode/agents/<name>.md, Skill frontmatter check, npm run sync:vibe, Generated .vibe/config.toml
+
+### Community 78 - "Exits and Items"
+Cohesion: 0.29
+Nodes (7): Exit, RuleEngine, World, The duck collectible, Exits and items, N6 Fair gates, Locked-container portable items
+
+### Community 79 - "Hints and Ladders"
+Cohesion: 0.52
+Nodes (3): Hint context resolution, hint-content gate, Hints
+
+### Community 80 - "Writer Skill"
 Cohesion: 0.38
-Nodes (7): programming constructs (spec topic), Flag: card-sequence-given, item-pattern-card-sequence, Topic: Warp Dresser give delivery, Unit 1 exam spec cited lines (L1217-L1299), Flag: dressing-re-ordered, Puzzle: dress the warp
+Nodes (4): Contract document template, Ideation briefs, Writer skill and contract document pattern, Writer skill template
 
-### Community 67 - "Packet Network"
-Cohesion: 0.43
-Nodes (7): Data Interception and Theft (MiTM, Packet Sniffing, Keylogging, Session Hijacking, IP Spoofing), Network Hardware (Router, Hub, Switch, Bridge, Gateway, WAP), Network Protocols (TCP, IP, HTTP, HTTPS, FTP, SMTP, POP3, IMAP, BGP, DNS), Network Topologies (Bus, Ring, Star, Mesh), Packet Switching and TCP/IP Packet Contents, Routing Cost Calculation (Bandwidth, Delay, Hop Count, Load, Reliability), Spec section 1.3.1 Networks and Infrastructure
+### Community 81 - "1.3.2 Cybersecurity"
+Cohesion: 0.29
+Nodes (7): Brute Force Attacks, 1.3.2 Cybersecurity and Personal Privacy, Data Interception and Theft, Denial of Service Attacks, Malware, Social Engineering, SQL Injection
 
-### Community 68 - "Dimensional Arrays"
-Cohesion: 0.43
-Nodes (7): Fields, File and Record Design, One-Dimensional Arrays, Records, 1.2 How Systems are Structured and Function, 1.2.2 Data and File Structures, Two-Dimensional Arrays
-
-### Community 69 - "Compsciquest Title"
+### Community 82 - "Computer Components"
 Cohesion: 0.33
-Nodes (6): CompSciQuest (game), CompSciQuest Title Screen Screenshot, Help Command Hint, Humorous Narrative Tone, Plain Command Interface (look, examine, take, direction), Title Screen Menu Options (Continue / New Game)
+Nodes (7): Computer Components, Connectivity Ports, Cooling Systems, Graphics Processing Unit, Motherboard, Network Interface Card, Power Supply Unit
 
-### Community 71 - "Puzzle Area"
+### Community 83 - "Operating Systems"
+Cohesion: 0.29
+Nodes (7): Data Protection Laws and Regulations, Firewalls, 1.7 Operating Systems, Operating System Resource Management Functions, Operating System Security, Privacy and Ethics, Utility Software, Virtual Memory
+
+### Community 84 - "Title Screen"
 Cohesion: 0.33
-Nodes (6): Relay Tower gate chain: acyclic, no soft-lock (§3), Flag: archive-packed (loft west gate), Flag: counting-done (hall east gate), Flag: marks-done (hall south gate), Flag: master-set (gallery up gate), Flag: signals-done (hall in gate)
+Nodes (7): Plain Command Hints Text, Continue Button, CompSciQuest Heading, Classroom and Stolen Duck Collection Intro, New Game Button, Single Centred Card Layout, CompSciQuest Title Screen
 
-### Community 72 - "Digital Death"
-Cohesion: 0.33
-Nodes (6): Digital death (in-fiction threat), Teacher's duck collection, Hub-and-spoke topology, Key-node spine, Five design pillars, CompSciQuest premise
-
-### Community 73 - "Phase React"
-Cohesion: 0.33
-Nodes (6): createComposedReaction (scheduler → hazards → npcs → puzzles → hints), DialogueSystem (phase-4, react), HazardSystem (phase-4, react), HintSystem (phase-4, react), PuzzleSystem (phase-4, react), Scheduler (tick, fuse/daemon)
-
-### Community 74 - "Win Covered"
-Cohesion: 0.47
-Nodes (6): Effect-to-event mapping (§9, one buffered event per effect), Canonical GameEvent union (§6), ScoreTracker (sole writer of AreaProgress.earnedScore), Per-puzzle scoring with per-topic budgets (§10), Session (observe, win/loss owner), Win check owner (§11: covered topics complete AND every quiz passed)
-
-### Community 75 - "Event Markdown"
-Cohesion: 0.33
-Nodes (6): Event-to-view mapping and Markdown channels (§6.1), formatEvent (pure event → transcript formatter), Generated value lines (score gain, lives, topic completion, fixture reveal), Link allowlist (https, h-arnold.github.io, /CompSciQuest), Markdown render boundary (renderBlock/renderInline, DOM-built nodes), OutputLog (role=log transcript, aria-live polite)
-
-### Community 76 - "Module Responsibilities"
-Cohesion: 0.33
-Nodes (6): Module responsibilities, LoadFailureReason, Restore-time derivation, SaveDto, SaveManager, Committed save fixtures
-
-### Community 77 - "Pages Concurrency"
-Cohesion: 0.33
-Nodes (4): Pages concurrency group, CI gate order, Generated-content drift check, Verification evidence
-
-### Community 78 - "Conversation Npc"
-Cohesion: 0.33
-Nodes (6): A1-A6 authoring conversation rules, NPC card format (npcs.yaml), npc-content structural validation gate, Actor profile depth requirements, T1-T6 technical conversation rules, T5 free-text topic-overlap proof
-
-### Community 79 - "Contract Document"
-Cohesion: 0.33
-Nodes (6): Contract document, Cross-cutting writing rules, Ideation briefs, Mandatory reading, Thin, playable, enrich passes, Writer agent
-
-### Community 80 - "Cross Curricular"
-Cohesion: 0.33
-Nodes (6): Cross-curricular Skill: Literacy, Extensibility, Maintainability, Readability, 1.5 Software, 1.5.1 Principles of Programming
-
-### Community 81 - "Arrival Bay"
-Cohesion: 0.40
-Nodes (6): Arrival Bay screenshot, The AI (narrator), Opening narrative and tutorial guidance, The Arrival Bay (room), Status panel (score, lives, progress), Tabbed UI (Game/Help/Saves)
-
-### Community 82 - "Logical Operators"
+### Community 86 - "CI and Pages Deploy"
 Cohesion: 0.60
-Nodes (5): Boolean Algebra and its Historical Context, Logical Operators (AND, OR, NOT, XOR), Spec section 1.6 Logical Operations, Spec section 1.6.1 Logical Operators, Truth Tables
+Nodes (3): CI and GitHub Pages deploy workflow, Gate order, Pages deployment staging (/dev and root)
 
-### Community 83 - "Boole Study Zone B"
-Cohesion: 0.50
-Nodes (4): Area: The Boole Study (area-1-6-logical-operators, Zone B), Quiz: quiz-compound-rows (Zone B final), Room: room-prompt-press, Spec topic: logical-operators (1.6.1)
+### Community 89 - "1.2.1 Data Types"
+Cohesion: 0.60
+Nodes (6): Data Compression, Data Storage Units, Data Types and Number Systems, Digital Storage of Graphics, Digital Storage of Sound, Spec section 1.2.1 Data types, including representation, storage and compression
 
-### Community 84 - "Agents Generated"
-Cohesion: 0.50
-Nodes (4): Canonical agent instructions (agents/<name>.md), Generated .opencode/agents, npm run sync:vibe, Generated .vibe/config.toml
+### Community 90 - "1.2.3 Automated Systems"
+Cohesion: 0.33
+Nodes (6): Actuators, 1.2.3 Automated Systems, Ethical, Social and Legal Implications of Automated Systems, Controllers and Processors, Human-Machine Interface, Sensors
 
-### Community 86 - "Spec Topics"
+### Community 91 - "Protecting Against Threats"
+Cohesion: 0.33
+Nodes (6): Encryption, Multifactor Authentication, Network Forensics, Penetration Testing, Secure by Design, Methods of Protecting Against Threats
+
+### Community 92 - "Relay Graphics Quiz"
+Cohesion: 0.60
+Nodes (3): Relay graphics quiz, Graphics representation, Mosaic framer
+
+### Community 93 - "Compilation Process"
+Cohesion: 0.70
+Nodes (5): Compilation Process, High-Level and Low-Level Languages, Program Translators, Programming Errors, Spec section 1.5.3 Program construction
+
+### Community 94 - "Computer Architecture"
+Cohesion: 0.40
+Nodes (5): 1.1 Computer Architecture, Glossary for Unit 1, Hardware Legal, Ethical and Social Considerations, Historical Development of Computers, 1.1.2 Peripheral Devices
+
+### Community 95 - "Area Completion Life Restore"
 Cohesion: 0.67
-Nodes (3): Spec topics registry (kind: spec-topics, status approved), WJEC Unit 1 specification (wjec-unit1.md line ranges), SpecTopic (id, title, specReference, codeLocation, status, evidence, roomIds, maxScore)
+Nodes (4): Area completion life restore, Per-puzzle scoring, ScoreTracker, Session win check
+
+### Community 96 - "NameResolver and Tokenizer"
+Cohesion: 0.50
+Nodes (4): commandResolution, NameResolver, NameScoping, Tokenizer / Parser
+
+### Community 97 - "1.2.2 Data and File Structures"
+Cohesion: 0.67
+Nodes (3): One- and Two-Dimensional Arrays, 1.2.2 Data and File Structures, Records
+
+### Community 98 - "Unit 1 Assessment Weightings"
+Cohesion: 0.67
+Nodes (3): Unit 1 Assessment Objectives and Weightings, Qualification Structure, Unit 1 Assessment
+
+### Community 99 - "1.6 Logical Operations"
+Cohesion: 1.00
+Nodes (3): Boolean Algebra, 1.6 Logical Operations, Truth Tables
 
 ## Knowledge Gaps
-- **444 isolated node(s):** `Input and Output`, `Pattern Mill Scoring (maxScore 5 and 14)`, `Addressing Plate`, `Demonstration Book`, `Pattern Leaflet (Five Shapes)` (+439 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 465 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **71 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **387 isolated node(s):** `Capacity auditor storage ladder example`, `The five forms`, `Algorithms and pseudo-code`, `room-cpu-lab`, `item-token-note` (+382 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 426 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Pattern Mill Welsh Glossary` connect `Pattern Mill` to `Pattern Confirmed`, `Condition Until`, `Selection Pick`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **What connects `Input and Output`, `Pattern Mill Scoring (maxScore 5 and 14)`, `Addressing Plate` to the rest of the system?**
-  _444 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Puzzle Area` be split into smaller, more focused modules?**
-  _Cohesion score 0.050505050505050504 - nodes in this community are weakly interconnected._
-- **Why does `Section 8 Harm Floor` connect `Pattern Confirmed` to `Puzzle Area`, `Pattern Mill`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
-- **Should `Memory Storage` be split into smaller, more focused modules?**
-  _Cohesion score 0.06988120195667366 - nodes in this community are weakly interconnected._
-- **Why does `The Pattern Bureau` connect `Pattern Mill` to `Order Threading`, `Selection Pick`, `Condition Until`, `Count Dye`, `Rota Mill`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
-- **Should `Quiz Relay` be split into smaller, more focused modules?**
-  _Cohesion score 0.05087881591119334 - nodes in this community are weakly interconnected._
+- **Why does `npc-the-ai` connect `The AI` to `Assistance Ward`, `The House of Wisdom`, `The Rule Machine`, `The Network Hub`, `Assistance Intake`, `The Lexicon Dome`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **What connects `Capacity auditor storage ladder example`, `The five forms`, `Algorithms and pseudo-code` to the rest of the system?**
+  _387 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Assistance Ward` be split into smaller, more focused modules?**
+  _Cohesion score 0.051929824561403506 - nodes in this community are weakly interconnected._
+- **Why does `Areas, rooms and items` connect `Areas Rooms and Items` to `Room First Writing`, `Validation Gates`, `Exits and Items`, `Card Format`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Should `Relay Tower` be split into smaller, more focused modules?**
+  _Cohesion score 0.07393483709273183 - nodes in this community are weakly interconnected._
+- **Why does `Card format (rooms.yaml)` connect `Card Format` to `Room First Writing`, `Authoring Format`, `Areas Rooms and Items`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Should `Logical Operators` be split into smaller, more focused modules?**
+  _Cohesion score 0.09954751131221719 - nodes in this community are weakly interconnected._

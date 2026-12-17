@@ -51,10 +51,9 @@ authoring:
       peg-oven-set, peg-cart-set, lemonade-variation-confirmed,
       lemonade-sampled and bunch-taken.
     - >-
-      Gate 0 boundary (pinned in docs/content/topics/1-4-algorithms.md):
-      topic-rogue-value-give-bunch may carry only the expressed intent
-      promise ("I will make sure the duck eats them") and the task-end
-      line. No line after that promise describes a method, delivery,
+      Gate 0 boundary: topic-rogue-value-give-bunch may carry only the
+      expressed intent promise ("I will make sure the duck eats them") and
+      the task-end line. No line after that promise describes a method, delivery,
       feeding or any depicted duck fate, and no line confirms any
       connection between the handover, duck absence and the taxidermy
       object. Relief topics state relief only. Give and show refusals
@@ -494,7 +493,7 @@ conversationTopics:
         - { kind: flag-set, flag: duck-observed-bread }
     responses:
       - default: >-
-          'Ticket corners curl in the oven heat, so mind the tags. Dough
+          'Ticket corners curl with the damp, so mind the tags. Dough
           ticket, risen dough. Oven ticket, hot oven. Cart ticket, delivery
           cart. Tick them in order with the chalk, and each ticket waits
           for the one before it.'
@@ -1234,8 +1233,8 @@ conversationTopics:
         values are the values a loop usually expects. A rogue value is an
         abnormal value entered into a loop that would not normally arise.
         It terminates the loop. Grade of -1 is the plain example, a value
-        no grade would take. The bunch handover is a separate story action
-        after the final test.
+        no grade would take. The bunch handover is a separate errand after
+        the final test.
     strategy: { kind: once }
     effects:
       - {
@@ -1494,8 +1493,8 @@ conversationTopics:
                   }
                 - { kind: not, of: { kind: has-item, itemId: item-vine-bunch } }
             text: >-
-              The vine bunch is missing from your hands. Fetch it from the
-              vine before the handover.
+              The vine bunch is missing from your hands. Bring the vine
+              bunch back before the handover.
       - default: >-
           Bring the matter to its next plain step. The desk does not
           hurry.
@@ -1579,8 +1578,8 @@ conversationTopics:
                   }
                 - { kind: not, of: { kind: has-item, itemId: item-vine-bunch } }
             text: >-
-              No bunch in hand. The handover takes the vine bunch. Bring it
-              from the vine.
+              No bunch in hand. The handover takes the vine bunch. Bring the
+              vine bunch back.
     strategy: { kind: rotating }
     effects: []
     prompt: (What does this hide need next?)
@@ -1687,10 +1686,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        You step back south, and the duck's demand goes unanswered. It
+        You step back from the duck, and its demand goes unanswered. It
         turns to the bowl and stamps once.
       - >-
-        You step back south, and the duck does not follow. Its head turns
+        You step back from the duck, and it does not follow. Its head turns
         toward the lemonade side, then settles on the bowl.
     strategy: { kind: rotating }
     effects:

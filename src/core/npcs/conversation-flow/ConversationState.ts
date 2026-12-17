@@ -36,6 +36,24 @@ export function setConversation(
   Reflect.set(state, 'conversation', conversation);
 }
 
+// Every conversation close (turn, move-player, quiz, terminal status) shares
+// this one transition and event shape (npcs.md §7). The caller decides which
+// close reason applies; an already closed session returns undefined, so close
+// paths cannot emit a second conversation-ended.
+export function closeConversation(
+  state: GameState,
+  reason: string,
+): GameEvent | undefined {
+  const session = conversationOf(state);
+  if (session === undefined) return undefined;
+  setConversation(state, undefined);
+  return {
+    type: 'conversation-ended',
+    actorId: session.actorId,
+    reason,
+  };
+}
+
 export function applyAll(
   effects: readonly Effect[],
   applier: EffectApplier,

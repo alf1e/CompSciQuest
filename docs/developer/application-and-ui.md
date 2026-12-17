@@ -1311,7 +1311,7 @@ live attempt, which is a no-op. The complete mapping is:
 | `change-lives`                               | `lives-changed`                                                                                                                               |
 | `complete-topic`                             | `topic-completed`, plus marked `lives-changed` on an area-completion transition (§3.2)                                                        |
 | `grant-item`, `remove-item`, `transfer-item` | `item-moved`                                                                                                                                  |
-| `move-player`                                | `room-entered`                                                                                                                                |
+| `move-player`                                | `room-entered`, plus `conversation-ended` (reason `left the room`) when the destination room differs and a conversation session is open       |
 | `set-actor-state`                            | `actor-state-changed`                                                                                                                         |
 | `learn-topic`                                | `knowledge-gained`                                                                                                                            |
 | `enter-node`                                 | `node-entered`                                                                                                                                |

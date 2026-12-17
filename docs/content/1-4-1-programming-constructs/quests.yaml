@@ -11,8 +11,8 @@ authoring:
     ratified with the approved thin-card design, 2026-12-16 (D2). Primary
     artefacts have one home
     each: the five puzzles, the two quizzes, hazard-duck-demand-loop refed
-    only at the grape observation and warning step as a warning reference,
-    and the seven hint ladders on their puzzle or quiz steps. No step
+    only at step-duck-demand-loop, where its trigger topic is refed, and
+    the seven hint ladders on their puzzle or quiz steps. No step
     confirms duck fate, delivery, an eating outcome, cabinet contents, or
     any connection between the handover, duck absence and the taxidermy
     object. The main task ends at the handover step, and the final cabinet
@@ -176,6 +176,7 @@ quests:
               item-loaf-shelf,
               item-delivery-cart,
             ]
+          scenery: [scenery-bread-ticket-post]
           actors: [npc-bread-seller]
           actorStates: [actorstate-bread-seller-ready]
           topics: [topic-bread-seller-pegs]
@@ -204,7 +205,7 @@ quests:
       - id: step-bread-peg-order
         narrativePoint: startingPoint
         room: room-bread-stall
-        outline: Complete the bread ticket order at the order board.
+        outline: Complete the bread ticket order at the ticket post.
         refs:
           items:
             [item-loaf-paddle, item-dough-peg, item-oven-peg, item-cart-peg]

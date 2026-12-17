@@ -2,9 +2,10 @@
 
 **Status:** accepted V4 trace. It covers `area-entry-interface`,
 `area-network-hub`, `area-1-2-concourse` (The Lexicon Dome, §4.1),
-`area-1-4-concourse` (The House of Wisdom, §4.2), `area-assistance-ward`,
-`area-1-2-1-data-representation` (The Relay Tower) and
-`area-1-6-concourse` plus `area-1-6-logical-operators` (The Boole Study, §6), all
+`area-1-4-concourse` (The House of Wisdom, §4.2),
+`area-1-4-1-programming-constructs` (The Market Lane, §7),
+`area-assistance-ward`, `area-1-2-1-data-representation` (The Relay Tower),
+`area-1-6-concourse` and `area-1-6-logical-operators` (The Boole Study, §6), all
 in the single world `world-wjec-gcse-computer-science-2025-spec`.
 
 This trace is the editor's ordered, complete path from the world's start area and
@@ -18,8 +19,9 @@ its scenes are the reading view (`npm run content:render -- <area-id>
 --player-facing`). It is built from the
 accepted cards only, for the traced areas under
 `docs/content/`: `entry-interface`, `network-hub`, `1-2-concourse`,
-`1-4-concourse`, `assistance-ward`, `1-2-1-data-representation`,
-`1-6-concourse` and `1-6-logical-operators`. The remaining files under `docs/content/topics/`
+`1-4-concourse`, `1-4-1-programming-constructs`, `assistance-ward`,
+`1-2-1-data-representation`, `1-6-concourse` and `1-6-logical-operators`. The
+remaining files under `docs/content/topics/`
 are ideation or parked records for unbuilt zones and contribute nothing to
 this trace.
 
@@ -33,7 +35,7 @@ Per application-and-ui.md §11, `game-won` fires when every mapped spec topic wi
 `covered` status and evidence is completed. The whole-game win set is the topics
 below; status, evidence and scores for each are recorded in
 [`spec-topics.yaml`](spec-topics.yaml). Each topic below has a `complete-topic`
-source on the path in §2, from a quiz `onPass` or a puzzle `onSolve`.
+source on the path in §2, §6 or §7, from a quiz `onPass` or a puzzle `onSolve`.
 
 | Spec topic ID                    | Completion source(s) on the path                                                                                                                |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,19 +47,23 @@ source on the path in §2, from a quiz `onPass` or a puzzle `onSolve`.
 | `sound-representation`           | `quiz-relay-sound` onPass and `puzzle-sample-the-wave` onSolve (step 13)                                                                        |
 | `data-storage-units`             | `quiz-relay-capacity` onPass and `puzzle-climb-the-ladder` onSolve (steps 14 and 16)                                                            |
 | `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 17 and 19)                                                         |
+| `programming-constructs`         | `quiz-bread-early` onPass, `quiz-rogue-final` onPass and the five Market Lane puzzle solves all carry `complete-topic` (§7 steps 40–53)         |
 | `logical-operators` (Zone B, W5) | quiz passes and puzzle solves complete the topic; `quiz-final-demonstration` pass (§6 step 34) is the last win-gating quiz and fires `game-won` |
 
-Where both a quiz `onPass` and a puzzle `onSolve` carry `complete-topic` for the
-same Relay Tower topic, the quiz pass normally lands first in play, so the topic
-completion notice fires there. Scoring is per achievement
+Where both a quiz `onPass` and a puzzle `onSolve` carry `complete-topic` for a
+topic, the quiz pass normally lands first in play, so the topic completion
+notice fires there. Scoring is per achievement
 (`application-and-ui.md` §10): the quiz pass awards its point at the pass and
 the puzzle awards its point at completion, with no second completion notice.
 The gate flags are unaffected by that ordering.
 
 The end state is §6 step 34, because the win check also requires every
-covered-topic quiz with questions to have been passed. Step 20 below is the
-Relay Tower milestone. `tutorial-mechanics` and the duck are outside the win
-set and are not completion sources; their status is recorded in
+covered-topic quiz with questions to have been passed. The Market Lane (§7,
+steps 35–54) is played after §2 step 20 and before §6 step 19 on the canonical
+path, so both `programming-constructs` quizzes have passed and its topic is
+complete before `quiz-final-demonstration` fires `game-won`. Step 20 below is
+the Relay Tower milestone. `tutorial-mechanics` and the duck are outside the
+win set and are not completion sources; their status is recorded in
 [`spec-topics.yaml`](spec-topics.yaml).
 
 ## 2. Ordered path from the world start to `game-won`
@@ -290,7 +296,9 @@ Player-facing scenes for these steps: `npm run content:render -- 1-2-1-data-repr
 17. **North to the hall, in to `room-archive-loft`** (gate `signals-done`) (`step-relay-loft-lesson`). Talk to `npc-archive-packer`: `topic-packer-compression-lesson` starts `quiz-relay-compression`.
 18. **Out to the hall, south to the vault** (`step-relay-vault-sizes`). USE `item-capacity-ladder` bare to write `ratio-size-units`.
 19. **North to the hall, in to the loft** (`step-relay-loft-bale`). USE `item-bale-cord` on `item-bale-press` to write `archive-packed`; `puzzle-bale-the-archive` solves and awards its point. The `data-compression` completion notice already fired at the packer's quiz in step 17, so the bale adds no second notice. The cord on `item-rejected-bales` is refused with a message and no flag. The loft's `west` port opens.
-20. **The payoff walk** (`step-relay-loft-bale`, same final step). The trace records the walk `out` to `room-relay-hall` for Bit's restored default, then `down` twice to `room-relay-dock` for the finished tape, then `west` through the Lexicon Dome to `room-network-hub`, then `in` to `room-1-6-concourse`. The loft's gated `west` port is the alternate exit. Relay Tower topics are complete; the whole-game win is §6 step 34, continue at §6 step 19.
+20. **The payoff walk** (`step-relay-loft-bale`, same final step). The trace records the walk `out` to `room-relay-hall` for Bit's restored default, then `down` twice to `room-relay-dock` for the finished tape, then `west` through the Lexicon Dome to `room-network-hub`. The loft's gated `west` port is the alternate exit. Relay Tower topics are complete; the whole-game win is §6 step 34. Play the
+    Market Lane (§7, steps 35–54) from the hub north, then return to the hub and
+    continue at §6 step 19, whose first move is `in` to `room-1-6-concourse`.
 
 ## 3. Gate conditions and their in-world satisfaction
 
@@ -354,7 +362,8 @@ east ungated, loft west gated by `archive-packed`.
 ### 4.2 Reachability proof for the House of Wisdom (`area-1-4-concourse`)
 
 `room-1-4-concourse` is entered `north` from `room-network-hub` and returns
-`south` to the hub (its only exit). `talk-to ai` and the greeting
+`south` to the hub. Its second exit, `north` to `room-vine-archway`, opens the
+Market Lane (§7). `talk-to ai` and the greeting
 `topic-ai-1-4-concourse-greeting` "(What is this room?)" enter
 `node-ai-1-4-concourse-tour`; its topics (`topic-ai-1-4-concourse-khwarizmi`,
 `topic-ai-1-4-concourse-numerals`, `topic-ai-1-4-concourse-tiles`,
@@ -364,8 +373,11 @@ east ungated, loft west gated by `archive-packed`.
 to the room and node, with `topic-ai-1-4-concourse-default` as fallback. The
 fixed items declared in the card are examinable in the room. The three sealed
 archways are labelled SEARCHING AND SORTING, MAINTAINABLE PROGRAMS and
-VALIDATION AND VERIFICATION and declare no exit. No quiz, puzzle, hazard,
-flag, gate, score or `covered` topic is introduced here.
+VALIDATION AND VERIFICATION and declare no exit. The fourth archway stands
+open under its vine and carries the `north` exit to the Market Lane. The room
+ends with the `Covered here` signpost for the zone reached through that exit.
+No quiz, puzzle, hazard, flag, gate, score or `covered` topic is introduced
+here.
 
 ## 5. Trace invariants
 
@@ -387,7 +399,9 @@ These cross-artefact rules hold across the accepted cards and this trace.
 
 Zone B's cards are `docs/content/1-6-concourse/rooms.yaml` and the seven cards
 under `docs/content/1-6-logical-operators/` (rooms, npcs, quizzes, puzzles,
-hazards, hints, quests), plus the `network-hub` `in` exit. The quest trace in
+hazards, hints, quests), plus the `network-hub` `in` exit. On the canonical
+path the Market Lane (§7, steps 35–54) is played after §2 step 20 and before
+step 19 below. The quest trace in
 `quests.yaml` (`quest-boole-study`) is the ordered reading view; scene prose
 is cited from `npm run content:render -- 1-6-logical-operators
 --player-facing`. The area's `startRoomId` is `room-entrance-hall`, titled
@@ -413,9 +427,11 @@ quizzes 8).
 **Win point.** `quiz-final-demonstration` in the Prompt Press is the last
 win-set quiz on this order: its topic is gated on `puzzle-settle-the-study`
 solved, which needs the press printed, the confession heard and all four
-operators settled. Passing it at step 34 triggers `game-won`. This keeps
-every entity reachable before the end state, because
-`application-and-ui.md` §4 suppresses commands after `game-won`.
+operators settled. Passing it at step 34 triggers `game-won`. The Market Lane
+(§7) is completed before this step on the canonical path, so both of its
+win-gating quizzes are already passed when this quiz passes. This keeps every
+entity reachable before the end state, because `application-and-ui.md` §4
+suppresses commands after `game-won`.
 
 The system-prompt beat frames `ai-ethics-and-implications` and is not in the
 win set.
@@ -595,8 +611,303 @@ table records where each entity is reached. Quest steps are the trace in
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `logical-operators` (1.6.1; L1706–1770) | truth tables for AND, OR, NOT and XOR (L1712–1760); notation `A . B`, `A + B`, `A ⊕ B`; Boolean algebra history (L1762–1770) | taught in the trial clues and the study truth table (steps 21–25); retrieved in the Zone B quizzes (steps 21–34, seven quizzes, 28 questions); applied in the eleven Zone B puzzles (steps 21–33); completed through quiz `onPass` and puzzle solves, won at `quiz-final-demonstration` |
 
-## 7. Verdict
+## 7. The Market Lane (1.4.1 programming constructs)
 
-All declared entities on the traced path (§§2–4 and §6) are reachable or
-triggerable before step 34, with no soft-lock. Every win-set topic has a
-completion source on the path, and the canonical path loses no life.
+The Market Lane's cards are the seven files under
+`docs/content/1-4-1-programming-constructs/`, plus the `north` exit in
+`room-1-4-concourse` (The House of Wisdom). The quest trace in `quests.yaml`
+(`quest-market-lane`) is the ordered reading view; scene prose is cited from
+`npm run content:render -- 1-4-1-programming-constructs --player-facing` and,
+where a step is named below, `--step <step-id> --player-facing`. The area's
+`startRoomId` is `room-vine-archway`, titled Vine Archway. On the canonical
+path the Market Lane is played after §2 step 20 and before §6 step 19: from
+`room-network-hub` take `north` to `room-1-4-concourse` and `north` again
+through the open vine archway. Returning south reaches the hub again.
+
+### 7.1 Win-set contribution and completion sources
+
+The Market Lane contributes one topic, `programming-constructs` (1.4.1, strand
+only: sequence, selection, iteration, counts and rogue values; the other
+constructs of 1.4.1 are not claimed). Five puzzles (`puzzle-bread-peg-order`,
+`puzzle-lemonade-variation`, `puzzle-grape-sample-count`,
+`puzzle-market-count-route`, `puzzle-rogue-handover`) each carry score 1 and a
+`complete-topic programming-constructs` effect on solve. Two quizzes
+(`quiz-bread-early`, `quiz-rogue-final`) each carry score 1 and
+`complete-topic programming-constructs` on pass. Natural total 7 = `maxScore 7`.
+Status, evidence and room IDs are recorded in
+[`spec-topics.yaml`](spec-topics.yaml).
+
+Both quizzes are win-gating because the topic is `covered` with evidence. The
+topic completes at the first of those sources on the path, the
+`quiz-bread-early` pass at step 40. Any puzzle solve or quiz pass completes the
+topic at the first that happens; both quizzes remain win-gating regardless,
+because the win check requires every covered-topic quiz to have been
+passed. Both quizzes pass by
+step 52, before the handover at step 53 and before §6 step 34. The handover and the cabinet aftermath are reachable
+before the end state, and §6 step 34 remains the whole-game win step.
+
+### 7.2 Ordered path, continued (steps 35–54)
+
+- **35 — House of Wisdom and the lane mouth** (`step-enter-vine-archway`).
+  From `room-network-hub`, `north` → `room-1-4-concourse` (The House of
+  Wisdom), then `north` through the open archway → `room-vine-archway` (area
+  change; the area's `startRoomId`). The room prints the `Covered here`
+  signpost. Exits: `south` back to the concourse, `north` to the bread stall.
+  No gate. Scene: `--step step-enter-vine-archway`.
+- **36 — Bread stall and the crossed request** (`step-bread-duck-observation`).
+  `north` → `room-bread-stall`. Talk to `npc-bread-seller`:
+  `topic-bread-seller-sequence-pass` "(Why does the duck refuse your bread?)"
+  sets `duck-observed-bread`. Examine `item-bread-duck-prints`; the ticket
+  post (`scenery-bread-ticket-post`, aliases ticket post, order post, post,
+  tickets and order tickets), recipe card and stall fixtures stand in the
+  room. The once topic
+  `topic-bread-seller-pegs` (step 41) is active once `duck-observed-bread` is
+  set. `topic-bread-seller-quiz-waiting` is the rotating waiting line until
+  all three stalls are observed. `topic-bread-seller-give-bunch`,
+  `topic-bread-seller-show-bunch` and `topic-bread-seller-default` are
+  reachable here. No gate.
+  Scene: `--step step-bread-duck-observation`.
+- **37 — Lemonade stall** (`step-lemonade-duck-observation`). `north` →
+  `room-lemonade-stall`. `topic-lemonade-seller-selection-pass` "(Why does
+  the duck refuse your lemonade?)" sets `duck-observed-lemonade`. Examine
+  `item-lemonade-duck-prints`; `item-mint-bunch`, `item-lemon-crate`,
+  `item-plain-jug`, `item-mint-jug`, `item-lemonade-counter` and
+  `item-selection-note` are in the room. `topic-lemonade-seller-give-bunch`,
+  `topic-lemonade-seller-show-bunch` and `topic-lemonade-seller-default` are
+  reachable here. No gate.
+  Scene: `--step step-lemonade-duck-observation`.
+- **38 — Grape stall and the duck warning** (`step-grape-duck-observation`).
+  `north` → `room-grape-stall`. `topic-grape-seller-duck-pass` "(Why does
+  the duck refuse your grapes?)" sets `duck-observed-grape`. Then
+  `topic-grape-seller-duck-warning` "(Should I try to reason with the duck?)"
+  sets `duck-warning-heard`, the pre-trigger warning for the duck hazard. The
+  stall's vine, bunch, samples, tasting card, prints and curtain are in the
+  room. `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch` and
+  `topic-grape-seller-default` are reachable here, as are `topic-duck-give-refusal` and
+  `topic-duck-show-refusal` on the duck. No gate.
+  Scene: `--step step-grape-duck-observation`.
+- **39 — The duck demand loop (optional hazard)** (`step-duck-demand-loop`).
+  `talk-to duck`: `topic-duck-demand-one` "(What do you want?)" sets
+  `duck-loop-1` and enters the sticky `node-duck-demand`. The node holds
+  `topic-duck-demand-two` "(You still want the wrong thing.)" (sets
+  `duck-loop-2`), `topic-duck-demand-three` "(Stop blocking the bowl.)" (sets
+  `duck-loop-3`), `topic-duck-frustration-final` "(That is enough.)",
+  `topic-duck-walk-away` "(Walk away from the duck.)" and
+  `topic-duck-default` "(Duck?)". Choosing `topic-duck-frustration-final`
+  sets `duck-hazard-fired` and triggers `hazard-duck-demand-loop` once: its
+  message, −1 life and move to `room-vine-archway`. `topic-duck-walk-away`
+  exits the node and is active until `duck-loop-3`; the canonical path leaves
+  by it and loses no life. After the handover the duck is absent from the
+  grape stall and unaddressable there.
+- **40 — Early quiz at the bread stall** (`step-bread-early-quiz`). `south`
+  twice → `room-bread-stall`. With `duck-observed-bread`,
+  `duck-observed-lemonade` and `duck-observed-grape` all set,
+  `topic-bread-seller-quiz-early` "(I watched the duck at every stall. Test
+  me.)" starts `quiz-bread-early` (4 questions, passMark 3). Pass sets
+  `quiz-passed:quiz-bread-early`, completes `programming-constructs` and
+  scores 1. Fail loses 1 life and moves to `room-vine-archway`; the attempt
+  retries without limit. Hint `hint-bread-early-quiz` (2 levels, first level
+  unlocks on two wrong answers, two-turn cooldown, no penalty).
+  Scene: `--step step-bread-early-quiz`.
+- **41 — Bread order guidance** (`step-bread-peg-guidance`).
+  `topic-bread-seller-pegs` "(What do the order tickets at your post show?)"
+  sets `bread-pegs-introduced` and points at the three tickets, the recipe
+  card and the seller's sequence account.
+  Scene: `--step step-bread-peg-guidance`.
+- **42 — Chalk ticks and the bread order puzzle** (`step-bread-peg-dough`,
+  `step-bread-peg-oven`, `step-bread-peg-cart`, `step-bread-peg-order`).
+  USE `item-loaf-paddle` (the chalk stick) ON `item-dough-peg` → message and
+  `peg-dough-set`. USE it ON `item-oven-peg` (requires `peg-dough-set`) →
+  `peg-oven-set`. USE it ON `item-cart-peg` (requires `peg-dough-set` and
+  `peg-oven-set`) → `peg-cart-set`. A wrong ticket is refused with the next
+  ticket named (`Dough comes first` by default, `Oven comes next` after the
+  dough tick; the card's `Cart comes last` variant is defensive text, unmet
+  once both earlier flags are set) and sets nothing. `puzzle-bread-peg-order` (requires `bread-pegs-introduced`
+  and all three peg flags) solves with its message and scores 1. The loaded
+  `item-delivery-cart` variant reads `peg-cart-set`. Hint
+  `hint-bread-peg-order` (3 levels, first level on 8 active puzzle turns,
+  `autoOfferAfter 12`, two-turn cooldown).
+  Scene: `--step step-bread-peg-order`.
+- **43 — Lemonade guidance and variation** (`step-lemonade-variation-guidance`,
+  `step-lemonade-variation`). `north` once → `room-lemonade-stall`. Ask
+  `topic-lemonade-seller-variation-guidance` "(Which jug should stand on the
+  counter today?)" → `lemonade-condition-introduced`. The clues are the
+  wilted mint, the clear plain jug, the clouded mint jug and the jug note.
+  USE `item-plain-jug` ON `item-lemonade-counter` → `lemonade-variation-
+confirmed`; `puzzle-lemonade-variation` (requires
+  `lemonade-condition-introduced` and `lemonade-variation-confirmed`) solves
+  with its message and scores 1. USE `item-mint-jug` ON the counter is
+  refused (`Mint wilted. Plain jug is ready today.`) and sets nothing. Hint
+  `hint-lemonade-variation` (3 levels, first level on 8 active puzzle turns,
+  `autoOfferAfter 12`, two-turn cooldown).
+  Scene: `--step step-lemonade-variation`.
+- **44 — Optional lemonade sample** (`step-lemonade-sample`,
+  `step-lemonade-sample-reaction`). After confirmation, USE `item-plain-jug`
+  bare (condition row: `lemonade-variation-confirmed` and not
+  `lemonade-sampled`) → `lemonade-sampled` and +1 life once. A repeat use is
+  refused (`Plain jug already tasted once.`). Ask
+  `topic-lemonade-seller-sample-reaction` "(That plain lemonade cleared my
+  head.)" for the reaction. This is optional and gates nothing.
+- **45 — Grape samples, the bunch and the sample puzzle** (`step-grape-samples`,
+  `step-grape-bunch-take`, `step-grape-sample-count`). `north` →
+  `room-grape-stall`. Ask `topic-grape-seller-sample-one` "(Taste one sample
+  grape.)" (requires `duck-observed-grape` and
+  `lemonade-variation-confirmed`) → `grape-sample-1`; then `topic-grape-seller-sample-two` →
+  `grape-sample-2`; `topic-grape-seller-sample-three` → `grape-sample-3`;
+  `topic-grape-seller-sample-complete` → `grape-sample-complete`;
+  `topic-grape-seller-bunch-ready` points to the bunch. TAKE
+  `item-vine-bunch` in the grape stall → `bunch-taken` (the item's
+  `targetedTakes` row). `puzzle-grape-sample-count` (requires
+  `grape-sample-1`, `grape-sample-complete` and `bunch-taken`) solves with
+  its message and scores 1. A take before the samples sets `bunch-taken`
+  alone and solves nothing. Hint `hint-grape-sample-count` (3 levels, first
+  level on 8 active puzzle turns, `autoOfferAfter 12`, two-turn cooldown).
+  Scene: `--step step-grape-sample-count`.
+- **46 — Count one at the bread stall** (`step-bread-count-one`). `south`
+  twice → `room-bread-stall`. Ask `topic-bread-seller-count-one` "(The three
+  tickets are ticked in order.)" (requires `peg-dough-set`, `peg-oven-set`,
+  `peg-cart-set` and not `count-one-confirmed`) → `count-one-confirmed`; the
+  flour sacks shifted variant appears.
+  Scene: `--step step-bread-count-one`.
+- **47 — Count two at the lemonade stall** (`step-lemonade-count-two`).
+  `north` → `room-lemonade-stall`. Ask `topic-lemonade-seller-count-two`
+  "(The plain jug stands confirmed on your counter.)" (requires
+  `count-one-confirmed`, `lemonade-variation-confirmed` and not
+  `count-two-confirmed`) → `count-two-confirmed`; the vinegar crates shifted
+  variant appears. Scene: `--step step-lemonade-count-two`.
+- **48 — Count three at the grape stall** (`step-grape-count-three`).
+  `north` → `room-grape-stall`. Ask `topic-grape-seller-count-three` "(I have
+  the counted samples and the bunch.)" (requires `count-two-confirmed`,
+  `grape-sample-complete`, `bunch-taken` and not `count-three-confirmed`) →
+  `count-three-confirmed` and `back-street-open`; the vine curtain and boot
+  prints shifted variants appear and the `east` exit opens.
+  Scene: `--step step-grape-count-three`.
+- **49 — The counted route puzzle** (`step-market-count-route`).
+  `puzzle-market-count-route` (requires `count-one-confirmed`,
+  `count-two-confirmed`, `count-three-confirmed`) solves with its message and
+  scores 1. Hint `hint-market-count-route` (3 levels, first level on 8
+  active puzzle turns, `autoOfferAfter 12`, two-turn cooldown).
+  Scene: `--step step-market-count-route`.
+- **50 — Into the Shady Office** (`step-enter-back-street-hide`). `east` from
+  `room-grape-stall` (gate `back-street-open`) → `room-back-street-hide`
+  (title Shady Office). Examine `item-boot-prints`; `npc-rogue-value` is
+  behind the desk. `topic-rogue-value-default` and the early give refusals
+  `topic-rogue-value-give-early-formal` and `topic-rogue-value-give-early-quiz` answer here.
+  The `east` door stays shut until `handover-complete`. No gate on entry
+  besides `back-street-open`. Scene: `--step step-enter-back-street-hide`.
+- **51 — Rogue Value's formal names** (`step-rogue-value-teaching`). Ask in
+  order: `topic-rogue-value-iteration` "(How did the grape samples repeat?)"
+  learns `topic-rogue-value-iteration`; `topic-rogue-value-count` "(How did
+  the samples move the count?)" requires the first and learns
+  `topic-rogue-value-count`; `topic-rogue-value-meaning` "(Is Rogue Value
+  just your nickname?)" requires the second and learns
+  `topic-rogue-value-meaning`. Each is once.
+  Scene: `--step step-rogue-value-teaching`.
+- **52 — The final quiz** (`step-rogue-final-quiz`). With the meaning known,
+  the quiz unpassed and the bunch not yet given, ask
+  `topic-rogue-value-final-quiz` "(Formal names are done. Test me finally.)"
+  → `quiz-rogue-final` (4 questions, passMark 3). Pass sets
+  `quiz-passed:quiz-rogue-final`, completes `programming-constructs` and
+  scores 1. Fail loses 1 life and moves to `room-vine-archway`; the attempt
+  retries. Hint `hint-rogue-final-quiz` (3 levels, first level on two wrong
+  answers, two-turn cooldown).
+  Scene: `--step step-rogue-final-quiz`.
+- **53 — The handover** (`step-rogue-grape-give`, `step-rogue-handover`).
+  GIVE `item-vine-bunch` to `npc-rogue-value` matches
+  `topic-rogue-value-give-bunch` "(I have the vine bunch. Take it.)"
+  (requires the meaning known, `quiz-passed:quiz-rogue-final`, carrying
+  `item-vine-bunch` and not `grapes-given-to-rogue`) and sets
+  `grapes-given-to-rogue` while transferring the bunch from the player to
+  `npc-rogue-value`. `puzzle-rogue-handover` (requires
+  `lemonade-variation-confirmed`, `grape-sample-complete`, `bunch-taken`,
+  `grapes-given-to-rogue` and `quiz-passed:quiz-rogue-final`) solves, sets
+  `handover-complete` with its message and scores 1. The east door latch is
+  released. `topic-rogue-value-promise-confirmation` "(Did you take the
+  bunch?)" is available once afterwards. Hint `hint-rogue-handover`
+  (2 levels, first level on 8 active puzzle turns, `autoOfferAfter 12`,
+  two-turn cooldown). Scene: `--step step-rogue-handover`.
+- **54 — The cabinet room** (`step-market-cabinet`). `east` from
+  `room-back-street-hide` (gate `handover-complete`) → `room-market-cabinet`
+  (Market Cabinet). `open market cabinet` reveals `item-wax-grapes` and
+  `item-taxidermy-duck`. Examine `item-wax-grapes`; it sets nothing and
+  scores nothing. TAKE `item-taxidermy-duck` records
+  `collected:item-taxidermy-duck`; it gates nothing, scores nothing and is no
+  quiz or hint target. `west` returns to the office.
+  Scene: `--step step-market-cabinet`.
+
+**Aftermath (reachable in play, not quest steps).** After step 53 the room
+variants at the three stalls and the office switch to their `handover-complete`
+texts; the duck is absent from the grape stall and unaddressable there; the
+sellers' `give-bunch` and `show-bunch` topics become inactive. On the walk
+back south the once topics `topic-bread-seller-relief`,
+`topic-lemonade-seller-relief` and `topic-grape-seller-relief` answer
+(active on `handover-complete`). These and the duck collectible stay outside
+the quest trace (issue #82). Returning `south` from the archway to
+`room-1-4-concourse` and `south` again to `room-network-hub` restores the §6
+route.
+
+### 7.3 Gate conditions and their in-world satisfaction
+
+Headline gates; full conditions are in the cards.
+
+| Gate                                   | Condition                                                                                                          | Satisfied at                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Archway entry to the lane              | none                                                                                                               | step 35                                              |
+| Bread ticket ticks                     | `peg-dough-set`, then `peg-oven-set` (`peg-dough-set`), then `peg-cart-set` (both) via `item-loaf-paddle`          | steps 42                                             |
+| `puzzle-bread-peg-order`               | `bread-pegs-introduced` AND all three peg flags                                                                    | step 42                                              |
+| Lemonade variation                     | `lemonade-condition-introduced` AND `lemonade-variation-confirmed` via `item-plain-jug` on the counter             | step 43                                              |
+| Grape sample count                     | `grape-sample-1` AND `grape-sample-complete` AND `bunch-taken`                                                     | step 45                                              |
+| Early quiz start                       | in `room-bread-stall`, all three `duck-observed-*` flags, quiz not yet passed                                      | step 40                                              |
+| Count one                              | all three peg flags, not `count-one-confirmed`, in `room-bread-stall`                                              | step 46                                              |
+| Count two                              | `count-one-confirmed`, `lemonade-variation-confirmed`, not `count-two-confirmed`, in `room-lemonade-stall`         | step 47                                              |
+| Count three and east gate              | `count-two-confirmed`, `grape-sample-complete`, `bunch-taken`, not `count-three-confirmed`                         | step 48 (also sets `back-street-open`)               |
+| `puzzle-market-count-route`            | all three count flags                                                                                              | step 49                                              |
+| `room-grape-stall` east → hide         | `flag-set back-street-open`                                                                                        | step 48 (used at step 50)                            |
+| Rogue Value formal chain               | iteration, then count, then meaning known in order                                                                 | step 51                                              |
+| Final quiz start                       | meaning known, `quiz-rogue-final` unpassed, `grapes-given-to-rogue` unset, in the office                           | step 52                                              |
+| Give bunch                             | meaning known, final quiz passed, holding `item-vine-bunch`, not yet given                                         | step 53                                              |
+| `puzzle-rogue-handover`                | `lemonade-variation-confirmed`, `grape-sample-complete`, `bunch-taken`, `grapes-given-to-rogue`, final quiz passed | step 53 (sets `handover-complete`)                   |
+| `room-back-street-hide` east → cabinet | `flag-set handover-complete`                                                                                       | step 53 (used at step 54)                            |
+| Duck demand chain                      | `duck-warning-heard`, then `duck-loop-1/2/3` in order, in the grape stall, not `handover-complete`                 | step 39                                              |
+| Duck hazard                            | `on-event flag-changed` with `duck-warning-heard` AND `duck-hazard-fired` AND in `room-grape-stall`                | step 39 (avoided on the canonical path by walk away) |
+| Cabinet contents reveal                | `open item-market-cabinet`                                                                                         | step 54                                              |
+| Duck collectible                       | TAKE `item-taxidermy-duck` after the cabinet opens                                                                 | step 54 (optional)                                   |
+
+### 7.4 Reachability table (Market Lane)
+
+Declarations and counts are in the Market Lane cards and `quests.yaml`; this
+table records where each entity is reached. Walkthrough steps above follow the
+same order as the quest steps.
+
+| Entity                                                        | Covered at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `room-vine-archway` (area `startRoomId`)                      | step 35                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `room-bread-stall`, `room-lemonade-stall`, `room-grape-stall` | steps 36–38, revisited 40–49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `room-back-street-hide` (Shady Office), `room-market-cabinet` | steps 50–53, 54                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Exits                                                         | archway south/north and lane south/north ungated at steps 35–38; grape stall east gated by `back-street-open` (step 48, used 50); hide east gated by `handover-complete` (step 53, used 54); west returns from hide and cabinet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Scenery                                                       | `scenery-bread-ticket-post` (aliases include ticket post, tickets and post) at the bread stall, examine-only, steps 36–49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Items (29 declared)                                           | bread room: `item-bread-duck-prints`, `item-dough-peg`, `item-oven-peg`, `item-cart-peg`, `item-loaf-paddle`, `item-bread-oven`, `item-dough-trough`, `item-loaf-shelf`, `item-delivery-cart`, `item-flour-sacks`, `item-sequence-recipe-card` (steps 36, 41–42, 46); lemonade room: `item-lemonade-duck-prints`, `item-mint-bunch`, `item-lemon-crate`, `item-plain-jug`, `item-mint-jug`, `item-lemonade-counter`, `item-vinegar-crates`, `item-selection-note` (steps 37, 43–44, 47); grape room: `item-vine-bunch`, `item-sample-grapes`, `item-grape-vine`, `item-grape-duck-prints`, `item-vine-curtain`, `item-boot-prints`, `item-iteration-card` (steps 38, 45, 48–50); cabinet room: `item-market-cabinet` with contents `item-wax-grapes` and `item-taxidermy-duck` (step 54) |
+| `npc-bread-seller` and its topics                             | `topic-bread-seller-sequence-pass` step 36; `topic-bread-seller-quiz-waiting` before step 40 and `topic-bread-seller-quiz-early` step 40; `topic-bread-seller-pegs` step 41; `topic-bread-seller-count-one` step 46; `topic-bread-seller-give-bunch`, `topic-bread-seller-show-bunch`, `topic-bread-seller-default` steps 36–49; `topic-bread-seller-relief` aftermath after step 53                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `npc-lemonade-seller` and its topics                          | `topic-lemonade-seller-selection-pass` step 37; `topic-lemonade-seller-variation-guidance` step 43; `topic-lemonade-seller-sample-reaction` step 44; `topic-lemonade-seller-count-two` step 47; `topic-lemonade-seller-give-bunch`, `topic-lemonade-seller-show-bunch`, `topic-lemonade-seller-default` steps 37–49; `topic-lemonade-seller-relief` aftermath                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `npc-grape-seller` and its topics                             | `topic-grape-seller-duck-pass` step 38; `topic-grape-seller-duck-warning` step 38; `topic-grape-seller-sample-one`, `topic-grape-seller-sample-two`, `topic-grape-seller-sample-three`, `topic-grape-seller-sample-complete`, `topic-grape-seller-bunch-ready` step 45; `topic-grape-seller-count-three` step 48; `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch`, `topic-grape-seller-default` steps 38–49; `topic-grape-seller-relief` aftermath                                                                                                                                                                                                                                                                                                                      |
+| `npc-rogue-value` and its topics                              | `topic-rogue-value-iteration`, `topic-rogue-value-count`, `topic-rogue-value-meaning` step 51; `topic-rogue-value-final-quiz` step 52; `topic-rogue-value-give-bunch` step 53; `topic-rogue-value-promise-confirmation` after step 53; `topic-rogue-value-give-early-formal`, `topic-rogue-value-give-early-quiz`, `topic-rogue-value-default` steps 50–52                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `npc-market-duck`, `node-duck-demand` and duck topics         | `topic-duck-default` steps 36–38; `topic-duck-give-refusal` and `topic-duck-show-refusal` steps 38–39; `topic-duck-demand-one` step 39; `node-duck-demand` holds `topic-duck-demand-two`, `topic-duck-demand-three`, `topic-duck-frustration-final`, `topic-duck-walk-away`, `topic-duck-default`; unaddressable after handover                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Quizzes                                                       | `quiz-bread-early` step 40; `quiz-rogue-final` step 52                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Puzzles and PDG                                               | `puzzle-bread-peg-order` step 42; `puzzle-lemonade-variation` step 43; `puzzle-grape-sample-count` step 45; `puzzle-market-count-route` step 49; `puzzle-rogue-handover` step 53. Chain: peg order → lemonade variation → grape sample count → market count route → rogue handover                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Hazard trigger                                                | `hazard-duck-demand-loop` at step 39 if `topic-duck-frustration-final` is chosen after `duck-loop-3`; once, −1 life, move to `room-vine-archway`; avoided on the canonical path by `topic-duck-walk-away`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Hint ladders (seven)                                          | `hint-bread-early-quiz` step 40 and `hint-rogue-final-quiz` step 52 (unlock on two wrong answers); `hint-bread-peg-order` step 42, `hint-lemonade-variation` step 43, `hint-grape-sample-count` step 45, `hint-market-count-route` step 49 (targets its room or three rooms) and `hint-rogue-handover` step 53 (unlock on 8 active puzzle turns, `autoOfferAfter 12`); every ladder has two-turn cooldown and no penalty                                                                                                                                                                                                                                                                                                                                                                 |
+| Collectable duck                                              | `item-taxidermy-duck` inside `item-market-cabinet`, collected at step 54; no gate, score, quiz or hint target                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Off-trace aftermath                                           | seller relief topics and switched room variants after step 53 (issue #82)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+### 7.5 Per-topic evidence completion (Market Lane)
+
+| Spec topic                                                             | References                                                                                                                                                                           | Evidence on the path                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `programming-constructs` (1.4.1; L1169–1180, amplification L1247–1308) | strand only: sequence, selection, iteration, counts and rogue values. Identifiers, subroutines, input/output, string handling, operations, variables and arrays are not claimed here | taught by the three seller accounts (steps 36–38) and Rogue Value's iteration, count and rogue-value topics (step 51), with the recipe card, jug note and tasting card; retrieved in `quiz-bread-early` (step 40, 4 questions) and `quiz-rogue-final` (step 52, 4 questions); applied in the five puzzles (steps 42, 43, 45, 49, 53); completed through `complete-topic` on every quiz pass and puzzle solve; the whole-game win remains §6 step 34 |
+
+## 8. Verdict
+
+All declared entities on the traced path (§§2–4, §6 and §7) are reachable or
+triggerable before the end state at §6 step 34, with no soft-lock. Every
+win-set topic has a completion source on the path, and the canonical path
+loses no life.

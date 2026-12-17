@@ -95,18 +95,25 @@ rooms:
       default: |-
         Canvas shades the first stall in the lane, and the boards smell of warm bread. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and keeping one eye on the queue, while the ${npc:npc-market-duck} plants itself at the front, head turned up the lane toward the grapes and away from every loaf offered to it. Behind them the ${item:item-bread-oven} glows at the mouth, and the ${item:item-dough-trough} stands under its warmth. The ${item:item-loaf-shelf} holds the cooling loaves in a golden line, and the ${item:item-delivery-cart} waits nearby with its handles down.
 
-        Three tickets hang on the post: a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}. Each tag is lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
+        A ${scenery:scenery-bread-ticket-post} at the front holds three pinned tickets in a row. They are a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}, each lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
       variants:
         - when: { kind: flag-set, flag: handover-complete }
           text: |-
             Canvas shades the first stall in the lane, and the boards smell of warm bread. The ${npc:npc-bread-seller} works the counter with flour to his elbows, sliding loaves into a row and calling the next order. Behind him the ${item:item-bread-oven} glows at the mouth, and the ${item:item-dough-trough} stands under its warmth. The ${item:item-loaf-shelf} holds the cooling loaves in a golden line, and the ${item:item-delivery-cart} waits nearby with its handles down.
 
-            Three tickets hang on the post: a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}. Each tag is lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
+            A ${scenery:scenery-bread-ticket-post} at the front holds three pinned tickets in a row. They are a ${item:item-dough-peg}, an ${item:item-oven-peg} and a ${item:item-cart-peg}, each lettered with its stage: risen dough, hot oven, delivery cart. The ${item:item-loaf-paddle} hangs on a twine loop beside them, its tip flat and white, and the ${item:item-sequence-recipe-card} is pinned where the seller can see it. The ${item:item-bread-duck-prints} cross the flour dust by the cart, and the ${item:item-flour-sacks} stand stacked by the side gate. North lies the lemonade stall. South, the vine archway leads back toward the House of Wisdom.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-vine-archway }
       - { direction: north, to: room-lemonade-stall }
     score: 0
+    scenery:
+      - id: scenery-bread-ticket-post
+        aliases: [ticket post, order post, post, tickets, order tickets]
+        description: >-
+          A wooden post at the front of the stall holds the three order tickets
+          pinned in a row: dough, oven and cart. Their corners curl with the damp, and each ticket is lettered in a
+          careful hand.
     authoring:
       interesting: >-
         A working bread stall at dawn with oven heat, rising dough,
@@ -118,7 +125,9 @@ rooms:
         Sequence seam. The chalk rows set peg-dough-set, then
         peg-oven-set, then peg-cart-set. Cart loaded state in this card is
         the cart peg flag, which the bread puzzle in the puzzles card
-        reads.
+        reads. Scenery-bread-ticket-post (aliases ticket post, order post,
+        post, tickets, order tickets) is approved by content-editor under
+        D2 at W7 finding F3 so the room's collective nouns resolve.
       sensory: >-
         Sight: market morning light under canvas, flour dust, warm oven
         glow. Sound: the oven's draw, the cooling queue, webbed feet on
@@ -396,7 +405,7 @@ rooms:
     description: |-
       The cabinet room is narrow and cold, more storeroom than shop, with a bare board floor and a long shelf running the wall under a coat of dust. Thin morning light comes in grey above the door, enough to show the grain in the panelling and the brass handle of the ${item:item-market-cabinet} that stands at the far end of the room. The air smells of polish and dust, with a dry undertone of paper and old cloth.
 
-      The market cabinet is tall, taller than a person, and its doors are shut on a seam that gives nothing away. A worn place on the floor shows where it has stood for years, shifted only when the boards were cleaned under it. West, the door back to the office stands open, and the lamp's warm light reaches a little way in from it. Nothing moves in here but the dust in the thin light.
+      The market cabinet is tall, taller than a person, and its glass doors hang in a dark frame. A worn place on the floor shows where it has stood for years, shifted only when the boards were cleaned under it. West, the door back to the office stands open, and the lamp's warm light reaches a little way in from it. Nothing moves in here but the dust in the thin light.
     topicIds: []
     exits:
       - { direction: west, to: room-back-street-hide }
@@ -686,7 +695,7 @@ items:
     refusalText: >-
       Chalk stick fixed here.
     description: >-
-      A stub of chalk on a twine loop, kept for the order board. Its tip is
+      A stub of chalk on a twine loop, kept for the ticket post. Its tip is
       flat from use, and its dust whitens the post below.
     useText:
       success: >-
@@ -1143,23 +1152,26 @@ items:
     aliases: [market cabinet, { name: cabinet, scope: room-market-cabinet }]
     portable: false
     fixture: container
+    lockable: false
     refusalText: >-
       Market cabinet fixed here.
     description: >-
-      Tall market cabinet of dark old wood, its glass doors shut on a dark
-      seam. The brass handle is worn bright, and the base is scuffed from
+      Tall market cabinet of dark old wood, its glass doors held in a dark
+      frame. The brass handle is worn bright, and the base is scuffed from
       years of being shifted about the floor.
     initialRoom: room-market-cabinet
     authoring:
       useNotes: >-
-        Fixed container fixture in room-market-cabinet, following the
-        ornament box unlock free container pattern in the Boole Study.
-        OPEN sets open:item-market-cabinet and reveals its contents
-        through the engine reveal line. It sets no other flag itself.
-        Player facing text in this card never names its contents before
-        that reveal and never confirms any connection with the handover
-        or duck absence. Its description keeps to the cabinet itself: dark
-        wood, glass doors, worn brass handle and a scuffed base.
+        Fixed lock-free container fixture in room-market-cabinet. `lockable:
+        false` declares it has no lock, so OPEN works without an unlock step.
+        OPEN sets open:item-market-cabinet and reveals its contents through
+        the engine reveal line. It sets no other flag itself. The item and
+        room descriptions are state-neutral, true whether the cabinet is shut
+        or open, so no item-open variant is needed. Player facing text in
+        this card never names its contents before that reveal and never
+        confirms any connection with the handover or duck absence. Its
+        description keeps to the cabinet itself: dark wood, glass doors, worn
+        brass handle and a scuffed base.
       interesting: >-
         The container seam with object presence only. Its shut seam gives
         nothing away, and nothing in its text points at what is inside.

@@ -48,12 +48,15 @@ Notes:
 - Phase 4 is ordered: scheduled events, then hazards, then NPC reactions, then
   puzzle completion, then automatic hints.
 - **NPC reactions** are handled by `DialogueSystem` in phase 4. It selects the
-  conversation topic through `TopicResolver`, applies the effects and ends the
-  conversation when the player leaves the room, says `bye`, addresses another
-  actor, or the session ends. Phase 1 resolves verbs and
-  nouns into a `Command` through `commandResolution` and does no topic
-  matching. [npcs.md §4](npcs.md#4-conversation-flow)
-  owns the conversation-flow rule.
+  conversation topic through `TopicResolver`, applies the topic's effects and
+  closes the session on `bye`, when another actor is addressed, or on engine
+  node expiry. A room-changing `move-player` closes an open session as leaving
+  the room in its effect application, whichever phase applies it, including a
+  `go` command effect in phase 3, a topic effect, or a hazard in the extra pass.
+  An `end-quiz` effect closes the session only when its actor owns it, and
+  terminal status closes in phase 5. Phase 1 resolves verbs and nouns into a
+  `Command` through `commandResolution` and does no topic matching.
+  [npcs.md §4](npcs.md#4-conversation-flow) owns the conversation-flow rule.
 - **Auto-hints** in phase 4 only deliver hints whose counter thresholds have been
   reached. Answering a quiz question happens in phase 3 via the `answer` command;
   `QuizSystem` has no reactive step beyond auto-hints.
@@ -161,7 +164,11 @@ Conventions:
   Delegation stays behind this entry point: the `move-player` application in
   `src/core/effects/MovePlayerEffect.ts` (`applyMovePlayer()`, which writes the
   destination position and builds the room summary) is called only from
-  `EffectApplier`'s entity-effect path.
+  `EffectApplier`'s entity-effect path. That effect application owns the
+  leave-room close: when the destination room differs from the current room it
+  closes an open conversation session with `conversation-ended`, reason
+  `left the room`; a same-room move emits `room-entered` only and leaves the
+  session open ([npcs.md §4](npcs.md#4-conversation-flow)).
   On a `roomDescription` message, `lines` are propagated unchanged to the
   emitted `message` event.
 - `transfer-item` uses the reserved owner ID `'player'`; other owners are actor

@@ -9,9 +9,10 @@ import type { QuizStateDto } from '../QuizStateDto';
 import type { GameEvent } from '../events/GameEvent';
 import type { Random } from '../Random';
 import {
+  closeConversation,
   conversationOf,
-  setConversation,
 } from '../npcs/conversation-flow/ConversationState';
+import { leftRoomEvents } from '../npcs/conversation-flow/ConversationLifecycle';
 import { createConditionEvaluator } from '../rules/ConditionEvaluator';
 import { isAreaComplete } from '../scoring/WinSet';
 import { createWorld } from '../World';
@@ -282,8 +283,9 @@ function applyEntityEffect(
   world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'move-player') {
-    const { roomEvent } = applyMovePlayer(state, effect, bundle, world);
-    return [roomEvent];
+    const moved = applyMovePlayer(state, effect, bundle, world);
+    const left = leftRoomEvents(state, moved.previous.roomId, effect.roomId);
+    return [moved.roomEvent, ...left];
   }
   if (effect.kind === 'set-actor-state') {
     const npc = state.npcs[effect.actorId] as { stateId: string } | undefined;
@@ -461,12 +463,8 @@ function endQuiz(
   // The documented reset applies to the quiz actor. The session closes only
   // when that actor owns it; another actor's conversation stays open.
   if (conversationOf(state)?.actorId === actorId) {
-    setConversation(state, undefined);
-    events.push({
-      type: 'conversation-ended',
-      actorId,
-      reason: 'quiz ended',
-    });
+    const ended = closeConversation(state, 'quiz ended');
+    if (ended !== undefined) events.push(ended);
   }
   return events;
 }

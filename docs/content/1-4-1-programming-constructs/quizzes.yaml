@@ -58,9 +58,10 @@ quizzes:
           mouth.
       - kind: message
         text: >-
-          One after another, and the order slipped somewhere. Read each
-          question to the end before you answer. Come back to my counter when
-          you're ready and we'll run the early questions from the top.
+          One after another, and the order slipped somewhere. One life
+          lighter, and the lane puts you back at the archway. Read each
+          question to the end before you answer, then come back to my counter
+          and we'll run the early questions from the top.
     hintSequenceId: hint-bread-early-quiz
     authoring:
       teachingIntent: >-

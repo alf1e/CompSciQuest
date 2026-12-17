@@ -81,6 +81,14 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'sources',
   'blocker',
   'tools',
+  'triggerSeam',
+  'geography',
+  'itemSeams',
+  'gateProducersExpected',
+  'implicationBoundary',
+  'arcBeat',
+  'teaching',
+  'evidence',
 ]);
 
 const COLLECTION_KEYS: readonly string[] = [
@@ -100,12 +108,31 @@ const COLLECTION_KEYS: readonly string[] = [
   'topics',
 ];
 
-// `room` is an authoring key on other kinds, where a puzzle's room lives
-// in its authoring block, and a required field on a quest node
-// (quests.md §4). The exemption is scoped to `kind: quest` cards at the
-// `quests` collection (quests-renderer plan §4), so a stray `room`
-// elsewhere still reports.
-const QUEST_ENTRY_KEYS: ReadonlySet<string> = new Set(['room']);
+// `room` and `teaching` are authoring keys on other kinds, where a puzzle's
+// room lives in its authoring block and a room's teaching note lives in
+// `authoring:`, and runtime fields on a quest node (quests.md §4). The
+// exemption is scoped to `kind: quest` cards at the `quests` collection
+// (quests-renderer plan §4), so a stray `room` or `teaching` elsewhere still
+// reports.
+const QUEST_ENTRY_KEYS: ReadonlySet<string> = new Set(['room', 'teaching']);
+
+// `evidence` is a required runtime field on a spec-topic entry (spec-topics.yaml
+// topics collection), so only stray occurrences elsewhere report. The
+// exemption stays scoped to `kind: spec-topics` cards and their `topics`
+// collection, so a stray `evidence` on an item or any other entry still
+// reports.
+const SPEC_TOPIC_ENTRY_KEYS: ReadonlySet<string> = new Set(['evidence']);
+
+function entryExemptKeys(
+  data: Record<string, unknown>,
+  key: string,
+): ReadonlySet<string> | undefined {
+  if (key === 'quests' && data['kind'] === 'quest') return QUEST_ENTRY_KEYS;
+  if (key === 'topics' && data['kind'] === 'spec-topics') {
+    return SPEC_TOPIC_ENTRY_KEYS;
+  }
+  return undefined;
+}
 
 export function shapeFinding(
   path: string,
@@ -415,10 +442,7 @@ function strayFindings(
   for (const key of COLLECTION_KEYS) {
     const collection = data[key];
     if (!Array.isArray(collection)) continue;
-    const exemptKeys =
-      key === 'quests' && data['kind'] === 'quest'
-        ? QUEST_ENTRY_KEYS
-        : undefined;
+    const exemptKeys = entryExemptKeys(data, key);
     for (const item of collection) {
       const record = asRecord(item);
       if (record === undefined) continue;

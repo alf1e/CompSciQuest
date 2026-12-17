@@ -124,6 +124,9 @@ only a buffered `room-entered`. `once` and `cooldownTurns` still bound it.
 A `move-player` effect emits `room-entered`, so room scoring follows the normal
 first-visit rule
 ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
+When it changes the player's room it also closes any open conversation session
+as leaving the room through the effect application, including in the extra
+reaction pass ([npcs.md §4](npcs.md#4-conversation-flow)).
 
 ## 4. Failure consequences
 

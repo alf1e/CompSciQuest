@@ -68,6 +68,53 @@
           "item-dark-sockets"
         ]
       },
+      "room-vine-archway": {
+        "inventory": []
+      },
+      "room-bread-stall": {
+        "inventory": [
+          "item-bread-duck-prints",
+          "item-dough-peg",
+          "item-oven-peg",
+          "item-cart-peg",
+          "item-loaf-paddle",
+          "item-bread-oven",
+          "item-dough-trough",
+          "item-loaf-shelf",
+          "item-delivery-cart",
+          "item-flour-sacks",
+          "item-sequence-recipe-card"
+        ]
+      },
+      "room-lemonade-stall": {
+        "inventory": [
+          "item-lemonade-duck-prints",
+          "item-mint-bunch",
+          "item-lemon-crate",
+          "item-plain-jug",
+          "item-mint-jug",
+          "item-lemonade-counter",
+          "item-vinegar-crates",
+          "item-selection-note"
+        ]
+      },
+      "room-grape-stall": {
+        "inventory": [
+          "item-vine-bunch",
+          "item-sample-grapes",
+          "item-grape-vine",
+          "item-grape-duck-prints",
+          "item-vine-curtain",
+          "item-boot-prints",
+          "item-iteration-card"
+        ]
+      },
+      "room-back-street-hide": {
+        "inventory": []
+      },
+      "room-market-cabinet": {
+        "inventory": ["item-market-cabinet"]
+      },
       "room-1-4-concourse": {
         "inventory": [
           "item-1-4-treatise",
@@ -215,6 +262,9 @@
       "item-bit-pocket": {
         "inventory": ["item-superposition-duck"]
       },
+      "item-market-cabinet": {
+        "inventory": ["item-wax-grapes", "item-taxidermy-duck"]
+      },
       "item-ornament-box": {
         "inventory": ["item-wooden-goose"]
       },
@@ -288,6 +338,36 @@
       },
       "npc-predecessor": {
         "stateId": "actorstate-predecessor-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-bread-seller": {
+        "stateId": "actorstate-bread-seller-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-lemonade-seller": {
+        "stateId": "actorstate-lemonade-seller-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-grape-seller": {
+        "stateId": "actorstate-grape-seller-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-rogue-value": {
+        "stateId": "actorstate-rogue-value-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-market-duck": {
+        "stateId": "actorstate-market-duck-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}

@@ -279,10 +279,10 @@ puzzles:
       - { kind: complete-topic, topicId: programming-constructs }
       - kind: message
         text: >-
-          The seller counts the third sample aloud. 'Three.' The tally
-          stops at the set number, three rises of one, and the cut twine
-          loop swings empty under the vine. The vine bunch is claimed for
-          its errand east.
+          The tally holds at three, the set number reached after three rises
+          of one. The cut twine loop swings empty under the vine, and the
+          vine bunch is claimed for its errand east. Now the count goes round
+          the lane, one stall at a time, starting back at the bread stall.
     topicId: programming-constructs
     score: 1
     hintSequenceId: hint-grape-sample-count

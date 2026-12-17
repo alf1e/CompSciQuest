@@ -35,12 +35,13 @@ describe('accepted content handoff (HANDOFF §3, §7)', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/assistance-ward/hints.yaml, the Boole Study quiz and hint
     // cards under docs/content/1-6-logical-operators/, the Relay Tower cards
-    // under docs/content/1-2-1-data-representation/ (11 ladders) and
-    // walkthrough.md §8. BME-35/BME-36: the accepted cards carry 26 hints
-    // (was 24) and quiz-final-demonstration replaces quiz-final-press,
-    // quizzes stay 16.
-    expect(authoredBundle.quizzes.all).toHaveLength(16);
-    expect(authoredBundle.hints.all).toHaveLength(26);
+    // under docs/content/1-2-1-data-representation/ (11 ladders), the Market
+    // Lane cards under docs/content/1-4-1-programming-constructs/ (two quizzes
+    // and seven ladders) and walkthrough.md §8. BME-35/BME-36: the accepted
+    // cards carry 33 hints (was 26) and 18 quizzes (was 16), and
+    // quiz-final-demonstration replaces quiz-final-press.
+    expect(authoredBundle.quizzes.all).toHaveLength(18);
+    expect(authoredBundle.hints.all).toHaveLength(33);
     expect(
       authoredBundle.quizzes.getById('quiz-final-demonstration'),
     ).toBeDefined();

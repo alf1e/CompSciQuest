@@ -29,11 +29,12 @@ describe('production quiz and hint wiring', () => {
   it('QUIZ-HINT-01/BME-35/BME-36: all authored quizzes and hints resolve, phase 4 solves before hinting and quiz answers stay in the command batch', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/1-2-1-data-representation/hints.yaml, the Boole Study quiz
-    // and hint cards under docs/content/1-6-logical-operators/ and
-    // walkthrough.md. BME-35/BME-36: 26 hints (was 24),
-    // quiz-final-demonstration present, quiz-final-press absent, quizzes 16.
-    expect(authoredBundle.quizzes.all).toHaveLength(16);
-    expect(authoredBundle.hints.all).toHaveLength(26);
+    // and hint cards under docs/content/1-6-logical-operators/, the Market
+    // Lane cards under docs/content/1-4-1-programming-constructs/ and
+    // walkthrough.md. BME-35/BME-36: 33 hints (was 26) and 18 quizzes (was
+    // 16); quiz-final-demonstration present, quiz-final-press absent.
+    expect(authoredBundle.quizzes.all).toHaveLength(18);
+    expect(authoredBundle.hints.all).toHaveLength(33);
     expect(
       authoredBundle.quizzes.getById('quiz-final-demonstration'),
     ).toBeDefined();

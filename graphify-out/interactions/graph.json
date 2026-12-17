@@ -8999,6 +8999,19 @@
       }
     },
     {
+      "id": "content_scenery_bread_ticket_post",
+      "label": "scenery-bread-ticket-post",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L14",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-1-programming-constructs/rooms.yaml",
+        "area_id": "1-4-1-programming-constructs"
+      }
+    },
+    {
       "id": "content_scenery_study_candles",
       "label": "scenery-study-candles",
       "source_file": "src/content/authored/rooms.ts",
@@ -10288,10 +10301,10 @@
       }
     },
     {
-      "id": "content_count_one_confirmed",
-      "label": "count-one-confirmed",
+      "id": "content_bread_pegs_introduced",
+      "label": "bread-pegs-introduced",
       "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L16",
+      "source_location": "L13",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -10302,10 +10315,10 @@
       }
     },
     {
-      "id": "content_bread_pegs_introduced",
-      "label": "bread-pegs-introduced",
+      "id": "content_count_one_confirmed",
+      "label": "count-one-confirmed",
       "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L13",
+      "source_location": "L16",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -21266,19 +21279,6 @@
       }
     },
     {
-      "source": "content_topic_bread_seller_pegs",
-      "target": "content_count_one_confirmed",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L49",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "count-one-confirmed"
-      }
-    },
-    {
       "source": "content_topic_bread_seller_count_one",
       "target": "content_count_one_confirmed",
       "relation": "sets-flag",
@@ -21394,24 +21394,7 @@
       "metadata": {
         "matchKind": "give",
         "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
-        ]
-      }
-    },
-    {
-      "source": "content_topic_bread_seller_give_bunch",
-      "target": "content_item_mint_bunch",
-      "relation": "references-item",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L52",
-      "_origin": "derived",
-      "metadata": {
-        "matchKind": "give",
-        "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
+          "item-vine-bunch"
         ]
       }
     },
@@ -21608,19 +21591,6 @@
       }
     },
     {
-      "source": "content_topic_lemonade_seller_variation_guidance",
-      "target": "content_lemonade_variation_confirmed",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L56",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "lemonade-variation-confirmed"
-      }
-    },
-    {
       "source": "content_topic_lemonade_seller_sample_reaction",
       "target": "content_room_lemonade_stall",
       "relation": "requires-room",
@@ -21762,24 +21732,7 @@
       "metadata": {
         "matchKind": "give",
         "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
-        ]
-      }
-    },
-    {
-      "source": "content_topic_lemonade_seller_give_bunch",
-      "target": "content_item_mint_bunch",
-      "relation": "references-item",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L60",
-      "_origin": "derived",
-      "metadata": {
-        "matchKind": "give",
-        "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
+          "item-vine-bunch"
         ]
       }
     },
@@ -22382,24 +22335,7 @@
       "metadata": {
         "matchKind": "give",
         "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
-        ]
-      }
-    },
-    {
-      "source": "content_topic_grape_seller_give_bunch",
-      "target": "content_item_mint_bunch",
-      "relation": "references-item",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L72",
-      "_origin": "derived",
-      "metadata": {
-        "matchKind": "give",
-        "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
+          "item-vine-bunch"
         ]
       }
     },
@@ -23428,24 +23364,7 @@
       "metadata": {
         "matchKind": "give",
         "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
-        ]
-      }
-    },
-    {
-      "source": "content_topic_duck_give_refusal",
-      "target": "content_item_mint_bunch",
-      "relation": "references-item",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L89",
-      "_origin": "derived",
-      "metadata": {
-        "matchKind": "give",
-        "itemIds": [
-          "item-vine-bunch",
-          "item-mint-bunch"
+          "item-vine-bunch"
         ]
       }
     },
@@ -34166,6 +34085,66 @@
       "_origin": "derived",
       "metadata": {
         "roomId": "room-arrival"
+      }
+    },
+    {
+      "source": "content_programming_constructs",
+      "target": "content_room_vine_archway",
+      "relation": "covers-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "roomId": "room-vine-archway"
+      }
+    },
+    {
+      "source": "content_programming_constructs",
+      "target": "content_room_bread_stall",
+      "relation": "covers-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "roomId": "room-bread-stall"
+      }
+    },
+    {
+      "source": "content_programming_constructs",
+      "target": "content_room_lemonade_stall",
+      "relation": "covers-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "roomId": "room-lemonade-stall"
+      }
+    },
+    {
+      "source": "content_programming_constructs",
+      "target": "content_room_grape_stall",
+      "relation": "covers-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "roomId": "room-grape-stall"
+      }
+    },
+    {
+      "source": "content_programming_constructs",
+      "target": "content_room_back_street_hide",
+      "relation": "covers-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "roomId": "room-back-street-hide"
       }
     },
     {

@@ -1,7 +1,8 @@
 // Phase-4 seam from application-and-ui.md §8 / shared-rules.md §2. The real
-// NPC reaction: it ends a conversation when the player leaves the room, and it
-// owns the conversational turn (implicit start, topic, effects, farewell).
-// It applies effects through the injected applier and never emits to a bus.
+// NPC reaction: it owns the conversational turn (implicit start, topic,
+// effects, farewell). Leaving the room is closed by the move-player effect
+// path. It applies effects through the injected applier and never emits to a
+// bus.
 import type { GameEvent } from '../events/GameEvent';
 import type { TurnContext } from '../TurnContext';
 import {
@@ -11,7 +12,6 @@ import {
   handleConversationTopic,
   handleIdleTopic,
   hasHandledNpcTurn,
-  isLeavingRoom,
   shouldRefuseAbsentActorBeforeOpen,
   startConversation,
 } from './ConversationFlow';
@@ -83,14 +83,6 @@ export function createDialogueSystem(
       if (hasHandledNpcTurn(bufferedEvents)) return [];
       const events: GameEvent[] = [];
       const command = context.command;
-
-      if (isLeavingRoom(command, bufferedEvents)) {
-        const actorId = conversationOf(context.state)?.actorId;
-        if (actorId !== undefined) {
-          endConversation(context, actorId, 'left the room', events);
-        }
-        return events;
-      }
 
       if (command.kind === 'bye') {
         farewell(context, dependencies, events);
