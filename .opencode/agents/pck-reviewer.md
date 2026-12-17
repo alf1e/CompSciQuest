@@ -223,7 +223,7 @@ Presence of the card's evidence note and whether it names the claim are `content
 
 | Question | `content-critic` or `narrative-reviewer` | `pck-reviewer` |
 | --- | --- | --- |
-| Is the sentence clear? | Yes (N9, prime directive) | Only if teaching is garbled or truncated (`PCK-TEACH`) |
+| Is the sentence clear? | Yes (N9, C2) | Only if teaching is garbled or truncated (`PCK-TEACH`) |
 | Is the subject fact correct? | No, refer to PCK | Yes (`PCK-ACC`) |
 | Is a cross-card contradiction about a course fact? | No, refer to PCK | Yes (`PCK-ACC`/`PCK-TERM`) |
 | Is the formal term present? | No | Yes (`PCK-TERM`) |

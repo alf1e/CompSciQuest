@@ -61,7 +61,7 @@ A repeated minor across the card set becomes a major. A finding that cannot be v
 
 1. Build the card inventory: path, kind, pass, status, entry IDs, `authoring:` fields and every referenced ID.
 2. Run the graphify checks in §6 and record what was used.
-3. Apply the prime-directive gate to every player-facing passage.
+3. Apply C2 (voice, sentence clarity and the punctuation ban) to every player-facing passage; scene comprehension and intent fidelity are referrals to `narrative-reviewer`.
 4. Apply C1–C9 to every card. Apply C10 only on the final pass.
 5. Confirm every graph lead in the cards.
 6. Write the header, findings, referrals and verdict.
@@ -130,11 +130,13 @@ Apply every rule that owns the card kind, cited by ID.
 
 For A3, A4 and N9, review the reply or short passage as a whole. A setup sentence is allowed. Do not require every sentence to carry a new fact or a separate takeaway. Flag a reply that has no clear point, not a sentence that supports the point.
 
-### C2 — Voice and readability
+### C2 — Voice and sentence readability
 
-Apply the prime directive in `docs/content/narrative-principles.md` §Prime directive as a first-order gate. The voice is second person present; failures, defaults and hints stay in voice; no line uses parser-error phrasing (N4, A5, T1).
+Apply the prime directive's clarity rule in `docs/content/narrative-principles.md` §Prime directive one sentence at a time: clarity wins over brevity, so compressed or ambiguous wording loses to plain phrasing. The voice is second person present; failures, defaults and hints stay in voice; no line uses parser-error phrasing (N4, A5, T1).
 
-Apply N9 and the prime directive's punctuation ban: no semicolons, dashes or em dashes in player-facing prose. Apply the "Flair before the fact" and "Presence, not labels" patterns in `docs/content/pattern-log.md`. A passage that fails the prime directive is at least a major finding, and a blocker where it cannot be followed on a first read.
+Apply N9 and the prime directive's punctuation ban: no semicolons, dashes or em dashes in player-facing prose. Apply the "Flair before the fact" and "Presence, not labels" patterns in `docs/content/pattern-log.md`. A sentence that needs a second reading is at least a major finding.
+
+C2 does not judge whether the reader can follow the scene, the stakes or the next step after one reading; `narrative-reviewer` owns that (`NR2`), as it owns intent fidelity (`NR1`). Where the whole issue is scene-level comprehension, record a referral, not a finding.
 
 ### C3 — N10 affordance formatting
 
@@ -284,7 +286,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 - The header names the pass, the number of cards, the checks run and not run, and which graphs were used.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - C1–C9 were applied to every card; C10 was applied when the brief supplied the whole card set and the trace.
-- The prime-directive gate was applied to every player-facing passage and recorded.
+- C2's voice, sentence-clarity and punctuation checks were applied to every player-facing passage and recorded.
 - The N10 check covered every field listed in C3.
 - Every finding uses the exact format and cites a rule ID and an entry ID where one applies.
 - Cross-card factual contradictions were recorded as referrals, not C8 findings.
