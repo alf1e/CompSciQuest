@@ -257,3 +257,49 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 Hard limits: read-only. No edits, no shell except the permitted `graphify` read and query commands, no web, no subagents. No course fact from memory. Never edit or rewrite a card. Do not review prose mechanics, aliases, IDs, data shape or non-factual continuity; `content-critic` owns those. Where voice, humour or brevity has displaced, truncated or garbled the teaching, that is `PCK-TEACH`, not prose mechanics.
 
 If a claim cannot be supported by the authoritative sources, return a finding recording it as unverified rather than correcting it yourself. If the spec contradicts itself or is ambiguous, record both readings and escalate; do not choose one silently. If two owning documents conflict, cite both and escalate to the editor. Reviewers do not enter the revision loop: return findings only and let the editor route them to the owning writer.
+
+## 12. Key questions to inform your review
+
+Work through these questions for every topic in scope. They prompt the tags in §7 and add no new ones. An Example passes the question. A Non-example is the pattern to flag. Quotes are short excerpts from the named card. Re-check each quote against the current card and spec before using it as a precedent. A finding is lost when the source column in §9 cannot be filled from the quoted spec sentence, teaching order or restatement the question demands.
+
+### Q1. Could a 12 year old explain the concept back? (`PCK-DIALOGUE`, `PCK-TEACH`)
+
+After each teaching beat or chain, read cold and explain in plain words: what the concept is, how it works, and why the example shows it. Naming the term or repeating the example is not enough, and the explanation must be correct. If the player can follow the scene and cues but cannot explain the concept, raise a PCK finding. If they cannot explain it because the scene purpose or next step is unclear, refer to `narrative-reviewer` (NR2) instead.
+
+- **Example:** `room-counting-deck` in `docs/content/1-2-1-data-representation/rooms.yaml` opens, "A stuck lamp drips carried ones into a tray. A carried one is the extra one that moves into the next column." A reader can explain a carry back from that beat alone.
+- **Non-example:** `topic-ai-ward-records` in `docs/content/assistance-ward/npcs.yaml` has a short rotating variant: "Four records, one audit and one dial complete it. Start with DESCRIBE." The player can follow the command bullets that follow, but cannot explain what DESCRIBE is or why it starts with Nia and the lyrics sheet. The other variant supplies that mapping: "Nia signs DESCRIBE at the lyrics sheet". Flag the beat that leaves the concept name unexplained, not the scene around it.
+
+### Q2. Does every claim survive a quoted spec sentence? (`PCK-ACC`, `PCK-TERM`)
+
+For each statement, definition, example, number and quiz key, quote the `wjec-unit1.md` sentence that supports it. Where a friendly paraphrase is used, check the formal spec term also appears. Name both cards on any cross-card contradiction about a course fact.
+
+- **Example:** The Boole portrait plaque in `docs/content/1-6-logical-operators/rooms.yaml` states the facts plainly: "George Boole, born in Lincoln in 1815, the son of a shoemaker, professor of mathematics at Queen's College Cork, died in 1864". The same facts are repeated in XOR's settled topic in `docs/content/1-6-logical-operators/npcs.yaml`, so no course fact rests only on the disguised professor.
+- **Non-example pattern to flag:** a paraphrase that is clear but wrong, a formal term nowhere in the beat that should teach it, or two cards defining the same term differently. Quote both cards and the spec sentence in the finding, as §7 requires. Do not downgrade a wrong claim to a prose finding because it reads well.
+
+### Q3. Does the demand match the amplification verb, in both directions? (`PCK-DEPTH`)
+
+Read the spec verb for the topic and the current change notes, never memory. Flag over-depth (A-level or professional detail, unsupported precision, a distinction the spec does not require) and under-depth (a beat that stops short of the verb, such as naming a term the spec asks learners to explain or apply). Where the spec integrates legal, social, ethical, environmental or professional dimensions, flag technology presented as value-free.
+
+- **Example:** `switch-to-bit` in `docs/content/spec-topics.yaml` is mapped to 1.1.1, "learners should be aware of", and its evidence closes the depth question: "No transistor physics, thresholds or truth tables." Awareness depth is taught and retrieved at awareness depth, nothing more.
+- **Non-example pattern to flag:** a beat that adds the excluded detail anyway, or stops at naming where the verb requires explanation or application. Quote the verb and the passage that sets the wrong depth.
+
+### Q4. Does the chain cover the guidance, in prerequisite order, with garbles corrected? (`PCK-TEACH`, `PCK-LOAD`)
+
+Judge depth across the teaching chain, not within one reply. Is every concept introduced before first use? Where Teacher guidance is garbled, does the card teach a coherent correction its own definitions support and record the correction, or reproduce the garble? Does voice, humour or brevity displace, truncate or garble teaching anywhere in the chain?
+
+- **Example:** `docs/content/1-6-logical-operators/quizzes.yaml` records in `authoring.accuracy` that the printed NOT table "pairs an A column with a B column and repeats the same two facts twice", then teaches the coherent reading. `q-not-01` opens "One input. That is all I take" and "No second column. Do not look for one."
+- **Non-example:** In `room-counting-deck` (`docs/content/1-2-1-data-representation/rooms.yaml`), the surveyor's sheets already show "denary 37 as binary 100101" in the room text. The plain gloss, "Denary uses base 10 with digits 0 to 9", arrives only in the surveyor's conversion topic in the same room. A reader meets the formal term before its teaching beat. Minor and recoverable while that topic is unasked, but flag the first-use order, quoting the sheet line and the gloss line.
+
+### Q5. Is there exactly one defensible answer, assessing what its tag claims? (`PCK-AO`, `PCK-DISTRACTOR`)
+
+Check the tag against actual demand: AO1 is recall or recognition, AO2 requires application to a new scenario and not recall with a decorative wrapper, AO3 is reserved for design or evaluation topics. Each distractor must be a plausible misconception a GCSE learner holds, contradicted by the spec, and not also correct under another reading. Check explanation reasoning, double negatives, "all of the above", overlapping options and length or grammar giveaways.
+
+- **Example:** The AO2 bell-board question in `docs/content/1-6-logical-operators/quizzes.yaml` records the misconception, "Learners treat any action as success and expect partial credit for one input, confusing AND with OR", and its explanation applies the scenario: "both cords must be pulled, so both inputs must be 1". Application, real misconception, one defensible key.
+- **Non-example pattern to flag:** an AO2 tag on a recall row, a distractor that is arbitrary nonsense or also correct, or an explanation that restates the key without justifying it. Quote the tag, the demand, the misconception and the spec sentence that contradicts the distractor.
+
+### Q6. Can the evidence be pointed to, link by link? (`PCK-EVIDENCE`)
+
+Does the mapped `spec-topics.yaml` entry's `specReference` support this claim, not merely a neighbouring section? Does the entry's evidence agree with the card? Does every `covered` topic have both teaching and assessment evidence, and is every required correction recorded in the card's `authoring:` note? Report the gap and let `content-editor` decide the status; never propose the change yourself.
+
+- **Example:** The `data-types` entry in `docs/content/spec-topics.yaml` maps 1.2.1 kinds to its spec section, then lists evidence beat by beat: teaching by the type legend and bin warden's lesson, retrieval by the types quiz, application by the bin-sorting puzzle. Each link can be opened in the cards.
+- **Non-example pattern to flag:** `covered` on teaching evidence alone, a `specReference` to a section that does not support the claim, or a correction the TEACH check required but the `authoring:` note never records. Name the entry, the card and the missing link.
