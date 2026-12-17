@@ -770,16 +770,34 @@ items:
     aliases: [ornament box, mantelpiece box]
     portable: false
     fixture: container
-    description: >-
-      A rosewood box on the mantelpiece, its lid inlaid with interlocking rings
-      and its little brass keyhole empty. Something inside shifts when you lift
-      it, light and wooden. The hinges are worn bright and the lid sits a hair
-      uneven, as if it has been opened and closed with care for years.
+    lockable: false
+    refusalText: >-
+      The ornament box stays on the mantelpiece.
+    description:
+      default: >-
+        A rosewood box on the mantelpiece, its lid inlaid with interlocking
+        rings and its little brass keyhole empty. Something inside shifts when
+        you lift it, light and wooden. The hinges are worn bright and the lid
+        sits a hair uneven, as if it has been opened and closed with care for
+        years.
+      variants:
+        - when: { kind: has-item, itemId: item-wooden-goose }
+          text: >-
+            A rosewood box on the mantelpiece, its lid inlaid with interlocking
+            rings and its little brass keyhole empty. It lifts light now, with
+            nothing left inside it to shift. The hinges are worn bright and the
+            lid sits a hair uneven, as if it has been opened and closed with
+            care for years.
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
+        Fixed lock-free container fixture in room-boole-study. `lockable:
+        false` declares it has no lock, so OPEN works without an unlock step.
         OPEN sets open:item-ornament-box and reveals item-wooden-goose
-        with the engine's generated reveal line. Sets no other flag.
+        with the engine's generated reveal line. Sets no other flag. Neither
+        description states whether the box is open or shut, so no item-open
+        variant is needed. The has-item variant on item-wooden-goose changes
+        the shifting detail to a light, empty box once the goose is held.
 
   - id: item-wooden-goose
     name: wooden goose

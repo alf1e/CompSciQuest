@@ -822,13 +822,24 @@ conversationTopics:
         hinges are worn bright, which tells you the box has been opened with
         care for years, and I shall not say by whom. It is a family box, and
         the family is me, and the rest of them are downstairs with opinions.
-      - >-
-        Something shifts inside when you lift it, light and wooden, and I have
-        decided not to inquire. Inquiry is my trade, and even a tradesman puts
-        down the tool at dinner. Whatever it is, it has been in there longer
-        than I have been performing, and it has never once contradicted me,
-        which is more than I can say for the pendulum. Lift it gently. It is a
-        shy sort of certainty.
+      - default: >-
+          Something shifts inside when you lift it, light and wooden, and I
+          have decided not to inquire. Inquiry is my trade, and even a
+          tradesman puts down the tool at dinner. Whatever it is, it has been
+          in there longer than I have been performing, and it has never once
+          contradicted me, which is more than I can say for the pendulum. Lift
+          it gently. It is a shy sort of certainty.
+        variants:
+          - when: { kind: has-item, itemId: item-wooden-goose }
+            text: >-
+              Something used to shift inside when you lifted it, light and
+              wooden, and I have decided not to inquire where it went. Inquiry
+              is my trade, and even a tradesman puts down the tool at dinner.
+              Whatever it was, it stayed in there longer than I have been
+              performing, and it never once contradicted me, which is more
+              than I can say for the pendulum. Lift it gently, though I
+              suppose there is nothing left in it to be shy. It was a shy sort
+              of certainty.
     strategy: { kind: rotating }
     effects: []
     prompt: (What do you keep in the ornament box?)

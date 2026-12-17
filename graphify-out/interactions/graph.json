@@ -37347,6 +37347,19 @@
       }
     },
     {
+      "source": "content_item_ornament_box",
+      "target": "content_item_wooden_goose",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L77",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-wooden-goose"
+      }
+    },
+    {
       "source": "content_item_candle_00",
       "target": "content_candle_00_lit",
       "relation": "requires-flag",
@@ -38022,6 +38035,19 @@
       "metadata": {
         "conditionKind": "has-item",
         "itemId": "item-vine-bunch"
+      }
+    },
+    {
+      "source": "content_topic_boole_ornament_box",
+      "target": "content_item_wooden_goose",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-wooden-goose"
       }
     },
     {
