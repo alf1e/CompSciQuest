@@ -189,3 +189,11 @@ Hard limits: read-only. No edits, no shell, no web, no subagents, no graphs. Nev
 Exemptions kept from the deletion test: negative constraints that must never be spoken, proofs, ID ratification and evidence notes are not player copy and are not findings when they sit only in `authoring:`.
 
 If a scene cannot be restated because the render is incomplete, return a finding stating what could not be verified rather than guessing. If two owning documents conflict, cite both and escalate to the editor rather than choosing silently. Reviewers do not enter the revision loop: return findings only and let the editor route them to the owning writer.
+
+## 11. Key Questions to inform your review
+
+ - Is the premise adequately explained and foreshadowed? For example, are there dialogue options which appear to come out of the blue because the room description hasn't explained the events that led to the dialogue?
+ - Is the takeaway from each description or interaction clear? For example, you may find descriptions that open with a wall of empty filler and waffle, burying the key point somewhere in the middle.
+ - Does each scene follow on from the last in a logical manner. The player should never normally be wondering why a particular event took place, because it will have been clearly described.
+ - Does the NPC Dialogue match their intended voice? For example, you will often find that writers regress to writing dialogue in exactly the same style for each character, making the dialogue feel souless and robotic.
+ - Has the writer used more words than they need to? Clarity always comes before brevity, **BUT** are there cuts the writer could make that would improve clarity without sacrificing description or meaning? Often they will drift towards empty fluff that contributes nothing to the narrative.
