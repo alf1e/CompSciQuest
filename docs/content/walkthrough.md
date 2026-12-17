@@ -830,7 +830,8 @@ confirmed`; `puzzle-lemonade-variation` (requires
   `room-back-street-hide` (gate `handover-complete`) → `room-market-cabinet`
   (Market Cabinet). `open market cabinet` reveals `item-wax-grapes` and
   `item-taxidermy-duck`. Examine `item-wax-grapes`; it sets nothing and
-  scores nothing. TAKE `item-taxidermy-duck` records
+  scores nothing. TAKE `item-taxidermy-duck` (room-scoped alias `duck` in
+  `room-market-cabinet`) records
   `collected:item-taxidermy-duck`; it gates nothing, scores nothing and is no
   quiz or hint target. `west` returns to the office.
   Scene: `--step step-market-cabinet`.
@@ -871,7 +872,7 @@ Headline gates; full conditions are in the cards.
 | Duck demand chain                      | `duck-warning-heard`, then `duck-loop-1/2/3` in order, in the grape stall, not `handover-complete`                 | step 39                                              |
 | Duck hazard                            | `on-event flag-changed` with `duck-warning-heard` AND `duck-hazard-fired` AND in `room-grape-stall`                | step 39 (avoided on the canonical path by walk away) |
 | Cabinet contents reveal                | `open item-market-cabinet`                                                                                         | step 54                                              |
-| Duck collectible                       | TAKE `item-taxidermy-duck` after the cabinet opens                                                                 | step 54 (optional)                                   |
+| Duck collectible                       | TAKE `item-taxidermy-duck` (room-scoped alias `duck` in `room-market-cabinet`) after the cabinet opens             | step 54 (optional)                                   |
 
 ### 7.4 Reachability table (Market Lane)
 

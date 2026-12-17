@@ -1197,7 +1197,8 @@ items:
 
   - id: item-taxidermy-duck
     name: taxidermy duck
-    aliases: [taxidermy duck, stuffed duck]
+    aliases:
+      [taxidermy duck, stuffed duck, { name: duck, scope: room-market-cabinet }]
     portable: true
     collection: duck
     description: >-
@@ -1219,7 +1220,10 @@ items:
         other function and no other function is briefed
         for it. It gates nothing, scores nothing, is no quiz or hint
         target and carries no course fact. No text in this card
-        identifies it with the market duck.
+        identifies it with the market duck. Aliases include the room-scoped
+        `duck` in room-market-cabinet only (editor-approved D2, 2026-12-17,
+        resolving the W7 optional polish note: TAKE duck works at the cabinet
+        while the market duck keeps its own name elsewhere).
 
   - id: item-sequence-recipe-card
     name: recipe card
