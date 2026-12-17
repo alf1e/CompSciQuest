@@ -84,6 +84,11 @@ full rule.
   sentence may be setup, texture or a character beat, but the passage as a whole
   must be clear. Merely restating an instruction, listing global mechanics or
   exposing design constraints is a major finding (N9).
+- A reply answers the prompt it is attached to, carries one takeaway (A4), opens
+  on the prompt or the scene and avoids engine or authoring vocabulary (A5, N9).
+  A prompt never presupposes an event the room scene does not stage (A3, T6). The
+  named response patterns and non-examples are under
+  [Crammed and unclear responses (N9)](#crammed-and-unclear-responses-n9).
 - Avoid repeated sentence structures and writing effects, especially clichés such
   as "It's not X, it's Y". Use a statement of what something is not at most once
   per area, and never twice in one passage.
@@ -126,6 +131,124 @@ Voice, dialect, dry humour and period pastiche are not awkwardness; setup,
 texture and landing sentences still earn their place. Never remove a clue or
 teaching fact to shorten a sentence. A finding names the exact text, what the
 reader stumbles on, and a replacement that keeps the voice and any clue content.
+
+### Crammed and unclear responses (N9)
+
+These named patterns fail the readability check and the owning rules. Flag the
+pattern by name and quote the text. One reply or item description carries one
+takeaway (A4); depth belongs to the teaching chain, not one surface
+([teachable-interactions.md](teachable-interactions.md#teach-to-the-guidance-depth)).
+The A and T rows are in
+[npcs.md](../developer/npcs.md#authoring-conversation-rules-a).
+
+- **Crammed response (stacked takeaways).** One reply or item description stacks
+  several topics, definitions, examples, story beats or a signpost. It breaks A4,
+  N9 and the prime directive.
+- **Non sequitur opener.** The first sentence has no bearing on the prompt or the
+  scene. It breaks A3 and N9.
+- **Prompt/scene mismatch.** The prompt presupposes an event the room scene never
+  stages, and the reply invents it. A reply cannot answer a question about an
+  event the player never saw. It breaks A3, T6 and N9.
+- **Blurred or unshown teaching.** Abstract jargon a 12 year old cannot parse, an
+  action the player never saw, or two constructs blurred together, such as
+  selection and repeated demand. It breaks A5, N9 and `PCK-DIALOGUE`.
+- **Engine or authoring vocabulary in dialogue.** Status lines about missing
+  authoring content, quizzes or exits expose the engine or design. They break A5
+  and N9.
+- **Misleading signpost.** The closing pointer names a place or task that does
+  not match the construct or scene. It breaks A2 and A3.
+- **Cryptic flourish or restated prompt.** A clause that hides the instruction, a
+  warning or reaction that arrives after the player has acted, or a reply that
+  repeats the prompt. It breaks A3 and N9.
+
+**Non-examples.** These are recorded failures from
+`docs/content/1-4-1-programming-constructs/npcs.yaml` in the Market Lane review,
+not models. Entry IDs cite the recorded failure; quote the failure, not any
+current card text.
+
+**Crammed response with a non sequitur opener** —
+`topic-lemonade-seller-selection-pass` (prompt "(Why did the duck refuse your
+lemonade?)"):
+
+> 'Leaves wilted before noon, and here he is asking me for grapes. I prepared
+> both jugs before dawn and the morning turned my mint, so read the stock before
+> you pour. Selection is decision making, and the next instruction depends on a
+> condition. A condition is a test that comes out true or false. If the mint's
+> fresh, mint lemonade, else plain. That's an if, and a switch with cases does
+> the same job by matching one case. The duck left my lemonade standing and
+> asked for grapes, so climb north to the grape stall next and hear what he
+> makes of the bunch.'
+
+Failures: the opening is a non sequitur; one reply carries mint state, the
+selection definition, the condition definition, the if example, the switch form,
+the duck account and a next-place signpost; it does not plainly answer the
+prompt; and it invents a refusal ("left my lemonade standing") the room never
+staged. Rule IDs: A4, A3, T6, N9 and the prime directive.
+
+**Dense definition with two examples, cryptic clause and misleading signpost** —
+`topic-bread-seller-sequence-pass`:
+
+> 'Right, oven door's shut and the next batch is in. Sequence is instructions
+> one after another, each step done before the next starts. Ask for two bits of
+> data and the first answer comes back before the second. Dough, oven, cart,
+> that's my order, and the cart waits on the oven same as the oven waits on the
+> dough. The duck wants grapes at a bread stall and won't touch a loaf, so he
+> asks wrong and I keep baking. Go north to the lemonade stall next and mind the
+> order there.'
+
+Failures: stacked definition, two examples, the duck account and a signpost; "so
+he asks wrong" is cryptic; "mind the order there" points at a stall task that is
+not an order task and misleads about what the next stall teaches; "two bits of
+data" is ambiguous in a Computer Science context. Rule IDs: A4, A3, A5, A2, N9.
+
+**Blurred constructs and unshown action** — `topic-grape-seller-duck-pass`:
+
+> Behold the real stock, and a duck that turns his bill from it. The branch tests
+> the demand against what the stall holds: the duck asks for lemonade, the stall
+> holds grapes, and the test comes out false. On a false test the seller offers
+> what is really there, the duck refuses it, and the same demand returns. Grapes
+> are here and lemonade is demanded, so the crossed branch runs again before
+> your eyes. Hear my warning before you think of reasoning with him.
+
+Failures: "branch", "test comes out false" and "crossed branch" are not plain
+for a 12 year old; it narrates a seller offer and refusal the player never saw;
+it blurs selection (a branch) with repeated demand (iteration); it never says
+plainly that the duck wants lemonade and the stall sells grapes; "Hear my
+warning" precedes any warning. Rule IDs: A5, A3, N9, `PCK-DIALOGUE`.
+
+**Definition plus syntax plus two examples plus signpost** —
+`topic-rogue-value-count`:
+
+> Count, then. A count is a variable that tallies values to satisfy a condition.
+> Incremental means it climbs by one, and it writes as count = count + 1. Your
+> samples went one, two, three, the same step repeated. The stall confirmations
+> went one, two, three across different stalls. Each stall confirmed the next
+> number, so the tally and the lane order agreed. Rogue value is next.
+
+Failures: "the tally and the lane order agreed" means nothing to the player; "it
+writes as" is ungrammatical; six payloads in one reply. Rule IDs: A4, A5, A3, N9.
+
+**Prompt/scene mismatch** — the prompts "(Why did the duck refuse your bread?)"
+(`topic-bread-seller-sequence-pass`) and "(Why did the duck refuse your
+lemonade?)" (`topic-lemonade-seller-selection-pass`) presupposed that the duck
+refused bread and lemonade, while the room scenes showed the duck asking for
+grapes and the seller turning him away. The replies then invented "won't touch a
+loaf" and "left my lemonade standing". A reply cannot answer a question about an
+event the player never saw: stage the event in the scene or change the prompt.
+Rule IDs: A3, T6, N9.
+
+**Engine or authoring vocabulary in dialogue** — duck demand replies ending
+"The lane south stays open behind you."; `topic-rogue-value-default` saying
+"Formalisation is missing. Learn iteration, count and rogue value first." and
+"Final quiz is missing." Failures: A5 (comprehension, no engine or authoring
+vocabulary) and N9.
+
+**Cryptic flourish or restated prompt** —
+`topic-lemonade-seller-variation-guidance`: "because leaves don't bargain",
+"choose by today's condition", then repeating its own prompt question;
+`topic-lemonade-seller-sample-reaction`: warning "brace yourself" and "the cold
+clears your head" after the player has already sampled. Failures: N9 readability
+check, A3.
 
 ### Tonal modes
 

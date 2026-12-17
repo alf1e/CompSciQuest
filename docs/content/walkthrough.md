@@ -659,15 +659,19 @@ before the end state, and §6 step 34 remains the whole-game win step.
 - **36 — Bread stall and the crossed request** (`step-bread-duck-observation`).
   `north` → `room-bread-stall`. Talk to `npc-bread-seller`:
   `topic-bread-seller-sequence-pass` "(Why did the duck refuse your bread?)"
-  sets `duck-observed-bread`. Examine `item-bread-duck-prints`; the ticket
+  sets `duck-observed-bread`. Then `topic-bread-seller-sequence-rule` "(What
+  does sequence mean?)" delivers the sequence definition and the two-input
+  example and is gated on `duck-observed-bread`.
+  Examine `item-bread-duck-prints`; the ticket
   post (`scenery-bread-ticket-post`, aliases ticket post, order post, post,
   tickets and order tickets), recipe card and stall fixtures stand in the
   room. The once topic
   `topic-bread-seller-pegs` (step 41) is active once `duck-observed-bread` is
-  set. `topic-bread-seller-quiz-waiting` is the rotating waiting line until
+  set and the sequence rule is known. `topic-bread-seller-quiz-waiting` is the rotating waiting line until
   all three stalls are observed. `topic-bread-seller-give-bunch`,
   `topic-bread-seller-show-bunch` and `topic-bread-seller-default` are
-  reachable here. On first entry the room shows the duck's exchange. Both
+  reachable here. On first entry the room shows the duck's exchange, including
+  his wing-flick refusal of the bread. Both
   exits, north to `room-lemonade-stall` and south to `room-vine-archway`,
   require `duck-observed-bread`, with `blockedText` in the baker's voice and
   `stateText` `Shut until the baker has explained the refusal`. The account
@@ -676,12 +680,19 @@ before the end state, and §6 step 34 remains the whole-game win step.
   Scene: `--step step-bread-duck-observation`.
 - **37 — Lemonade stall** (`step-lemonade-duck-observation`). `north` →
   `room-lemonade-stall`. `topic-lemonade-seller-selection-pass` "(Why did
-  the duck refuse your lemonade?)" sets `duck-observed-lemonade`. Examine
+  the duck refuse your lemonade?)" sets `duck-observed-lemonade`. Then the
+  selection chain runs in order: `topic-lemonade-seller-selection-meaning`
+  "(What is selection?)" (gated on `duck-observed-lemonade`),
+  `topic-lemonade-seller-selection-mint` "(How does the mint decide which
+  jug?)" and `topic-lemonade-seller-selection-forms` "(Are there other ways
+  to write a choice?)" (each gated on `npc-knows` for its predecessor).
+  Examine
   `item-lemonade-duck-prints`; `item-mint-bunch`, `item-lemon-crate`,
   `item-plain-jug`, `item-mint-jug`, `item-lemonade-counter` and
   `item-selection-note` are in the room. `topic-lemonade-seller-give-bunch`,
   `topic-lemonade-seller-show-bunch` and `topic-lemonade-seller-default` are
-  reachable here. On first entry the room shows the duck's exchange. Both
+  reachable here. On first entry the room shows the duck's exchange, including
+  his wing-flick refusal of the lemonade. Both
   exits, north to `room-grape-stall` and south to `room-bread-stall`,
   require `duck-observed-lemonade`, with `blockedText` in the seller's voice
   and `stateText` `Shut until the lemonade seller has explained the refusal`.
@@ -691,8 +702,10 @@ before the end state, and §6 step 34 remains the whole-game win step.
 - **38 — Grape stall and the duck warning** (`step-grape-duck-observation`).
   `north` → `room-grape-stall` (the lemonade north exit opens at step 37).
   `topic-grape-seller-duck-pass` "(Why does the duck refuse your grapes?)"
-  sets `duck-observed-grape`. Then `topic-grape-seller-duck-warning`
-  "(Should I try to reason with the duck?)" sets `duck-warning-heard`, the
+  sets `duck-observed-grape`. Then `topic-grape-seller-duck-repeat` "(Why
+  does he keep asking?)" (gated on `duck-observed-grape`) seeds the repeated
+  demand, and `topic-grape-seller-duck-warning` "(Should I try to reason with
+  the duck?)" requires that rung and sets `duck-warning-heard`, the
   pre-trigger warning for the duck hazard. The stall's vine, bunch, samples,
   tasting card, prints and curtain are in the room.
   `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch` and
@@ -728,6 +741,7 @@ before the end state, and §6 step 34 remains the whole-game win step.
   Scene: `--step step-bread-early-quiz`.
 - **41 — Bread order guidance** (`step-bread-peg-guidance`).
   `topic-bread-seller-pegs` "(What do the order tickets at your post show?)"
+  (requires `duck-observed-bread` and `npc-knows topic-bread-seller-sequence-rule`)
   sets `bread-pegs-introduced` and points at the three tickets, the recipe
   card and the seller's sequence account.
   Scene: `--step step-bread-peg-guidance`.
@@ -748,7 +762,8 @@ before the end state, and §6 step 34 remains the whole-game win step.
 - **43 — Lemonade guidance and variation** (`step-lemonade-variation-guidance`,
   `step-lemonade-variation`). `north` once → `room-lemonade-stall`. Ask
   `topic-lemonade-seller-variation-guidance` "(Which jug should stand on the
-  counter today?)" → `lemonade-condition-introduced`. The clues are the
+  counter today?)" (requires the selection chain known) →
+  `lemonade-condition-introduced`. The clues are the
   wilted mint, the clear plain jug, the clouded mint jug and the jug note.
   USE `item-plain-jug` ON `item-lemonade-counter` → `lemonade-variation-
 confirmed`; `puzzle-lemonade-variation` (requires
@@ -768,7 +783,7 @@ confirmed`; `puzzle-lemonade-variation` (requires
 - **45 — Grape samples, the bunch and the sample puzzle** (`step-grape-samples`,
   `step-grape-bunch-take`, `step-grape-sample-count`). `north` →
   `room-grape-stall`. Ask `topic-grape-seller-sample-one` "(Taste one sample
-  grape.)" (requires `duck-observed-grape` and
+  grape.)" (requires `duck-observed-grape`, the duck repeat rung known and
   `lemonade-variation-confirmed`) → `grape-sample-1`; then `topic-grape-seller-sample-two` →
   `grape-sample-2`; `topic-grape-seller-sample-three` → `grape-sample-3`;
   `topic-grape-seller-sample-complete` → `grape-sample-complete`;
@@ -814,10 +829,14 @@ confirmed`; `puzzle-lemonade-variation` (requires
   besides `back-street-open`. Scene: `--step step-enter-back-street-hide`.
 - **51 — Rogue Value's formal names** (`step-rogue-value-teaching`). Ask in
   order: `topic-rogue-value-iteration` "(How did the grape samples repeat?)"
-  learns `topic-rogue-value-iteration`; `topic-rogue-value-count` "(How did
-  the samples move the count?)" requires the first and learns
+  learns `topic-rogue-value-iteration`; `topic-rogue-value-iteration-forms`
+  "(What kinds of loop are there?)" requires the first and learns
+  `topic-rogue-value-iteration-forms`; `topic-rogue-value-iteration-exit`
+  "(How does a loop end?)" requires the forms rung and learns
+  `topic-rogue-value-iteration-exit`; `topic-rogue-value-count` "(How did
+  the samples move the count?)" requires the exit rung and learns
   `topic-rogue-value-count`; `topic-rogue-value-meaning` "(Is Rogue Value
-  just your nickname?)" requires the second and learns
+  just your nickname?)" requires count and learns
   `topic-rogue-value-meaning`. Each is once.
   Scene: `--step step-rogue-value-teaching`.
 - **52 — The final quiz** (`step-rogue-final-quiz`). With the meaning known,
@@ -884,7 +903,7 @@ Headline gates; full conditions are in the cards.
 | Count three and east gate              | `count-two-confirmed`, `grape-sample-complete`, `bunch-taken`, not `count-three-confirmed`                         | step 48 (also sets `back-street-open`)               |
 | `puzzle-market-count-route`            | all three count flags                                                                                              | step 49                                              |
 | `room-grape-stall` east → hide         | `flag-set back-street-open`                                                                                        | step 48 (used at step 50)                            |
-| Rogue Value formal chain               | iteration, then count, then meaning known in order                                                                 | step 51                                              |
+| Rogue Value formal chain               | iteration, then forms, then exit, then count, then meaning known in order                                          | step 51                                              |
 | Final quiz start                       | meaning known, `quiz-rogue-final` unpassed, `grapes-given-to-rogue` unset, in the office                           | step 52                                              |
 | Give bunch                             | meaning known, final quiz passed, holding `item-vine-bunch`, not yet given                                         | step 53                                              |
 | `puzzle-rogue-handover`                | `lemonade-variation-confirmed`, `grape-sample-complete`, `bunch-taken`, `grapes-given-to-rogue`, final quiz passed | step 53 (sets `handover-complete`)                   |
@@ -908,10 +927,10 @@ same order as the quest steps.
 | Exits                                                         | archway south/north ungated at step 35; bread stall north and south both gated by `duck-observed-bread` (set at step 36; open for steps 37–49 and on hazard or quiz returns); lemonade stall north and south both gated by `duck-observed-lemonade` (set at step 37; open for steps 38–49 and on hazard or quiz returns); grape stall south ungated; grape stall east gated by `back-street-open` (step 48, used 50); hide east gated by `handover-complete` (step 53, used 54); west returns from hide and cabinet                                                                                                                                                                                                                                                                      |
 | Scenery                                                       | `scenery-bread-ticket-post` (aliases include ticket post, tickets and post) at the bread stall, examine-only, steps 36–49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Items (29 declared)                                           | bread room: `item-bread-duck-prints`, `item-dough-peg`, `item-oven-peg`, `item-cart-peg`, `item-loaf-paddle`, `item-bread-oven`, `item-dough-trough`, `item-loaf-shelf`, `item-delivery-cart`, `item-flour-sacks`, `item-sequence-recipe-card` (steps 36, 41–42, 46); lemonade room: `item-lemonade-duck-prints`, `item-mint-bunch`, `item-lemon-crate`, `item-plain-jug`, `item-mint-jug`, `item-lemonade-counter`, `item-vinegar-crates`, `item-selection-note` (steps 37, 43–44, 47); grape room: `item-vine-bunch`, `item-sample-grapes`, `item-grape-vine`, `item-grape-duck-prints`, `item-vine-curtain`, `item-boot-prints`, `item-iteration-card` (steps 38, 45, 48–50); cabinet room: `item-market-cabinet` with contents `item-wax-grapes` and `item-taxidermy-duck` (step 54) |
-| `npc-bread-seller` and its topics                             | `topic-bread-seller-sequence-pass` step 36; `topic-bread-seller-quiz-waiting` before step 40 and `topic-bread-seller-quiz-early` step 40; `topic-bread-seller-pegs` step 41; `topic-bread-seller-count-one` step 46; `topic-bread-seller-give-bunch`, `topic-bread-seller-show-bunch`, `topic-bread-seller-default` steps 36–49; `topic-bread-seller-relief` aftermath after step 53                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `npc-lemonade-seller` and its topics                          | `topic-lemonade-seller-selection-pass` step 37; `topic-lemonade-seller-variation-guidance` step 43; `topic-lemonade-seller-sample-reaction` step 44; `topic-lemonade-seller-count-two` step 47; `topic-lemonade-seller-give-bunch`, `topic-lemonade-seller-show-bunch`, `topic-lemonade-seller-default` steps 37–49; `topic-lemonade-seller-relief` aftermath                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `npc-grape-seller` and its topics                             | `topic-grape-seller-duck-pass` step 38; `topic-grape-seller-duck-warning` step 38; `topic-grape-seller-sample-one`, `topic-grape-seller-sample-two`, `topic-grape-seller-sample-three`, `topic-grape-seller-sample-complete`, `topic-grape-seller-bunch-ready` step 45; `topic-grape-seller-count-three` step 48; `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch`, `topic-grape-seller-default` steps 38–49; `topic-grape-seller-relief` aftermath                                                                                                                                                                                                                                                                                                                      |
-| `npc-rogue-value` and its topics                              | `topic-rogue-value-iteration`, `topic-rogue-value-count`, `topic-rogue-value-meaning` step 51; `topic-rogue-value-final-quiz` step 52; `topic-rogue-value-give-bunch` step 53; `topic-rogue-value-promise-confirmation` after step 53; `topic-rogue-value-give-early-formal`, `topic-rogue-value-give-early-quiz`, `topic-rogue-value-default` steps 50–52                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `npc-bread-seller` and its topics                             | `topic-bread-seller-sequence-pass` and `topic-bread-seller-sequence-rule` step 36; `topic-bread-seller-quiz-waiting` before step 40 and `topic-bread-seller-quiz-early` step 40; `topic-bread-seller-pegs` step 41; `topic-bread-seller-count-one` step 46; `topic-bread-seller-give-bunch`, `topic-bread-seller-show-bunch`, `topic-bread-seller-default` steps 36–49; `topic-bread-seller-relief` aftermath after step 53                                                                                                                                                                                                                                                                                                                                                              |
+| `npc-lemonade-seller` and its topics                          | `topic-lemonade-seller-selection-pass`, `topic-lemonade-seller-selection-meaning`, `topic-lemonade-seller-selection-mint` and `topic-lemonade-seller-selection-forms` step 37; `topic-lemonade-seller-variation-guidance` step 43; `topic-lemonade-seller-sample-reaction` step 44; `topic-lemonade-seller-count-two` step 47; `topic-lemonade-seller-give-bunch`, `topic-lemonade-seller-show-bunch`, `topic-lemonade-seller-default` steps 37–49; `topic-lemonade-seller-relief` aftermath                                                                                                                                                                                                                                                                                             |
+| `npc-grape-seller` and its topics                             | `topic-grape-seller-duck-pass`, `topic-grape-seller-duck-repeat` and `topic-grape-seller-duck-warning` step 38; `topic-grape-seller-sample-one`, `topic-grape-seller-sample-two`, `topic-grape-seller-sample-three`, `topic-grape-seller-sample-complete`, `topic-grape-seller-bunch-ready` step 45; `topic-grape-seller-count-three` step 48; `topic-grape-seller-give-bunch`, `topic-grape-seller-show-bunch`, `topic-grape-seller-default` steps 38–49; `topic-grape-seller-relief` aftermath                                                                                                                                                                                                                                                                                         |
+| `npc-rogue-value` and its topics                              | `topic-rogue-value-iteration`, `topic-rogue-value-iteration-forms`, `topic-rogue-value-iteration-exit`, `topic-rogue-value-count`, `topic-rogue-value-meaning` step 51; `topic-rogue-value-final-quiz` step 52; `topic-rogue-value-give-bunch` step 53; `topic-rogue-value-promise-confirmation` after step 53; `topic-rogue-value-give-early-formal`, `topic-rogue-value-give-early-quiz`, `topic-rogue-value-default` steps 50–52                                                                                                                                                                                                                                                                                                                                                      |
 | `npc-market-duck`, `node-duck-demand` and duck topics         | `topic-duck-default` steps 38–39; `topic-duck-give-refusal` and `topic-duck-show-refusal` steps 38–39; `topic-duck-demand-one` step 39; `node-duck-demand` holds `topic-duck-demand-two`, `topic-duck-demand-three`, `topic-duck-frustration-final`, `topic-duck-walk-away`, `topic-duck-default`; unaddressable after handover                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Quizzes                                                       | `quiz-bread-early` step 40; `quiz-rogue-final` step 52                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Puzzles and PDG                                               | `puzzle-bread-peg-order` step 42; `puzzle-lemonade-variation` step 43; `puzzle-grape-sample-count` step 45; `puzzle-market-count-route` step 49; `puzzle-rogue-handover` step 53. Chain: peg order → lemonade variation → grape sample count → market count route → rogue handover                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -922,9 +941,9 @@ same order as the quest steps.
 
 ### 7.5 Per-topic evidence completion (Market Lane)
 
-| Spec topic                                                             | References                                                                                                                                                                           | Evidence on the path                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `programming-constructs` (1.4.1; L1169–1180, amplification L1247–1308) | strand only: sequence, selection, iteration, counts and rogue values. Identifiers, subroutines, input/output, string handling, operations, variables and arrays are not claimed here | taught by the three seller accounts (steps 36–38) and Rogue Value's iteration, count and rogue-value topics (step 51), with the recipe card, jug note and tasting card; retrieved in `quiz-bread-early` (step 40, 4 questions) and `quiz-rogue-final` (step 52, 4 questions); applied in the five puzzles (steps 42, 43, 45, 49, 53); completed through `complete-topic` on every quiz pass and puzzle solve; the whole-game win remains §6 step 34 |
+| Spec topic                                                             | References                                                                                                                                                                           | Evidence on the path                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `programming-constructs` (1.4.1; L1169–1180, amplification L1247–1308) | strand only: sequence, selection, iteration, counts and rogue values. Identifiers, subroutines, input/output, string handling, operations, variables and arrays are not claimed here | taught by the three seller chains (steps 36–38) and Rogue Value's iteration, forms, exit, count and rogue-value topics (step 51), with the recipe card, jug note and tasting card; retrieved in `quiz-bread-early` (step 40, 4 questions) and `quiz-rogue-final` (step 52, 4 questions); applied in the five puzzles (steps 42, 43, 45, 49, 53); completed through `complete-topic` on every quiz pass and puzzle solve; the whole-game win remains §6 step 34 |
 
 ## 8. Verdict
 

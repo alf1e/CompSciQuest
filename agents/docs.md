@@ -232,13 +232,13 @@ Provide a concise handoff summary including:
 │   │   ├── npcs.md                                      # NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and topic resolution.
 │   │   ├── puzzles.md                                   # Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.
 │   │   ├── quests.md                                    # Quest card contract (draft): area quest, group, chain and step shape, narrative fields, references, renderer and the `quest-content` gate.
-│   │   └── writer-agent-pattern.md                      # The three layers of content writing — writer skill, contract document, cross-cutting rules — and the templates for the first two.
+│   │   └── writer-agent-pattern.md                      # The three layers of content writing — writer skill, contract document, cross-cutting rules — editor workflow skills and the templates for the first two.
 │   ├── content/                                         # Owned by docs agent: world-design.md (game-wide narrative frame),
-│   │                                                    #   narrative-principles.md (readability, register, tonal modes, harm floor, fourth wall, Welsh references),
-│   │                                                    #   teachable-interactions.md (how a reply, item text, quiz explanation or hint teaches a topic point),
+│   │                                                    #   narrative-principles.md (readability and named response non-examples, register, tonal modes, harm floor, fourth wall, Welsh references),
+│   │                                                    #   teachable-interactions.md (how a reply, item text, quiz explanation or hint teaches a topic point; one-takeaway teaching density),
 │   │                                                    #   pattern-log.md (prose patterns and their status),
 │   │                                                    #   difficulty-and-fairness.md (cross-content difficulty, fairness and playtest guidance),
-│   │                                                    #   walkthrough.md, topics/<section>.md (zone design for areas with no cards),
+│   │                                                    #   walkthrough.md, topics/<section>.md (zone design until the quests card is fleshed out at Pass 2),
 │   │                                                    #   <area-id>/<kind>.yaml and spec-topics.yaml (authoritative);
 │   │                                                    #   per-card state lives in each card's status: front matter.
 │   │                                                    #   Design decisions remain user-owned
@@ -246,6 +246,8 @@ Provide a concise handoff summary including:
 │       ├── gcse-unit-1-computer-science.pdf             # Source PDF (read-only)
 │       └── wjec-unit1.md                                # Read-only authority for course facts
 ├── agents/                                              # Canonical agent instruction bodies; .opencode/agents/ and .vibe/config.toml are generated via `npm run sync:vibe`
+├── .agents/
+│   └── skills/                                          # Hand-authored writer kind skills and editor workflow skills; `npm run sync:vibe` validates skill frontmatter
 ├── .opencode/
 │   ├── agents/                                          # Generated from agents/ (frontmatter + body); code-reviewer.md carries Key documentation references
 │   ├── commands/

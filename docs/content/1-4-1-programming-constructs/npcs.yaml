@@ -39,7 +39,7 @@ authoring:
     - >-
       T5 proof: exactly one free text topic per actor carries
       programming-constructs as its objectId. That topic is the bread
-      sequence pass, the lemonade selection pass, the grape crossed pass
+      sequence pass, the lemonade selection pass, the grape refusal pass
       and the rogue iteration lesson. Every other ask topic carries empty
       objectIds and is reached only from the numbered menu, following the
       clue topic pattern in the 1-2-1 card, so the overlap proof skips it.
@@ -48,13 +48,35 @@ authoring:
       early twins that each negate one prerequisite, so every same input
       pair is provably exclusive.
     - >-
-      Rogue lesson ladder: iteration first, then count gated on npc-knows
-      iteration, then the rogue value meaning gated on npc-knows count.
-      Each rung carries the negation of its own learn-topic evidence, so no
-      rung relies on declaration order. The player reaches the hide only
-      after count three and bunch-taken, so bunch possession is the
-      independent discovery path, and the early give twins plus the catch
-      all variants name the step still to do: formalisation, quiz or bunch.
+      Single-takeaway revision (2026-12-17): each teaching reply carries one
+      takeaway (A4). Bread teaches sequence through the refusal account
+      topic-bread-seller-sequence-pass, then topic-bread-seller-sequence-rule.
+      Lemonade teaches selection through the refusal account
+      topic-lemonade-seller-selection-pass, then
+      topic-lemonade-seller-selection-meaning, the mint rule
+      topic-lemonade-seller-selection-mint and the if and switch forms
+      topic-lemonade-seller-selection-forms before variation guidance. Grape
+      teaches the repeated demand through the refusal answer
+      topic-grape-seller-duck-pass, then topic-grape-seller-duck-repeat
+      before the warning and the samples. Rogue Value's formal ladder is
+      iteration, then loop forms, then loop exit, then count, then rogue
+      value meaning. For the three seller chains the first follow-up rung
+      is gated on that stall's observation flag, and every later rung is
+      gated on npc-knows for its predecessor. Rogue Value's iteration
+      topic is the free-text opener and every later rung is gated on
+      npc-knows for its predecessor. Each rung negates its own evidence, so
+      each question follows the answer before it and no rung relies on
+      declaration order.
+    - >-
+      Rogue lesson ladder: iteration first, then iteration forms gated on
+      npc-knows iteration, then iteration exit gated on npc-knows forms,
+      then count gated on npc-knows exit, then the rogue value meaning
+      gated on npc-knows count. Each rung carries the negation of its own
+      learn-topic evidence, so no rung relies on declaration order. The
+      player reaches the hide only after count three and bunch-taken, so
+      bunch possession is the independent discovery path, and the early
+      give twins plus the catch all variants name the step still to do:
+      plain names, test or bunch.
     - >-
       Duck walk away: node-duck-demand is sticky and entered by
       topic-duck-demand-one. Its walk away topic carries an exit-node
@@ -87,7 +109,15 @@ authoring:
       allocated in the brief or the rooms card. Every actor state ID,
       conversation topic ID, the duck node ID and the new aliases in this
       card were ratified with the approved thin-card design, 2026-12-16
-      (D2).
+      (D2). The seven follow-up teaching topics added by the 2026-12-17
+      single-takeaway revision are editor-allocated for that revision (D2):
+      topic-bread-seller-sequence-rule,
+      topic-lemonade-seller-selection-meaning,
+      topic-lemonade-seller-selection-mint,
+      topic-lemonade-seller-selection-forms,
+      topic-grape-seller-duck-repeat,
+      topic-rogue-value-iteration-forms and
+      topic-rogue-value-iteration-exit.
 
 actors:
   - id: npc-bread-seller
@@ -140,15 +170,17 @@ actors:
       note: >-
         Owns sequence teaching, the early quiz start after all three stall
         observations, peg guidance and count one. His chain is the duck's
-        visit and sequence teaching, early retrieval, ticket order
-        guidance, count one and relief, and a repeat after a pass or a quiz
-        adds a clue or changes stance instead of repeating the same
-        account. Both exits of room-bread-stall are gated on
-        duck-observed-bread, which the sequence account sets, so the
-        player hears the account before going north or stepping back.
-        Sequence constraint: pass one runs bread, then lemonade, then
-        grape, and the early quiz never gates the peg work. Must never say
-        the duck eats bread in play or that his wish is a course fact.
+        visit and refusal account, the sequence rule, early retrieval,
+        ticket order guidance, count one and relief, and a repeat after a
+        pass or a quiz adds a clue or changes stance instead of repeating
+        the same account. Both exits of room-bread-stall are gated on
+        duck-observed-bread, which the refusal account sets, so the player
+        hears why the duck turned from the bread before going north or
+        stepping back. The pegs topic waits on the sequence rule so the
+        lesson precedes the ticket work. Sequence constraint: pass one
+        runs bread, then lemonade, then grape, and the early quiz never
+        gates the peg work. Must never say the duck eats bread in play or
+        that his wish is a course fact.
 
   - id: npc-lemonade-seller
     aliases: [lemonade seller]
@@ -200,20 +232,19 @@ actors:
         sampleLine: >-
           No sugar needed. I am sweet enough.
       note: >-
-        Owns selection teaching, pass two variation guidance, the sample
-        reaction and count two. Sequence constraint: count two needs
-        count-one-confirmed and lemonade-variation-confirmed, and hands
-        the player to the grape stall only. Pass structure with no new
-        topic: the duck's visit and selection teaching, variation guidance,
-        count-two confirmation and relief, with a rotating catch all that
-        points back to the missing step. The sample is the rooms card plain
-        jug bare row, which sets lemonade-sampled and applies the once-only
-        life gain; she reacts to it and never sets a life effect herself.
+        Owns selection teaching through four single-takeaway replies: the
+        refusal account, the selection meaning, the mint rule and the if
+        and switch forms. Variation guidance then waits on the forms rung.
+        Sequence constraint: count two needs count-one-confirmed and
+        lemonade-variation-confirmed, and hands the player to the grape
+        stall only. The sample is the rooms card plain jug bare row, which
+        sets lemonade-sampled and applies the once-only life gain; she
+        reacts to it after the fact and never sets a life effect herself.
         Both exits of room-lemonade-stall are gated on
-        duck-observed-lemonade, which the selection account sets, so the
-        player hears the account before climbing north or stepping back.
-        Must never state a jug command in the variation guidance and never
-        calls wilted mint fresh.
+        duck-observed-lemonade, which the refusal account sets, so the
+        player hears why the duck turned from the lemonade before climbing
+        north or stepping back. Must never state a jug command in the
+        variation guidance and never calls wilted mint fresh.
 
   - id: npc-grape-seller
     aliases: [grape seller]
@@ -262,19 +293,20 @@ actors:
           demanding lemonade of a grape seller. The audience could weep.
         recurringPhrase: Behold.
       note: >-
-        Owns the crossed true stock account, the duck warning, sample
-        counting aloud, bunch readiness and count three. Sequence
-        constraint: samples run one, two, three, complete, and count three
-        needs count-two-confirmed, grape-sample-complete and bunch-taken.
-        He seeds the count aloud and leaves formal iteration and
-        count = count + 1 to Rogue Value. Give and show twins refuse
-        without transfer and name the missing condition. Relief is trade
-        and rest only, with no line about the duck, the handover or the
-        cabinet. Must never claim servants, never present reasoning with
-        the duck as workable, and grants no bunch himself. Teaching
-        evidence: wjec-unit1.md section 1.4.1 iteration and counts
-        guidance (L1257, L1259). The guidance is coherent, so nothing is
-        corrected.
+        Owns the true stock refusal answer, the repeated demand rung, the
+        duck warning, sample counting aloud, bunch readiness and count
+        three. Sequence constraint: samples run one, two, three,
+        complete, and count three needs count-two-confirmed,
+        grape-sample-complete and bunch-taken. The samples wait on the
+        repeat rung. He seeds the count and the loop idea aloud and leaves
+        formal iteration forms, count = count + 1 and rogue value to Rogue
+        Value. Give and show twins refuse without transfer and name the
+        missing condition. Relief is trade and rest only, with no line
+        about the duck, the handover or the cabinet. Must never claim
+        servants, never present reasoning with the duck as workable, and
+        grants no bunch himself. Teaching evidence: wjec-unit1.md section
+        1.4.1 iteration and counts guidance (L1257, L1259). The guidance
+        is coherent, so nothing is corrected.
 
   - id: npc-rogue-value
     aliases: [rogue value, rogue]
@@ -320,11 +352,13 @@ actors:
       note: >-
         Owns formal iteration, count and rogue value teaching, the final
         quiz start, the accepting give and the promise confirmation.
-        Sequence constraint: count needs iteration known, the rogue value
+        Sequence constraint: iteration forms need iteration known, loop
+        exit needs forms known, count needs exit known, the rogue value
         meaning needs count known, the final quiz needs the meaning known,
         and the accepting give needs that knowledge, the quiz pass and the
-        bunch in hand. The ladder and the give twins are proved in the
-        topic notes. Must never stage or describe a delivery outcome.
+        bunch in hand. Each rung is one takeaway. The ladder and the give
+        twins are proved in the topic notes. Must never stage or describe a
+        delivery outcome.
 
   - id: npc-market-duck
     aliases:
@@ -437,25 +471,64 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: duck-observed-bread } }
     responses:
       - >-
-        'Right, oven door's shut and the next batch is in. Sequence is
-        instructions one after another, each step done before the next
-        starts. Ask for two bits of data and the first answer comes back
-        before the second. Dough, oven, cart, that's my order, and the cart
-        waits on the oven same as the oven waits on the dough. The duck
-        wants grapes at a bread stall and won't touch a loaf, so he asks
-        wrong and I keep baking. Go north to the lemonade stall next and
-        mind the order there.'
+        'He came asking for grapes, and my loaf did not please him. He has
+        been working the lane since dawn, and my queue pays for it.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-observed-bread, value: true }
+      - {
+          kind: learn-topic,
+          actorId: npc-bread-seller,
+          topicId: topic-bread-seller-sequence-pass,
+        }
     prompt: (Why did the duck refuse your bread?)
     authoring:
       note: >-
-        Teaches wjec-unit1.md section 1.4.1 sequence guidance (L1253) at its
-        depth: the definition, the guidance's two-input example in his own
-        words, and the finish-before-next rule. Selection is carried by
-        topic-bread-seller-quiz-early only as far as quiz-bread-early needs
-        it (L1255). The guidance is coherent here, so nothing is corrected.
+        The refusal account only: answers why the duck turned from the
+        bread and sets duck-observed-bread, which opens both exits. It
+        teaches no definition, so the reply carries one takeaway (A4). The
+        sequence lesson follows in topic-bread-seller-sequence-rule, and
+        the guidance's depth is delivered by that chain, the recipe card
+        and quiz-bread-early.
+
+  - id: topic-bread-seller-sequence-rule
+    actorId: npc-bread-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: flag-set, flag: duck-observed-bread }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-bread-seller,
+                topicId: topic-bread-seller-sequence-rule,
+              },
+          }
+    responses:
+      - >-
+        'Sequence is instructions done one after another, each step
+        finished before the next starts. Asking for two pieces of data
+        works the same way: the first answer comes back before the second.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-bread-seller,
+          topicId: topic-bread-seller-sequence-rule,
+        }
+    prompt: (What does sequence mean?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.4.1 sequence guidance (L1253) at
+        its depth: the definition and the guidance's two-input example.
+        One takeaway per reply (A4), gated on the refusal account so the
+        answer follows the previous question. The recipe card carries the
+        numbered dough, oven and cart order. The guidance is coherent
+        here, so nothing is corrected.
 
   - id: topic-bread-seller-quiz-waiting
     actorId: npc-bread-seller
@@ -494,7 +567,7 @@ conversationTopics:
                     of: { kind: flag-set, flag: duck-observed-lemonade },
                   }
             text: >-
-              'Bread's watched, so follow it. The duck asks for grapes at
+              'Bread's watched, so follow the duck. He asks for grapes at
               the lemonade stall, and that's the next watch before my
               questions.'
           - when:
@@ -527,12 +600,10 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-bread-early } }
     responses:
       - >-
-        'Right, you've seen the duck ask wrong at all three stalls, so you
-        know a crossed want when you see one. My early questions cover
-        sequence and selection. Sequence walks down the list, one step at a
-        time, and selection reads the condition before it picks a branch.
-        Read each question to the end and trace its order before you
-        answer. Ready when you are.'
+        'Right, you've seen the duck ask for the wrong stock at all three
+        stalls. My early questions cover sequence and selection. Read each
+        question to the end, then trace the order or test the condition
+        before you answer. Ready when you are.'
       - >-
         'Back for another go, then. Trace the order from the top and check
         the condition before you take a branch. My early questions can run
@@ -562,6 +633,11 @@ conversationTopics:
       of:
         - { kind: in-room, roomId: room-bread-stall }
         - { kind: flag-set, flag: duck-observed-bread }
+        - {
+            kind: npc-knows,
+            actorId: npc-bread-seller,
+            topicId: topic-bread-seller-sequence-rule,
+          }
     responses:
       - default: >-
           'Ticket corners curl with the damp, so mind the tags. Dough
@@ -597,9 +673,9 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: count-one-confirmed } }
     responses:
       - >-
-        'Sacks are shifted from the side gate, and warm stale air comes up
-        the lane behind them. Count one confirmed. Go north to the
-        lemonade stall and give the next count there.'
+        'Sacks are shifted clear of the side gate, and the lane north is
+        open. Count one confirmed. Go north to the lemonade stall and tell
+        her the count stands at one.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: count-one-confirmed, value: true }
@@ -615,8 +691,8 @@ conversationTopics:
         - { kind: flag-set, flag: handover-complete }
     responses:
       - >-
-        'Morning moves again. Loaves go out warm instead of cooling in the
-        queue, and the trade runs as it should.'
+        'Morning moves again. Loaves go out warm instead of cooling while a
+        queue waits, and the trade runs as it should.'
     strategy: { kind: once }
     effects: []
     prompt: (Your morning seems easier now.)
@@ -670,9 +746,9 @@ conversationTopics:
         next, and the cart last. One after another, and the tickets on the
         post carry that order.'
       - >-
-        'That duck turns from bread to grapes while my loaves cool in the
-        queue. I wish he would eat bread and go away bloated, and I'd get my
-        morning back.'
+        'Dough is proving under the cloth, and the oven is hot for the next
+        batch. That duck turns from bread to grapes while my loaves cool
+        and the queue waits.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What is baking at this stall?)
@@ -687,32 +763,146 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: duck-observed-lemonade } }
     responses:
       - >-
-        'Leaves wilted before noon, and here he is asking me for grapes. I
-        prepared both jugs before dawn and the morning turned my mint, so
-        read the stock before you pour. Selection is decision making, and
-        the next instruction depends on a condition. A condition is a test
-        that comes out true or false. If the mint's fresh, mint lemonade,
-        else plain. That's an if, and a switch with cases does the same job
-        by matching one case. The duck left my lemonade standing and
-        asked for grapes, so climb north to the grape stall next and hear
-        what he makes of the bunch.'
+        'Grapes he wants, and a jug of my lemonade going to waste. I
+        poured it before dawn and he turned his bill away. I have walked
+        him to the grape stall once already.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-observed-lemonade, value: true }
+      - {
+          kind: learn-topic,
+          actorId: npc-lemonade-seller,
+          topicId: topic-lemonade-seller-selection-pass,
+        }
     prompt: (Why did the duck refuse your lemonade?)
     authoring:
       note: >-
-        Teaches wjec-unit1.md section 1.4.1 selection guidance (L1255) at
-        its depth: selection as decision making, the next instruction
-        following a condition, and the if and switch case forms, with the
-        mint condition and both jug outcomes as the worked example. The
-        guidance is coherent here, so nothing is corrected. The jug note in
-        room-lemonade-stall carries the same explanation in her voice for
-        the player who examines it. Sets duck-observed-lemonade, which gates
-        both exits of room-lemonade-stall, selects the market square and
-        lemonade stall variants, activates
-        topic-lemonade-seller-variation-guidance, and is the second of the
-        three observation flags topic-bread-seller-quiz-early requires.
+        The refusal account only: answers why the duck turned from the
+        lemonade and sets duck-observed-lemonade, which opens both exits.
+        One takeaway per reply (A4). The selection lesson follows in
+        topic-lemonade-seller-selection-meaning,
+        topic-lemonade-seller-selection-mint and
+        topic-lemonade-seller-selection-forms, and the jug note carries
+        the counter rule.
+
+  - id: topic-lemonade-seller-selection-meaning
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: flag-set, flag: duck-observed-lemonade }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-lemonade-seller,
+                topicId: topic-lemonade-seller-selection-meaning,
+              },
+          }
+    responses:
+      - >-
+        'From the stock in front of me, selection is decision making. The
+        next instruction depends on a condition, and a condition is a test
+        that comes out true or false.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-lemonade-seller,
+          topicId: topic-lemonade-seller-selection-meaning,
+        }
+    prompt: (What is selection?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.4.1 selection guidance (L1255):
+        selection as decision making, the next instruction depending on a
+        condition, and condition glossed on first use. One takeaway per
+        reply (A4). The guidance is coherent here, so nothing is corrected.
+
+  - id: topic-lemonade-seller-selection-mint
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - {
+            kind: npc-knows,
+            actorId: npc-lemonade-seller,
+            topicId: topic-lemonade-seller-selection-meaning,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-lemonade-seller,
+                topicId: topic-lemonade-seller-selection-mint,
+              },
+          }
+    responses:
+      - >-
+        'If the mint is fresh, I serve mint lemonade. If it is wilted, I
+        serve plain lemonade. Check the mint first, then choose.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-lemonade-seller,
+          topicId: topic-lemonade-seller-selection-mint,
+        }
+    prompt: (How does the mint decide which jug?)
+    authoring:
+      note: >-
+        Teaches the selection example at wjec-unit1.md section 1.4.1 L1255:
+        the if rule applied to the stall's own stock, with both jug outcomes
+        and the check-the-mint-first order, and no live jug named. One
+        takeaway per reply (A4). The live state stays with the mint bunch,
+        the jug descriptions and the jug note.
+
+  - id: topic-lemonade-seller-selection-forms
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - {
+            kind: npc-knows,
+            actorId: npc-lemonade-seller,
+            topicId: topic-lemonade-seller-selection-mint,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-lemonade-seller,
+                topicId: topic-lemonade-seller-selection-forms,
+              },
+          }
+    responses:
+      - >-
+        'An if statement runs its instructions when its condition is true.
+        A switch statement compares a value with several cases and runs
+        only the matching case.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-lemonade-seller,
+          topicId: topic-lemonade-seller-selection-forms,
+        }
+    prompt: (Are there other ways to write a choice?)
+    authoring:
+      note: >-
+        Teaches the guidance's two selection forms at wjec-unit1.md section
+        1.4.1 L1255: if statements and switch statements with cases. One
+        takeaway per reply (A4). The guidance is coherent here, so nothing
+        is corrected.
 
   - id: topic-lemonade-seller-variation-guidance
     actorId: npc-lemonade-seller
@@ -722,24 +912,28 @@ conversationTopics:
       of:
         - { kind: in-room, roomId: room-lemonade-stall }
         - { kind: flag-set, flag: duck-observed-lemonade }
+        - {
+            kind: npc-knows,
+            actorId: npc-lemonade-seller,
+            topicId: topic-lemonade-seller-selection-forms,
+          }
     responses:
       - >-
-        'Check the mint before you trust either jug, because leaves don't
-        bargain. I made both before dawn, so one of them is wasted already.
-        Read the note on my shelf, compare it with what hangs by its twine,
-        and choose by today's condition. Which jug goes on the counter
-        today?'
+        'The mint hangs by its twine, and the note is pinned to my shelf.
+        Read the mint first, compare it with the note, and choose the jug
+        that suits today's mint.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: lemonade-condition-introduced, value: true }
     prompt: (Which jug should stand on the counter today?)
     authoring:
       note: >-
-        Sets lemonade-condition-introduced. Guides the choice by the live
-        stock condition and never names the live jug or a jug command. The
-        wilted mint, the two jugs and the jug note are the evidence in
-        room-lemonade-stall, and the plain jug counter row is the only
-        producer of lemonade-variation-confirmed.
+        Sets lemonade-condition-introduced after the selection chain is
+        known. Guides the choice by the live stock condition and never
+        names the live jug or a jug command. The wilted mint, the two jugs
+        and the jug note are the evidence in room-lemonade-stall, and the
+        plain jug counter row is the only producer of
+        lemonade-variation-confirmed.
 
   - id: topic-lemonade-seller-sample-reaction
     actorId: npc-lemonade-seller
@@ -752,10 +946,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: count-two-confirmed } }
     responses:
       - >-
-        'No sugar needed. I am sweet enough. That's plain stock and it's
-        fiercely sour, so brace yourself. The cold clears your head and puts
-        a step back in your feet, and one glass does all of it. A second
-        glass is just sour for sour's sake.'
+        'No sugar needed. I am sweet enough. That plain stock is fiercely
+        sour, and it has done its work. Your head is clear and your feet
+        are ready for the lane. One glass does all of it, and a second is
+        just sour for sour's sake.'
     strategy: { kind: once }
     effects: []
     prompt: (That plain lemonade cleared my head.)
@@ -779,10 +973,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: count-two-confirmed } }
     responses:
       - >-
-        'You read the leaves right, and the plain jug earns its counter. The
-        vinegar crates are off the lane mouth now, every one, and their
-        sharp smell goes with them. Count two confirmed. Head north to the
-        grape stall.'
+        'You read the mint right, and the plain jug earns its counter. The
+        vinegar crates are shifted clear of the lane mouth. Count two
+        confirmed. Head north to the grape stall and tell the seller the
+        count stands at two.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: count-two-confirmed, value: true }
@@ -877,16 +1071,15 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-lemonade-stall }
     responses:
       - >-
-        'Leaves wilted this morning, so condition first and choice second.
-        The note on my shelf says it plainer than I will. Read what you
-        have, then decide.'
+        'Mint's wilted this morning, so read the note and check the leaves
+        before you choose a jug. The counter is waiting on the right one.'
       - >-
         'Few lemons left, and the two jugs wait on a decision. My counter's
         ready the moment the right one stands on it. Until then I'll be
         here, wiping the same ring off the wood.'
     strategy: { kind: rotating }
     effects: []
-    prompt: (What stands on your back shelf?)
+    prompt: (What should I make of your stock?)
     authoring:
       note: >-
         Rotating catch all, in room scope. Each turn points back at the
@@ -904,23 +1097,60 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: duck-observed-grape } }
     responses:
       - >-
-        Behold the real stock, and a duck that turns his bill from it. The
-        branch tests the demand against what the stall holds: the duck asks
-        for lemonade, the stall holds grapes, and the test comes out false.
-        On a false test the seller offers what is really there, the duck
-        refuses it, and the same demand returns. Grapes are here and
-        lemonade is demanded, so the crossed branch runs again before your
-        eyes. Hear my warning before you think of reasoning with him.
+        Behold a duck who demands lemonade under a vine of grapes. I
+        offered him my finest bunch and he turned his bill from it.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-observed-grape, value: true }
+      - {
+          kind: learn-topic,
+          actorId: npc-grape-seller,
+          topicId: topic-grape-seller-duck-pass,
+        }
     prompt: (Why does the duck refuse your grapes?)
     authoring:
       note: >-
-        Performs the true stock crossed branch (wjec-unit1.md section
-        1.4.1 selection guidance, L1255) and sets duck-observed-grape,
-        which the warning, the samples and the duck loop read. No
-        correction: the guidance is coherent.
+        The refusal account only: answers why the duck turned from the
+        grapes and sets duck-observed-grape, which the warning, the samples
+        and the duck loop read. One takeaway per reply (A4). The repeated
+        demand follows in topic-grape-seller-duck-repeat.
+
+  - id: topic-grape-seller-duck-repeat
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-observed-grape }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-grape-seller,
+                topicId: topic-grape-seller-duck-repeat,
+              },
+          }
+    responses:
+      - >-
+        Behold a demand that will not change. He asks for lemonade, I hold
+        grapes, and he asks again. The same ask goes round while the stock
+        stays the same.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-grape-seller,
+          topicId: topic-grape-seller-duck-repeat,
+        }
+    prompt: (Why does he keep asking?)
+    authoring:
+      note: >-
+        Seeds the repeating demand in plain words: the same ask returns
+        while the stock is unchanged. One takeaway per reply (A4). Rogue
+        Value names iteration, the loop forms and count later; this reply
+        only shows the loop the player has watched.
 
   - id: topic-grape-seller-duck-warning
     actorId: npc-grape-seller
@@ -930,14 +1160,17 @@ conversationTopics:
       of:
         - { kind: in-room, roomId: room-grape-stall }
         - { kind: flag-set, flag: duck-observed-grape }
+        - {
+            kind: npc-knows,
+            actorId: npc-grape-seller,
+            topicId: topic-grape-seller-duck-repeat,
+          }
         - { kind: not, of: { kind: flag-set, flag: duck-warning-heard } }
     responses:
       - >-
-        Do not reason with that duck. He repeats the same wrong ask while
-        demand does not match stock, and he has all morning to outlast your
-        argument. Behold a creature with no ear for eloquence and a webbed
-        foot made for stamping on yours. Walk away south, and leave him to
-        win an argument with no one.
+        Behold a creature who will not hear reason. He has all morning to
+        outlast your argument, and a webbed foot made for stamping on your
+        toes. Walk away south and leave him to it.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-warning-heard, value: true }
@@ -958,12 +1191,16 @@ conversationTopics:
         - { kind: in-room, roomId: room-grape-stall }
         - { kind: flag-set, flag: duck-observed-grape }
         - { kind: flag-set, flag: lemonade-variation-confirmed }
+        - {
+            kind: npc-knows,
+            actorId: npc-grape-seller,
+            topicId: topic-grape-seller-duck-repeat,
+          }
         - { kind: not, of: { kind: flag-set, flag: grape-sample-1 } }
     responses:
       - >-
-        One. The first sample is tasted, and the count is a variable, a
-        value that keeps tally of the samples. Each taste adds one to it.
-        Behold the number rising. Taste another, and let the tally climb.
+        One. The first sample is tasted, and the count moves to one. Each
+        taste adds one, so take another and let the tally climb.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: grape-sample-1, value: true }
@@ -1008,9 +1245,8 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: grape-sample-3 } }
     responses:
       - >-
-        Three. The count stands at the number three, and the tasting card
-        beside the bowl says so plainly. Hear the set finish next, and
-        hold your appetite.
+        Three. The count stands at three, the number on the tasting card.
+        The tasting stops there.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: grape-sample-3, value: true }
@@ -1031,22 +1267,19 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: grape-sample-complete } }
     responses:
       - >-
-        One. Two. Three. Behold a loop complete: the same tasting step
-        repeated while the count stayed below the set number, three, and it
-        stopped the moment the count reached it. Some loops run a set
-        number of times, and some run until a condition is met, and this
-        one ran a set number. The vine bunch is ready next.
+        One. Two. Three. You repeated the same tasting step three times
+        and stopped when the count reached the set number. That is a loop.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: grape-sample-complete, value: true }
     prompt: (You counted every sample grape.)
     authoring:
       note: >-
-        Teaches the loop end at wjec-unit1.md section 1.4.1 iteration and
-        counts guidance depth (L1257, L1259): the repeat on a condition, the
-        set number and the until-condition form. Rogue Value still
-        formalises for and while loops and count = count + 1. Sets
-        grape-sample-complete. No correction: the guidance is coherent.
+        Seeds the loop idea in one takeaway (A4): the same step repeated
+        until the count reaches the set number. Rogue Value later teaches
+        iteration, the set-count and until condition forms and
+        count = count + 1. Sets grape-sample-complete. No correction: the
+        guidance is coherent.
 
   - id: topic-grape-seller-bunch-ready
     actorId: npc-grape-seller
@@ -1085,8 +1318,7 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: count-three-confirmed } }
     responses:
       - >-
-        Behold, the third confirmation, and the counted pass closes on its
-        set number. Three stalls, three confirmations, and count three
+        Behold, three stalls and three confirmations: count three
         confirmed. The vine curtain is tied back, and the way east stands
         open. Head east into the office, and take that bunch to the hunter.
     strategy: { kind: once }
@@ -1183,9 +1415,9 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-grape-stall }
     responses:
       - >-
-        Every bunch at this stall was picked and tied by these hands, and
-        the display is mine from vine to pyramid. Read the card beside the
-        bowl, and the repeat behind the count will explain itself.
+        Grapes grow over this stall, picked and tied by these hands. Read
+        the card beside the bowl, and it will tell you what to do with the
+        samples.
       - >-
         Loose grapes wait in the bowl, dusty and dark, and the tasting card
         spells the count I am pleased to speak aloud. When the tally
@@ -1218,11 +1450,8 @@ conversationTopics:
     responses:
       - >-
         Plain words first. Iteration is repeating instructions based on a
-        condition. It repeats a set number of times, as a for loop does, or
-        until a condition is met, as a while loop does. Your grape tasting
-        repeated one step to a set count, three and out. A loop leaves by
-        a count or by a rogue value, and the rogue name is my department.
-        Count is the next name on the ledger.
+        condition. Your grape tasting repeated one step until the count
+        reached three.
     strategy: { kind: once }
     effects:
       - {
@@ -1234,13 +1463,13 @@ conversationTopics:
     authoring:
       note: >-
         Teaches wjec-unit1.md section 1.4.1 iteration guidance (L1257) at
-        its depth: repeat on a condition, set count or until-condition, for
-        and while loops, and exit by count or rogue value. The guidance is
-        coherent, so nothing is corrected. The grape tasting is the
-        set-count example the stall already staged, and count is the next
-        rung of the ladder.
+        its depth in one takeaway (A4): repeat on a condition, with the
+        grape tasting as the worked example. The guidance is coherent, so
+        nothing is corrected. The loop forms follow in
+        topic-rogue-value-iteration-forms and the loop exits in
+        topic-rogue-value-iteration-exit.
 
-  - id: topic-rogue-value-count
+  - id: topic-rogue-value-iteration-forms
     actorId: npc-rogue-value
     match: { kind: ask, objectIds: [] }
     isActive:
@@ -1258,18 +1487,94 @@ conversationTopics:
               {
                 kind: npc-knows,
                 actorId: npc-rogue-value,
+                topicId: topic-rogue-value-iteration-forms,
+              },
+          }
+    responses:
+      - >-
+        A loop can repeat a set number of times, which is a for loop. Or
+        it can repeat until a condition is met, which is a while loop.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-rogue-value,
+          topicId: topic-rogue-value-iteration-forms,
+        }
+    prompt: (What kinds of loop are there?)
+    authoring:
+      note: >-
+        Teaches the two iteration forms at wjec-unit1.md section 1.4.1
+        L1257 depth: a set number of loops (for) and until a condition is
+        met (while). One takeaway per reply (A4).
+
+  - id: topic-rogue-value-iteration-exit
+    actorId: npc-rogue-value
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-iteration-forms,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-rogue-value,
+                topicId: topic-rogue-value-iteration-exit,
+              },
+          }
+    responses:
+      - >-
+        A loop can end when its count is reached, or when a rogue value, a
+        value that would not normally turn up, arrives. Count is the next
+        name on the ledger.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-rogue-value,
+          topicId: topic-rogue-value-iteration-exit,
+        }
+    prompt: (How does a loop end?)
+    authoring:
+      note: >-
+        Teaches the iteration exit rule at wjec-unit1.md section 1.4.1
+        L1257 depth: a loop ends by a count or by a rogue value, with the
+        rogue value glossed on first use. One takeaway per reply (A4), and
+        the count rung follows on npc-knows for this topic.
+
+  - id: topic-rogue-value-count
+    actorId: npc-rogue-value
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-iteration-exit,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-rogue-value,
                 topicId: topic-rogue-value-count,
               },
           }
     responses:
       - >-
         Count, then. A count is a variable that tallies values to satisfy a
-        condition. Incremental means it climbs by one, and it writes as
-        count = count + 1. Your samples went one, two, three, the same
-        step repeated. The stall confirmations went one, two, three across
-        different stalls. Each stall confirmed the next number, so the tally
-        and the lane order agreed. Rogue
-        value is next.
+        condition. An incremental count climbs by one, written
+        count = count + 1, as your samples did.
     strategy: { kind: once }
     effects:
       - {
@@ -1280,11 +1585,12 @@ conversationTopics:
     prompt: (How did the samples move the count?)
     authoring:
       note: >-
-        Teaches the counts guidance (L1259) at its depth: a tally variable
-        that satisfies a condition, incremental by one as count = count + 1.
-        No correction: the guidance's "count values" phrase is glossed as a
-        tally. The samples show a repeated step and the three stall
-        confirmations show a counted sequence, so one name covers both.
+        Teaches the counts guidance at wjec-unit1.md section 1.4.1 L1259
+        in one takeaway (A4): a tally variable that satisfies a condition,
+        and an incremental count written count = count + 1. No correction:
+        the guidance's "count values" phrase is glossed as a tally. The
+        grape samples are the worked example; the stall count route is
+        applied later at the three stalls.
 
   - id: topic-rogue-value-meaning
     actorId: npc-rogue-value
@@ -1312,9 +1618,7 @@ conversationTopics:
         Rogue Value is my nickname and the formal name both. Normal loop
         values are the values a loop usually expects. A rogue value is an
         abnormal value entered into a loop that would not normally arise.
-        It terminates the loop. Grade of -1 is the plain example, a value
-        no grade would take. The bunch handover is a separate errand after
-        the final test.
+        It terminates the loop. A grade of -1 is the plain example.
     strategy: { kind: once }
     effects:
       - {
@@ -1325,13 +1629,13 @@ conversationTopics:
     prompt: (Is Rogue Value just your nickname?)
     authoring:
       note: >-
-        Teaches the rogue values guidance (L1261) at its depth: an entered
-        value that terminates a loop and would not normally arise, with
-        grade = -1 as the example. Pairs the nickname with the formal term
-        on first use (Stage 3 pin). No correction: the guidance is
-        coherent. The handover stays a separate story action, and the
-        puzzles card quotes this reply as a clue, so the quoted sentences
-        stay verbatim.
+        Teaches the rogue values guidance at wjec-unit1.md section 1.4.1
+        L1261: an entered value that terminates a loop and would not
+        normally arise, with grade = -1 as the example. Pairs the nickname
+        with the formal term on first use (Stage 3 pin). No correction: the
+        guidance is coherent. One takeaway per reply (A4). The handover is
+        a separate action, and the puzzles card quotes the core sentences
+        as a clue.
 
   - id: topic-rogue-value-final-quiz
     actorId: npc-rogue-value
@@ -1514,8 +1818,8 @@ conversationTopics:
                       },
                   }
             text: >-
-              Formalisation is missing. Learn iteration, count and rogue
-              value first. The desk waits on plain names.
+              Plain names first. Learn iteration, count and rogue value
+              before the handover. The desk waits on plain names.
           - when:
               kind: all
               of:
@@ -1541,7 +1845,7 @@ conversationTopics:
                     of: { kind: quiz-passed, quizId: quiz-rogue-final },
                   }
             text: >-
-              Final quiz is missing. The test comes next. Pass it and the
+              The final test comes before the handover. Pass it and the
               bunch moves.
           - when:
               kind: all
@@ -1576,8 +1880,8 @@ conversationTopics:
               The vine bunch is missing from your hands. Bring the vine
               bunch back before the handover.
       - default: >-
-          Bring the matter to its next plain step. The desk does not
-          hurry.
+          Names and test are done. Hand over the vine bunch when you are
+          ready.
         variants:
           - when: { kind: flag-set, flag: grapes-given-to-rogue }
             text: >-
@@ -1662,7 +1966,7 @@ conversationTopics:
               vine bunch back.
     strategy: { kind: rotating }
     effects: []
-    prompt: (What does this hide need next?)
+    prompt: (What does this office need next?)
     authoring:
       note: >-
         Rotating catch all in room scope. Variant order answers handover
@@ -1684,7 +1988,7 @@ conversationTopics:
       - >-
         'Hey! Got any lemonade?' The duck stamps one webbed foot beside the
         bowl and turns his head toward the lemonade side of the lane. Dust
-        lifts off the boards. The lane south stays open behind you.
+        lifts off the boards.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-loop-1, value: true }
@@ -1706,7 +2010,7 @@ conversationTopics:
       - >-
         'Hey! Got any lemonade?' The duck stamps both webbed feet and the
         sample bowl rattles on its board. His bill stays turned toward the
-        lemonade side of the lane. The lane south stays open behind you.
+        lemonade side of the lane.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-loop-2, value: true }
@@ -1728,7 +2032,7 @@ conversationTopics:
         'Hey! Got any lemonade?' The duck spreads his wings across the
         stall edge and drums until the board jumps, with the bowl hidden
         behind him. His head swings from the grapes to the lemonade side
-        and back. The lane south lies open behind you.
+        and back.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-loop-3, value: true }

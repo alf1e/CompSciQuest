@@ -100,8 +100,8 @@ hintSequences:
           The mint has seen better mornings, and the two jugs wait at the
           back of the stall. Selection means the next step is chosen by a
           condition, a test that comes out true or false. The goal is to
-          set the jug that suits today's condition on the counter, so
-          check the mint first.
+          set the jug that suits the mint today on the counter, so check
+          the mint first.
         unlock:
           {
             kind: counter-at-least,
@@ -114,7 +114,7 @@ hintSequences:
           a test with two outcomes, true or false, and the next
           instruction follows the outcome it gets. An if statement chooses
           from that outcome and a switch with cases matches a case, so
-          only the matching branch fits today.
+          only the matching case fits today.
         unlock:
           {
             kind: counter-at-least,
@@ -177,9 +177,10 @@ hintSequences:
       - level: 1
         text: >-
           Two jobs wait at the grape stall: work the tasting loop to its set
-          number, and keep the bunch errand separate. Iteration means one step repeated
-          while a condition holds, and here the condition is a count. Start by
-          tasting one sample and listening to what the seller says.
+          number, and keep the bunch errand separate. Iteration means one step
+          repeated while a condition holds, and here the count is tested
+          against the set number. Start by tasting one sample and listening to
+          what the seller says.
         unlock:
           {
             kind: counter-at-least,

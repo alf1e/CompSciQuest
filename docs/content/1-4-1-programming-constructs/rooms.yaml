@@ -185,7 +185,7 @@ rooms:
 
         'No! I don't sell grapes, as you well know. Buy some bread or be off with you.'
 
-        The duck waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles forward.
+        The baker holds out a loaf. The duck refuses it with a wing flick and stamps one webbed foot. Then he waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles forward.
 
         The ${scenery:scenery-bread-ticket-post} at the front holds the ${item:item-dough-peg}, ${item:item-oven-peg} and ${item:item-cart-peg}, lettered risen dough, hot oven and delivery cart. The ${item:item-loaf-paddle} hangs beside them, and the ${item:item-sequence-recipe-card} is pinned where the baker can see it. The ${item:item-bread-oven}, ${item:item-dough-trough}, ${item:item-loaf-shelf} and ${item:item-delivery-cart} fill the stall. The ${item:item-flour-sacks} stand by the side gate, and the ${item:item-bread-duck-prints} cross the flour dust. The lane north to the lemonade stall and the way back south to the market square stay shut until the baker has told you why the duck refused his bread.
       variants:
@@ -242,7 +242,7 @@ rooms:
         D2 at W7 finding F3 so the room's collective nouns resolve. Both
         exits are gated on duck-observed-bread, so the player cannot pass
         north to the lemonade stall or step back south until the baker's
-        sequence account sets it. The default prose names the shut ways,
+        refusal account sets it. The default prose names the shut ways,
         the blocked texts and state note name the refusal account, and the
         waiting reply points to it.
       sensory: >-
@@ -271,8 +271,9 @@ rooms:
         unfinished.
       teaching: >-
         Sequence: the stall order is dough, then oven, then cart, each step
-        finished before the next begins. The recipe card carries the full
-        explanation.
+        finished before the next begins. The seller's sequence chain carries
+        the definition and the two-input example, and the recipe card
+        carries the numbered order.
       readability: >-
         About 155 words with newline dialogue on first entry, about 110
         words once the duck has moved on and about 105 words for the
@@ -291,7 +292,7 @@ rooms:
 
         'No! I sell lemonade, as you well know. I have walked you to the grape stall once already. Buy a jug or be off with you.'
 
-        The duck waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles forward.
+        The seller lifts a jug from behind the counter. The duck refuses the lemonade with a wing flick and stamps one webbed foot. Then he waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles forward.
 
         The ${item:item-mint-bunch} hangs wilted by its twine, and the ${item:item-plain-jug} and ${item:item-mint-jug} stand ready behind the ${item:item-lemonade-counter}, one pale and clear, one clouded green. The ${item:item-selection-note} is pinned to the shelf edge. The ${item:item-lemon-crate} holds mostly empty straw, and the ${item:item-vinegar-crates} stand behind you. The ${item:item-lemonade-duck-prints} freckle the dust by the counter. The way back south to the bread stall and the lane north up to the grape stall's hanging vine stay shut until the lemonade seller has told you why the duck refused her lemonade.
       variants:
@@ -350,7 +351,7 @@ rooms:
         sugar joke stays in her sample reaction topic in the npcs card.
         Both exits are gated on duck-observed-lemonade, so the player
         cannot climb to the grape stall or step back south until the
-        lemonade seller's selection account sets it. The default prose
+        lemonade seller's refusal account sets it. The default prose
         names the shut ways, and the blocked texts and state note name the
         refusal account.
       sensory: >-
@@ -379,8 +380,9 @@ rooms:
         the player turns from the duck's demand to the jug choice.
       teaching: >-
         Selection: the next instruction depends on a condition, with the
-        wilted mint and the two jug outcomes as the worked example. The jug
-        note carries the full explanation.
+        wilted mint and the two jug outcomes as the worked example. The
+        seller's selection chain carries the definition and the if and
+        switch forms, and the jug note carries the counter rule.
       readability: >-
         About 160 words with newline dialogue on first entry, about 100
         words once the duck has moved on and about 110 words for the
@@ -399,7 +401,7 @@ rooms:
 
         'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-        The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away. The queue waits.
+        The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away. The queue waits.
 
         The ${item:item-sample-grapes} sit on the front counter with the ${item:item-iteration-card} beside them. The ${item:item-grape-vine} hangs overhead, and the ${item:item-vine-bunch} swings from it on a tied stem. The ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain}. The ${item:item-grape-duck-prints} dent the dust by the south lane. South, the lane runs back down to the lemonade stall.
       variants:
@@ -435,7 +437,7 @@ rooms:
 
             'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-            The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away. The queue waits.
+            The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away. The queue waits.
 
             The ${item:item-sample-grapes} sit on the front counter with the ${item:item-iteration-card} beside them. The ${item:item-grape-vine} hangs overhead in a warm tangle, its cut twine loop empty. The ${item:item-boot-prints} cross the mud east toward the ${item:item-vine-curtain}. The ${item:item-grape-duck-prints} dent the dust by the south lane. South, the lane runs back down to the lemonade stall.
     topicIds: [programming-constructs]
@@ -498,8 +500,10 @@ rooms:
         the duck.
       teaching: >-
         Iteration and counts: the tasting step repeats while the count stays
-        below the set number, count = count + 1, and the loop ends when the
-        count reaches three. The tasting card carries the full explanation.
+        below the set number, and the loop ends when the count reaches
+        three. The tasting card carries the repeat step and the stop count;
+        the seller's sample chain seeds the loop and Rogue Value teaches the
+        formal definitions and count = count + 1.
       readability: >-
         About 130 words with newline dialogue for the default and the
         bunch-taken variant, and about 115 words for the two handover
@@ -1110,7 +1114,7 @@ items:
         effects:
           - kind: message
             text: >-
-              Plain jug on counter. Variation confirmed.
+              Plain jug on counter. Today's mint condition matched.
           - { kind: set-flag, flag: lemonade-variation-confirmed, value: true }
       - roomId: room-lemonade-stall
         condition:
@@ -1410,30 +1414,28 @@ items:
     refusalText: >-
       Recipe card pinned to the post.
     description: >-
-      Baker's recipe card. Sequence is a set of instructions processed one
-      after another, each step finished before the next begins. A program
-      asking for two pieces of data to be inputted works the same way: the
-      first answer arrives before the second. Recipe: 1 knead the dough,
-      2 heat the oven, 3 load the cart.
+      Baker's recipe card. Recipe: 1 knead the dough, 2 heat the oven, 3 load
+      the cart. Each step finishes before the next begins.
     initialRoom: room-bread-stall
     authoring:
       useNotes: >-
-        Fixed teaching note in room-bread-stall. ID signed off by the user,
-        2026-12-16 (D2). Examining it sets no flag. It carries the
-        full sequence explanation with the worked recipe example that
-        the stall order tickets mirror.
+        Fixed clue note in room-bread-stall. ID signed off by the user,
+        2026-12-16 (D2). Examining it sets no flag. It carries the numbered
+        dough, oven and cart recipe that the stall order tickets mirror. The
+        definition and the guidance's two-input example are taught in
+        topic-bread-seller-sequence-rule.
       clues:
         - The recipe lists dough, oven, cart in numbered order.
       evidence: >-
-        Teaches wjec-unit1.md 1.4.1 sequence guidance (L1253): a set of
-        instructions processed one after another, with the guidance's own
-        two-input example kept. The dough, oven, cart recipe is the stall's
-        worked example and matches the ticket tags. No guidance text is
+        Clue card for wjec-unit1.md 1.4.1 sequence guidance (L1253). The
+        numbered dough, oven and cart recipe is the stall's worked example
+        and matches the ticket tags; the full definition and two-input
+        example live in the seller sequence chain. No guidance text is
         garbled here, so nothing is corrected.
       interesting: >-
-        The card is the teaching surface for sequence: definition, the
-        spec's input example, then the numbered trade recipe the tickets
-        mirror. It stays in the baker's voice and never leaks the peg order.
+        The card is the clue surface for sequence: the numbered trade
+        recipe the tickets mirror. It stays in the baker's voice and never
+        leaks the peg order.
 
   - id: item-selection-note
     name: jug note
@@ -1442,30 +1444,30 @@ items:
     refusalText: >-
       Jug note pinned to the shelf.
     description: >-
-      Seller's note, in a sharp hand. Selection is decision making: the next
-      instruction follows a condition, written as an if statement or a switch
-      statement with cases. If the mint is fresh, serve mint lemonade. If the
-      mint is wilted, serve plain lemonade. Check the mint first, then choose
-      the jug.
+      Seller's note, in a sharp hand. If the mint is fresh, serve mint
+      lemonade. If the mint is wilted, serve plain lemonade. Check the mint
+      first, then choose the jug.
     initialRoom: room-lemonade-stall
     authoring:
       useNotes: >-
-        Fixed teaching note in room-lemonade-stall. ID signed off by the user,
-        2026-12-16 (D2). Examining it sets no flag. It carries the
-        full selection explanation with the if/else jug example that the
-        wilted mint and the two jugs mirror.
+        Fixed clue note in room-lemonade-stall. ID signed off by the user,
+        2026-12-16 (D2). Examining it sets no flag. It carries the counter
+        rule with the mint condition and both jug outcomes that the wilted
+        mint and the two jugs mirror. The definition and the if and switch
+        forms are taught in the seller selection chain.
       clues:
         - The note names the mint condition and both jug outcomes.
       evidence: >-
-        Teaches wjec-unit1.md 1.4.1 selection guidance (L1255): selection is
-        decision making where the next instruction follows a condition, done
-        with if statements or switch statements such as case select. The mint
-        condition and both jug outcomes are the worked example. The guidance's
-        wording is loose, not garbled, so no correction is recorded.
+        Clue card for wjec-unit1.md 1.4.1 selection guidance (L1255): the
+        mint condition and both jug outcomes. The definition, condition and
+        if and switch forms are taught in
+        topic-lemonade-seller-selection-meaning, selection-mint and
+        selection-forms. The guidance's wording is loose, not garbled, so no
+        correction is recorded.
       interesting: >-
-        The teaching surface for selection: definition, the if and switch
-        forms, then the mint condition with both jug outcomes. It stays in
-        the seller's sharp voice and never names which jug is on the counter.
+        The clue surface for selection: the counter rule the player applies
+        to the mint and the two jugs. It stays in the seller's sharp voice
+        and never names which jug is on the counter.
 
   - id: item-iteration-card
     name: tasting card
@@ -1474,33 +1476,30 @@ items:
     refusalText: >-
       Tasting card pinned to the front board.
     description: >-
-      Seller's card. Iteration repeats instructions based on a condition,
-      a set number of loops or until a condition is met, with for and
-      while loops. A count is a variable rising by one each repeat:
-      count = count + 1. A loop ends at its count, or at a rogue value,
-      an abnormal value that ends it. Taste one sample grape, add one to
-      the count, repeat. Stop at three.
+      Seller's card. Taste one sample grape, add one to the count, then
+      repeat. Stop when the count reaches three.
     initialRoom: room-grape-stall
     authoring:
       useNotes: >-
-        Fixed teaching note in room-grape-stall. ID signed off by the user,
-        2026-12-16 (D2). Examining it sets no flag. It carries the
-        full iteration explanation with the counted tasting example that
-        the sample bowl mirrors.
+        Fixed clue note in room-grape-stall. ID signed off by the user,
+        2026-12-16 (D2). Examining it sets no flag. It carries the repeat
+        step, the count and the stop count of three that the sample bowl
+        mirrors. The seller's duck and sample replies seed the repeated
+        demand and the loop; Rogue Value's formal ladder teaches iteration,
+        its forms and exit, count = count + 1 and rogue value.
       clues:
         - The card names the repeat step, the count and the stop count
           of three.
       evidence: >-
-        Teaches wjec-unit1.md 1.4.1 iteration and counts guidance (L1257,
-        L1259): repetition by condition, the set-count and until-condition
-        forms, for and while loops, loop exit by count or rogue value, and
-        an incremental count written count = count + 1. The sample tasting
-        is the stall's worked example and matches the seller's count
-        topics. The guidance's wording is loose, not garbled, so nothing is
-        corrected.
+        Clue card for wjec-unit1.md section 1.4.1 iteration and counts
+        guidance (L1257, L1259): the repeat step, the count and the stop
+        count of three, matching the seller's count topics. The seller's
+        duck and sample replies seed the repeated demand and the loop;
+        Rogue Value's topics topic-rogue-value-iteration, iteration-forms,
+        iteration-exit, count and meaning teach the formal definitions,
+        count = count + 1 and rogue value. The guidance's wording is loose,
+        not garbled, so nothing is corrected.
       interesting: >-
-        The teaching surface for iteration and counts: the definition, the
-        loop forms, the increment and the exit values, then the tasting
-        example the seller's count topics perform. It stays in the
-        seller's plain card voice and states the stop count the loop
-        reaches.
+        The clue surface for the counted tasting loop: the repeat step and
+        the stop count the seller's count topics perform. It stays in the
+        seller's plain card voice.

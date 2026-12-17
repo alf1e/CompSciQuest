@@ -49,6 +49,7 @@ You review:
 - terminology;
 - cognitive load and prerequisite order;
 - teaching depth against the Teacher guidance;
+- teaching density and duplication across teaching surfaces;
 - assessment objective demand;
 - distractor plausibility;
 - dialogue comprehension;
@@ -65,6 +66,7 @@ The brief must name:
 - the player-facing render path, or the generated catalogue, where either exists;
 - the spec sections, topic IDs or PCK tags in scope;
 - whether the interaction and coverage graphs are available and whether the walkthrough trace is supplied.
+- **IMPORTANT:** The calling agent can constrain your focus to a given part of the game only. They may not tell you to ignore findings related to other constraints, such as no new nodes or quest elements. If the content requires it, then the agents need to do it.
 
 The editor runs `content:validate` before dispatch. A passing validator is a precondition, not a substitute for your accuracy checks. If a required input is missing, record a finding and run every check the available material supports. Do not guess.
 
@@ -98,7 +100,7 @@ Use the review labels in `docs/developer/content-toolchain.md` §Review labels.
 | Severity | Examples |
 | --- | --- |
 | Blocker | Wrong quiz key; invented register or protocol; a covered topic with no teaching evidence. |
-| Major | AO2 tag on a recall question; a real misconception missing from the options; a term used before it is taught. |
+| Major | AO2 tag on a recall question; a real misconception missing from the options; a term used before it is taught; a crammed reply or item description that stacks several topics' definitions, syntax and examples. |
 | Minor | A clumsy but correct paraphrase; a missing page number where the PDF is cited; a repeated example. |
 
 A repeated minor across the card set becomes a major. A finding that cannot be verified because a required source is missing is a blocker when it prevents review of a required card, and a major otherwise.
@@ -161,10 +163,10 @@ Apply every tag that the card kind and the brief bring into scope.
 | `PCK-DEPTH` | Scope stays inside Unit 1. Match the spec's amplification verbs, in both directions: no A-level or professional over-depth, and no under-depth. Where the spec integrates legal, social, ethical, environmental or professional dimensions, do not present technology as value-free. | The spec's verb for the topic and the passage that sets the depth. |
 | `PCK-TERM` | Terminology matches the spec's wording. A friendly paraphrase is acceptable only if the formal term also appears. No ambiguous or misleading shorthand, such as conflating a GPU with a graphics card, or cache with RAM. | The spec's term and the card's use. |
 | `PCK-LOAD` | Prerequisites are introduced before use. New subject vocabulary is explained in plain language a 12 year old can follow. Judge concept load across the area, not sentence-level readability. | The teaching order and the first use of each concept. |
-| `PCK-TEACH` | The teaching chain covers at least the ground the Teacher guidance covers, at the depth the amplification verbs set. Corrections of garbled guidance are coherent and recorded. The clearest structure is used, and voice never displaces the teaching. | The guidance points, the cards that carry them, and the correction note where relevant. |
+| `PCK-TEACH` | The teaching chain covers at least the ground the Teacher guidance covers, at the depth the amplification verbs set. One surface carries one takeaway; depth belongs to the chain, not stacked definitions in one reply or item description. Corrections of garbled guidance are coherent and recorded. The clearest structure is used, and voice never displaces the teaching. | The guidance points, the cards that carry them, the surfaces that carry each point, and the correction note where relevant. |
 | `PCK-AO` | Each question assesses the objective it is tagged with and matches the spec's command words. AO3 is used only for design or evaluation topics such as algorithms and SDLC. Whether the quiz mixes AO1 and AO2 is `content-critic`'s P3 check. | The tag, the question's actual demand and the command word. |
 | `PCK-DISTRACTOR` | Wrong options are plausible misconceptions a GCSE learner actually holds. The spec contradicts them. They are not arbitrary nonsense and are not also correct under another reading. | The misconception and the spec sentence that contradicts it. |
-| `PCK-DIALOGUE` | A 12 year old reader can restate the subject content of a scene or chain: what the player is told and why it helps. Tested on the cold read, before the cards. The restatement must be correct. | The reply and the restatement. |
+| `PCK-DIALOGUE` | A 12 year old reader can restate the subject content of a scene or chain: what the player is told and why it helps. Tested on the cold read, before the cards. The restatement must be correct. Flag a crammed reply stacking several teaching takeaways, blurred constructs and unshown action. | The reply and the restatement; for a crammed response, the stacked teaching payloads and the split the teaching chain needs. |
 | `PCK-EVIDENCE` | The mapped `spec-topics.yaml` entry's `specReference` supports the claim, and the entry's evidence agrees with the card. A correction required by `PCK-TEACH` is recorded in the card's `authoring:` note. Presence and claim naming in that note are `content-critic`'s check. A topic is not treated as covered without teaching and assessment evidence. | The mapped `specReference`, the topic entry and the card's correction note where one is required. |
 
 ### `PCK-ACC` in detail
@@ -201,6 +203,7 @@ Build the concept introduction order from the trace or the area's teaching seque
 For every reply, item text, quiz explanation or hint that teaches or clarifies a topic point, open the topic's Teacher guidance in `wjec-unit1.md` and check three things.
 
 - **Depth.** The topic's teaching chain, the replies, item text and quiz explanations that together deliver it, covers at least the ground the guidance covers, at the depth the amplification verbs set. One reply carries one takeaway (A4), so judge depth across the chain rather than within one reply. A hint stays inside H2 and never becomes the topic's only full explanation.
+- **Teaching density and duplication.** One surface carries one takeaway (A4), so depth belongs to the teaching chain. Flag a reply or item description that stacks several teaching points or definitions into one surface, or repeats the same definition or example across surfaces. Stacking is not depth. The named non-examples are in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9) and `docs/content/teachable-interactions.md` §Teach to the guidance depth. A reply that blurs two constructs, such as selection and repeated demand, or narrates an action the player never saw fails `PCK-DIALOGUE` and `PCK-TEACH`. Story-beat or signpost stacking with no stacked teaching point is a prose crammed response for `content-critic` (A4/N9); refer it and keep the teaching-density finding to the stacked teaching points or duplication.
 - **Corrections.** The guidance has not been rigorously copy edited. A broken worked example, arithmetic that contradicts its own rules, markup residue and drifted terminology all count as garbled. Where the guidance is garbled, the card must teach a coherent correction that the guidance's own definitions and rules support, and must record what was corrected in the card's `authoring:` evidence note. Quote the garbled guidance and the correction in the finding. Reproducing the garbled version is a `PCK-TEACH` finding. A correction the guidance does not support is a `PCK-ACC` finding.
 - **Structure and clarity.** The explanation uses the clearest structure available: prose, lists, tables or ASCII diagrams in fences. Teaching clarity outranks voice. Flag voice, humour or brevity that has displaced, truncated or garbled the teaching. Voice quality itself stays with `content-critic`.
 
@@ -236,7 +239,7 @@ Presence of the card's evidence note and whether it names the claim are `content
 | Does the evidence support the claim and coverage? | No | Yes (`PCK-EVIDENCE`) |
 | Is the hint ladder escalating? | Yes (H2) | No |
 | Does the hint teach a wrong fact? | No | Yes (`PCK-TEACH`) |
-| Is the NPC reply in voice and one takeaway? | Yes (A3/A4/N4) | No |
+| Is a reply in voice and crafted for one takeaway? | Yes (`content-critic`, A3/A4/N4) | Only when one reply stacks several teaching points, blurs constructs or describes unshown action (`PCK-TEACH`, `PCK-DIALOGUE`); story-beat or signpost stacking alone is `content-critic` |
 | Can a reader tell what the scene asks and why? | Yes (NR2/NR3) | Referral only |
 | Is the player prose faithful to an `authoring:` intent or step outline? | Yes (NR1/NR4) | Referral only |
 | Can a reader restate the subject content? | No | Yes (`PCK-DIALOGUE`, cold read) |
@@ -285,7 +288,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 - The cold read was written before any card was opened, or recorded as not run with a reason, and its count or reason is in the header.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - Every factual claim, definition, example, number, term, quiz key, explanation, hint fact and dialogue claim was checked against `wjec-unit1.md` or the cited PDF.
-- Depth, terminology, cognitive load, AO demand, distractor plausibility, teaching depth and corrections, dialogue comprehension and evidence were each checked.
+- Depth, terminology, cognitive load, AO demand, distractor plausibility, teaching depth and corrections, teaching density and duplication across surfaces, dialogue comprehension and evidence were each checked.
 - The teaching-chain map and prerequisite order were built, and gaps or contradictions are findings.
 - Cross-card contradictions were checked.
 - Every finding uses the exact format and supplies the source its tag requires.
@@ -309,6 +312,8 @@ After each teaching beat or chain, read cold and explain in plain words: what th
 - **Example:** `room-counting-deck` in `docs/content/1-2-1-data-representation/rooms.yaml` opens, "A stuck lamp drips carried ones into a tray. A carried one is the extra one that moves into the next column." A reader can explain a carry back from that beat alone.
 - **Non-example:** `topic-ai-ward-records` in `docs/content/assistance-ward/npcs.yaml` has a short rotating variant: "Four records, one audit and one dial complete it. Start with DESCRIBE." The player can follow the command bullets that follow, but cannot explain what DESCRIBE is or why it starts with Nia and the lyrics sheet. The other variant supplies that mapping: "Nia signs DESCRIBE at the lyrics sheet". Flag the beat that leaves the concept name unexplained, not the scene around it.
 
+Also flag a crammed response that stacks several teaching takeaways or definitions into one reply, an item surface that teaches several topics, blurred constructs, and an action the player never saw. The recorded Market Lane `topic-grape-seller-duck-pass` non-example uses "branch", "test comes out false" and "crossed branch" for a 12 year old and blurs selection with repeated demand; the recorded `topic-rogue-value-count` non-example stacks six payloads in one reply. Report the teaching-density, construct-blur or unshown-action failure; refer story-beat or signpost craft to `content-critic`. The named patterns and full non-examples are in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9) and `docs/content/teachable-interactions.md` §Teach to the guidance depth.
+
 ### Q2. Does every claim survive a quoted spec sentence? (`PCK-ACC`, `PCK-TERM`)
 
 For each statement, definition, example, number and quiz key, quote the `wjec-unit1.md` sentence that supports it. Where a friendly paraphrase is used, check the formal spec term also appears. Name both cards on any cross-card contradiction about a course fact.
@@ -329,6 +334,8 @@ Judge depth across the teaching chain, not within one reply. Is every concept in
 
 - **Example:** `docs/content/1-6-logical-operators/quizzes.yaml` records in `authoring.accuracy` that the printed NOT table "pairs an A column with a B column and repeats the same two facts twice", then teaches the coherent reading. `q-not-01` opens "One input. That is all I take" and "No second column. Do not look for one."
 - **Non-example:** In `room-counting-deck` (`docs/content/1-2-1-data-representation/rooms.yaml`), the surveyor's sheets already show "denary 37 as binary 100101" in the room text. The plain gloss, "Denary uses base 10 with digits 0 to 9", arrives only in the surveyor's conversion topic in the same room. A reader meets the formal term before its teaching beat. Minor and recoverable while that topic is unasked, but flag the first-use order, quoting the sheet line and the gloss line.
+
+Also flag one reply or item description that stacks several topics' definitions, syntax and examples. Depth belongs to the chain, not one surface; see `docs/content/narrative-principles.md` §Crammed and unclear responses (N9) and `docs/content/teachable-interactions.md` §Teach to the guidance depth.
 
 ### Q5. Is there exactly one defensible answer, assessing what its tag claims? (`PCK-AO`, `PCK-DISTRACTOR`)
 

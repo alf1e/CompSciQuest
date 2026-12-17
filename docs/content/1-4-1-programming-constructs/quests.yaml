@@ -93,7 +93,7 @@ quests:
       - id: step-bread-duck-observation
         narrativePoint: startingPoint
         room: room-bread-stall
-        outline: See the duck ask the baker for grapes and waddle on, hear his account and examine the bread duck prints.
+        outline: See the duck ask for grapes, refuse the bread and waddle on, hear the baker and examine the bread duck prints.
         refs:
           items: [item-bread-duck-prints]
           actors: [npc-bread-seller]
@@ -101,6 +101,7 @@ quests:
           topics:
             [
               topic-bread-seller-sequence-pass,
+              topic-bread-seller-sequence-rule,
               topic-bread-seller-quiz-waiting,
               topic-bread-seller-give-bunch,
               topic-bread-seller-show-bunch,
@@ -110,7 +111,7 @@ quests:
       - id: step-lemonade-duck-observation
         narrativePoint: startingPoint
         room: room-lemonade-stall
-        outline: See the duck ask the lemonade seller for grapes and waddle on, hear her account and examine the prints.
+        outline: See the duck ask the lemonade seller for grapes, refuse the jug and waddle on, hear her account and examine the prints.
         refs:
           items: [item-lemonade-duck-prints]
           actors: [npc-lemonade-seller]
@@ -118,6 +119,9 @@ quests:
           topics:
             [
               topic-lemonade-seller-selection-pass,
+              topic-lemonade-seller-selection-meaning,
+              topic-lemonade-seller-selection-mint,
+              topic-lemonade-seller-selection-forms,
               topic-lemonade-seller-give-bunch,
               topic-lemonade-seller-show-bunch,
               topic-lemonade-seller-default,
@@ -135,6 +139,7 @@ quests:
           topics:
             [
               topic-grape-seller-duck-pass,
+              topic-grape-seller-duck-repeat,
               topic-grape-seller-duck-warning,
               topic-grape-seller-give-bunch,
               topic-grape-seller-show-bunch,
@@ -356,7 +361,7 @@ quests:
       - id: step-rogue-value-teaching
         narrativePoint: midpoint
         room: room-back-street-hide
-        outline: Hear Rogue Value teach iteration, count and rogue value meaning in order.
+        outline: Hear Rogue Value teach iteration, loop forms, loop exit, count and rogue value meaning in order.
         refs:
           items: [item-vine-bunch]
           actors: [npc-rogue-value]
@@ -364,6 +369,8 @@ quests:
           topics:
             [
               topic-rogue-value-iteration,
+              topic-rogue-value-iteration-forms,
+              topic-rogue-value-iteration-exit,
               topic-rogue-value-count,
               topic-rogue-value-meaning,
             ]

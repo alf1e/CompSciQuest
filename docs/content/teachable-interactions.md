@@ -16,17 +16,37 @@ a point already taught. In both jobs the teaching comes first.
   explains in their own words with the framing carrying the joke only around
   facts that survive in the order the learner needs it: voice is the wrapper,
   never the content. A reply that is charming but incomplete, or accurate but
-  confusing, fails.
+  confusing, fails. Clarity also fails when one surface stacks several
+  takeaways; see [Teach to the guidance depth](#teach-to-the-guidance-depth).
 
 ## Teach to the guidance depth
 
 - **Match or exceed the Teacher guidance.** Read the topic's **Teacher guidance**
   section in `docs/exam-specs/wjec-unit1.md` directly rather than a second-hand
   summary, and teach to at least its depth. The amplification verbs set the
-  ceiling ("should know" versus "should be aware of"). One reply still carries
-  one takeaway (A4), so depth is a property of the topic's teaching chain: the
-  replies, item text and quiz explanations that together deliver it. A hint stays
-  inside H2 and never becomes the topic's only full explanation.
+  ceiling ("should know" versus "should be aware of"). One surface carries one
+  takeaway (A4): one reply, item description, quiz explanation or hint delivers
+  a single takeaway, and depth is a property of the topic's teaching chain that
+  the surfaces together deliver. Stacking several topics' definitions, syntax
+  and examples into one reply or item description is a crammed response, not
+  depth. Split the teaching across the chain and keep each surface clear. A hint
+  stays inside H2 and never becomes the topic's only full explanation. The
+  dialogue patterns and non-examples are under
+  [narrative-principles.md §Crammed and unclear responses (N9)](narrative-principles.md#crammed-and-unclear-responses-n9).
+
+**Non-example — overstuffed item description (recorded failure from
+`docs/content/1-4-1-programming-constructs/rooms.yaml`, `item-iteration-card`):**
+
+> Seller's card. Iteration repeats instructions based on a condition, a set
+> number of loops or until a condition is met, with for and while loops. A count
+> is a variable rising by one each repeat: count = count + 1. A loop ends at its
+> count, or at a rogue value, an abnormal value that ends it. Taste one sample
+> grape, add one to the count, repeat. Stop at three.
+
+Failures: one item description teaches iteration, count and rogue value
+together; the first sentence has broken parallelism; "an abnormal value that
+ends it" is circular. Depth belongs to the teaching chain, not one surface. Rule
+IDs: N9, A4.
 
 ## Correct garbled guidance
 

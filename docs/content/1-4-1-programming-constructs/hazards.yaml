@@ -41,11 +41,9 @@ hazards:
         H1. topic-grape-seller-duck-warning in the npcs card is the
         pre-trigger warning. It is active only in room-grape-stall after
         duck-observed-grape and before duck-warning-heard, and its response
-        reads: "Do not reason with that duck. He repeats the same wrong ask
-        while demand does not match stock, and he has all morning to outlast
-        your argument. Behold a creature with no ear for eloquence and a
-        webbed foot made for stamping on yours. Walk away south, and leave
-        him to win an argument with no one." It sets
+        reads: "Behold a creature who will not hear reason. He has all
+        morning to outlast your argument, and a webbed foot made for
+        stamping on your toes. Walk away south and leave him to it." It sets
         duck-warning-heard, and every duck demand topic in the loop chain
         requires that flag, so the player reads the warning before the loop
         can start and before this hazard can fire.

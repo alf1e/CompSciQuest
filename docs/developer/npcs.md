@@ -49,7 +49,7 @@ and close with a next action. The one-takeaway rule is about the reply.
 | A1  | Tone and identity | Give the actor a distinct role, voice, motivation and relationship; record the approved tone mode, address form, one sample line and at most one recurring phrase. Cover-test failure is major.                             | Prefer opposing motivations.                                                                                                                    | Drift from the register or use more than one recurring phrase for one NPC.                                                              | N4                     |
 | A2  | Goal and payoff   | Give every non-default topic a clear goal and payoff; deliver its takeaway in character so the player can say why the exchange exists and what to do next.                                                                  | Offer a reachable next question after the takeaway.                                                                                             | Restate another topic, add no information, give away a quiz answer, or leave the goal implicit. Each is a major finding.                | T6, V4                 |
 | A3  | Relevance         | Answer the player's question or change the situation. The reply advances one topic. A sentence inside the reply may set up, illustrate or land the point. It does not have to carry a new fact on its own.                  | Add a fresh in-world detail that helps the player continue.                                                                                     | Restate another topic, give no new information, reveal a quiz answer, or add unrelated exposition.                                      | N9, A6                 |
-| A4  | Length            | Limit each reply to one takeaway. A reply may use two or three short sentences to set up, state and land that takeaway. Split the reply only when it has a second takeaway. Let the learner's comprehension set the length. | Cut padding, not explanation: give the concrete beat or example the learner needs to follow the point, and run the reply as long as that takes. | Write a wall of text or stack several topics or mechanics into one reply.                                                               | N8, A2, A6             |
+| A4  | Length            | Limit each reply to one takeaway. A reply may use two or three short sentences to set up, state and land that takeaway. Split the reply only when it has a second takeaway. Let the learner's comprehension set the length. | Cut padding, not explanation: give the concrete beat or example the learner needs to follow the point, and run the reply as long as that takes. | Write a wall of text or stack several topics or mechanics into one reply (a crammed response).                                          | N8, A2, A6             |
 | A5  | Comprehension     | Let a 12 year old reader restate the point, why it matters and the next action; use plain vocabulary before invented world terms. Never use parser-error phrasing.                                                          | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
 | A6  | Fallback value    | Give a default or catch-all reply a clue, reaction, useful next question or changed stance; repeats add information or change the response.                                                                                 | Change the character's stance when repetition is likely.                                                                                        | List lives, resets, progress costs, parser commands, save behaviour or revision-game framing.                                           | N9, T1                 |
 
@@ -72,6 +72,15 @@ each card's `authoring.conventions`
 >
 > **The school archivist (precise, gently theatrical):** "A trace table is a
 > ledger of the machine's reasoning, row by row. Shall I demonstrate?"
+
+**Crammed response patterns.** A reply that stacks several takeaways, opens with
+a non sequitur, invents an event the scene never staged, uses abstract jargon or
+unshown action, exposes engine or authoring state, misleads with its signpost,
+or ends on a cryptic flourish or restated prompt fails A3, A4, A5 or T6. The
+named patterns with verbatim non-examples are in
+[narrative-principles.md §Crammed and unclear responses (N9)](../content/narrative-principles.md#crammed-and-unclear-responses-n9).
+Item-description stacking is in
+[teachable-interactions.md §Teach to the guidance depth](../content/teachable-interactions.md#teach-to-the-guidance-depth).
 
 For the audience and shared tone rules, follow
 [narrative-principles.md](../content/narrative-principles.md).
@@ -120,7 +129,7 @@ which is a major finding.
 
 The profile is a design decision, not a writing one: it is pinned and approved
 before the dialogue brief is dispatched
-([design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2)).
+([design stages](../../.agents/skills/content-design/SKILL.md#design-stages-w1w2)).
 A writer implements the pinned profile in the `authoring:` fields; inventing a
 new motive, relationship or voice departs from the brief rather than revising
 it. The actor profile is the single authoring scaffold for dialogue: topics,
@@ -148,7 +157,7 @@ does not receive the intended line.
 | T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first selected topic that is not its default. An idle `talk-to` leaves it open ([§5](#5-conversation-nodes)). An authored `exit-node` ends only the node and the session survives. Engine expiry from a consumed non sticky pick closes the session. `isSticky: true` needs an explicit reason. Conversation ends on `bye`, on any room-changing `move-player` (a `go` command or a topic, hazard, quiz or puzzle effect) as leaving the room, when another actor is addressed, at the end of a quiz whose actor is the session actor, on engine node expiry, or on terminal status. A same-room `move-player` leaves the session open. There is no turn timeout. | `content-critic`, `npc-content`                            | A4                                                                                     |
 | T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in character default catch all topic the menu can select, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`.                                                                                                                                                                                                           | `npc-content`, `content-critic`                            | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
 | T5  | Topic overlap              | Keep topics that share a beat mutually exclusive with complementary `isActive` conditions. The authoring overlap proof still reports pairs whose match metadata overlaps, as a structural check rather than a runtime reachability rule ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
-| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that supplies the numbered menu label, with parentheses stripped, and `ConversationView.prompt` metadata through the selected topic's `topic-suggested` event. It is not rendered in the transcript. It advertises the subject of the topic in pupil vocabulary and never names an internal ID. It never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match.                                                                                                                        | `npc-content`, `content-critic`, V4 trace                  | A2                                                                                     |
+| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that supplies the numbered menu label, with parentheses stripped, and `ConversationView.prompt` metadata through the selected topic's `topic-suggested` event. It is not rendered in the transcript. It advertises the subject of the topic in pupil vocabulary and never names an internal ID. It never presupposes an event the room scene does not stage. It never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match.                                                           | `npc-content`, `content-critic`, V4 trace                  | A2                                                                                     |
 
 **Deprecated "ask me about X" nudges.** A conversation line of the form "ask me
 about X" is deprecated. The numbered menu already enumerates the available
@@ -574,6 +583,11 @@ cover evidence that the tables cannot carry alone.
   `npc-content` gate ([§10](#10-structural-validation-gates)); T5 has no
   same-input overlap.
 - Check the player takeaway for each key NPC beat against the card's reply and the cold-read restatement.
+- Check every dialogue reply for the named patterns in
+  [narrative-principles.md §Crammed and unclear responses (N9)](../content/narrative-principles.md#crammed-and-unclear-responses-n9):
+  crammed response, non sequitur opener, prompt/scene mismatch, blurred or
+  unshown teaching, engine or authoring vocabulary, misleading signpost, and
+  cryptic flourish or restated prompt.
 - Keep parser-error phrasing and one-takeaway discipline under A4/A5 and N4/N8.
 
 `content-critic` SHOULD note a cover-test pass that depends on one phrase rather
@@ -590,6 +604,9 @@ authoring constraints are not course knowledge; register and comic timing stay
 with `content-critic`. Teaching depth against the topic's **Teacher guidance**
 and the correction of garbled guidance are checked under `PCK-TEACH`
 ([Teachable interactions](../content/teachable-interactions.md#teachable-interactions)).
+Teaching density (one takeaway per surface) and duplication across surfaces are
+also checked under `PCK-TEACH`, with the item non-example in
+[teachable-interactions.md §Teach to the guidance depth](../content/teachable-interactions.md#teach-to-the-guidance-depth).
 
 **V4 — walkthrough audit for NPC beats.** Name the natural player wording for
 each key beat and check the recorded takeaway against the response.

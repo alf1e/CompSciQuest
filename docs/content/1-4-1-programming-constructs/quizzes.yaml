@@ -43,9 +43,7 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          One after another. Sequence goes down the list one line at a time,
-          and selection reads the condition before it picks a branch. You gave
-          me both plain, so that's the pair answered.
+          Sequence and selection stand answered. Both plain, both right.
     onFail:
       - kind: change-lives
         delta: -1
@@ -58,7 +56,7 @@ quizzes:
           mouth.
       - kind: message
         text: >-
-          One after another, and the order slipped somewhere. One life
+          Sequence and selection, and something slipped somewhere. One life
           lighter, and the lane puts you back in the market square. Read each
           question to the end before you answer, then come back to my counter
           and we'll run the early questions from the top.
@@ -138,8 +136,7 @@ quizzes:
       - kind: message
         text: >-
           Plain names, plain answers. Iteration, count and rogue value
-          stand answered. The loop closed on a value that did not belong,
-          and that is a clean close.
+          stand answered.
     onFail:
       - kind: change-lives
         delta: -1
@@ -204,8 +201,8 @@ quizzes:
         wanted entry. Count traces slipped by one at the start or the
         finish, or reset at the set number. Loop display traces that stop
         on a repeated entry, show the rogue value as normal, or reverse the
-        entry order. Fresh scenarios. The duck loop uses a crossed answer
-        that repeats. The grape loop uses entries from 1 to 40 with 99 as
+        entry order. Fresh scenarios. The duck loop uses an unchanged
+        answer that repeats. The grape loop uses entries from 1 to 40 with 99 as
         the abnormal entry. The sample count starts at 0 with four
         increments. The counted pass shows three normal entries of 45
         against a normal range of 0 to 100, then 250. None copies the peg
@@ -267,8 +264,8 @@ questions:
       condition, here whether the customer wants the loaf sliced. Sequence
       runs every line in turn with no choice, iteration repeats lines, and
       reverse order is only an order with no condition in it. Selection is
-      normally written with an if statement, or a switch such as case
-      select.
+      normally written with an if statement, or a switch statement with
+      cases where one matching case runs.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -343,7 +340,7 @@ questions:
   - id: q-rogue-final-1
     prompt: >-
       Rogue Value sets a loop on the desk and you watch it run. It keeps
-      asking the duck one question while the answer stays crossed, and it
+      asking the duck one question while his answer stays the same, and it
       would stop only when the answer changes. Which sentence states what
       iteration means in an algorithm?
     options:
@@ -355,10 +352,10 @@ questions:
     explanation: >-
       Iteration is the process of repeating instructions based on a
       condition, either for a set number of loops or until a condition is
-      met. The crossed answers meet the condition, so the question repeats.
-      You can rule out option 1, which is sequence with no repeat, option 3,
-      which is selection, and option 4, which names a count but leaves out
-      the repeat.
+      met. The answer stays the same, so the condition holds and the
+      question repeats. You can rule out option 1, which is sequence with
+      no repeat, option 3, which is selection, and option 4, which names a
+      count but leaves out the repeat.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -378,24 +375,23 @@ questions:
       whole numbers from 1 to 40, and it reads 12, 7 and 31 before it reads
       99, which ends the loop. Which entry is the rogue value?
     options:
-      - 12, a normal entry that keeps the loop going
-      - 7, the smallest normal entry
-      - 99, an abnormal entered value that terminates the loop
-      - The set number of entries the loop must read
+      - 12, the first normal entry the loop reads
+      - 7, the smallest normal entry in the list
+      - 99, the abnormal entry that ends the loop
+      - 31, the last normal entry before it ends
     correctOptionIds: [2]
     explanation: >-
       A rogue value is the value entered into a loop for it to terminate,
       and it must be a value which would not normally arise. Entries from 1
       to 40 are normal, so the loop keeps going, while 99 is outside that
-      set and ends it. Options 1 and 2 are only normal entries, and option
-      4 is a set count, the other way a loop can end.
+      set and ends it. Options 1, 2 and 4 are only normal entries, and
+      option 4 is the last normal entry, not an abnormal one.
     authoring:
       assessmentObjective: AO1
       difficulty: medium
       misconception: >-
-        Learners treat a normal input as the rogue value, or treat any
-        final or wanted input as rogue. Others confuse a rogue value with
-        a count that rises by one or with a set count of loop turns.
+        Learners treat a normal input as the rogue value, or treat the last
+        normal entry or any final or wanted input as rogue.
       spec: >-
         §1.4.1 Teacher guidance L1261. A rogue value is entered to
         terminate a loop and would not normally arise, with grade equals
@@ -431,9 +427,9 @@ questions:
 
   - id: q-rogue-final-4
     prompt: >-
-      You watch a counted pass show each normal entry as it goes. Normal
-      entries are whole numbers from 0 to 100, and the entries are 45, 45,
-      45, then 250. What does the pass show before it ends?
+      You watch a loop work through a list and show each normal entry as it
+      goes. Normal entries are whole numbers from 0 to 100, and the entries
+      are 45, 45, 45, then 250. What does the loop show before it ends?
     options:
       - 45 once, then it ends because the entry has not changed
       - 45 three times, then 250 shown as a normal entry
@@ -442,7 +438,7 @@ questions:
     correctOptionIds: [2]
     explanation: >-
       Each 45 is normal, so it is shown each time, and a repeated entry
-      alone does not end the pass. The entry 250 is outside the normal
+      alone does not end the loop. The entry 250 is outside the normal
       range from 0 to 100, so it is the rogue value that ends the loop
       without being shown. Option 1 ends too early, option 2 shows the
       rogue value as normal, and option 4 reverses the order.

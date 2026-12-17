@@ -126,27 +126,37 @@ topics:
     codeLocation: ''
     status: covered
     evidence: >-
-      Teaching — the three seller accounts teach sequence at
-      `topic-bread-seller-sequence-pass` in `room-bread-stall`, selection at
-      `topic-lemonade-seller-selection-pass` in `room-lemonade-stall` and the
-      crossed duck demand routine at `topic-grape-seller-duck-pass`, and
-      counted iteration at the grape samples and the three stall count
-      confirmations, with `item-sequence-recipe-card`, `item-selection-note`
-      and `item-iteration-card`. Rogue Value's formal topics
-      `topic-rogue-value-iteration`, `topic-rogue-value-count` and
-      `topic-rogue-value-meaning` consolidate iteration, `count = count + 1`
-      and rogue values as an abnormal value that ends a loop in
-      `room-back-street-hide`. Retrieval — `quiz-bread-early` (4 questions)
-      and `quiz-rogue-final` (4 questions), pass mark 3 of 4, score 1 each.
-      Application — five puzzles, score 1 each: `puzzle-bread-peg-order`,
-      `puzzle-lemonade-variation`, `puzzle-grape-sample-count`,
-      `puzzle-market-count-route` and `puzzle-rogue-handover`. Every quiz pass
-      and puzzle solve carries `complete-topic programming-constructs`.
-      Strand only: identifiers, subroutines, input/output as a wider strand,
-      string handling, mathematical and logical operations, local and global
-      variables and arrays up to two dimensions are not taught or claimed
-      here. `maxScore 7` is the natural total (puzzles 5, quizzes 2). The V4
-      trace records the path in walkthrough.md §7.
+      Teaching — the three single-takeaway seller chains open at the
+      refusal-account topics `topic-bread-seller-sequence-pass`,
+      `topic-lemonade-seller-selection-pass` and
+      `topic-grape-seller-duck-pass` in the three stall rooms. Sequence is
+      taught at `topic-bread-seller-sequence-rule` in `room-bread-stall`;
+      selection at `topic-lemonade-seller-selection-meaning`,
+      `topic-lemonade-seller-selection-mint` and
+      `topic-lemonade-seller-selection-forms` in `room-lemonade-stall`; the
+      repeated demand is seeded at `topic-grape-seller-duck-repeat`; and
+      counted iteration is seeded at the grape samples
+      (`topic-grape-seller-sample-one` to `sample-complete`) and the three
+      stall count confirmations, supported by the clue cards
+      `item-sequence-recipe-card`, `item-selection-note` and
+      `item-iteration-card`. Rogue Value's formal
+      topics `topic-rogue-value-iteration`,
+      `topic-rogue-value-iteration-forms`,
+      `topic-rogue-value-iteration-exit`, `topic-rogue-value-count` and
+      `topic-rogue-value-meaning` consolidate iteration, its forms and exit,
+      `count = count + 1` and rogue values as an abnormal value that ends a
+      loop in `room-back-street-hide`. Retrieval — `quiz-bread-early` (4
+      questions) and `quiz-rogue-final` (4 questions), pass mark 3 of 4,
+      score 1 each. Application — five puzzles, score 1 each:
+      `puzzle-bread-peg-order`, `puzzle-lemonade-variation`,
+      `puzzle-grape-sample-count`, `puzzle-market-count-route` and
+      `puzzle-rogue-handover`. Every quiz pass and puzzle solve carries
+      `complete-topic programming-constructs`. Strand only: identifiers,
+      subroutines, input/output as a wider strand, string handling,
+      mathematical and logical operations, local and global variables and
+      arrays up to two dimensions are not taught or claimed here.
+      `maxScore 7` is the natural total (puzzles 5, quizzes 2). The V4 trace
+      records the path in walkthrough.md §7.
     roomIds:
       [
         room-vine-archway,

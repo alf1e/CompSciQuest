@@ -26,6 +26,7 @@ The brief must name:
 - the rule IDs in scope and the contract docs to read;
 - the spec sections or topic IDs in scope;
 - whether the interaction and coverage graphs are available and whether the walkthrough trace is supplied.
+- **IMPORTANT:** The calling agent can constrain your focus to a given part of the game only. They may not tell you to ignore findings related to other constraints, such as no new nodes or quest elements. If the content requires it, then the agents need to do it.
 
 The editor runs `content:validate` before dispatch. A passing validator is a precondition, not a substitute for this review. If a required input is missing, record a finding and run every check the available material supports. Do not guess.
 
@@ -61,7 +62,7 @@ A repeated minor across the card set becomes a major. A finding that cannot be v
 
 1. Build the card inventory: path, kind, pass, status, entry IDs, `authoring:` fields and every referenced ID.
 2. Run the graphify checks in §6 and record what was used.
-3. Apply C2 (voice, sentence clarity and the punctuation ban) to every player-facing passage; scene comprehension and intent fidelity are referrals to `narrative-reviewer`.
+3. Apply C2 (voice, sentence clarity and the punctuation ban) to every player-facing passage, and the named response patterns in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9) to every dialogue reply and item description; scene comprehension and intent fidelity are referrals to `narrative-reviewer`.
 4. Apply C1–C9 to every card. Apply C10 only on the final pass.
 5. Confirm every graph lead in the cards.
 6. Write the header, findings, referrals and verdict.
@@ -128,13 +129,13 @@ Apply every rule that owns the card kind, cited by ID.
 | Hints | `docs/developer/hints.md` | H2/H2a/H3, P6, N4 |
 | All cards | `docs/developer/shared-rules.md`, `docs/developer/content-toolchain.md` | Shared unions, D1–D5, V1 |
 
-For A3, A4 and N9, review the reply or short passage as a whole. A setup sentence is allowed. Do not require every sentence to carry a new fact or a separate takeaway. Flag a reply that has no clear point, not a sentence that supports the point.
+For A3, A4 and N9, review the reply or short passage as a whole. A setup sentence is allowed. Do not require every sentence to carry a new fact or a separate takeaway. Flag a reply that has no clear point, not a sentence that supports the point. Apply the named dialogue patterns in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9) under their owning A or T rules, including crammed responses, non sequitur openers, prompt/scene mismatches, blurred or unshown teaching, engine or authoring vocabulary, misleading signposts, and cryptic flourishes or restated prompts.
 
 ### C2 — Voice and sentence readability
 
 Apply the prime directive's clarity rule in `docs/content/narrative-principles.md` §Prime directive one sentence at a time: clarity wins over brevity, so compressed or ambiguous wording loses to plain phrasing. The voice is second person present; failures, defaults and hints stay in voice; no line uses parser-error phrasing (N4, A5, T1).
 
-Apply N9 and the prime directive's punctuation ban: no semicolons, dashes or em dashes in player-facing prose. Apply the "Flair before the fact" and "Presence, not labels" patterns in `docs/content/pattern-log.md`. A sentence that needs a second reading is at least a major finding.
+Apply N9 and the prime directive's punctuation ban: no semicolons, dashes or em dashes in player-facing prose. Apply the "Flair before the fact" and "Presence, not labels" patterns in `docs/content/pattern-log.md`. Apply the named response patterns and non-examples in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9): crammed response, non sequitur opener, prompt/scene mismatch, blurred or unshown teaching, engine or authoring vocabulary, misleading signpost, and cryptic flourish or restated prompt. Check item text for stacked teaching points under `docs/content/teachable-interactions.md` §Teach to the guidance depth. Name the pattern in the finding. A sentence that needs a second reading is at least a major finding.
 
 C2 does not judge whether the reader can follow the scene, the stakes or the next step after one reading; `narrative-reviewer` owns that (`NR2`), as it owns intent fidelity (`NR1`). Where the whole issue is scene-level comprehension, record a referral, not a finding.
 
@@ -286,7 +287,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 - The header names the pass, the number of cards, the checks run and not run, and which graphs were used.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - C1–C9 were applied to every card; C10 was applied when the brief supplied the whole card set and the trace.
-- C2's voice, sentence-clarity and punctuation checks were applied to every player-facing passage and recorded.
+- C2's voice, sentence-clarity and punctuation checks were applied to every player-facing passage and recorded, including the named response patterns in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9) for every dialogue reply and item description.
 - The N10 check covered every field listed in C3.
 - Every finding uses the exact format and cites a rule ID and an entry ID where one applies.
 - Cross-card factual contradictions were recorded as referrals, not C8 findings.
@@ -306,17 +307,17 @@ Work through these questions for every card in scope. They prompt C1–C10 in §
 
 ### Q1. Does every sentence stay in voice and pass one reading? (C2)
 
-Apply the prime directive one sentence at a time: second person present, plain phrasing over compressed or ambiguous wording, no semicolons, dashes or em dashes in player prose, no parser-error phrasing. One flair beat before the fact, presence not labels. A sentence that needs a second reading is at least major. Scene-level comprehension ("the reader cannot follow the story, stakes or next step") is a referral to `narrative-reviewer`, not a C2 finding.
+Apply the prime directive one sentence at a time: second person present, plain phrasing over compressed or ambiguous wording, no semicolons, dashes or em dashes in player prose, no parser-error phrasing. One flair beat before the fact, presence not labels. A sentence that needs a second reading is at least major. Also flag engine or authoring vocabulary in dialogue, restated prompts and cryptic flourishes; the named patterns and non-examples are in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9). Scene-level comprehension ("the reader cannot follow the story, stakes or next step") is a referral to `narrative-reviewer`, not a C2 finding.
 
 - **Example:** `room-arrival` in `docs/content/entry-interface/rooms.yaml` opens with one concrete beat, "One paper finger taps the mark.", then gives the guidance bullets. Flair first, fact immediately after, nothing compressed.
 - **Non-example:** The pattern-log non-example "It offers an east route, not a door." The contrast does all the work and the sentence stays flat (`docs/content/pattern-log.md`, "Flair before the fact"). Flag flat contrast constructions of this shape under C2, quoting the sentence.
 
 ### Q2. Does the passage do its kind job, judged whole? (C1, C5)
 
-Apply every rule that owns the card kind, cited by ID. For A3, A4 and N9, review the reply as a whole: a setup sentence is allowed, so flag a reply with no clear point or with two takeaways, not a sentence that supports the point. Check the authoring fields the kind requires are present, and that no hint, reply or item text reveals an answer before selection.
+Apply every rule that owns the card kind, cited by ID. For A3, A4 and N9, review the reply as a whole: a setup sentence is allowed, so flag a reply with no clear point or with two takeaways, not a sentence that supports the point. Apply the named dialogue patterns in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9): crammed response, non sequitur opener, prompt/scene mismatch, blurred or unshown teaching, engine or authoring vocabulary, misleading signpost, and cryptic flourish or restated prompt. Check the authoring fields the kind requires are present, and that no hint, reply or item text reveals an answer before selection.
 
 - **Example:** `q-or-01` in `docs/content/1-6-logical-operators/quizzes.yaml` carries its full authoring set: `assessmentObjective: AO1`, `difficulty: easy`, and a recorded misconception, "Learners let the 0 input veto the row". One question, one demand, fields auditable.
-- **Non-example pattern to flag:** a reply carrying two takeaways, a hint that reveals the answer, or a required authoring field (misconception, difficulty, clues, telegraph) missing where the kind requires it. Quote the passage and name the missing field or second takeaway.
+- **Non-example pattern to flag:** a crammed response carrying two or more takeaways (the recorded Market Lane `topic-lemonade-seller-selection-pass` non-example stacks mint state, selection, condition, the if and switch forms, the duck account and a signpost), a non sequitur opener, a prompt/scene mismatch, engine or authoring vocabulary in dialogue, a misleading signpost, a cryptic flourish or restated prompt, a hint that reveals the answer, or a required authoring field (misconception, difficulty, clues, telegraph) missing where the kind requires it. The full non-examples are in `docs/content/narrative-principles.md` §Crammed and unclear responses (N9). Quote the passage and name the pattern, missing field or second takeaway.
 
 ### Q3. Can the player act fairly before they are tested? (C4)
 

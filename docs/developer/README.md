@@ -35,7 +35,7 @@ and writing rules.
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [content-toolchain.md](content-toolchain.md)       | YAML authoring format, review labels, D/V1 rules, scaffolds, Zod shapes, validator, generator, committed generated TypeScript and the derived interaction graph. |
 | [coverage-rules.md](coverage-rules.md)             | Coverage rules: topic registration (P1), the three-beat rule (P2), evidence before `covered`, and `spec-topics.yaml` as the coverage authority.                  |
-| [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer skill, contract document, cross-cutting rules — and the templates for the first two.                                |
+| [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer skill, contract document, cross-cutting rules — editor workflow skills, and the templates for the first two.        |
 | [quests.md](quests.md)                             | Quest card contract (draft): area quest, group, chain and step shape, narrative fields, references, renderer and the `quest-content` gate.                       |
 
 ## Subsystems
@@ -57,14 +57,17 @@ and writing rules.
   cross-content guidance on puzzle fairness, clue access, hints, combat
   readability, failure and playtest difficulty.
 - [narrative-principles.md](../content/narrative-principles.md) owns
-  readability, register and tonal modes.
+  readability, including the named response non-examples, register and tonal
+  modes.
 - [teachable-interactions.md](../content/teachable-interactions.md) owns how a
-  reply, item text, quiz explanation or hint teaches a topic point.
+  reply, item text, quiz explanation or hint teaches a topic point, including
+  one-takeaway teaching density across the chain.
 - [pattern-log.md](../content/pattern-log.md) records prose patterns and their
   status.
 - [walkthrough.md](../content/walkthrough.md) — V4 trace: chosen path, gates and
   reachability.
-- `docs/content/topics/<section>.md` — zone design for areas with no cards.
+- `docs/content/topics/<section>.md` — zone design until the area's quests
+  card is fleshed out at Pass 2.
 - `docs/content/spec-topics.yaml` — the coverage authority
   ([coverage-rules.md](coverage-rules.md)); the coverage graph built from
   `docs/` is the derived evidence view.
