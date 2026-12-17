@@ -74,6 +74,27 @@ function emitOwnership(context: Context, entry: Data, id: string): void {
   addLink(context, owner, id, 'holds', { initialRoom: owner });
 }
 
+function bareUseReadFlags(use: Data): readonly string[] {
+  const reads: string[] = [];
+  const requires = list(use['requires']);
+  for (const flag of requires) {
+    if (typeof flag === 'string') reads.push(flag);
+  }
+  const condition = use['condition'];
+  if (!isRecord(condition)) return reads;
+  for (const key of ['all', 'none', 'reset'] as const) {
+    const flags = list(condition[key]);
+    for (const flag of flags) {
+      if (typeof flag === 'string') reads.push(flag);
+    }
+  }
+  const entries = list(condition['rows']);
+  for (const entry of entries) {
+    if (isRecord(entry)) reads.push(asText(entry['flag']));
+  }
+  return reads;
+}
+
 function emitUseEdges(
   context: Context,
   id: string,
@@ -82,15 +103,46 @@ function emitUseEdges(
   for (const use of uses) {
     if (!isRecord(use)) continue;
     const targetId = asText(use['targetId']);
-    addLink(context, id, targetId, 'acts-on', {
-      targetId,
-      roomId: asText(use['roomId']),
-      requires: list(use['requires']),
-      effects: list(use['effects']),
-    });
+    const roomId = asText(use['roomId']);
+    if (targetId.length > 0) {
+      addLink(context, id, targetId, 'acts-on', {
+        targetId,
+        roomId,
+        requires: list(use['requires']),
+        effects: list(use['effects']),
+      });
+    } else {
+      // A bare row has no target, so it draws no acts-on edge. Its plain
+      // requires and condition reads become requires-flag edges instead.
+      for (const flag of bareUseReadFlags(use)) {
+        addLink(context, id, flag, 'requires-flag', { flag, roomId });
+      }
+    }
     const effects = list(use['effects']);
     for (const effect of effects) {
       if (isRecord(effect)) linksForEffect(context, id, effect);
+    }
+  }
+}
+
+// A take claim row is declared on the taken item and has no target, so it
+// draws no acts-on edge. Its claim effect emits a sets-flag edge from the
+// taken item, with the row room carried in the edge metadata.
+function emitTakeEdges(
+  context: Context,
+  id: string,
+  takes: readonly unknown[],
+): void {
+  for (const take of takes) {
+    if (!isRecord(take)) continue;
+    const roomId = asText(take['roomId']);
+    const effects = list(take['effects']);
+    for (const effect of effects) {
+      if (!isRecord(effect)) continue;
+      linksForEffect(context, id, effect);
+      if (asText(effect['kind']) === 'set-flag') {
+        addLink(context, id, asText(effect['flag']), 'sets-flag', { roomId });
+      }
     }
   }
 }
@@ -145,6 +197,7 @@ export function emitItemEdges(context: Context): void {
     emitOwnership(context, entry, id);
     emitUseEdges(context, id, list(entry['targetedUses']));
     emitPutEdges(context, id, list(entry['targetedPuts']));
+    emitTakeEdges(context, id, list(entry['targetedTakes']));
     emitUnlockedByEdges(context, id, list(entry['unlockedBy']));
   }
 }

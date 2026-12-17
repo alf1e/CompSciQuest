@@ -1,6 +1,6 @@
 // Computed-style probes for the dark transcript emphasis regression. The app
 // owns every value; these helpers only read what the running DOM computes.
-import { type Page } from 'playwright/test';
+import { expect, type Locator, type Page } from 'playwright/test';
 
 export interface ReadingStyles {
   readonly theme: string | undefined;
@@ -122,6 +122,19 @@ export interface HelpStyles {
   readonly line: string;
   readonly linkColour: string;
   readonly linkLine: string;
+}
+
+// A bold-only entity span: bold weight, no italic, no underline, and the
+// pinned prose colour. Scenery keeps Markdown bold after the entity-marker
+// migration, so this is the probe for SM-RT-07/D3 in both themes.
+export async function expectBoldOnly(
+  locator: Locator,
+  colour: string,
+): Promise<void> {
+  await expect(locator).toHaveCSS('font-weight', '700');
+  await expect(locator).toHaveCSS('font-style', 'normal');
+  await expect(locator).toHaveCSS('text-decoration-line', 'none');
+  await expect(locator).toHaveCSS('color', colour);
 }
 
 export async function helpStyles(page: Page): Promise<HelpStyles> {

@@ -14,8 +14,6 @@ export {
   createNpcTopicResolver,
   handleConversationTopic,
   handleIdleTopic,
+  shouldRefuseAbsentActorBeforeOpen,
 } from './conversation-flow/TopicResponse';
-export {
-  hasHandledNpcTurn,
-  isLeavingRoom,
-} from './conversation-flow/TurnClassification';
+export { hasHandledNpcTurn } from './conversation-flow/TurnClassification';

@@ -2,10 +2,12 @@
 // runtime session owns the speaker; actor states keep only authored
 // presentation. This module assembles events around the session transitions.
 import type { GameEvent } from '../../events/GameEvent';
+import type { GameState } from '../../GameState';
 import type { TurnContext } from '../../TurnContext';
 import type { NpcDependencies } from '../NpcDependencies';
 import {
   applyAll,
+  closeConversation,
   conversationOf,
   mutableNpc,
   setConversation,
@@ -35,8 +37,20 @@ export function endConversation(
   events: GameEvent[],
 ): void {
   if (conversationOf(context.state)?.actorId !== actorId) return;
-  setConversation(context.state, undefined);
-  events.push({ type: 'conversation-ended', actorId, reason });
+  const ended = closeConversation(context.state, reason);
+  if (ended !== undefined) events.push(ended);
+}
+
+// A room move ends the open session as leaving the room (npcs.md T3, §4
+// step 4), unless the destination is the room already occupied.
+export function leftRoomEvents(
+  state: GameState,
+  fromRoomId: string,
+  toRoomId: string,
+): readonly GameEvent[] {
+  if (fromRoomId === toRoomId) return [];
+  const ended = closeConversation(state, 'left the room');
+  return ended === undefined ? [] : [ended];
 }
 
 // A consumed non sticky pick exits its node and closes the session. An
@@ -50,6 +64,5 @@ export function expireNode(
   const npc = mutableNpc(context.state, actorId);
   if (npc?.activeNodeId === undefined) return;
   applyAll([{ kind: 'exit-node', actorId }], dependencies.applier, events);
-  setConversation(context.state, undefined);
-  events.push({ type: 'conversation-ended', actorId, reason: 'node expired' });
+  endConversation(context, actorId, 'node expired', events);
 }

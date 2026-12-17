@@ -7,6 +7,14 @@ export type Effect =
       readonly flag: string;
       readonly value: boolean;
     }
+  // Applies a group take claim atomically: sets the flag and records that the
+  // item claimed the group in the room, replacing the handler's group set-flag.
+  | {
+      readonly kind: 'claim-group-take';
+      readonly flag: string;
+      readonly itemId: string;
+      readonly roomId: string;
+    }
   | {
       readonly kind: 'message';
       readonly text: string;

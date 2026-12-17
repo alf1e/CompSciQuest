@@ -27,7 +27,7 @@ reading list applies.
   `topicId` is set; at least two `authoring.clues` per puzzle with the room or
   NPC text where each appears; every `topicId` declared in
   `docs/content/spec-topics.yaml`. No `todo` placeholder and no stub.
-- **Playable.** Expand clue and response prose to full N6/N7 depth without
+- **Playable.** Rewrite clue and response prose to full N6/N7 depth without
   changing IDs, flags, dependency edges or coverage; prose references only
   ancestor plot points.
 - **Enrichment.** Room and item detail only: no new flags, puzzles, topic

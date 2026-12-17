@@ -34,6 +34,19 @@ function headerFor(areaId: string): string {
   return `Area: ${area.name}`;
 }
 
+// Restore refreshes each progress row's maxScore from the bundle: the sum of
+// maxScore over the spec topics mapped to the area (SaveManager restore,
+// storage-schema §7). Derive the expectation the same way instead of pinning
+// a budget that authored content can change.
+function authoredAreaMaxScore(areaId: string): number {
+  const area = authoredArea(areaId);
+  return specTopics
+    .filter((topic) =>
+      topic.roomIds.some((roomId) => area.roomIds.includes(roomId)),
+    )
+    .reduce((sum, topic) => sum + topic.maxScore, 0);
+}
+
 function consoleErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (message) => {
@@ -97,7 +110,7 @@ async function submit(page: Page, raw: string): Promise<void> {
   ).toBeVisible();
 }
 
-// Six authored areas in one valid v1 save: only the current one may render.
+// Progress rows for six areas in one valid v1 save; only the current renders.
 // Scores/totals are deliberately distinct so a stale card cannot pass by
 // coincidence with the current card.
 const PROGRESS = [
@@ -141,7 +154,9 @@ const PROGRESS = [
     areaId: 'area-1-6-logical-operators',
     roomIds: ['room-entrance-hall'],
     earnedScore: 5,
-    maxScore: 19,
+    // Bundle budget is 20 today; restore refreshes this input from the
+    // bundle regardless, and expectations below derive it the same way.
+    maxScore: 20,
     completedTopics: ['logical-operators'],
   },
 ] as const;
@@ -216,7 +231,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
     page,
     boole.id,
     5,
-    19,
+    authoredAreaMaxScore(boole.id),
     boole.roomIds.length,
     TOTAL_SCORE,
   );
@@ -242,7 +257,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
     page,
     boole.id,
     5,
-    19,
+    authoredAreaMaxScore(boole.id),
     boole.roomIds.length,
     TOTAL_SCORE,
   );
@@ -282,7 +297,7 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across five areas keeps only the cur
     page,
     switchyard.id,
     0,
-    24,
+    authoredAreaMaxScore(switchyard.id),
     switchyard.roomIds.length,
     0,
   );
@@ -290,7 +305,8 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across five areas keeps only the cur
   await submit(page, 'west');
   await expectCurrentCard(page, dome.id, 0, 0, dome.roomIds.length, 0);
   await submit(page, 'west');
-  // The return crossing resets lives to the area value of 3 (Group 9).
+  // No lives were lost on this walk, and crossing into the hub restores
+  // none: lives restore on area completion only (§3.2, issue-62).
   await expectCurrentCard(page, hub.id, 0, 0, hub.roomIds.length, 0);
 
   await submit(page, 'north');

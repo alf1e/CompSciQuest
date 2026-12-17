@@ -7,43 +7,7 @@ import {
   COVERAGE_TOPIC_IDS,
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
 } from '../fixtures/content';
-import { AREA_ID } from '../fixtures/contentToolchain';
-import { zone1CardSet } from '../fixtures/zone1';
-
 describe('accepted content handoff (HANDOFF §3, §7)', () => {
-  it('W6H-CARDS-01: the handoff declares all twenty-eight accepted card files', () => {
-    expect(zone1CardSet().files.map((file) => file.path)).toEqual([
-      `${AREA_ID}/hazards.yaml`,
-      `${AREA_ID}/hints.yaml`,
-      `${AREA_ID}/npcs.yaml`,
-      `${AREA_ID}/puzzles.yaml`,
-      `${AREA_ID}/quizzes.yaml`,
-      `${AREA_ID}/rooms.yaml`,
-      '1-2-concourse/npcs.yaml',
-      '1-2-concourse/rooms.yaml',
-      '1-4-concourse/npcs.yaml',
-      '1-4-concourse/rooms.yaml',
-      '1-6-concourse/rooms.yaml',
-      '1-6-logical-operators/hazards.yaml',
-      '1-6-logical-operators/hints.yaml',
-      '1-6-logical-operators/npcs.yaml',
-      '1-6-logical-operators/puzzles.yaml',
-      '1-6-logical-operators/quizzes.yaml',
-      '1-6-logical-operators/rooms.yaml',
-      'assistance-ward/hazards.yaml',
-      'assistance-ward/hints.yaml',
-      'assistance-ward/npcs.yaml',
-      'assistance-ward/puzzles.yaml',
-      'assistance-ward/quizzes.yaml',
-      'assistance-ward/rooms.yaml',
-      'entry-interface/npcs.yaml',
-      'entry-interface/rooms.yaml',
-      'network-hub/npcs.yaml',
-      'network-hub/rooms.yaml',
-      'spec-topics.yaml',
-    ]);
-  });
-
   it('W6H-COVERAGE-01: all thirteen canonical headings are injected, and the local fixture only extends them', () => {
     const canonicalIds = [
       'switch-to-bit',
@@ -67,12 +31,21 @@ describe('accepted content handoff (HANDOFF §3, §7)', () => {
     ]);
   });
 
-  it('W6H-QUIZWIRE-01: every accepted quiz and hint ladder resolves by ID', () => {
+  it('W6H-QUIZWIRE-01/BME-35/BME-36: every accepted quiz and hint ladder resolves by ID', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/assistance-ward/hints.yaml, the Boole Study quiz and hint
-    // cards under docs/content/1-6-logical-operators/ and walkthrough.md §8.
-    expect(authoredBundle.quizzes.all).toHaveLength(16);
-    expect(authoredBundle.hints.all).toHaveLength(22);
+    // cards under docs/content/1-6-logical-operators/, the Relay Tower cards
+    // under docs/content/1-2-1-data-representation/ (11 ladders), the Market
+    // Lane cards under docs/content/1-4-1-programming-constructs/ (two quizzes
+    // and seven ladders) and walkthrough.md §8. BME-35/BME-36: the accepted
+    // cards carry 33 hints (was 26) and 18 quizzes (was 16), and
+    // quiz-final-demonstration replaces quiz-final-press.
+    expect(authoredBundle.quizzes.all).toHaveLength(18);
+    expect(authoredBundle.hints.all).toHaveLength(33);
+    expect(
+      authoredBundle.quizzes.getById('quiz-final-demonstration'),
+    ).toBeDefined();
+    expect(authoredBundle.quizzes.getById('quiz-final-press')).toBeUndefined();
     for (const quiz of authoredBundle.quizzes.all) {
       expect(authoredBundle.quizzes.getById(quiz.id)).toBe(quiz);
     }

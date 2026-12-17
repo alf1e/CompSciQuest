@@ -24,49 +24,35 @@
       },
       "room-relay-hall": {
         "inventory": [
-          "item-comic-sans-cartridge",
-          "item-compliance-notice",
-          "item-boolean-type-tag",
-          "item-switch-housing",
           "item-bin-rack",
           "item-type-legend",
-          "item-carry-token",
-          "item-superposition-duck"
+          "item-compliance-notice",
+          "item-comic-sans-cartridge",
+          "item-bit-pocket"
         ]
       },
       "room-counting-deck": {
-        "inventory": [
-          "item-integer-type-tag",
-          "item-carry-lamp",
-          "item-tally-rod"
-        ]
+        "inventory": ["item-carry-lamp", "item-tally-rod"]
       },
       "room-mark-racks": {
         "inventory": [
-          "item-character-code-slip",
-          "item-colour-code-chip",
-          "item-glyph-tile",
           "item-stamp-pad",
+          "item-glyph-tile",
           "item-mosaic-frame",
-          "item-mark-file",
+          "item-capacity-rule",
           "item-ascii-sheet",
-          "item-spare-tile",
-          "item-capacity-rule"
+          "item-spare-tile"
         ]
       },
       "room-signal-vault": {
         "inventory": [
-          "item-capacity-comparison-slip",
-          "item-depth-comparison-card",
           "item-tone-wedge",
           "item-sound-bench",
-          "item-capacity-ladder",
-          "item-signal-ledger"
+          "item-capacity-ladder"
         ]
       },
       "room-archive-loft": {
         "inventory": [
-          "item-ratio-measure",
           "item-bale-cord",
           "item-bale-press",
           "item-rejected-bales"
@@ -81,6 +67,53 @@
           "item-section-slate",
           "item-dark-sockets"
         ]
+      },
+      "room-vine-archway": {
+        "inventory": []
+      },
+      "room-bread-stall": {
+        "inventory": [
+          "item-bread-duck-prints",
+          "item-dough-peg",
+          "item-oven-peg",
+          "item-cart-peg",
+          "item-loaf-paddle",
+          "item-bread-oven",
+          "item-dough-trough",
+          "item-loaf-shelf",
+          "item-delivery-cart",
+          "item-flour-sacks",
+          "item-sequence-recipe-card"
+        ]
+      },
+      "room-lemonade-stall": {
+        "inventory": [
+          "item-lemonade-duck-prints",
+          "item-mint-bunch",
+          "item-lemon-crate",
+          "item-plain-jug",
+          "item-mint-jug",
+          "item-lemonade-counter",
+          "item-vinegar-crates",
+          "item-selection-note"
+        ]
+      },
+      "room-grape-stall": {
+        "inventory": [
+          "item-vine-bunch",
+          "item-sample-grapes",
+          "item-grape-vine",
+          "item-grape-duck-prints",
+          "item-vine-curtain",
+          "item-boot-prints",
+          "item-iteration-card"
+        ]
+      },
+      "room-back-street-hide": {
+        "inventory": []
+      },
+      "room-market-cabinet": {
+        "inventory": ["item-market-cabinet"]
       },
       "room-1-4-concourse": {
         "inventory": [
@@ -138,8 +171,8 @@
           "item-portrait-or",
           "item-frame-and",
           "item-frame-or",
-          "item-sigil-dot",
-          "item-sigil-plus"
+          "item-sigil-case-and",
+          "item-sigil-case-or"
         ]
       },
       "room-pantry": {
@@ -166,9 +199,12 @@
           "item-frame-xor",
           "item-frame-not",
           "item-row-note",
-          "item-sigil-negation",
-          "item-sigil-xor"
+          "item-sigil-case-not",
+          "item-sigil-case-xor"
         ]
+      },
+      "room-upper-landing": {
+        "inventory": ["item-upper-landing-bedroom-door"]
       },
       "room-notation-cabinet": {
         "inventory": [
@@ -223,11 +259,29 @@
           "item-tenancy-agreement"
         ]
       },
+      "item-bit-pocket": {
+        "inventory": ["item-superposition-duck"]
+      },
+      "item-market-cabinet": {
+        "inventory": ["item-wax-grapes", "item-taxidermy-duck"]
+      },
       "item-ornament-box": {
         "inventory": ["item-wooden-goose"]
       },
       "item-prompt-press": {
         "inventory": ["item-boole-system-prompt"]
+      },
+      "item-sigil-case-and": {
+        "inventory": ["item-sigil-dot"]
+      },
+      "item-sigil-case-or": {
+        "inventory": ["item-sigil-plus"]
+      },
+      "item-sigil-case-not": {
+        "inventory": ["item-sigil-negation"]
+      },
+      "item-sigil-case-xor": {
+        "inventory": ["item-sigil-xor"]
       },
       "item-assistance-practice-cabinet": {
         "inventory": ["item-assistance-practice-key", "item-duck-clive"]
@@ -284,6 +338,36 @@
       },
       "npc-predecessor": {
         "stateId": "actorstate-predecessor-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-bread-seller": {
+        "stateId": "actorstate-bread-seller-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-lemonade-seller": {
+        "stateId": "actorstate-lemonade-seller-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-grape-seller": {
+        "stateId": "actorstate-grape-seller-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-rogue-value": {
+        "stateId": "actorstate-rogue-value-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-market-duck": {
+        "stateId": "actorstate-market-duck-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}

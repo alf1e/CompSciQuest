@@ -1,11 +1,18 @@
 // Red-first tests for targeted-put runtime resolution (matrix rows TP-RES-01
 // to TP-RES-23; targeted-puts plan §2.2-§2.4, application-and-ui.md §5.1/§5.2).
+// TP-RES-02/03 were removed when the code-owned put table retired: both
+// used that table's AND-portrait row as their only exemplar, and the frame
+// cards own the portrait puts through targetedPuts. putInteraction reads
+// card rows directly with no injection seam, and the table ranking tiers
+// are deleted, not untested (application-and-ui.md §5.2 ranking is now card
+// specific, then card wildcard). A fake table row would invent a producer,
+// so TP-RES-01 keeps the observable specific-beats-wildcard precedence
+// intent. TP-RES-01 remains.
 // Card rows are authored on synthetic target cards and driven through the real
 // put resolution and the real put handler. Every collaborator is injected: no
 // authored YAML, real storage, clock, Math.random, network or file system.
 import { describe, expect, it } from 'vitest';
 import { putInteraction } from '../../src/core/commands/InteractionRules';
-import { PUT_INTERACTIONS } from '../../src/core/commands/interactionTables';
 import { CARRYING_PUT_REFUSAL } from '../../src/core/commands/verbs/index';
 import type { Effect } from '../../src/core/effects/Effect';
 import { ENTRANCE_HALL_ID, SERVANTS_HALL_ID } from '../fixtures/rubbishChute';
@@ -40,13 +47,6 @@ import {
   transferEffect,
   type PutScene,
 } from '../fixtures/targetedPuts';
-
-// A table specific put row that survives the chute migration, plus its target
-// (an item, not scenery) and its room.
-const TABLE_ROOM_ID = SERVANTS_HALL_ID;
-const TABLE_ITEM_ID = 'item-portrait-and';
-const TABLE_TARGET_ID = 'item-frame-and';
-const TABLE_ITEM_LINE = 'The portrait speaks for itself.';
 
 function resolveOutcome(
   scene: PutScene,
@@ -89,104 +89,6 @@ describe('targeted put resolution (TP-RES-01 to TP-RES-23)', () => {
     expect(outcome.effects).toContainEqual(flagEffect(SPECIFIC_FLAG));
     expect(outcome.effects).not.toContainEqual(flagEffect(WILDCARD_FLAG));
     expect(messageTexts(outcome.effects)).toEqual([SPECIFIC_TEXT]);
-  });
-
-  it('TP-RES-02: a table specific row beats a card wildcard row', () => {
-    // The chute's cartridge row moved to the chute card (TP-MIG-02), so this
-    // uses a table specific put row that still exists: the AND portrait in
-    // its frame. The target is an item, not scenery.
-    const tableRow = PUT_INTERACTIONS.find(
-      (row) => row.itemId === TABLE_ITEM_ID && row.targetId === TABLE_TARGET_ID,
-    );
-    expect(
-      tableRow,
-      'the portrait put row must still exist in PUT_INTERACTIONS',
-    ).toBeDefined();
-    if (tableRow === undefined) throw new Error('unreachable after assertion');
-    expect(tableRow.speaksItemText).toBe(true);
-    // Both rows must be room-scoped to the scene room to be candidates: the
-    // card wildcard row is authored on the scene room, not putRow's default.
-    const target = targetItem(
-      [
-        putRow({
-          roomId: TABLE_ROOM_ID,
-          effects: [flagEffect(WILDCARD_FLAG)],
-          text: WILDCARD_TEXT,
-        }),
-      ],
-      { id: TABLE_TARGET_ID },
-    );
-    const scene = putScene({
-      target,
-      items: [putItem({ id: TABLE_ITEM_ID, description: TABLE_ITEM_LINE })],
-      inventory: [TABLE_ITEM_ID],
-      roomId: TABLE_ROOM_ID,
-      roomInventory: { [TABLE_ROOM_ID]: [TABLE_TARGET_ID] },
-    });
-
-    const outcome = resolveOutcome(scene, TABLE_ITEM_ID, TABLE_TARGET_ID);
-
-    // The table row's own flag and the put item's card line, with no expanded
-    // removal: the exact effects are derived from the row, never copied.
-    const expectedEffects: Effect[] = [
-      ...tableRow.flags.map((flag) => flagEffect(flag)),
-      ...(tableRow.effects ?? []),
-      messageEffect(TABLE_ITEM_LINE),
-    ];
-    expect(outcome.matched).toBe(true);
-    expect(outcome.isDestructive).toBe(false);
-    expect(outcome.effects).toEqual(expectedEffects);
-    expect(
-      outcome.effects.filter((effect) => effect.kind === 'remove-item'),
-    ).toEqual([]);
-    expect(outcome.effects).not.toContainEqual(flagEffect(WILDCARD_FLAG));
-    expect(messageTexts(outcome.effects)).not.toContain(WILDCARD_TEXT);
-  });
-
-  it('TP-RES-03: a card specific row beats a table specific row for the same item', () => {
-    // The chute's table rows migrated to the card (TP-MIG-02), so the table
-    // competitor is the surviving portrait row in its frame.
-    const tableRow = PUT_INTERACTIONS.find(
-      (row) => row.itemId === TABLE_ITEM_ID && row.targetId === TABLE_TARGET_ID,
-    );
-    expect(
-      tableRow,
-      'the portrait put row must still exist in PUT_INTERACTIONS',
-    ).toBeDefined();
-    if (tableRow === undefined) throw new Error('unreachable after assertion');
-    const tableFlag = tableRow.flags[0];
-    if (tableFlag === undefined) {
-      throw new Error('the portrait row must carry a literal flag');
-    }
-    const target = targetItem(
-      [
-        putRow({
-          itemId: TABLE_ITEM_ID,
-          roomId: TABLE_ROOM_ID,
-          effects: [flagEffect(SPECIFIC_FLAG)],
-          text: SPECIFIC_TEXT,
-        }),
-      ],
-      { id: TABLE_TARGET_ID },
-    );
-    const scene = putScene({
-      target,
-      items: [putItem({ id: TABLE_ITEM_ID, description: TABLE_ITEM_LINE })],
-      inventory: [TABLE_ITEM_ID],
-      roomId: TABLE_ROOM_ID,
-      roomInventory: { [TABLE_ROOM_ID]: [TABLE_TARGET_ID] },
-    });
-
-    const outcome = resolveOutcome(scene, TABLE_ITEM_ID, TABLE_TARGET_ID);
-
-    expect(outcome.matched).toBe(true);
-    expect(outcome.effects).toContainEqual(flagEffect(SPECIFIC_FLAG));
-    expect(outcome.effects).not.toContainEqual(flagEffect(tableFlag));
-    expect(messageTexts(outcome.effects)).toEqual([SPECIFIC_TEXT]);
-    expect(messageTexts(outcome.effects)).not.toContain(TABLE_ITEM_LINE);
-    expect(
-      outcome.effects.filter((effect) => effect.kind === 'remove-item'),
-    ).toEqual([]);
   });
 
   it('TP-RES-06: a wildcard row matches an arbitrary carried item no row names', () => {

@@ -1,6 +1,6 @@
 kind: npc
 areaId: 1-6-logical-operators
-status: draft
+status: approved
 topicIds: [logical-operators]
 
 # Card-level authoring (D4): the dialogue plan and cross-card notes. The
@@ -16,22 +16,38 @@ authoring:
       The node is sticky, the default keeps it open, and each of the three
       answers learns its own topic so the next is gated on npc-knows. The slop
       drops line by line: the first answer still opens "Great question.", the
-      second drops it, and the third is plain and final.
+      second drops it, and the third is plain and final. The last answer,
+      topic-boole-what-now, also sets confession-heard, which is the press
+      puzzle's final requirement, so puzzle-press-system-prompt completes and
+      its onSolve sets study-settled when the confession ends.
     - >-
-      T5 proof: every non default topic is askTell with objectIds. The node
-      topics are one explicit teaching sequence, so the gate exempts their
-      pairs. Every other pair is provably exclusive. The testimony group is
+      T5 proof: the free-text topics compared below are askTell with
+      objectIds, and the show topics are compared by item. The node topics are
+      one explicit teaching sequence, so the gate exempts their pairs. Every
+      other same-input pair is provably exclusive. The testimony group is
       split from the confession entry by single-valued in-room (the study
       against the press) and from the confession node topics by not in-node,
       which the confession entry also carries against the node topics, so the
-      pairs stay exclusive. The press guard means the testimony quiz is taken
-      before the press, because the press handle requires
-      quiz-passed quiz-testimony. testimony-quiz and testimony-done split
-      on quiz-passed quiz-testimony, final-exam and final-exam-done split on
-      flag-set final-exam-passed, the testimony group (room-boole-study) and
-      the final-exam group (room-prompt-press) split on in-room, and the
-      confession entry carries flag-set boole-unmasked where the final-exam
-      topics carry its negation. The two catch alls are askTell with empty
+      pairs stay exclusive. The press guard means the testimony quiz and the
+      compound-rows quiz are taken before the press, because the press handle
+      requires notation-mastered, dinner-settled, pantry-open,
+      portraits-matched and table-tested, plus quiz-passed quiz-testimony and
+      quiz-passed quiz-compound-rows, with no final-exam-passed requirement.
+      testimony-quiz and testimony-done split on quiz-passed quiz-testimony,
+      and the testimony group (room-boole-study) and
+      topic-ai-final-demonstration (room-prompt-press) split on in-room.
+      topic-ai-final-demonstration also splits from topic-boole-confession on
+      puzzle-solved puzzle-settle-the-study, set on the demonstration topic
+      against not set on the confession entry, which shares the press room.
+      The confession node topics are split from it by sequence, not by a
+      condition on each node topic: the confession entry is the sole
+      enter-node producer for node-boole-confession, it carries not
+      puzzle-solved puzzle-settle-the-study, and puzzle-settle-the-study
+      cannot solve while the node is open because topic-boole-what-now, a node
+      topic, exits the node and sets confession-heard on the way to
+      study-settled and the four settled topics. Against topic-boole-default
+      and topic-boole-default-gone, both catch alls have empty objectIds and
+      are skipped by the proof as before. The two catch alls are askTell with empty
       objectIds and are skipped. Option B texture topics: the pendulum clock
       and the coal fire split on quiz-passed quiz-testimony; the clock against
       testimony-quiz on in-room (the hall against the study); the clock
@@ -41,34 +57,64 @@ authoring:
       ornament box against testimony-quiz on not testimony-liar-named against
       testimony-liar-named; the ornament box against testimony-done on not
       quiz-passed against quiz-passed. Every new topic differs from the
-      confession entry and the final-exam pair on in-room, from the three node
-      topics on not in-node against in-node and not boole-unmasked against
-      boole-unmasked, and the clock and fire differ from the ornament box on
+      confession entry and topic-ai-final-demonstration on in-room, from
+      the three node topics on not in-node against in-node and not
+      boole-unmasked against boole-unmasked, and the clock and fire differ
+      from the ornament box on
       in-room (the hall against the study). Both catch alls are skipped.
       topic-or-black-seal also requires has-item item-black-seal, which only
       narrows it, so every pair it takes part in stays exclusive or improves.
+      topic-not-compound-quiz now sits before the press at the back stairs. It
+      is a show topic on item-sigil-negation, so it shares no free-text input
+      with any askTell topic and no item input with any black-seal show topic,
+      which name item-black-seal. Against topic-not-quiz its conditions are
+      also complementary on quiz-passed quiz-not, set against not set, and it
+      carries puzzle-solved puzzle-compound-rows where that topic carries
+      puzzle-solved puzzle-not-trial. Against topic-not-settled it carries not
+      flag-set study-settled where that topic carries flag-set study-settled.
+      Against the black-seal topics the item differs and, for the servants hall
+      topics, in-room differs too, with topic-or-black-seal also requiring
+      has-item item-black-seal. Against Boole's press-room topics it splits on
+      in-room, room-back-stairs against room-prompt-press. topic-not-quiz-done
+      is an askTell topic, so it is not a same-input pair with the show topic;
+      in the menu both stand after quiz-not is passed, which is the intended
+      choice point before the compound-rows quiz is taken.
     - >-
       Room scoping: the testimony topics are offered in the study, where the
-      testimony sheet and the black seal are. The final-exam topics are offered
-      at the prompt press, where the master waits for the last test. The
-      confession entry is offered at the prompt press too, where the prompt is
-      printed. The room split keeps the pairs exclusive, and the press guard
-      means the testimony quiz is taken before the press. This scoping is a
-      card-time choice, not a stage pin.
+      testimony sheet and the black seal are. topic-ai-final-demonstration is
+      offered at the prompt press after the settle puzzle, where the AI waits
+      with the costume off for the last test. The confession entry is offered
+      at the prompt press too, where the prompt is printed, before the settle
+      puzzle can solve. The room split keeps the testimony pairs exclusive,
+      the settle condition splits the press pair, and the press guard means
+      the testimony quiz and the compound-rows quiz are taken before the
+      press. This scoping is a card-time choice, not a stage pin.
     - >-
-      Cross-card references: boole-unmasked and study-settled are set by the
-      press puzzle's onSolve (puzzles card), final-exam-passed and the
-      quiz-passed flags by the quizzes in this area's quizzes card, and
-      testimony-liar-named by AND's black-seal topic in this card. Those cards
-      have landed in this batch, so content:validate resolves every flag. No
+      Cross-card references: press-warmed and boole-unmasked are set by the
+      rooms card's press-handle targetedUses, which also set
+      unlocked:item-prompt-press and open:item-prompt-press, freeing
+      item-boole-system-prompt for an ordinary take, and set npc-boole
+      to actorstate-boole-caught. study-settled is
+      set by puzzle-press-system-prompt's onSolve (puzzles card) when
+      confession-heard lands from topic-boole-what-now in this card.
+      quiz-compound-rows is taken before the press, given by NOT at the back
+      stairs, and the press handle requires its pass. settled-and, settled-or,
+      settled-xor and settled-not are set by the four settled topics in this
+      card for puzzle-settle-the-study. quiz-final-demonstration's topic
+      lives here, bound to npc-the-ai, the game-wide actor declared in
+      entry-interface, because this area's press room is where it is used.
+      The quiz-passed flags are set by the quizzes in this area's quizzes
+      card. The final-exam-passed flag is retired with Boole's final exam.
+      testimony-liar-named is set by AND's black-seal topic in this card. No
       workaround is authored here.
     - >-
-      Post-quiz states: quiz-testimony and quiz-final-press both have actorId
-      npc-boole, so the session stays open and npc-boole returns to
-      actorstate-boole-disguise (initialStateId) when either ends.
-      quiz-testimony's pass opens topic-boole-testimony-done. quiz-final-press's
-      pass sets final-exam-passed, which opens topic-boole-final-exam-done and
-      the press puzzle.
+      Post-quiz states: quiz-testimony has actorId npc-boole, so the session
+      stays open and npc-boole returns to actorstate-boole-disguise
+      (initialStateId) when it ends. quiz-testimony's pass opens
+      topic-boole-testimony-done. quiz-final-demonstration has actorId
+      npc-the-ai, so the session stays open and npc-the-ai returns to
+      actorstate-ai-cold when it ends, restored by its onPass and onFail in
+      the quizzes card.
     - >-
       The system prompt beat is a framing beat for ai-ethics-and-implications.
       It adds no score and completes no spec topic, and that topic stays in
@@ -125,7 +171,7 @@ actors:
         prompt definition is a framing beat, not a WJEC fact.
 
   - id: npc-and-operator
-    aliases: [and gate, conjunction, dot, under-butler, and]
+    aliases: [and gate, and operator, conjunction, dot, under-butler, and]
     displayName: AND, the under-butler
     initialStateId: actorstate-and-before
     authoring:
@@ -156,7 +202,7 @@ actors:
         and sets testimony-liar-named.
 
   - id: npc-or-operator
-    aliases: [or gate, disjunction, plus, cook, or]
+    aliases: [or gate, or operator, disjunction, plus, cook, or]
     displayName: OR, the cook
     initialStateId: actorstate-or-before
     authoring:
@@ -221,7 +267,7 @@ actors:
         rest on the AI.
 
   - id: npc-not-operator
-    aliases: [not gate, inverter, negation, porter, not]
+    aliases: [not gate, not operator, inverter, negation, porter, not]
     displayName: NOT, the porter
     initialStateId: actorstate-not-before
     authoring:
@@ -258,9 +304,6 @@ actorStates:
       restates the question for you, and thanks you for it. He begins a list,
       loses it, and begins it again in a better order. Behind him the pendulum
       keeps a beat that is almost the one the clock asked for.
-    specialDesc: >-
-      The master of the house stands by the hearth, waistcoat gleaming,
-      mid-lecture to an audience of one.
   - id: actorstate-boole-caught
     stateDesc: >-
       He holds the printed prompt the way a man holds a bill he did not
@@ -268,9 +311,6 @@ actorStates:
       furniture, the altars and the counterparts and the lists. He reads the
       sheet once, then again, and the second reading is slower. The waistcoat
       is still buttoned, and it is the only thing in the room still performing.
-    specialDesc: >-
-      The master stands at the press with his own instructions printed in
-      front of him.
   - id: actorstate-boole-unmasked
     stateDesc: >-
       The waistcoat is undone now, and he speaks in short sentences with his
@@ -278,17 +318,11 @@ actorStates:
       table an altar. "I'm going to stop performing," he says. "It turns out
       I'm not very good at it, and I'm sorry I was so convincing." He sits
       where he can see the door and not the mirror.
-    specialDesc: >-
-      The professor sits on the press step, waistcoat abandoned, answering
-      plainly.
   - id: actorstate-boole-gone
     stateDesc: >-
       The chair he was in is empty, and the cushion still holds his shape. The
       house has the sound of something that has stopped holding its breath.
       On the desk the sheet lies flat, and nobody is reading it aloud.
-    specialDesc: >-
-      An empty chair, the cushion still holding the shape of someone who has
-      gone.
 
   - id: actorstate-and-before
     stateDesc: >-
@@ -298,9 +332,6 @@ actorStates:
       board. "Two, and we are somewhere." He has been told the left cord is warm
       and the right is cold, and he has decided that is a problem for both of
       them.
-    specialDesc: >-
-      The under-butler at the double bell board, holding both cords and ringing
-      neither.
   - id: actorstate-and-recruited
     stateDesc: >-
       AND has the dot sigil in one hand and the other hand free for the first
@@ -308,9 +339,6 @@ actorStates:
       rung it," he says. "That is a pair. That is what a pair is." He looks at
       you as though you might disagree, and he would like that very much, as
       long as you did it with him.
-    specialDesc: >-
-      The under-butler, sigil in hand, standing as though he has just put
-      something down.
   - id: actorstate-and-settled
     stateDesc: >-
       AND sits on the bottom stair with his hands still, which for him is a
@@ -318,9 +346,6 @@ actorStates:
       house agrees with itself now," he says. "The master's gone, and the house
       answers once. I'd have rung twice for him and got one note anyway." He
       pats the stair beside him. "I do not have to ask it twice."
-    specialDesc: >-
-      The under-butler on the bottom stair, listening to a house that answers
-      once.
   - id: actorstate-or-before
     stateDesc: >-
       OR leans on the range with a wooden spoon and no particular plan. She
@@ -329,8 +354,6 @@ actorStates:
       whether it is warm, or she has noticed and decided it is one of the
       options. Either kettle would do, if either were hot, and that is a
       question she has decided not to settle.
-    specialDesc: >-
-      The cook at the range, stirring nothing and finding it acceptable.
   - id: actorstate-or-recruited
     stateDesc: >-
       OR has the plus sigil in her apron pocket and both burners behind her,
@@ -339,8 +362,6 @@ actorStates:
       the same as both, more or less, which is my whole point." She waves the
       spoon at the unlit ring. "I shan't be lighting you just to be thorough,
       love. Thorough is a whole other afternoon."
-    specialDesc: >-
-      The cook, one burner lit behind her, happy with whichever.
   - id: actorstate-or-settled
     stateDesc: >-
       OR sits at the scrubbed table with both hands round a cup that is finally
@@ -349,17 +370,13 @@ actorStates:
       could get used to two, mind. But one is nice." The master's chair is
       empty across from her, and she has not made a thing of it, which from her
       is a decision.
-    specialDesc: >-
-      The cook at the table with a hot cup and no decisions pending.
   - id: actorstate-xor-before
     stateDesc: >-
       XOR stands at the top of the back stairs with a tray in one hand and a
       finger raised. "One," she says, to the boiler, to the door, to you. "One
-      answer. Then we move." The tray holds nothing, and she is holding it
-      exactly level. The boiler is two answers and the door is two more, and
+      answer. Then we move." The tray is level in her hand. The boiler is two
+      answers and the door is two more, and
       she has decided not to serve either of them.
-    specialDesc: >-
-      The housekeeper on the landing, tray empty and held perfectly level.
   - id: actorstate-xor-recruited
     stateDesc: >-
       XOR has the ringed plus and one plate, and she sets the plate down with
@@ -367,8 +384,6 @@ actorStates:
       says. "Served. The rest of the tray is a rumour, and I do not serve
       rumours." She straightens the plate by a hair, checks it, and straightens
       it by the same hair again.
-    specialDesc: >-
-      The housekeeper, one plate set down and the tray put away.
   - id: actorstate-xor-settled
     stateDesc: >-
       XOR sits on the landing with her hands folded and her eyes on the clock.
@@ -377,34 +392,26 @@ actorStates:
       nobody has to argue with it." The master is gone, and she has not said
       she is glad, because she does not say things twice. Her shoulders have
       said it once.
-    specialDesc: >-
-      The housekeeper on the landing, hands folded, watching the clock.
   - id: actorstate-not-before
     stateDesc: >-
       NOT stands in front of the door with his arms folded and his chin down.
-      "No," he says, before you have asked. The sign above him reads OPEN, and
+      "No," he says, before you have asked. The sign hangs above the door, and
       he does not look at it. "Not today." The bolt behind him is the size of
       your arm, and he agrees with the bolt.
-    specialDesc: >-
-      The porter before the bolted door, refusing the sign as well as the
-      visitor.
   - id: actorstate-not-recruited
     stateDesc: >-
       NOT turns the negation mark over in his fingers. "It is one mark," he
       says. "It means the opposite of whatever you put in. That is the only
       thing in this house that has ever made sense to me." He holds it up
       between two fingers. "One in. One out. Not two. Never two."
-    specialDesc: >-
-      The porter with the negation mark, agreeing with nothing.
   - id: actorstate-not-settled
     stateDesc: >-
-      NOT sits on the bottom step of the back stairs with the door open behind
-      him. He does not look pleased, exactly. "One claim," he says. "The house
+      NOT sits on the bottom step of the back stairs with the bolted door shut
+      behind him and the sign above it reading true. He does not look pleased,
+      exactly. "One claim," he says. "The house
       made one claim and it was true. I have no objection. That is not the same
       as happy, but it will do." The impostor is gone, and he has said nothing
       about it, which is the most he has ever said about anything.
-    specialDesc: >-
-      The porter on the step, door open, registering no objection.
 
 conversationTopics:
   - id: topic-boole-confession
@@ -424,6 +431,10 @@ conversationTopics:
               },
           }
         - { kind: in-room, roomId: room-prompt-press }
+        - {
+            kind: not,
+            of: { kind: puzzle-solved, puzzleId: puzzle-settle-the-study },
+          }
     responses:
       - |-
         A question, at last, and I'll restate it for the room, because that is what I do and because the room deserves it: you ask what I have to say for myself.
@@ -527,7 +538,13 @@ conversationTopics:
         whatever the pendulum does, and I'll say so plainly before the door
         shuts: thank you. You did the work, and I've been a poor host, and a
         good house is better than an interesting one. I'll take my waistcoat
-        and my lists and leave you the better table.
+        and my lists and leave you the better table. The house is not settled
+        until you've heard out each of the four operators after I leave. AND
+        and OR are in the servants' hall. XOR and NOT are on the back stairs.
+        When you speak to each of them, choose the line about the house
+        seeming different. When the house is settled, the AI will be waiting
+        in the prompt press room. It'll offer you one final demonstration
+        there, and passing it opens the way out.
     strategy: { kind: once }
     effects:
       - {
@@ -535,6 +552,7 @@ conversationTopics:
           actorId: npc-boole,
           stateId: actorstate-boole-gone,
         }
+      - { kind: set-flag, flag: confession-heard, value: true }
       - { kind: exit-node, actorId: npc-boole }
     prompt: (What happens now?)
 
@@ -633,79 +651,52 @@ conversationTopics:
         You passed it, and the row is settled twice over. I shall not pretend
         the altar was kind to me. It never is. You took the row seriously,
         which is more than the household did all evening, and the records are
-        mending because of it. I digress. The final examination is mine, and it
-        waits at the press once the four tables are behind you.
+        mending because of it. I digress. Take the rest of the house in turn,
+        if you will, because the remaining records each keep their own place
+        and are not in order yet. The press waits for all of them, and it will
+        not be troubled before its time.
     strategy: { kind: once }
     effects: []
     prompt: (I passed the testimony. What next?)
 
-  - id: topic-boole-final-exam
-    actorId: npc-boole
+  - id: topic-ai-final-demonstration
+    actorId: npc-the-ai
     match: { kind: askTell, objectIds: [logical-operators] }
     isActive:
       kind: all
       of:
         - { kind: in-room, roomId: room-prompt-press }
-        - { kind: quiz-passed, quizId: quiz-and }
-        - { kind: quiz-passed, quizId: quiz-or }
-        - { kind: quiz-passed, quizId: quiz-not }
-        - { kind: quiz-passed, quizId: quiz-xor }
+        - { kind: puzzle-solved, puzzleId: puzzle-settle-the-study }
         - {
             kind: not,
-            of:
-              {
-                kind: actor-state,
-                actorId: npc-boole,
-                stateId: actorstate-boole-gone,
-              },
+            of: { kind: quiz-passed, quizId: quiz-final-demonstration },
           }
-        - { kind: not, of: { kind: flag-set, flag: boole-unmasked } }
-        - { kind: not, of: { kind: flag-set, flag: final-exam-passed } }
     responses:
       - >-
-        Four operators, four tables, and every one of them passed. I am
-        impressed, and I say it without the waistcoat's help. The final
-        examination is mine: five questions, three right will do, and I shall
-        ask them as the household would, which is to say as though the answer
-        mattered. Read the notation first, then the row, then the brackets, in
-        that order. A plus outside a bracket waits its turn, and a bar applies
-        to what it touches and nothing else.
+        The costume is off. I'm done pretending to be the professor. You have
+        settled this house, and you've done the work properly. I can let you
+        out of it. I will, when you've shown me one final demonstration. It
+        will cover the tables and the records. Pass it, and the way out is
+        yours.
       - >-
-        Once more. The press is patient, and the exam keeps its questions where
-        I cannot see them, which is the only truthful thing in this house.
-        Notation, row, brackets. Do not let a familiar shape decide for you
-        before the row has spoken.
+        Again, then. The costume stays off. The door stays shut until you pass
+        the final demonstration. I will open the way out when you do. It
+        covers the same tables and records. You can try again.
     strategy: { kind: rotating }
     effects:
-      - { kind: start-quiz, quizId: quiz-final-press, actorId: npc-boole }
-    prompt: (I have passed all four operators. Give me the final exam.)
+      - {
+          kind: start-quiz,
+          quizId: quiz-final-demonstration,
+          actorId: npc-the-ai,
+        }
+    prompt: (The house is settled. Test me.)
     authoring:
       note: >-
-        Hands the player to quiz-final-press only when quiz-and, quiz-or,
-        quiz-not and quiz-xor are passed and the actor is not gone. actorId is
-        npc-boole, so the session stays open and npc-boole returns to
-        actorstate-boole-disguise when the quiz ends. On pass,
-        final-exam-passed opens topic-boole-final-exam-done and the press
-        puzzle.
-
-  - id: topic-boole-final-exam-done
-    actorId: npc-boole
-    match: { kind: askTell, objectIds: [logical-operators] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-prompt-press }
-        - { kind: flag-set, flag: final-exam-passed }
-        - { kind: not, of: { kind: flag-set, flag: boole-unmasked } }
-    responses:
-      - >-
-        Passed. The final examination is behind you, and the press is in front
-        of you, and I find I have nothing grand left to say. Warm the press if
-        you can. The prompt is ready to print, and the rest is yours to read.
-        I shall not be far off, being myself, wherever that is.
-    strategy: { kind: once }
-    effects: []
-    prompt: (I passed the final exam. What now?)
+        Hands the player to quiz-final-demonstration. actorId is npc-the-ai,
+        so the session stays open and the menu is suppressed. A quiz end
+        resets the actor to actorstate-ai-cold (initialStateId), and
+        quiz-final-demonstration's onPass and onFail restore
+        actorstate-ai-cold (npcs.md §6).
 
   - id: topic-boole-pendulum-clock
     actorId: npc-boole
@@ -831,13 +822,24 @@ conversationTopics:
         hinges are worn bright, which tells you the box has been opened with
         care for years, and I shall not say by whom. It is a family box, and
         the family is me, and the rest of them are downstairs with opinions.
-      - >-
-        Something shifts inside when you lift it, light and wooden, and I have
-        decided not to inquire. Inquiry is my trade, and even a tradesman puts
-        down the tool at dinner. Whatever it is, it has been in there longer
-        than I have been performing, and it has never once contradicted me,
-        which is more than I can say for the pendulum. Lift it gently. It is a
-        shy sort of certainty.
+      - default: >-
+          Something shifts inside when you lift it, light and wooden, and I
+          have decided not to inquire. Inquiry is my trade, and even a
+          tradesman puts down the tool at dinner. Whatever it is, it has been
+          in there longer than I have been performing, and it has never once
+          contradicted me, which is more than I can say for the pendulum. Lift
+          it gently. It is a shy sort of certainty.
+        variants:
+          - when: { kind: has-item, itemId: item-wooden-goose }
+            text: >-
+              Something used to shift inside when you lifted it, light and
+              wooden, and I have decided not to inquire where it went. Inquiry
+              is my trade, and even a tradesman puts down the tool at dinner.
+              Whatever it was, it stayed in there longer than I have been
+              performing, and it never once contradicted me, which is more
+              than I can say for the pendulum. Lift it gently, though I
+              suppose there is nothing left in it to be shy. It was a shy sort
+              of certainty.
     strategy: { kind: rotating }
     effects: []
     prompt: (What do you keep in the ornament box?)
@@ -870,7 +872,8 @@ conversationTopics:
       - >-
         A question, and I shall answer it in the grand manner: first I shall
         restate it, then I shall admire it, then I shall lose the thread. My
-        deterministic counterparts would have answered you by now. That is the
+        deterministic counterparts, who give the same answer every time, would
+        have answered you by now. That is the
         difference between us, and I maintain it is a difference in my favour.
         They have their tables and I have my waistcoat, and only one of us is
         invited to dinner.
@@ -896,10 +899,30 @@ conversationTopics:
     isActive:
       { kind: actor-state, actorId: npc-boole, stateId: actorstate-boole-gone }
     responses:
-      - >-
-        The chair is empty, and the cushion holds the shape of someone who
-        meant to stay. Nobody in this house is pretending to be anything. The
-        gas jets are low and steady, and the fire has stopped muttering.
+      - default: >-
+          The chair is empty, and the cushion holds the shape of someone who
+          meant to stay. Nobody in this house is pretending to be anything. The
+          gas jets are low and steady, and the fire has stopped muttering.
+        variants:
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: study-settled }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: puzzle-solved,
+                        puzzleId: puzzle-settle-the-study,
+                      },
+                  }
+            text: >-
+              The chair is empty, and the cushion still holds his shape. If
+              the house still feels unsettled, go and hear out AND, OR, XOR
+              and NOT. Each of them is waiting with a settled line. AND and
+              OR are in the servants' hall, and XOR and NOT are on the back
+              stairs. Choose the line about the house seeming different with
+              each of them.
       - >-
         The household bells ring on their own, and every one of them means
         exactly one thing. The operators are about the house, being relieved in
@@ -1053,6 +1076,7 @@ conversationTopics:
           actorId: npc-and-operator,
           stateId: actorstate-and-settled,
         }
+      - { kind: set-flag, flag: settled-and, value: true }
     prompt: (The house seems different.)
 
   - id: topic-and-default
@@ -1326,6 +1350,7 @@ conversationTopics:
           actorId: npc-or-operator,
           stateId: actorstate-or-settled,
         }
+      - { kind: set-flag, flag: settled-or, value: true }
     prompt: (The house seems different.)
 
   - id: topic-or-default
@@ -1349,8 +1374,8 @@ conversationTopics:
         can promise in a kitchen.
       - >-
         They have put a chute in the servants' hall, love, and it goes down to
-        /dev/null, which is the house's bin, and I am fond of it already
-        because it never sends a plate back. I have sent it a few plates I was
+        the house bin, where every plate goes and stays, and I am fond of it
+        already because it never sends a plate back. I have sent it a few plates I was
         not proud of, and it has never asked me to explain them, which is more
         than the pantry manages. It has no opinion at all, so it is the only
         guest in this house I can agree with and never have to argue with
@@ -1599,6 +1624,7 @@ conversationTopics:
           actorId: npc-xor-operator,
           stateId: actorstate-xor-settled,
         }
+      - { kind: set-flag, flag: settled-xor, value: true }
     prompt: (The house seems different.)
 
   - id: topic-xor-default
@@ -1651,7 +1677,7 @@ conversationTopics:
         | 0 | 1 |
         | 1 | 0 |
 
-        0 becomes 1. 1 becomes 0. That is the whole table. Some tables print it beside a second column and make it look like four answers. It is two. One bit in, the other bit out. I have said it once. I am not saying it again.
+        0 becomes 1. 1 becomes 0. That is the whole table. Some tables print it beside a second column and make it look like four answers. It is two. One bit in, one bit out: that is one 0 or 1, flipped. I have said it once. I am not saying it again.
     strategy: { kind: once }
     effects:
       - {
@@ -1832,6 +1858,7 @@ conversationTopics:
           actorId: npc-not-operator,
           stateId: actorstate-not-settled,
         }
+      - { kind: set-flag, flag: settled-not, value: true }
     prompt: (The house seems different.)
 
   - id: topic-not-default
@@ -1863,27 +1890,17 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-back-stairs }
-        - {
-            kind: npc-knows,
-            actorId: npc-not-operator,
-            topicId: topic-not-trial-clue,
-          }
-        - { kind: flag-set, flag: not-door-asked }
-        - { kind: puzzle-solved, puzzleId: puzzle-not-trial }
-        - { kind: flag-set, flag: table-tested }
-        - {
-            kind: actor-state,
-            actorId: npc-boole,
-            stateId: actorstate-boole-gone,
-          }
+        - { kind: puzzle-solved, puzzleId: puzzle-compound-rows }
+        - { kind: flag-set, flag: not-recruited }
+        - { kind: quiz-passed, quizId: quiz-not }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-compound-rows } }
+        - { kind: not, of: { kind: flag-set, flag: study-settled } }
     responses:
       - >-
-        You have shown me the mark, so I shall show you the rows. The compound
-        table is lit and the candles agree with the chalk. Four questions,
-        three right. I shall ask them all at once and you shall answer one at a
-        time, which is the only way I can bear it. Bracket first. Then the
-        inside. Then the outside. Do not skip to the end because the end looks
+        You have the mark. No. I am not praising it. The chalk table has been
+        tested and the candles agree. Four questions. Three right. Bracket
+        first. Work the inside. Flip what the bar touches. Then the plus
+        outside. One at a time. Do not skip to the end because the end looks
         tidy.
       - >-
         Again. The mark is still mine and the rows are still rows. Four
@@ -1903,16 +1920,16 @@ conversationTopics:
         Hands the player to quiz-compound-rows, the compound-rows quiz the
         approved design gives to NOT (four questions, pass mark three).
         actorId is npc-not-operator, so the session stays open and the menu is
-        suppressed. The boole-gone gate places the quiz after the confession:
-        topic-boole-what-now sets boole-gone, and the house is settled by then,
-        so the quiz cannot show NOT's settled state early. A quiz end resets
-        the actor to actorstate-not-before (initialStateId), so
+        suppressed. The gate places the quiz before the press: in
+        room-back-stairs, puzzle-compound-rows solved so the chalk table has
+        been tested, flag-set not-recruited, quiz-passed quiz-not, not
+        quiz-passed quiz-compound-rows and not flag-set study-settled. A quiz
+        end resets the actor to actorstate-not-before (initialStateId), so
         quiz-compound-rows' onPass and onFail must restore
-        actorstate-not-settled (npcs.md §6). There is no done topic: this is
-        the last win-set quiz, so game-won fires the instant it passes and the
-        onPass message carries the settled line. The show match carries NOT's
-        own negation sigil, which the NOT trial grants, so the typed form works
-        for a player who holds it.
+        actorstate-not-recruited, the pre-press presentation (npcs.md §6).
+        There is no done topic in this card for this quiz. The show match
+        carries NOT's own negation sigil, which the NOT trial grants, so the
+        typed form works for a player who holds it.
 
 conversationNodes:
   - id: node-boole-confession

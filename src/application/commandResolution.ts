@@ -8,6 +8,7 @@ import { stripLeadingArticle } from '../core/commands/NameMatching';
 import { createNameResolver } from '../core/commands/NameResolver';
 import { parse } from '../core/commands/Parser';
 import type { GameState } from '../core/GameState';
+import { verbAliasCommand } from './verbAliasResolution';
 import { conversationOf } from '../core/npcs/ConversationFlow';
 import type { Direction } from '../types/domain';
 
@@ -466,6 +467,11 @@ export function resolveGameCommand(
   // scenery fallback never strip (parser-prose-surface.md §2).
   const resolve = (phrase: string): string | undefined =>
     resolver.resolve(stripLeadingArticle(phrase), state, bundle);
+  // Per-item verb aliases (§5.2): a matched declared verb rewrites to the
+  // canonical command here, after the quiz seam above; any non-match falls
+  // through to the resolution below unchanged.
+  const aliased = verbAliasCommand(raw, resolve, bundle);
+  if (aliased !== undefined) return aliased;
   if (parsed.verb === 'look') return lookCommand(tokens, resolve, bundle);
   const unknown = (reply?: string): Command =>
     reply === undefined

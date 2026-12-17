@@ -44,7 +44,7 @@ describe('hint revision contracts', () => {
   it('QUIZ-HINT-07: a typed hint argument goes through the resolver; an unknown phrase acts as a bare hint', () => {
     const quizContext = authoredState({
       roomId: 'room-relay-hall',
-      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      counters: { 'failed-attempts:quiz-relay-types': 2 },
       quiz: activeQuiz('quiz-relay-types'),
       progress: [switchyardProgress()],
     });
@@ -60,7 +60,7 @@ describe('hint revision contracts', () => {
     const typed = authoredGame({
       state: authoredState({
         roomId: 'room-relay-hall',
-        counters: { 'turns-since:puzzle-bin-the-values': 3 },
+        counters: { 'failed-attempts:quiz-relay-types': 2 },
         quiz: activeQuiz('quiz-relay-prologue'),
         progress: [switchyardProgress()],
       }),
@@ -79,7 +79,7 @@ describe('hint revision contracts', () => {
     const roomContext = authoredGame({
       state: authoredState({
         roomId: 'room-counting-deck',
-        counters: { 'turns-since:puzzle-tally-the-carries': 3 },
+        counters: { 'turns-since:puzzle-tally-the-carries': 8 },
         progress: [switchyardProgress()],
       }),
     });

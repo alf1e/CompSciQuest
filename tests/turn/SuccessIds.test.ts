@@ -16,6 +16,8 @@
 // application-and-ui.md §6.1; the other player-facing arms below stay
 // exactly as inherited, except FS5-01, which removes `topic-suggested`
 // from that set (render-suppressed; canonical pin in
+// tests/turn/formatEvent.test.ts), and UI-HINT-01, which likewise removes
+// `hint-shown` from that set (render-suppressed; canonical pin in
 // tests/turn/formatEvent.test.ts).
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
@@ -102,15 +104,6 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
           text: 'The pattern repeats.',
         },
         ['The pattern repeats.'],
-      ],
-      [
-        {
-          type: 'hint-shown',
-          hintId: 'hint-example',
-          level: 1,
-          text: 'Try the switch.',
-        },
-        ['Try the switch.'],
       ],
       // application-and-ui.md §6.1: verdict prefix is fixed copy;
       // the explanation is verbatim.

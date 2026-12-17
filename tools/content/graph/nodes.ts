@@ -91,6 +91,28 @@ export function emitNodes(context: Context): void {
   emitSceneryNodes(context);
 }
 
+function registerUseConditionFlags(
+  context: Context,
+  id: string,
+  condition: unknown,
+): void {
+  if (!isRecord(condition)) return;
+  for (const key of ['all', 'none', 'reset'] as const) {
+    const flags = list(condition[key]);
+    for (const flag of flags) {
+      if (typeof flag === 'string') {
+        registerFlag(context, flag, 'targetedUses', id);
+      }
+    }
+  }
+  const entries = list(condition['rows']);
+  for (const entry of entries) {
+    if (isRecord(entry)) {
+      registerFlag(context, asText(entry['flag']), 'targetedUses', id);
+    }
+  }
+}
+
 function collectUseFlags(
   context: Context,
   id: string,
@@ -104,6 +126,7 @@ function collectUseFlags(
         registerFlag(context, flag, 'targetedUses', id);
       }
     }
+    registerUseConditionFlags(context, id, use['condition']);
     registerEffectFlags(context, use['effects'], 'targetedUses', id);
   }
 }
@@ -122,12 +145,26 @@ function collectPutFlags(
   }
 }
 
+// A take claim row is declared on the taken item, so the declaring item
+// owns its flag entry, mirroring collectUseFlags and collectPutFlags.
+function collectTakeFlags(
+  context: Context,
+  id: string,
+  takes: readonly unknown[],
+): void {
+  for (const take of takes) {
+    if (!isRecord(take)) continue;
+    registerEffectFlags(context, take['effects'], 'targetedTakes', id);
+  }
+}
+
 export function collectFlagsFromItems(context: Context): void {
   const items = context.build.catalogues.items;
   for (const entry of items) {
     const id = asText(entry['id']);
     collectUseFlags(context, id, list(entry['targetedUses']));
     collectPutFlags(context, id, list(entry['targetedPuts']));
+    collectTakeFlags(context, id, list(entry['targetedTakes']));
   }
 }
 

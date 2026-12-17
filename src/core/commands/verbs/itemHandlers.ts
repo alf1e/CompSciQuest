@@ -1,12 +1,15 @@
 import type { TurnContext } from '../../TurnContext';
+import type { GameState } from '../../GameState';
 import { withArticle } from '../../displayNames';
 import type { Effect } from '../../effects/Effect';
 import type { Command } from '../Command';
 import {
   GENERIC_TAKE_REFUSAL,
   isSceneryVisible,
-  type PutInteractionOutcome,
+  markPutSpoken,
+  type TargetedPutOutcome,
   putInteraction,
+  putRepeatRefusal,
   takeInteraction,
   targetDisplayName,
   useInteraction,
@@ -21,6 +24,7 @@ import {
   hasItem,
   isVisible,
   message,
+  sealedContainerRefusal,
   visibleContainerName,
   visibleContainerOwner,
 } from './shared';
@@ -46,7 +50,7 @@ export const CARRYING_PUT_REFUSAL =
 function putRefusal(
   command: Extract<Command, { kind: 'put' }>,
   context: TurnContext,
-  outcome: PutInteractionOutcome,
+  outcome: TargetedPutOutcome,
 ): readonly Effect[] | undefined {
   if (outcome.isDestructive && !hasItem(context, command.itemId)) {
     return [message(CARRYING_PUT_REFUSAL)];
@@ -64,13 +68,14 @@ function putRefusal(
 }
 
 // The put gate as one predicate for read-only callers: the interaction must
-// not be refused by the same gate the handler applies, including the
-// carried-item and puzzle-protection refusals.
+// not be refused by the same gate the handler applies, including the sealed
+// transparent-container, carried-item and puzzle-protection refusals.
 export function isPutAllowed(
   command: Extract<Command, { kind: 'put' }>,
   context: TurnContext,
 ): boolean {
   return (
+    sealedContainerRefusal(context, command.itemId) === undefined &&
     putRefusal(command, context, putInteraction(command, context)) === undefined
   );
 }
@@ -90,6 +95,8 @@ export function putHandler(
   if (!canReach) {
     return [message('You are not carrying that.')];
   }
+  const sealedPut = sealedContainerRefusal(context, command.itemId);
+  if (sealedPut !== undefined) return [message(sealedPut)];
   const fromOwnerId = hasItem(context, command.itemId)
     ? 'player'
     : context.state.player.position.roomId;
@@ -102,6 +109,12 @@ export function putHandler(
   const outcome = putInteraction(command, context);
   const refusal = putRefusal(command, context, outcome);
   if (refusal !== undefined) return refusal;
+  // A placed repeat answers alone, with no transfer, after the protection
+  // refusals above keep their precedence. Only an executing matched put
+  // marks the spoken record.
+  const repeat = putRepeatRefusal(command, context, outcome);
+  if (repeat !== undefined) return repeat;
+  if (outcome.matched) markPutSpoken(command, context);
   // storage-schema.md §3.3: transfer-item owner keys are 'player', actor IDs
   // or room IDs. Scenery and authored item fixtures are interaction targets,
   // not room catalogue entries, so a put onto either belongs to the room it
@@ -175,6 +188,8 @@ export function useHandler(
   ) {
     return [message('You cannot see that here.')];
   }
+  const sealedUse = sealedContainerRefusal(context, command.itemId);
+  if (sealedUse !== undefined) return [message(sealedUse)];
   const effects = useInteraction(command, context);
   if (effects !== undefined) return effects;
   return [
@@ -187,9 +202,48 @@ type TakeGate =
   | { readonly refusal: readonly Effect[] }
   | { readonly claim: readonly Effect[] };
 
+// The persisted group-take claim record: item ID -> claimed room IDs. The
+// claim-group-take effect writes it through EffectApplier (shared-rules.md §5),
+// and restore derives it for a legacy save that predates the field
+// (storage-schema.md §7). The pair is the one takeInteraction selects a
+// targetedTakes row by, so in normal play the retake exception stays with the
+// claimer and never widens to a never-claimed group item (areas.md N5, §3.1);
+// the legacy repair in SaveManager is the one exception, because the flag
+// alone cannot name the claimer. `drop` is
+// ungated, so without the record an item claimed and then dropped in its claim
+// room could never be held again, and a later `has-item` give topic would
+// soft-lock.
+function hasClaimedGroupTake(
+  state: GameState,
+  itemId: string,
+  roomId: string,
+): boolean {
+  return state.claimedGroupTakes?.[itemId]?.includes(roomId) === true;
+}
+
+// The take interaction as one predicate for read-only callers: the same group
+// rule the handler applies, with the live claim record consulted exactly as
+// takeGate() consults it, and no claim ever marked.
+export function isTakeAllowed(
+  command: Extract<Command, { kind: 'take' }>,
+  context: TurnContext,
+): boolean {
+  return (
+    takeInteraction(
+      command,
+      context,
+      hasClaimedGroupTake(
+        context.state,
+        command.itemId,
+        context.state.player.position.roomId,
+      ),
+    )?.blocked === undefined
+  );
+}
+
 // The take-only preconditions and the one-course claim, in documented order:
-// portability, already carried, visibility, then the group flag. A refusal is
-// in-voice feedback and changes no state.
+// portability, already carried, sealed transparent contents, visibility,
+// then the group flag. A refusal is in-voice feedback and changes no state.
 function takeGate(
   command: Extract<Command, { kind: 'take' }>,
   context: TurnContext,
@@ -211,19 +265,37 @@ function takeGate(
       ],
     };
   }
+  // §5.1: authored contents of a closed transparent container are sealed.
+  const sealedTake = sealedContainerRefusal(context, command.itemId);
+  if (sealedTake !== undefined) return { refusal: [message(sealedTake)] };
   // §5.2: hidden fixture contents are not a visible source for take.
   if (!isVisible(context, command.itemId)) {
     return { refusal: [message('You cannot see that here.')] };
   }
   // The one-course group refuses before any transfer, so a blocked dish keeps
-  // its owner and the group flag.
-  const take = takeInteraction(command, context);
+  // its owner and the group flag. A claimed item dropped in its claim room
+  // retakes without a second claim.
+  const take = takeInteraction(
+    command,
+    context,
+    hasClaimedGroupTake(
+      context.state,
+      command.itemId,
+      context.state.player.position.roomId,
+    ),
+  );
   if (take?.blocked !== undefined) return { refusal: [message(take.blocked)] };
+  const groupFlag = take?.groupFlag;
+  if (groupFlag === undefined) return { claim: [] };
   return {
-    claim:
-      take?.groupFlag === undefined
-        ? []
-        : [{ kind: 'set-flag', flag: take.groupFlag, value: true }],
+    claim: [
+      {
+        kind: 'claim-group-take',
+        flag: groupFlag,
+        itemId: command.itemId,
+        roomId: context.state.player.position.roomId,
+      },
+    ],
   };
 }
 

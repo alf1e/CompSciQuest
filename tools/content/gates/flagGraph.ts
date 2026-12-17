@@ -1,35 +1,17 @@
 // flag-graph gate: every consumed flag has a live producer. Consumers are
-// `flag-set` conditions and `targetedUses` `requires` entries anywhere in the
-// card set; producers are card `set-flag` effects, the code-owned interaction
-// tables and the engine lock verbs (content-toolchain.md §4).
+// `flag-set` conditions, `targetedUses` `requires` entries and bare-row
+// `condition` flags anywhere in the card set; producers are card `set-flag`
+// effects (including targetedTakes claim effects) and the engine lock verbs
+// (content-toolchain.md §4).
 
 import type { Finding, ParsedCardSet } from '../contracts.ts';
-import {
-  AUTHORED_USES,
-  PUT_INTERACTIONS,
-  TAKE_INTERACTIONS,
-  USE_INTERACTIONS,
-} from '../../../src/core/commands/interactionTables.ts';
 import { ENGINE_PRODUCED_PREFIXES } from '../graph/tables.ts';
-import { asRecord, asText, finding } from './common.ts';
+import { asArray, asRecord, asText, finding } from './common.ts';
 
 interface Usage {
   readonly flag: string;
   readonly path: string;
   readonly entry: string;
-}
-
-function tableProducers(): Set<string> {
-  const flags = new Set<string>();
-  for (const row of USE_INTERACTIONS)
-    for (const flag of row.flags) flags.add(flag);
-  for (const row of PUT_INTERACTIONS)
-    for (const flag of row.flags) flags.add(flag);
-  for (const row of AUTHORED_USES) {
-    if (row.setsFlag !== undefined) flags.add(row.setsFlag);
-  }
-  for (const row of TAKE_INTERACTIONS) flags.add(row.groupFlag);
-  return flags;
 }
 
 // The unified lock state a condition reads, or undefined for another kind
@@ -43,8 +25,10 @@ function lockFlagOf(record: Record<string, unknown>): string | undefined {
 }
 
 // Records one record's flag role. `set-flag` effects produce; `flag-set`
-// conditions, `item-open`/`item-unlocked` conditions and `requires` string
-// lists consume.
+// conditions, `item-open`/`item-unlocked` conditions, `requires` string
+// lists and bare-row `condition` string lists consume. A condition record
+// reads its `all`, `none` and `reset` flag lists and the `flag` of every
+// expected `rows` entry.
 function collectRecord(
   record: Record<string, unknown>,
   path: string,
@@ -68,10 +52,36 @@ function collectRecord(
     usages.push({ flag: lockFlag, path, entry: label });
     return;
   }
-  const requires = record['requires'];
-  if (!Array.isArray(requires)) return;
-  for (const item of requires) {
+  pushStringFlagUsages(record['requires'], path, label, usages);
+  pushConditionFlagUsages(record, path, label, usages);
+}
+
+function pushStringFlagUsages(
+  values: unknown,
+  path: string,
+  label: string,
+  usages: Usage[],
+): void {
+  if (!Array.isArray(values)) return;
+  for (const item of values) {
     const flag = asText(item);
+    if (flag.length > 0) usages.push({ flag, path, entry: label });
+  }
+}
+
+function pushConditionFlagUsages(
+  record: Record<string, unknown>,
+  path: string,
+  label: string,
+  usages: Usage[],
+): void {
+  for (const key of ['all', 'none', 'reset'] as const) {
+    pushStringFlagUsages(asArray(record[key]), path, label, usages);
+  }
+  const rows = asArray(record['rows']);
+  for (const entry of rows) {
+    const row = asRecord(entry);
+    const flag = row === undefined ? '' : asText(row['flag']);
     if (flag.length > 0) usages.push({ flag, path, entry: label });
   }
 }
@@ -106,7 +116,7 @@ function isEngineProduced(flag: string): boolean {
 }
 
 export function checkFlagGraph(cards: ParsedCardSet): readonly Finding[] {
-  const producers = tableProducers();
+  const producers = new Set<string>();
   const usages: Usage[] = [];
   for (const card of cards.cards) walkCard(card, producers, usages);
   return usages
@@ -117,7 +127,7 @@ export function checkFlagGraph(cards: ParsedCardSet): readonly Finding[] {
       finding(
         usage.path,
         usage.entry,
-        `flag '${usage.flag}' is required here but no card effect, interaction table or engine verb sets it`,
+        `flag '${usage.flag}' is required here but no card effect or engine verb sets it`,
         'flag-graph',
       ),
     );

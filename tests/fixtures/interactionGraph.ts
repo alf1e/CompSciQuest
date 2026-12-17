@@ -198,31 +198,8 @@ export async function loadEmitSeam(): Promise<EmitSeam> {
   };
 }
 
-export interface TableInteractionRow {
-  readonly itemId?: string;
-  readonly targetId?: string;
-  readonly roomId: string;
-  readonly flags?: readonly string[];
-  readonly groupFlag?: string;
-  readonly text?: string;
-  readonly requires?: readonly string[];
-  readonly setsFlag?: string;
-}
-
-export interface GraphSources {
-  readonly useInteractions?: readonly TableInteractionRow[];
-  readonly putInteractions?: readonly TableInteractionRow[];
-  readonly takeInteractions?: readonly TableInteractionRow[];
-  readonly authoredUses?: readonly TableInteractionRow[];
-  readonly interactionTablesText?: string;
-}
-
 export async function loadGraphSeam(): Promise<
-  (
-    build: BuiltCatalogues,
-    index: LineIndex,
-    sources?: GraphSources,
-  ) => InteractionGraph
+  (build: BuiltCatalogues, index: LineIndex) => InteractionGraph
 > {
   const module = await seam(
     '../../tools/content/graph',
@@ -232,13 +209,12 @@ export async function loadGraphSeam(): Promise<
   return module['emitInteractionGraph'] as (
     build: BuiltCatalogues,
     index: LineIndex,
-    sources?: GraphSources,
   ) => InteractionGraph;
 }
 
 // runCli must be side-effect free on import: main() runs only as an entrypoint.
 export async function loadCliSeam(): Promise<
-  (argv: readonly string[], io: ContentIoLike, sources?: GraphSources) => CliRun
+  (argv: readonly string[], io: ContentIoLike) => CliRun
 > {
   const module = await seam(
     '../../tools/content/cli',
@@ -248,7 +224,6 @@ export async function loadCliSeam(): Promise<
   return module['runCli'] as (
     argv: readonly string[],
     io: ContentIoLike,
-    sources?: GraphSources,
   ) => CliRun;
 }
 
@@ -300,7 +275,6 @@ export interface IndexedGraph {
 // Build one graph through the three pinned seams, with injected in-memory cards.
 export async function buildGraphWithIndex(
   cards: CardSet,
-  sources?: GraphSources,
 ): Promise<IndexedGraph> {
   const generate = await loadGenerateSeam();
   const emit = await loadEmitSeam();
@@ -322,100 +296,16 @@ export async function buildGraphWithIndex(
     })),
   );
   return {
-    graph: emitInteractionGraph(build, index, sources),
+    graph: emitInteractionGraph(build, index),
     index,
     emissions,
     build,
   };
 }
 
-export async function graphFrom(
-  cards: CardSet,
-  sources?: GraphSources,
-): Promise<InteractionGraph> {
-  const built = await buildGraphWithIndex(cards, sources);
+export async function graphFrom(cards: CardSet): Promise<InteractionGraph> {
+  const built = await buildGraphWithIndex(cards);
   return built.graph;
-}
-
-// ---------------------------------------------------------------------------
-// Injected code-owned interaction tables (content-toolchain.md §4 flag-graph)
-// ---------------------------------------------------------------------------
-
-// itemId occurrences appear in the same order as the injected rows: the USE
-// row first, then the AUTHORED_USES row, then the PUT row.
-const TABLES_TEXT = [
-  'export const USE_INTERACTIONS: readonly FlagInteraction[] = [',
-  '  {',
-  "    itemId: 'item-sort-plate',",
-  '  },',
-  '];',
-  'export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [',
-  '  {',
-  "    itemId: 'item-register-cache',",
-  '  },',
-  '];',
-  'export const PUT_INTERACTIONS: readonly FlagInteraction[] = [',
-  '  {',
-  "    itemId: 'scenery-sample-hangers',",
-  '  },',
-  '  {',
-  "    itemId: 'item-unknown-table-item',",
-  '  },',
-  '];',
-].join('\n');
-
-export function tableSources(): GraphSources {
-  return {
-    takeInteractions: [],
-    useInteractions: [
-      {
-        itemId: 'item-sort-plate',
-        targetId: 'item-plate-mount',
-        roomId: 'room-sort-bay',
-        flags: ['plate-seated'],
-        requires: ['bins-labelled'],
-      },
-    ],
-    authoredUses: [
-      {
-        itemId: 'item-register-cache',
-        roomId: 'room-binary-hall',
-        requires: ['unlocked:item-plate-mount'],
-        setsFlag: 'cache-calibrated',
-      },
-    ],
-    putInteractions: [
-      {
-        itemId: 'scenery-sample-hangers',
-        roomId: 'room-sort-bay',
-        flags: ['dressing-ordered'],
-      },
-      {
-        itemId: 'item-unknown-table-item',
-        roomId: 'room-unknown-table-room',
-        flags: ['ghost-flag'],
-      },
-    ],
-    interactionTablesText: TABLES_TEXT,
-  };
-}
-
-// A wildcard put row (no `itemId`) shares the same table text: the text keeps
-// one `itemId:` line per item-bearing row, so a line pairing that counts rows
-// instead of skipping wildcard rows drops every citation (RC-REV-10).
-export function tableSourcesWithWildcardPut(): GraphSources {
-  const base = tableSources();
-  return {
-    ...base,
-    putInteractions: [
-      ...(base.putInteractions ?? []),
-      {
-        roomId: 'room-sort-bay',
-        targetId: 'item-sort-plate',
-        flags: ['wildcard-chute-seated'],
-      },
-    ],
-  };
 }
 
 // ---------------------------------------------------------------------------
@@ -450,7 +340,7 @@ export function graphCardSet(): CardSet {
       data: parse(`{
         "kind":"npc",
         "actors":[{"id":"npc-archivist","aliases":["archivist"],"initialStateId":"actorstate-ready"}],
-        "actorStates":[{"id":"actorstate-ready","stateDesc":"Ready.","specialDesc":"Waits."}],
+        "actorStates":[{"id":"actorstate-ready","stateDesc":"Ready."}],
         "conversationTopics":[
           {"id":"topic-data-types","actorId":"npc-archivist","match":{"kind":"askTell","objectIds":["data-types"]},"isActive":{"kind":"all","of":[{"kind":"not","of":{"kind":"flag-set","flag":"data-types-known"}},{"kind":"in-room","roomId":"room-binary-hall"},{"kind":"actor-state","actorId":"npc-archivist","stateId":"actorstate-ready"}]},"responses":["Types sort the world."],"strategy":{"kind":"once"},"effects":[{"kind":"enter-node","actorId":"npc-archivist","nodeId":"node-data-types"},{"kind":"set-flag","flag":"topic-opened","value":true},{"kind":"set-actor-state","actorId":"npc-archivist","stateId":"actorstate-ready"}],"prompt":"(You could ask about data types.)"},
           {"id":"topic-give-token","actorId":"npc-archivist","match":{"kind":"give","itemIds":["item-register-cache"]},"isActive":{"kind":"flag-set","flag":"bins-labelled"},"responses":["Taken."],"strategy":{"kind":"once"},"effects":[{"kind":"grant-item","itemId":"item-sort-plate"},{"kind":"set-actor-state","actorId":"npc-archivist","stateId":"actorstate-ready"},{"kind":"exit-node","actorId":"npc-archivist"},{"kind":"start-quiz","quizId":"quiz-data-types","actorId":"npc-archivist"}],"prompt":"(You could hand over the cache.)"},
@@ -505,6 +395,48 @@ export function graphCardSet(): CardSet {
       }`),
     },
   );
+}
+
+// The shared graph fixture with a bare targetedUses row declared on the
+// register cache card: no target, a requires flag and one set-flag effect.
+// Bare-row graph derivation (sets-flag and requires edges, no acts-on edge)
+// is pinned through this card set.
+export function graphCardSetWithBareRegisterRow(): CardSet {
+  const base = graphCardSet();
+  return {
+    cards: base.cards.map((card) => {
+      if (card.path !== AREA_PATH) return card;
+      const items = Array.isArray(card.data['items'])
+        ? (card.data['items'] as readonly Record<string, unknown>[])
+        : [];
+      return {
+        ...card,
+        data: {
+          ...card.data,
+          items: items.map((item) =>
+            item['id'] === 'item-register-cache'
+              ? {
+                  ...item,
+                  targetedUses: [
+                    {
+                      roomId: 'room-binary-hall',
+                      requires: ['unlocked:item-plate-mount'],
+                      effects: [
+                        {
+                          kind: 'set-flag',
+                          flag: 'cache-calibrated',
+                          value: true,
+                        },
+                      ],
+                    },
+                  ],
+                }
+              : item,
+          ),
+        },
+      };
+    }),
+  };
 }
 
 const COMPACT_YAML = `kind: area

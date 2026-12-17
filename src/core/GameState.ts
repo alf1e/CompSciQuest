@@ -32,6 +32,10 @@ export interface GameStateDto {
   readonly schedule: readonly ScheduledEvent[];
   readonly rngSeed: number; // unsigned 32-bit PRNG state
   readonly counters: Readonly<Record<string, number>>;
+  // Group-take claims: item ID -> claimed room IDs. Absent means no claims,
+  // which is the default for older saves; a present record is authoritative
+  // and is never merged with a derived one (storage-schema.md §3.1, §7).
+  readonly claimedGroupTakes?: Readonly<Record<string, readonly string[]>>;
 }
 // `score` is deliberately absent: it is derived from progress[].earnedScore
 // at restore (storage-schema.md §3.1, §7).
@@ -67,6 +71,7 @@ export interface RuntimeGameState extends GameState {
 }
 
 function stateToDto(state: GameStateDto): GameStateDto {
+  const claimed = state.claimedGroupTakes;
   return {
     player: state.player,
     rooms: state.rooms,
@@ -83,6 +88,9 @@ function stateToDto(state: GameStateDto): GameStateDto {
     schedule: state.schedule,
     rngSeed: state.rngSeed,
     counters: state.counters,
+    // An empty record is never serialised: absent is the documented default.
+    ...(claimed !== undefined &&
+      Object.keys(claimed).length > 0 && { claimedGroupTakes: claimed }),
   };
 }
 
