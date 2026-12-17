@@ -467,8 +467,11 @@ finding behaviour.
   player meets it. It composes with `--step` and `--group` and conflicts with
   `--refs-only` and `--outline-only`. A slice places an inherited hazard over
   its own rendered scenes, so the hazard can print at a different scene than
-  in the full-area render. [quests.md §8 Player-facing mode](quests.md#player-facing-mode)
-  owns the block order, reading labels, quiz order and stripping contract.
+  in the full-area render. The rendered Markdown opens with one top-level
+  heading derived from the area id and is formatted with Prettier before it
+  prints or is written. [quests.md §8 Player-facing mode](quests.md#player-facing-mode)
+  owns the heading, block order, reading labels, quiz order and stripping
+  contract.
 - **Actions come from cards only.** The Actions block derives from a refed
   item's `targetedUses` rows, `targetedPuts` rows declared on a refed target
   or naming a refed put item, and refed topics' prompts. No code-owned

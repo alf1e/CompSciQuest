@@ -813,18 +813,28 @@ chain is the review unit, and there is no `--chain` flag.
 
 It is mutually exclusive with `--refs-only` and `--outline-only`, and the
 usage errors above apply. `--out` writes the selected render to its path as
-for the other modes. The failure behaviour above applies to this mode.
+for the other modes. The failure behaviour above applies to this mode. The
+rendered Markdown is passed through Prettier before it prints or is written,
+so both stdout and `--out` files are formatted.
+
+Every player-facing render opens with one top-level heading derived from the
+area id: leading all-digit segments become a dotted section number, the
+remaining words are title-cased and the fixed suffix is `Walkthrough
+(player-facing)`. For example, area `1-4-1-programming-constructs` prints the
+heading `# 1.4.1 Programming Constructs Walkthrough (player-facing)`. This
+keeps generated files valid under MD041. The heading prints on stdout and
+under `--out`, including the empty case below.
 
 With no slice flag, an authored empty `quests:` list in player-facing mode
-prints `No player-facing scenes authored for this area.` with no heading and
-no area ID, and exits 0.
+prints the document heading, then `No player-facing scenes authored for this
+area.`, and exits 0.
 
 #### What a player-facing render prints
 
-No quest root fields, group, chain or step headings, trace lines, narrative
-points, or spec-topic, status and teaching lines print. The output is a
-sequence of scenes, one per step, separated by one blank line. Each scene
-prints these blocks in order:
+Beyond the one document heading, no quest root fields, group, chain or step
+headings, trace lines, narrative points, or spec-topic, status and teaching
+lines print. The output is a sequence of scenes, one per step, separated by
+one blank line. Each scene prints these blocks in order:
 
 1. **Opening room block.** The arriving-state clue, exactly one line with no
    flags and no IDs:

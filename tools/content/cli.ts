@@ -3,6 +3,7 @@
 // seams can be imported by tests; main is the only entrypoint that writes real
 // files or sets process.exitCode.
 
+import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -40,6 +41,26 @@ const SPEC_TOPICS_PATH = 'spec-topics.yaml';
 const GRAPH_PATH = 'graphify-out/interactions/graph.json';
 const USAGE =
   'usage: content:validate | content:scaffold | content:generate | content:graph | content:render';
+
+// A post-render Markdown formatter. Injected so tests can assert the seam
+// without spawning a process; main supplies Prettier.
+export type MarkdownFormatter = (text: string) => string;
+
+const PRETTIER = nodePath.join(ROOT, 'node_modules', '.bin', 'prettier');
+
+function prettierMarkdown(text: string): string {
+  const result = spawnSync(PRETTIER, ['--stdin-filepath', 'render.md'], {
+    input: text,
+    encoding: 'utf8',
+  });
+  if (result.error !== undefined) throw result.error;
+  if (result.status !== 0) {
+    throw new Error(
+      `prettier failed with status ${String(result.status)}: ${result.stderr.trim()}`,
+    );
+  }
+  return result.stdout;
+}
 
 // --out resolution lives in exactly one place (quests-renderer plan §5.1):
 // absolute paths pass through, relative paths resolve against the root the
@@ -145,6 +166,7 @@ function renderCommand(
   io: ContentIo,
   areaId: string | undefined,
   flags: readonly string[],
+  formatMarkdown?: MarkdownFormatter,
 ): CliRun {
   const stdout: string[] = [];
   const stderr: string[] = [];
@@ -175,11 +197,16 @@ function renderCommand(
     stderr.push(...findingLines(result.stderr));
     return { stdout, stderr, exitCode: 1 };
   }
+  const rendered = result.stdout.join('\n');
+  const output =
+    formatMarkdown !== undefined && args.playerFacing
+      ? formatMarkdown(rendered)
+      : rendered;
   if (args.out === undefined) {
-    stdout.push(...result.stdout);
+    stdout.push(...output.split('\n'));
   } else {
     const resolved = resolveOutPath(args.out, ROOT);
-    io.writeFile(resolved, result.stdout.join('\n'));
+    io.writeFile(resolved, output);
     stdout.push(`wrote ${resolved}`);
   }
   return { stdout, stderr, exitCode: 0 };
@@ -245,6 +272,7 @@ export function runCli(
   argv: readonly string[],
   io: ContentIo,
   options?: ValidationOptions,
+  formatMarkdown?: MarkdownFormatter,
 ): CliRun {
   const [command, areaId, ...flags] = argv;
   const stdout: string[] = [];
@@ -279,7 +307,7 @@ export function runCli(
   if (command === 'render') {
     return areaId === '--help' || flags.includes('--help')
       ? { stdout: [RENDER_USAGE], stderr: [], exitCode: 0 }
-      : renderCommand(io, areaId, flags);
+      : renderCommand(io, areaId, flags, formatMarkdown);
   }
 
   if (command === 'graph' || command === 'generate') {
@@ -292,7 +320,21 @@ export function runCli(
 
 function main(): void {
   const io = diskIo();
-  const result = runCli(process.argv.slice(2), io, coverageOptions(io));
+  let result: CliRun;
+  try {
+    result = runCli(
+      process.argv.slice(2),
+      io,
+      coverageOptions(io),
+      prettierMarkdown,
+    );
+  } catch (error) {
+    process.stderr.write(
+      `${error instanceof Error ? error.message : String(error)}\n`,
+    );
+    process.exitCode = 1;
+    return;
+  }
   for (const line of result.stdout) process.stdout.write(`${line}\n`);
   for (const line of result.stderr) process.stderr.write(`${line}\n`);
   process.exitCode = result.exitCode;
