@@ -204,9 +204,8 @@ function exactDeclaredTopic(
   return bound.length === 1 ? bound[0] : undefined;
 }
 
-// With no selectable topic or default, absence requires unmet mandatory room
-// evidence and no matching evidence on any actor-bound topic. Node-only topics
-// do not establish presence or absence.
+// An actor with topics but no active topic is absent; otherwise unmet room
+// evidence and no matching evidence decide. Node-only conditions give neither.
 export function isActorOutOfRoom(
   context: TurnContext,
   evaluator: ConditionEvaluator,
@@ -215,6 +214,9 @@ export function isActorOutOfRoom(
   const actorTopics = context.bundle.conversationTopics.all.filter(
     (topic) => topic.actorId === actorId,
   );
+  if (actorTopics.every((topic) => !isActive(topic, context, evaluator))) {
+    return actorTopics.length > 0;
+  }
   const hasUnmetRoom = actorTopics.some((topic) =>
     hasRequiredRoomEvidence(topic.isActive, context, evaluator, 'unmet'),
   );

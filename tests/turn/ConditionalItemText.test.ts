@@ -423,7 +423,6 @@ describe('conditional item text — out-of-scope fields stay literal (CT-ITEM-18
         {
           id: GUIDE_STATE,
           stateDesc: GUIDE_LINE,
-          specialDesc: 'A waiting ct guide.',
         },
       ],
     });
@@ -509,6 +508,12 @@ describe('conditional item text — empty resolved refusal is present (CT-ITEM-2
       description: 'A bowl of soup waits on the tray.',
       refusalText: block('', [litVariant('The lit soup stays.')]),
       initialRoom: GROUP_ROOM,
+      targetedTakes: [
+        {
+          roomId: GROUP_ROOM,
+          effects: [{ kind: 'set-flag', flag: GROUP_FLAG, value: true }],
+        },
+      ],
     });
     const groupBundle = ctBundle([soupEmpty]);
     const groupState = ctState({
@@ -533,6 +538,12 @@ describe('conditional item text — empty resolved refusal is present (CT-ITEM-2
       portable: true,
       description: 'A bowl of soup waits on the tray.',
       initialRoom: GROUP_ROOM,
+      targetedTakes: [
+        {
+          roomId: GROUP_ROOM,
+          effects: [{ kind: 'set-flag', flag: GROUP_FLAG, value: true }],
+        },
+      ],
     });
     expect(
       handleWith(groupState, ctBundle([soupBare]), {

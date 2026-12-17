@@ -3,13 +3,12 @@
 // in-memory test literal: no authored YAML, real storage, wall clock,
 // Math.random, network or file system.
 //
-// The bell and dial item ids pair with the engine-constant AUTHORED_USES rows
-// (src/core/commands/interactionTables.ts) so those real rows are driven; the
-// rows' room ids and the dial's prerequisite flags are read from the table
-// itself so the fixtures can never drift from what the runtime matches. Every
-// other item id is local and matches no engine interaction row.
-import type { AuthoredUseInteraction } from '../../src/core/commands/interactionTables';
-import { AUTHORED_USES } from '../../src/core/commands/interactionTables';
+// The bell and dial fixture items carry bare targetedUses rows mirroring the
+// assistance-ward cards, so the declined-row and description-only branches
+// are driven through the card pipeline. Room ids and the dial prerequisite
+// flags below are declared constants mirroring those cards. Every other item
+// id is local and carries no bare row, except the rule lever below,
+// which carries a condition bare row for PRESS66-03.
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { GameState } from '../../src/core/GameState';
@@ -21,36 +20,45 @@ import {
 } from './persistence';
 import { scopedAliases } from './aliases';
 
-// Engine row ids from the AUTHORED_USES table (interactionTables.ts L75-92).
+// Assistance-ward card ids, mirroring the authored cards that own the bare
+// rows clustered on the bell and dial fixtures below.
 export const BELL_ID = 'item-assistance-practice-bell';
 export const DIAL_ID = 'item-assistance-calibration-dial';
 
-function authoredUseRow(itemId: string): AuthoredUseInteraction {
-  const row = AUTHORED_USES.find((entry) => entry.itemId === itemId);
-  if (row === undefined) {
-    throw new Error(`The engine AUTHORED_USES table must contain '${itemId}'.`);
-  }
-  return row;
-}
+export const BELL_ROOM_ID = 'room-assistance-demonstration';
+export const DIAL_ROOM_ID = 'room-assistance-records';
 
-// The rooms the engine rows match against, read from the table itself.
-export const BELL_ROOM_ID: string = authoredUseRow(BELL_ID).roomId;
-export const DIAL_ROOM_ID: string = authoredUseRow(DIAL_ID).roomId;
+// The dial bare row prerequisite flags, declared once here so the declined
+// fixtures always hold exactly the flags the bare row checks.
+export const DIAL_REQUIRED_FLAGS: readonly string[] = [
+  'nia-observation-recovered',
+  'mateo-reading-recovered',
+  'priya-reasoning-recovered',
+  'kofi-operation-recovered',
+  'quiz-passed:quiz-assistance-orientation',
+];
 
-// The dial row's prerequisite flags, read from the table so the declined-row
-// fixtures always hold exactly the flags the runtime checks.
 export function dialRequiredFlags(): readonly string[] {
-  return authoredUseRow(DIAL_ID).requires ?? [];
+  return DIAL_REQUIRED_FLAGS;
 }
 
-// Local room and item ids that match no AUTHORED_USES, USE_INTERACTIONS or
-// PUT_INTERACTIONS row.
+// Local room and item ids carrying no bare row.
 export const USE_SEAM_ROOM_ID = 'room-w7f-use-study';
 export const CRYSTAL_ID = 'item-w7f-use-crystal';
 export const PEBBLE_ID = 'item-w7f-plain-pebble';
 export const MALLET_ID = 'item-w7f-use-mallet';
 export const ORB_ID = 'item-w7f-use-orb';
 export const LANTERN_ID = 'item-w7f-use-lantern';
+// PRESS66-03: a condition (rule) bare row carrying a message effect, with
+// distinct derived useText so a wrongly appended derived line is visible.
+export const RULE_LEVER_ID = 'item-w7f-rule-lever';
+export const RULE_READY = 'w7f-rule-ready';
+export const RULE_STALE = 'w7f-rule-stale';
+export const RULE_DONE = 'w7f-rule-done';
+export const RULE_ROW_MESSAGE = 'The rule lever clunks home and stays put.';
+export const RULE_DERIVED_SUCCESS =
+  'The rule lever hums as if its row were silent.';
+export const RULE_BLOCKED = 'The rule lever waits for its ready mark.';
 export const PRISM_ID = 'item-w7f-target-prism';
 
 // A second local room: one of the prism's targeted-use rows points here, so
@@ -73,6 +81,7 @@ export function bellItem(): ItemDefinition {
     portable: true,
     description: BELL_DESCRIPTION,
     initialRoom: BELL_ROOM_ID,
+    targetedUses: [{ roomId: BELL_ROOM_ID, effects: [] }],
   };
 }
 
@@ -132,6 +141,28 @@ export function pebbleItem(): ItemDefinition {
   };
 }
 
+export function ruleLeverItem(): ItemDefinition {
+  return {
+    id: RULE_LEVER_ID,
+    name: 'Rule lever',
+    aliases: scopedAliases('rule lever'),
+    portable: true,
+    description: 'A lever with a ready mark.',
+    initialRoom: USE_SEAM_ROOM_ID,
+    useText: { success: RULE_DERIVED_SUCCESS, blocked: RULE_BLOCKED },
+    targetedUses: [
+      {
+        roomId: USE_SEAM_ROOM_ID,
+        condition: { all: [RULE_READY], reset: [RULE_STALE] },
+        effects: [
+          { kind: 'set-flag', flag: RULE_DONE, value: true },
+          { kind: 'message', text: RULE_ROW_MESSAGE },
+        ],
+      },
+    ],
+  };
+}
+
 export function malletItem(): ItemDefinition {
   return {
     id: MALLET_ID,
@@ -175,6 +206,19 @@ export function dialItem(useText: ItemDefinition['useText']): ItemDefinition {
     portable: true,
     description: 'The calibration dial sits beside the ward plate.',
     initialRoom: DIAL_ROOM_ID,
+    targetedUses: [
+      {
+        roomId: DIAL_ROOM_ID,
+        requires: [...DIAL_REQUIRED_FLAGS],
+        effects: [
+          {
+            kind: 'set-flag',
+            flag: 'assistance-dial-calibrated',
+            value: true,
+          },
+        ],
+      },
+    ],
     ...(useText !== undefined && { useText }),
   };
 }

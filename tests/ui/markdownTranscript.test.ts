@@ -511,6 +511,9 @@ it('MD-UI-09: formatted events use Markdown while numbering and friendly copy su
   // FS5-01/FS5-05: the topic-suggested in the batch above ('Ask about
   // **sorting**.') is render-suppressed and leaves no line in the log.
   expect(element.textContent).not.toContain('Ask about sorting.');
+  // UI-HINT-01: the hint-shown in the batch above ('Try **this**.') is
+  // likewise render-suppressed and leaves no line in the log.
+  expect(element.textContent).not.toContain('Try this.');
   assertNoHtmlWrites(element);
 });
 

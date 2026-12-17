@@ -2,7 +2,7 @@ import type { TurnContext } from '../../TurnContext';
 import { withArticle, withArticleSentence } from '../../displayNames';
 import type { Effect } from '../../effects/Effect';
 import type { Command } from '../Command';
-import { targetDisplayName } from '../InteractionRules';
+import { isSceneryVisible, targetDisplayName } from '../InteractionRules';
 import { resolveItemText } from '../ItemText';
 import {
   describeTarget,
@@ -43,7 +43,7 @@ export function openOrClose(
 ): readonly Effect[] {
   if (command.kind !== 'open' && command.kind !== 'close') return [];
   const targetId = command.targetId;
-  if (!isVisible(context, targetId)) {
+  if (!isVisible(context, targetId) && !isSceneryVisible(context, targetId)) {
     return [message('You cannot see that here.')];
   }
   if (!isOpenable(context, targetId)) {

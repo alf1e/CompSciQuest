@@ -72,7 +72,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - |
-        This is the room that leads to the algorithms you will meet in the mill. They begin with al-Khwarizmi, a scholar of the Islamic Golden Age in the 9th century. The word algorithm comes from his name, and his written methods are the ancestors of the ones taught beyond the east door.
+        This is the room that leads to the algorithms you will meet in the market lane. They begin with al-Khwarizmi, a scholar of the Islamic Golden Age in the 9th century. The word algorithm comes from his name, and his written methods are the ancestors of the ones taught beyond the vine archway.
 
         I built this room as a madrassa (a school beside a mosque, where scholars taught and students copied the books they studied) because I admire people who write their methods down. I named it for the House of Wisdom, the royal library in Baghdad where al-Khwarizmi worked. The rest of the room is yours to look at. I have more to say about this room.
     strategy: { kind: once }
@@ -270,8 +270,10 @@ conversationTopics:
         - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
-        South returns to the Network Hub. The three archways go nowhere yet. I
-        would not stand there waiting.
+        South returns to the Network Hub. Three archways stay sealed, labelled
+        searching and sorting, maintainable programs, and validation and
+        verification. The fourth stands open under its vine, north to the
+        market lane. I would look there before I stood waiting.
     strategy: { kind: once }
     effects: []
     prompt: (Where do the doors lead?)

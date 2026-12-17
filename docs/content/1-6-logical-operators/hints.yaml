@@ -1,13 +1,17 @@
 # hints card for 1-6-logical-operators: The Boole Study (playable pass).
-# Pinned by docs/content/topics/1-6-logical-operations.md §9 (stage 5,
-# user-approved: Cross Room Evidence). Every ladder targets logical-operators
-# plus its puzzle (H2a). Unlocks use only turns-since and hints-shown (H3).
+# Pinned by the area's own cards and logical-operators in
+# docs/content/spec-topics.yaml. Pinned mechanics follow puzzles.yaml and
+# rooms.yaml: eleven puzzles in all, the press puzzle completing only when
+# the confession ends, puzzle-settle-the-study after it, and
+# quiz-final-demonstration in the Prompt Press as the last win-gating quiz.
+# Every ladder targets logical-operators plus its puzzle or quiz (H2a).
+# Unlocks use only turns-since, failed-attempts and hints-shown (H3).
 # No autoOfferAfter, because the pin has no automatic offer, and no
 # scorePenalty (P6). The scaffold's `kind: hints` is replaced by `kind: hint`.
 # Applicable rules: H1, H2, H2a, H3, P6, D2, D4, V1, N4, N8.
 kind: hint
 areaId: 1-6-logical-operators
-status: draft
+status: approved
 topicIds: [logical-operators]
 
 hintSequences:
@@ -444,7 +448,7 @@ hintSequences:
     levels:
       - level: 1
         text: |-
-          The iron plate above the bed names what the press prints, and the ledger margin defines it: a prompt is the frame a model reads before it answers. The handle at the wheel is cold. The press is not waiting on you. It is waiting on the household.
+          The iron plate above the bed names what the press prints, and the ledger margin says a prompt is the frame a model reads before it replies. The sheet on the bed is not the finish. The print stands only when the confession is heard to its end. The press is not waiting on force. It is waiting on the household, and then on the master's own last say.
         unlock:
           {
             kind: counter-at-least,
@@ -453,7 +457,7 @@ hintSequences:
           }
       - level: 2
         text: |-
-          Six records hold it shut. The notation, the final exam, the testimony, the pantry, the portraits and the compound rows. Each is a household member's own work, and each was set somewhere in the house: marks at the press, an exam at the master's word, a dinner argument, a safe, a wall of faces and a table of candles. The testimony is two parts, the liar named and the quiz passed, and the handle turns when all of it agrees, and not before.
+          Five household records hold the handle shut before it will print. The notation is stamped in the Notation Cabinet. The testimony is settled when the liar is named with the black seal. The pantry safe wants its one row. The portraits hang under their right frames. The compound candles agree with the bracketed line. Two short questionings stand with those records. The master asks his testimony questions in the study once the liar is named. NOT asks the compound rows questions at the back stairs once the candles pass. When the records and both questionings are done, pull the handle and the sheet prints. Then the confession questions in this room come next.
         unlock:
           {
             kind: counter-at-least,
@@ -462,7 +466,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          Go round the household with the list. The operators keep their own in the servants' hall and on the back stairs, the study keeps the table's, the pantry keeps the safe's, and the notation is stamped in the notation cabinet at its press. The testimony has two parts, the liar named and the quiz passed, and the study is where the master sets the second. The master keeps the final exam too, and he sets it here at the prompt press. A record still out of order will show at its own place. When everything is warm, use press handle on press.
+          When the five records stand and both questionings are passed, pull the handle at the wheel and read the printed sheet. Stay in this room. The master owes three plain replies in order. First, what a system prompt is. Then, who George Boole was. Last, what happens now. Take them one at a time from his list, in that order, and let the last reply end the confession. Nothing after that reply is needed at the press.
         unlock:
           {
             kind: counter-at-least,
@@ -472,24 +476,134 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: warm the press and print the prompt once the six records are in
-        order and the testimony quiz is passed. Obstacle: the handle is cold
-        and the press answers to the household's records, not to force.
-        Misconception: the handle alone opens it, one record can be skipped, or
-        the testimony is done when the liar is named.
+        Goal: print the prompt and hear the confession to its end, so the
+        press puzzle completes and the study settles. Obstacle: the handle is
+        cold until the five records and both questionings are done, and the
+        printed sheet alone does not finish the work. Misconception: the
+        handle alone opens it, one record can be skipped, or printing the
+        sheet ends the puzzle.
       fairness: >-
-        The iron plate, the ledger margin and the master's dismissal are the N6
-        surfaces, and none is quoted in full. Level 1 points at the plate, the
-        margin and the cold handle. Level 2 names the six records as a set with
-        one household image each and says the testimony is two parts. Level 3
-        sends the player round the household to check each record, the notation
-        cabinet, the testimony quiz in the study and the master's exam at the
-        prompt press included, names none as missing, then closes with the
-        accepted command, use press handle on press. The turns-since
+        The iron plate, the ledger margin, the handle's blocked line and the
+        confession entry are the N6 surfaces, and none is quoted in full.
+        Level 1 restates the goal and separates printing the sheet from
+        hearing the confession to its end. Level 2 names the five records
+        and the two questionings in household places, without naming a row,
+        a liar or any value. Level 3 gives the pull, read and stay
+        procedure and the three replies in their order, with the last reply
+        ending the confession, and dictates no command form. The turns-since
         unlock is genuine stuck evidence on the active puzzle, and the
-        hints-shown unlocks pace the ladder. Residual risk: the six records and
-        the testimony quiz are checked across the house, so the rung is a walk
-        as much as a hint.
+        hints-shown unlocks pace the ladder. Residual risk: the confession
+        replies are conversation topics in the press room, so a player who
+        leaves mid confession must return and take them up again.
       counterProducers:
         'turns-since:puzzle-press-system-prompt': PuzzleSystem
         'hints-shown:hint-press-system-prompt': show-hint
+
+  - id: hint-settle-the-study
+    targets: [logical-operators, puzzle-settle-the-study]
+    levels:
+      - level: 1
+        text: |-
+          The master has gone out of the study, and the house is not settled yet. Every operator still has one settled line to give. AND and OR downstairs have theirs. XOR and NOT upstairs have theirs. The study settles only when all four have given that line.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-settle-the-study,
+            value: 4,
+          }
+      - level: 2
+        text: |-
+          Listen for how each operator speaks now. A settled operator says the house gives the same answer twice, and speaks as if the master is gone for good. An operator who has not settled yet still speaks of the old work and of the master still to be answered. The settled line sounds finished. The unsettled talk does not.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-settle-the-study,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          After the confession has ended, visit AND and OR in the servants' hall and XOR and NOT on the back stairs. Any order will do. Talk to each one and choose the line about the house seeming different from the list offered. Each settled line settles that operator. Four settled lines settle the study.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-settle-the-study,
+            value: 2,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: hear every operator's settled line after the confession ends.
+        Obstacle: the settled topics wait for the settled study and the gone
+        master, and each operator must be visited where they keep. Misconception:
+        one settled operator is enough, or the settled lines can be heard
+        before the confession ends.
+      fairness: >-
+        The four settled topics and their replies are the N6 surfaces, and no
+        reply is quoted in full. Level 1 restates the goal. Level 2 gives the
+        observation a settled line carries, the house giving the same answer
+        twice with the master gone. Level 3 gives the visit procedure in any
+        order and leaves the choosing to the player. This ladder names no room
+        target because the stall spreads across the servants' hall and the
+        back stairs. Under hints.md sections 2 and 3, a room target counts
+        only when it resolves to a room, and topic reachability applies to a
+        ladder that names no room target, so the ladder is reachable from a
+        room that maps logical-operators, which both operator rooms do. The
+        turns-since unlock is genuine stuck evidence on the active puzzle,
+        and the hints-shown unlocks pace the ladder.
+      counterProducers:
+        'turns-since:puzzle-settle-the-study': PuzzleSystem
+        'hints-shown:hint-settle-the-study': show-hint
+
+  - id: hint-final-demonstration
+    targets: [logical-operators, quiz-final-demonstration, room-prompt-press]
+    levels:
+      - level: 1
+        text: |-
+          The AI waits in the prompt press for one last sitting. The questions run once over everything the house has taught you. They draw on the operators' tables and on the records you settled in this house. The way out waits on this sitting, and no earlier sitting stands in for it.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: failed-attempts:quiz-final-demonstration,
+            value: 2,
+          }
+      - level: 2
+        text: |-
+          Each question can be worked from a table the house already keeps. The chalked truth table in the study sets out AND, OR, XOR and NOT at full size. Each operator keeps the same table in their standing words. For a compound row, work the bracket first, then flip A, then the outer plus. One row at a time is enough.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-final-demonstration,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          Go back to the study and read the chalked truth table again, one operator block at a time. Work any compound row bracket first before you answer it. Then return to the prompt press and try the sitting again. A failed sitting costs a life and sends you to the entrance hall. The tables stay in the study, and the sitting can be tried again.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-final-demonstration,
+            value: 2,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: pass the final demonstration after the study is settled.
+        Obstacle: the questions span every operator table and the records,
+        and a compound row must be worked bracket first. Misconception: the
+        sitting can be worked from memory alone, or a compound row can be
+        read left to right without the bracket.
+      fairness: >-
+        The chalked truth table and the operators' standing words are the N6
+        surfaces, and no question, row or value is stated in any level.
+        Level 1 restates the goal. Level 2 points at the table and at each
+        operator's table, and names the bracket first order. Level 3 gives
+        the reread, work, return and try again procedure and leaves every
+        answer to the player. The failed-attempts unlock is genuine wrong
+        answer evidence under hints.md section 4, at the threshold already
+        used for quiz stall ladders in this game, and the hints-shown unlocks
+        pace the later rungs as in the ward's quiz targeted ladder. The room
+        target holds the ladder in the prompt press, while quiz resolution
+        under hints.md section 3 is not room restricted during the sitting.
+      counterProducers:
+        'failed-attempts:quiz-final-demonstration': wrong quiz answers
+        'hints-shown:hint-final-demonstration': show-hint

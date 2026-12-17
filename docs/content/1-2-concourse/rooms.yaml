@@ -15,14 +15,42 @@ rooms:
   - id: room-1-2-concourse
     title: The Lexicon Dome
     description: |-
-      Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by a thread to others that mean nearly the same thing. The mind map has no centre and no bottom. A knot of synonyms sits above your head, three words arriving at the same meaning. A strand runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
+      Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by ${scenery:scenery-lexicon-threads} to others that mean nearly the same thing. The ${scenery:scenery-lexicon-mind-map} has no centre and no bottom. A ${scenery:scenery-lexicon-knot} of synonyms sits above your head, three words arriving at the same meaning. A ${scenery:scenery-lexicon-strand} runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
 
-      The AI waits at the thickest part of the web. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. It calls the storeys beyond the east arch quaint, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened.
+      The AI waits at the thickest part of the ${scenery:scenery-lexicon-web}. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. It calls the storeys beyond the east arch quaint, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened. Covered here: 1.2.1 Data types, including representation, storage and compression.
     topicIds: []
     exits:
       - { direction: west, to: room-network-hub }
       - { direction: east, to: room-relay-dock }
     score: 0
+    scenery:
+      - id: scenery-lexicon-mind-map
+        aliases: [mind map]
+        description: >-
+          The mind map covers the inside of the dome from floor to crown. Its
+          inked words crowd the curve with no centre and no bottom in sight.
+      - id: scenery-lexicon-knot
+        aliases: [knot, knot of synonyms]
+        description: >-
+          A knot of synonyms sits above your head, where three inked words
+          meet at one meaning. Threads hold the three words close together.
+      - id: scenery-lexicon-strand
+        aliases: [strand]
+        description: >-
+          A strand runs from 'near' to 'far' across the dome and doubles back
+          on itself. One inked word sits at each end of the line.
+      - id: scenery-lexicon-threads
+        aliases: [threads, thread]
+        description: >-
+          Threads tie each inked word to others that mean nearly the same
+          thing. The threads thicken where words sit close in sense and thin
+          out where they drift apart.
+      - id: scenery-lexicon-web
+        aliases: [web]
+        description: >-
+          The web is the whole pattern spread over the inside of the dome.
+          Crossing lines join word to word across the curve, with the densest
+          part gathered at the desk.
     authoring:
       interesting: >-
         Words inked large on a curved wall and threads that thicken where sense
@@ -36,7 +64,11 @@ rooms:
         P1: navigation-only. The room teaches no spec topic and topicIds is empty.
         No quiz, puzzle, flag, gate, hazard, score or duck (the navigation-only
         concourse exemption, areas.md "The duck collectible"). The two dark
-        sockets carry no exits.
+        sockets carry no exits. The final sentence of the room description is the
+        user-approved explicit spec signpost (world-design.md Standing topology):
+        the Covered here form naming the specification of the zone reached
+        through the east arch, with the room still navigation-only and carrying
+        no topic or coverage.
       sensory: >-
         Sight: words inked large on the curve and threads that thicken and thin.
         Sound: one low hum with nowhere to gather. Smell: warm dust and old paper

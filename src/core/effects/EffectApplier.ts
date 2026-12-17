@@ -1,6 +1,4 @@
-// Sole mutator for effect-driven fields (shared-rules.md §5). This slice
-// implements the effects the persistence contracts exercise and gives every
-// other documented effect its canonical event without inventing mechanics.
+// Sole mutator for effect-driven fields (shared-rules.md §5).
 import type { ContentBundle } from '../../content/ContentBundle';
 import { collectionTally } from '../collection/CollectionTally';
 import { areaPairForTopic, ensureProgressRow } from '../AreaProgress';
@@ -11,10 +9,12 @@ import type { QuizStateDto } from '../QuizStateDto';
 import type { GameEvent } from '../events/GameEvent';
 import type { Random } from '../Random';
 import {
+  closeConversation,
   conversationOf,
-  setConversation,
 } from '../npcs/conversation-flow/ConversationState';
+import { leftRoomEvents } from '../npcs/conversation-flow/ConversationLifecycle';
 import { createConditionEvaluator } from '../rules/ConditionEvaluator';
+import { isAreaComplete } from '../scoring/WinSet';
 import { createWorld } from '../World';
 import type { World } from '../World';
 import type { Effect } from './Effect';
@@ -74,8 +74,8 @@ function transferItem(
 }
 
 // First acquisition is recorded at this single hub, never by a verb handler
-// or a panel. A record follows real movement into the player's inventory, not
-// a transfer whose destination merely says 'player' (storage-schema.md §3.3(2)).
+// or a panel: real movement into the player's inventory, not a transfer whose
+// destination merely says 'player' (areas.md §3; storage-schema.md §3.3).
 function acquisitionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
@@ -146,19 +146,47 @@ function applyItemEffect(
   ];
 }
 
+function completionPairForFlag(
+  bundle: ContentBundle | undefined,
+  flag: string,
+): { readonly worldId: string; readonly areaId: string } | undefined {
+  const prefix = 'quiz-passed:';
+  if (bundle === undefined || !flag.startsWith(prefix)) return undefined;
+  const quiz = bundle.quizzes.getById(flag.slice(prefix.length));
+  return areaPairForTopic(bundle, quiz?.topicId);
+}
+
 function applyStateEffect(
   state: GameState,
   effect: Effect,
   bundle: ContentBundle | undefined,
 ): readonly GameEvent[] | undefined {
+  // Reuse the set-flag branch so flag-changed and area completion stay single-owner.
+  if (effect.kind === 'claim-group-take') {
+    const claims = state as unknown as {
+      claimedGroupTakes?: Record<string, string[]>;
+    };
+    const record = (claims.claimedGroupTakes ??= {});
+    const rooms = record[effect.itemId] ?? [];
+    record[effect.itemId] = [...new Set([...rooms, effect.roomId])];
+    effect = { kind: 'set-flag', flag: effect.flag, value: true };
+  }
   if (effect.kind === 'change-lives') {
     const player = state.player as { lives: number };
     player.lives = Math.max(0, player.lives + effect.delta);
     return [{ type: 'lives-changed', lives: player.lives }];
   }
   if (effect.kind === 'set-flag') {
+    const pair = completionPairForFlag(bundle, effect.flag);
+    const wasComplete =
+      bundle !== undefined &&
+      pair !== undefined &&
+      isAreaComplete(state, bundle, pair.worldId, pair.areaId);
     (state.flags as Record<string, boolean>)[effect.flag] = effect.value;
-    return [{ type: 'flag-changed', flag: effect.flag, value: effect.value }];
+    return [
+      { type: 'flag-changed', flag: effect.flag, value: effect.value },
+      ...areaCompletionEvents(state, bundle, pair, wasComplete),
+    ];
   }
   if (effect.kind === 'message') {
     if (effect.roomDescription !== true)
@@ -168,74 +196,84 @@ function applyStateEffect(
     // prettier-ignore
     return [{ type: 'message', text: effect.text, roomDescription: true, lines: effect.lines }];
   }
-  if (effect.kind === 'complete-topic') {
-    const pair = areaPairForTopic(bundle, effect.topicId) ?? {
-      worldId: state.player.position.worldId,
-      areaId: state.player.position.areaId,
-    };
-    const current = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
-    if (!current.completedTopics.includes(effect.topicId)) {
-      current.completedTopics.push(effect.topicId);
-    }
-    return [{ type: 'topic-completed', topicId: effect.topicId }];
-  }
-  if (effect.kind === 'schedule') {
-    (state.schedule as unknown[]).push(effect.event);
-    return [
-      {
-        type: 'scheduled',
-        eventId: effect.event.id,
-        kind: effect.event.kind,
-        remainingTurns: effect.event.remainingTurns,
-      },
-    ];
-  }
+  if (effect.kind === 'complete-topic')
+    return completeTopicEvents(state, bundle, effect.topicId);
+  if (effect.kind === 'schedule') return applyScheduleEffect(state, effect);
   return undefined;
 }
-// application-and-ui.md §3.2 (canonical owner): entering a new area resets
-// lives to the destination's declared value only when every quiz and puzzle of
-// the DEPARTED area is solved;
-// otherwise lives carry across the boundary. Topics map to an area through the
-// existing specTopics relation. The value comes from the injected bundle,
-// never from a literal; the change-lives branch above remains the sole writer
-// and emits the canonical lives-changed event (application-and-ui.md §9).
-function areaChangeEvents(
+
+function applyScheduleEffect(
+  state: GameState,
+  effect: Extract<Effect, { kind: 'schedule' }>,
+): readonly GameEvent[] {
+  // A daemon without an explicit repeat materialises its authored first
+  // countdown as the repeat interval at registration (shared-rules.md §6).
+  const entry =
+    effect.event.kind === 'daemon' &&
+    effect.event.repeatEveryTurns === undefined
+      ? {
+          ...effect.event,
+          repeatEveryTurns: effect.event.remainingTurns,
+        }
+      : effect.event;
+  (state.schedule as unknown[]).push(entry);
+  return [
+    {
+      type: 'scheduled',
+      eventId: effect.event.id,
+      kind: effect.event.kind,
+      remainingTurns: effect.event.remainingTurns,
+    },
+  ];
+}
+// §3.2: on transition into area completion (WinSet's scoped win check),
+// restore lives upward once via the change-lives writer; entry/load never heal.
+function areaCompletionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
-  previous: { readonly worldId: string; readonly areaId: string },
-  next: { readonly worldId: string; readonly areaId: string },
+  pair: { readonly worldId: string; readonly areaId: string } | undefined,
+  wasComplete: boolean,
 ): readonly GameEvent[] {
-  if (previous.worldId === next.worldId && previous.areaId === next.areaId) {
+  if (bundle === undefined || pair === undefined || wasComplete) return [];
+  const area = bundle.areas.getById(pair.areaId);
+  const complete = isAreaComplete(state, bundle, pair.worldId, pair.areaId);
+  if (!complete || area === undefined || area.worldId !== pair.worldId)
     return [];
-  }
-  const area = bundle?.areas.getById(next.areaId);
-  if (area === undefined || area.worldId !== next.worldId) return [];
-  if (bundle !== undefined) {
-    const topicIds = new Set(
-      bundle.specTopics
-        .getByAreaId(previous.worldId, previous.areaId)
-        .map((topic) => topic.id),
-    );
-    const quizzesPassed = bundle.quizzes.all
-      .filter((quiz) => topicIds.has(quiz.topicId))
-      .every((quiz) => state.flags[`quiz-passed:${quiz.id}`] === true);
-    const puzzlesSolved = bundle.puzzles.all
-      .filter((puzzle) => {
-        const topicId = puzzle.topicId;
-        return topicId !== undefined && topicIds.has(topicId);
-      })
-      .every((puzzle) => state.puzzles[puzzle.id]?.phase === 'solved');
-    if (!quizzesPassed || !puzzlesSolved) return [];
-  }
-  const player = state.player as { lives: number };
-  const delta = area.lives - player.lives;
-  return delta === 0
-    ? []
-    : (applyStateEffect(
-        state,
-        { kind: 'change-lives', delta, reason: 'area change' },
-        bundle,
-      ) ?? []);
+  const delta = area.lives - state.player.lives;
+  if (delta <= 0) return [];
+  const restored =
+    applyStateEffect(
+      state,
+      { kind: 'change-lives', delta, reason: 'area completion' },
+      bundle,
+    ) ?? [];
+  const [event] = restored;
+  return event?.type === 'lives-changed'
+    ? [{ type: 'lives-changed', lives: event.lives, areaCompleted: true }]
+    : restored;
+}
+
+function completeTopicEvents(
+  state: GameState,
+  bundle: ContentBundle | undefined,
+  topicId: string,
+): readonly GameEvent[] {
+  const candidate = areaPairForTopic(bundle, topicId);
+  const wasComplete =
+    bundle !== undefined &&
+    candidate !== undefined &&
+    isAreaComplete(state, bundle, candidate.worldId, candidate.areaId);
+  const pair = candidate ?? {
+    worldId: state.player.position.worldId,
+    areaId: state.player.position.areaId,
+  };
+  const current = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
+  if (!current.completedTopics.includes(topicId))
+    current.completedTopics.push(topicId);
+  return [
+    { type: 'topic-completed', topicId },
+    ...areaCompletionEvents(state, bundle, candidate, wasComplete),
+  ];
 }
 
 function applyEntityEffect(
@@ -245,13 +283,9 @@ function applyEntityEffect(
   world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'move-player') {
-    const { roomEvent, previous, pair } = applyMovePlayer(
-      state,
-      effect,
-      bundle,
-      world,
-    );
-    return [roomEvent, ...areaChangeEvents(state, bundle, previous, pair)];
+    const moved = applyMovePlayer(state, effect, bundle, world);
+    const left = leftRoomEvents(state, moved.previous.roomId, effect.roomId);
+    return [moved.roomEvent, ...left];
   }
   if (effect.kind === 'set-actor-state') {
     const npc = state.npcs[effect.actorId] as { stateId: string } | undefined;
@@ -328,9 +362,9 @@ function firstQuestionEvent(
 ): readonly GameEvent[] {
   const questionId = state.quiz.questionIds[0];
   const question =
-    questionId === undefined || bundle === undefined
+    questionId === undefined
       ? undefined
-      : bundle.questions.getById(questionId);
+      : bundle?.questions.getById(questionId);
   return question === undefined ? [] : [questionAskedEvent(quizId, question)];
 }
 
@@ -349,8 +383,7 @@ function startQuiz(
   bundle: ContentBundle | undefined,
   random: Random,
 ): readonly GameEvent[] {
-  // A second start while an attempt is live is a no-op: no replacement
-  // question and no extra attempt (combat.md §3).
+  // A second start while an attempt is live is a no-op (combat.md §3).
   if (state.quiz.activeQuizId !== undefined) return [];
   const quiz = bundle?.quizzes.getById(effect.quizId);
   const attempts = state.quizAttempts[effect.quizId] ?? 0;
@@ -384,13 +417,11 @@ function evaluateAnswer(
   effect: Extract<Effect, { kind: 'evaluate-answer' }>,
 ): readonly GameEvent[] {
   const current = state.quiz;
-  const answers = [...current.answers, effect.option];
-  const correctCount = current.correctCount + (effect.correct ? 1 : 0);
   (state as { quiz: QuizStateDto }).quiz = {
     ...current,
     index: current.index + 1,
-    correctCount,
-    answers,
+    correctCount: current.correctCount + (effect.correct ? 1 : 0),
+    answers: [...current.answers, effect.option],
   };
   if (!effect.correct) {
     const key = `failed-attempts:${effect.quizId}`;
@@ -432,12 +463,8 @@ function endQuiz(
   // The documented reset applies to the quiz actor. The session closes only
   // when that actor owns it; another actor's conversation stays open.
   if (conversationOf(state)?.actorId === actorId) {
-    setConversation(state, undefined);
-    events.push({
-      type: 'conversation-ended',
-      actorId,
-      reason: 'quiz ended',
-    });
+    const ended = closeConversation(state, 'quiz ended');
+    if (ended !== undefined) events.push(ended);
   }
   return events;
 }
@@ -515,24 +542,13 @@ function applySystemEffect(
   return undefined;
 }
 
-export function hazardTriggeredEvent(
+export const hazardTriggeredEvent = (
   effect: Extract<Effect, { kind: 'announce-hazard' }>,
-): GameEvent {
-  return {
-    type: 'hazard-triggered',
-    hazardId: effect.hazardId,
-    reason: effect.reason,
-  };
-}
-
-function applyBookkeepingEffect(
-  _state: GameState,
-  effect: Effect,
-): readonly GameEvent[] | undefined {
-  return effect.kind === 'announce-hazard'
-    ? [hazardTriggeredEvent(effect)]
-    : undefined;
-}
+): GameEvent => ({
+  type: 'hazard-triggered',
+  hazardId: effect.hazardId,
+  reason: effect.reason,
+});
 
 function applyEffect(
   state: GameState,
@@ -546,7 +562,9 @@ function applyEffect(
     applyStateEffect(state, effect, bundle) ??
     applyEntityEffect(state, effect, bundle, world) ??
     applySystemEffect(state, effect, bundle, random) ??
-    applyBookkeepingEffect(state, effect) ?? [{ type: 'message', text: '' }]
+    (effect.kind === 'announce-hazard'
+      ? [hazardTriggeredEvent(effect)]
+      : undefined) ?? [{ type: 'message', text: '' }]
   );
 }
 

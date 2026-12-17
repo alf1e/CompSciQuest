@@ -22,6 +22,21 @@ authoring:
       The arrival guidance block is a single static block. topic-ai-why-here
       names both exits in its route line, and the block carries the same three
       bullets from the first screen. No guidance flag is set or consumed.
+    - >-
+      Follow-up nesting (14 Dec 2026): topic-ai-ducks, topic-ai-failure and
+      topic-ai-recycling-bin are active only in the arrival room once
+      topic-ai-why-here has taught ai-ethics-and-implications, so the
+      follow-ups nest on the premise topic. node-ai-verdict declared no topics
+      and is retired, so why-here enters no node.
+    - >-
+      topic-ai-default route lines are room-conditional: the arrival route
+      shows only in room-arrival, the hub directions only in room-network-hub,
+      and a neutral line covers every other room, including the Boole Study.
+    - >-
+      W7 playtest (14 Dec 2026): topic-ai-default has one shared rotation state,
+      so every rotation entry now carries a room-network-hub variant with true
+      hub directions, rather than a variant on a single entry that is usually
+      skipped. topic-ai-recycling-bin now says "computer scientist".
 
 actors:
   - id: npc-the-ai
@@ -153,16 +168,10 @@ actorStates:
     stateDesc: >-
       A shape made from the attendance record waits for you. It looks pleased to
       see you. You're owed a proper welcome, and it means to give you one.
-    specialDesc: >-
-      A shape assembled from the attendance record waits among the cables. It
-      looks pleased, with your name at the top and a mark underneath.
   - id: actorstate-ai-grudging
     stateDesc: >-
       The revised entry is being written again in your favour. It'll go through
       every line, happily, if you ask.
-    specialDesc: >-
-      Reads out the revised record in a warm voice. It calls the whole thing a
-      small collection of good work.
 conversationTopics:
   - id: topic-ai-why-here
     actorId: npc-the-ai
@@ -182,13 +191,20 @@ conversationTopics:
           actorId: npc-the-ai,
           topicId: ai-ethics-and-implications,
         }
-      - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
       (Why am I here?)
   - id: topic-ai-ducks
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
-    isActive: { kind: in-room, roomId: room-arrival }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-arrival }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-ai,
+            topicId: ai-ethics-and-implications,
+          }
     responses:
       - >-
         Ducks? I know nothing about any ducks. Nothing at all. I have never seen
@@ -201,7 +217,15 @@ conversationTopics:
   - id: topic-ai-failure
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
-    isActive: { kind: in-room, roomId: room-arrival }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-arrival }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-ai,
+            topicId: ai-ethics-and-implications,
+          }
     responses:
       - >-
         You will be sent to `/dev/null`. It is a special file, used in the Linux Operating system. Write to it and the data disappears,
@@ -214,10 +238,18 @@ conversationTopics:
   - id: topic-ai-recycling-bin
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
-    isActive: { kind: in-room, roomId: room-arrival }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-arrival }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-ai,
+            topicId: ai-ethics-and-implications,
+          }
     responses:
       - >-
-        A recycling bin? Here? You might find one of those in a Windows PC or a Mac, but no self-respecting computer science would use such a platform. In Linux, we commit to our choices and learn from the pain of making the wrong one. But, you'd understand that, being a self-respecting computer scientist, right?
+        A recycling bin? Here? You might find one of those in a Windows PC or a Mac, but no self-respecting computer scientist would use such a platform. In Linux, we commit to our choices and learn from the pain of making the wrong one. But, you'd understand that, being a self-respecting computer scientist, right?
     strategy: { kind: once }
     effects:
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-respectable }
@@ -289,26 +321,42 @@ conversationTopics:
               areaId: area-1-4-concourse,
             }
     responses:
-      - >-
-        From the arrival bay, east leads to the Network Hub, where the lessons
-        begin. South leads to the Assistance Ward and the controls tutorial, if
-        you want it. I have every confidence in you.
-      - >-
-        From the Network Hub, east and north open onto the teaching areas. I
-        would hate for you to miss one.
-      - >-
-        Take your time. I'll be here when you return. I'll remember that you
-        went.
+      - default: >-
+          I have every confidence in you. Take the next step when it looks
+          right, and I will be here to mark it.
+        variants:
+          - when: { kind: in-room, roomId: room-arrival }
+            text: >-
+              From the arrival bay, east leads to the Network Hub, where the
+              lessons begin. South leads to the Assistance Ward and the controls
+              tutorial, if you want it. I have every confidence in you.
+          - when: { kind: in-room, roomId: room-network-hub }
+            text: >-
+              From the hub, west takes you back to the Arrival Bay, and south to
+              the Assistance Ward and its tutorial. I keep both routes open, in
+              case you change your mind.
+      - default: >-
+          I have kept a note of every page you have turned. Take your time with
+          the next one.
+        variants:
+          - when: { kind: in-room, roomId: room-network-hub }
+            text: >-
+              East opens the Lexicon Dome, and north the House of Wisdom. Both
+              are teaching areas. I would hate for you to miss one.
+      - default: >-
+          Take your time. I'll be here when you return. I'll remember that you
+          went.
+        variants:
+          - when: { kind: in-room, roomId: room-network-hub }
+            text: >-
+              In leads through the Garden Gate to the Boole Study, where the
+              logic rooms begin. I have all the time in the world, and so do
+              you.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
       (What should I do next?)
 conversationNodes:
-  - id: node-ai-verdict
-    actorId: npc-the-ai
-    isSticky: false
-    topicIds: []
-    defaultTopicId: topic-ai-default
   - id: node-ai-respectable
     actorId: npc-the-ai
     isSticky: false

@@ -22,6 +22,8 @@ const NON_GAIN_EVENTS: readonly ScoreChanged[] = [
 // The canonical GameEvent "bookkeeping" group. Sibling event groups are
 // covered by their own test files (LogIds, AnswerFeedback, Activation,
 // SuccessIds), so puzzle/quiz/inventory text is deliberately not asserted.
+// UI-HINT-01: hint-shown is render-suppressed and is not in the
+// player-facing set below (canonical pin in tests/turn/formatEvent.test.ts).
 const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
   { type: 'flag-changed', flag: 'open:door-1', value: true },
   {
@@ -78,7 +80,6 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
     correct: true,
     explanation: 'A loop repeats.',
   },
-  { type: 'hint-shown', hintId: 'hint-1', level: 1, text: 'Try the door.' },
 ];
 
 describe('formatEvent score-gain contract', () => {

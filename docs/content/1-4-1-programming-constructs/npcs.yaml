@@ -1,0 +1,1791 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
+kind: npc
+areaId: 1-4-1-programming-constructs
+status: draft
+topicIds: [programming-constructs]
+
+authoring:
+  conventions:
+    - >-
+      Thin batch for the pinned pass order bread, lemonade, grape, then the
+      hide. Every actor starts in a silent ready state with no greeting.
+      Every actor carries an in-room catch all. No conversation nodes exist
+      except the duck demand node, which topic-duck-demand-one enters.
+    - >-
+      T5 proof: exactly one free text topic per actor carries
+      programming-constructs as its objectId. That topic is the bread
+      sequence pass, the lemonade selection pass, the grape crossed pass
+      and the rogue iteration lesson. Every other ask topic carries empty
+      objectIds and is reached only from the numbered menu, following the
+      clue topic pattern in the 1-2-1 card, so the overlap proof skips it.
+      Each actor carries at most one give topic and one show topic per item
+      set, except the rogue give, whose accepting topic stands against two
+      early twins that each negate one prerequisite, so every same input
+      pair is provably exclusive.
+    - >-
+      Rogue lesson ladder: iteration first, then count gated on npc-knows
+      iteration, then the rogue value meaning gated on npc-knows count.
+      Each rung carries the negation of its own learn-topic evidence, so no
+      rung relies on declaration order. The player reaches the hide only
+      after count three and bunch-taken, so bunch possession is the
+      independent discovery path, and the early give twins plus the catch
+      all variants name the step still to do: formalisation, quiz or bunch.
+    - >-
+      Duck walk away: node-duck-demand is sticky and entered by
+      topic-duck-demand-one. Its walk away topic carries an exit-node
+      effect, the admitted mechanism in npcs.md section 5 and the existing
+      cards, and ends the node while the session survives. Leaving the
+      room or bye also ends the session by the established rules. Every
+      duck demand, frustration, give, show and default topic also carries
+      not handover-complete, so the duck is unaddressable at the grape
+      stall after handover while walk away behaviour stands before it.
+    - >-
+      Cross card seams: the puzzles card produces handover-complete and
+      declares the vine bunch protected, with the authored handover
+      transfer carried by the accepting give topic in this card.
+      quiz-bread-early and quiz-rogue-final are declared in the quizzes
+      card, hints for this area are declared in the hints card, and this
+      card produces duck-hazard-fired, which the hazards card consumes.
+      Flags produced in the rooms card and read here are peg-dough-set,
+      peg-oven-set, peg-cart-set, lemonade-variation-confirmed,
+      lemonade-sampled and bunch-taken.
+    - >-
+      Gate 0 boundary: topic-rogue-value-give-bunch may carry only the
+      expressed intent promise ("I will make sure the duck eats them") and
+      the task-end line. No line after that promise describes a method, delivery,
+      feeding or any depicted duck fate, and no line confirms any
+      connection between the handover, duck absence and the taxidermy
+      object. Relief topics state relief only. Give and show refusals
+      carry no transfer-item effect and transfer nothing.
+    - >-
+      D2: the five actor IDs, two quiz IDs, item, room and flag IDs are
+      allocated in the brief or the rooms card. Every actor state ID,
+      conversation topic ID, the duck node ID and the new aliases in this
+      card were ratified with the approved thin-card design, 2026-12-16
+      (D2).
+
+actors:
+  - id: npc-bread-seller
+    aliases: [bread seller, baker]
+    displayName: bread seller
+    initialStateId: actorstate-bread-seller-ready
+    authoring:
+      role: >-
+        The baker at the first stall in room-bread-stall, who works dough,
+        oven and cart before dawn trade. Without his morning order the
+        loaves never leave the stall in sequence and the lane queue stays
+        stuck behind the duck. He answers to the morning round, and he sets
+        the three order tickets to the bake timetable he keeps in his head.
+        He is the first voice a customer hears on the lane, so the lane's
+        order is learned at his counter.
+      motivation: >-
+        He wants an ordinary trading morning back, with loaves selling warm
+        instead of cooling behind the duck queue, and would trade his wish
+        that the duck eat bread and go away bloated for one clear queue. He
+        believes each step must finish before the next one starts. He keeps
+        working through the duck rather than arguing with it, because the
+        loaves will not wait for an argument.
+      relationship: >-
+        With the market duck, which asks for grapes at his bread stall and
+        refuses bread. The duck wants grapes, the seller wants bread sold
+        and the queue moving, and that opposition shapes his route account.
+        He treats the duck as a fixed item on the morning round rather than
+        a mystery, and he says where it asks for what in plain terms.
+      voice: >-
+        Matter of fact and dry, in short plain sentences with contractions
+        common. Light South Wales idiom appears sparingly and never as
+        phonetic caricature, a "mind" or a "fair play" at most. Second
+        person present to the player as an early customer who can help at
+        the post. He lands each reply on one practical detail and never
+        dresses the trade up. Truths he never says: the player feeds bread
+        to the duck, grapes are his to give, any handover outcome, or any
+        cabinet contents.
+      voiceSamples:
+        toneMode: comic and whimsical, matter of fact and dry
+        addressForm: second person present, the pupil as an early customer
+        sampleLine: >-
+          Duck asks for grapes at my bread stall, mind. Bread it refuses.
+          Loaves cool while I wait.
+        recurringPhrase: One after another.
+      note: >-
+        Owns sequence teaching, the early quiz start after all three stall
+        observations, peg guidance and count one. Sequence constraint:
+        pass one runs bread, then lemonade, then grape, and the early quiz
+        never gates the peg work. His chain is observation and sequence
+        teaching, early retrieval, ticket order guidance, count one and
+        relief, and a repeat after a pass or a quiz adds a clue or changes
+        stance instead of repeating the same account. Must never say the
+        duck eats bread in play or that his wish is a course fact.
+
+  - id: npc-lemonade-seller
+    aliases: [lemonade seller]
+    displayName: lemonade seller
+    initialStateId: actorstate-lemonade-seller-ready
+    authoring:
+      role: >-
+        The seller at the second stall in room-lemonade-stall, who prepares
+        plain and mint lemonade before dawn and sets stock on the counter.
+        Without her condition choice the wrong jug stands for buyers and
+        the selection beat has no live correct branch. She answers to the
+        morning queue she keeps losing, and every real buyer in the lane
+        waits behind it.
+      motivation: >-
+        She wants lost morning sales back instead of sleepless preparation
+        wasted on a duck that refuses lemonade and asks for grapes. She
+        would trade her sourest joke for one plain sale, and she saves that
+        joke for the customer who actually samples the stock. She believes
+        the next step follows the condition in front of her, so she reads
+        the mint before she trusts a jug and never talks up a drink the
+        stock cannot back.
+      relationship: >-
+        With the market duck, which refuses her lemonade at her own stall
+        and asks for grapes. She wants the duck to buy or leave the queue,
+        the duck wants grapes, and her crossed account carries that split.
+        She treats the duck as a customer who has already decided and keeps
+        her temper on the stock rather than the bird, stating the refusal
+        plainly and turning back to the counter she prepared.
+      voice: >-
+        Sour and dry, with short tart sentences and contractions common.
+        Second person present to the player as a thirsty customer. She
+        starts from the stock, the counter or the customer in front of her,
+        and turns back to the work she did before dawn. Her humour is
+        defensive: a flat complaint, then a practical turn. The sugar joke
+        belongs to the sample reaction only, used once. Truths she never
+        says: mint lemonade is correct today, she has grapes to sell, the
+        duck accepts lemonade, or any handover outcome.
+      voiceSamples:
+        toneMode: comic and whimsical, sour and dry
+        addressForm: second person present, the pupil as a thirsty customer
+        sampleLine: >-
+          No sugar needed. I am sweet enough.
+      note: >-
+        Owns selection teaching, pass two variation guidance, the sample
+        reaction and count two. Sequence constraint: count two needs
+        count-one-confirmed and lemonade-variation-confirmed, and hands
+        the player to the grape stall only. Pass structure with no new
+        topic: observation and selection teaching, variation guidance,
+        count-two confirmation and relief, with a rotating catch all that
+        points back to the missing step. The sample is the rooms card plain
+        jug bare row, which sets lemonade-sampled and applies the once-only
+        life gain; she reacts to it and never sets a life effect herself.
+        Must never state a jug command in the variation guidance and never
+        calls wilted mint fresh.
+
+  - id: npc-grape-seller
+    aliases: [grape seller]
+    displayName: grape seller
+    initialStateId: actorstate-grape-seller-ready
+    authoring:
+      role: >-
+        The grape seller at the third stall in room-grape-stall, who grows
+        grapes on the vine over his own stall and picks and displays every
+        bunch himself. Without his picking and counting the real bunch
+        never reaches the player, and without his crossed account the
+        duck's true-stock branch has no voice at this stall. He answers to
+        the morning trade and to no servant, because none works for him.
+      motivation: >-
+        He wants a buyer who takes his grapes presented with grand care,
+        and would trade his recline by the vine for one duck that asks for
+        the right stock. His sleepless picking and display work is wasted
+        when the buyer turns from the grapes to demand lemonade, so he
+        wants the bunch used for its proper purpose once the sample count
+        proves the loop. He believes true stock should trade when it is
+        shown properly, even though he does all the work himself.
+      relationship: >-
+        With the market duck, which asks him for lemonade and refuses his
+        grapes at the stall where grapes hang overhead. He wants the duck
+        to hear reason and take grapes, the duck wants lemonade, and his
+        account stays crossed. He treats the duck as a demand that repeats
+        while it is unmatched, never as a customer who can be talked round.
+      voice: >-
+        Flamboyant and dramatic, with grand longer sentences and a
+        theatrical address to the player as audience, while teaching lines
+        stay plain and clear. Contractions are sparing, and the register is
+        the spoiled aristocrat performed by a man doing every task
+        himself. Second person present. Truths he never says: servants
+        work for him, the duck can be reasoned round, any cultural
+        caricature, any handover outcome, or where the duck goes.
+      voiceSamples:
+        toneMode: comic and whimsical, flamboyant and dramatic
+        addressForm: second person present, the pupil as audience
+        sampleLine: >-
+          Behold, a stall dressed by these hands alone, and a duck
+          demanding lemonade of a grape seller. The audience could weep.
+        recurringPhrase: Behold.
+      note: >-
+        Owns the crossed true stock account, the duck warning, sample
+        counting aloud, bunch readiness and count three. Sequence
+        constraint: samples run one, two, three, complete, and count three
+        needs count-two-confirmed, grape-sample-complete and bunch-taken.
+        He seeds the count aloud and leaves formal iteration and
+        count = count + 1 to Rogue Value. Give and show twins refuse
+        without transfer and name the missing condition. Relief is trade
+        and rest only, with no line about the duck, the handover or the
+        cabinet. Must never claim servants, never present reasoning with
+        the duck as workable, and grants no bunch himself. Teaching
+        evidence: wjec-unit1.md section 1.4.1 iteration and counts
+        guidance (L1257, L1259). The guidance is coherent, so nothing is
+        corrected.
+
+  - id: npc-rogue-value
+    aliases: [rogue value, rogue]
+    displayName: Rogue Value
+    initialStateId: actorstate-rogue-value-ready
+    authoring:
+      role: >-
+        The hunter waiting in the shady office of room-back-street-hide
+        behind the grape stall, watching the office door and the east
+        latch. She is the receiver the counted passes lead to, and the one
+        who sets the final questions. Without her the counted passes lead
+        nowhere and the bunch has no receiver. She answers to the hunt in
+        front of her, not to the lane, and the desk is where she settles
+        it.
+      motivation: >-
+        She wants the vine bunch handed over after the formal names and
+        the final test are done, and she wants those names spoken plain
+        before the fruit changes hands. She would trade plain words for a
+        clean handover. She believes a loop ends by a counted limit or by
+        an abnormal entered value, and she treats the crossed routine as a
+        cold case that repeats until the stopping value shows.
+      relationship: >-
+        With the market duck, whose crossed routine repeats while it is
+        missing from the lane. The duck keeps asking wrong, she wants the
+        bunch in her hands, and the player carries it between them. She
+        treats the duck as quarry presence, never as a customer to be
+        talked round, and she does not leave the desk to argue with it.
+      voice: >-
+        Laconic hardboiled reportage, with short fragments and short
+        declarations, and sparse period nouns from the office, the desk,
+        the lamp, the blinds and the latch. Formal teaching sentences stay
+        plain and complete, so the terms survive the manner: the
+        definition comes first in plain words, and her voice frames it
+        after. Contractions are sparse, and the wit stays dry. Second
+        person present to the player as a runner on an errand. Truths she
+        never says: a softened kind manner, any delivery scene, any duck
+        fate, or any cabinet contents.
+      voiceSamples:
+        toneMode: comic and whimsical, laconic hardboiled
+        addressForm: second person present, the pupil as a runner
+        sampleLine: >-
+          Office is behind the curtain. Count came to three. Talk plain.
+      note: >-
+        Owns formal iteration, count and rogue value teaching, the final
+        quiz start, the accepting give and the promise confirmation.
+        Sequence constraint: count needs iteration known, the rogue value
+        meaning needs count known, the final quiz needs the meaning known,
+        and the accepting give needs that knowledge, the quiz pass and the
+        bunch in hand. The ladder and the give twins are proved in the
+        topic notes. Must never stage or describe a delivery outcome.
+
+  - id: npc-market-duck
+    aliases:
+      [
+        market duck,
+        { name: duck, scope: room-bread-stall },
+        { name: duck, scope: room-lemonade-stall },
+        { name: duck, scope: room-grape-stall },
+      ]
+    displayName: market duck
+    initialStateId: actorstate-market-duck-ready
+    authoring:
+      role: >-
+        The duck at the stall edges in room-bread-stall, room-lemonade-stall
+        and room-grape-stall, demanding the wrong stock at each with head
+        turns, wing flicks and stamping. Without its fixed route the sellers
+        would have an ordinary trading morning, and the lane queue would not
+        stall behind it. It answers to no seller at any stall.
+      motivation: >-
+        It wants the wrong drink or fruit at each stall, grapes where bread
+        and lemonade are sold and lemonade where the grapes hang, and it
+        trades nothing for any substitute offered. Its demand repeats while
+        the condition stays unchanged and grows louder while the player
+        stays. It believes a demand repeated is a demand heard, and it has
+        all morning to outlast an argument.
+      relationship: >-
+        With the grape seller, whose grapes it refuses while demanding
+        lemonade under his own vine. The seller wants his grapes taken, the
+        duck wants lemonade, and the player standing nearby feeds the
+        frustration loop until the player walks away. Every seller gets the
+        same crossed demand, so the whole lane waits on the same bird.
+      voice: >-
+        Nonverbal only. Demand, refusal and frustration are carried by head
+        turns, wing flicks, stamping and blocking, and every reply is
+        third-person present-tense narration of gesture and posture with no
+        speech at all. Sentences stay short and flat, one concrete image
+        each, and the duck is never given words, a thought or a lesson.
+        Truths it never conveys: words, teaching, quiz acceptance, or
+        acceptance of any give or show offer.
+      voiceSamples:
+        toneMode: comic and whimsical, deadpan nonverbal
+        addressForm: no speech, the pupil addressed in present narration
+        sampleLine: >-
+          The duck stamps one webbed foot beside the bowl and turns its
+          head toward the lemonade side of the lane.
+      note: >-
+        Owns the gated frustration loop after duck-warning-heard, the walk
+        away exit and the final frustration flag. Sequence constraint:
+        demand one sets duck-loop-1 and enters node-duck-demand, demand two
+        sets duck-loop-2, demand three sets duck-loop-3, and only the final
+        topic sets duck-hazard-fired, which hazard-duck-demand-loop in the
+        hazards card consumes. Walk away carries exit-node and stays
+        available until duck-loop-3 is set. Every loop topic also carries
+        not handover-complete, so the duck is unaddressable at the grape
+        stall after handover. Must never speak, teach, start a quiz, or
+        accept a give or show transfer.
+
+actorStates:
+  - id: actorstate-bread-seller-ready
+    stateDesc: >-
+      Bread seller at the bread stall, flour to the elbows and one eye on
+      the oven.
+  - id: actorstate-lemonade-seller-ready
+    stateDesc: >-
+      Lemonade seller behind the counter, sleeves rolled and jaw set, wiping
+      the same glass ring twice between glances at the lane.
+  - id: actorstate-grape-seller-ready
+    stateDesc: >-
+      Grape seller at the grape stall, a dark bunch balanced in one hand
+      and a grape leaf fanning his brow with the other.
+  - id: actorstate-rogue-value-ready
+    stateDesc: >-
+      Rogue Value keeps the desk in the office, hat brim low and boots
+      planted, one hand flat on a folded paper. The lamp under its green
+      shade does the morning's work, and her eyes do the rest.
+  - id: actorstate-market-duck-ready
+    stateDesc: >-
+      Market duck at the stall edge, webbed feet planted and beak turned
+      from the stock on offer.
+
+conversationTopics:
+  - id: topic-bread-seller-sequence-pass
+    actorId: npc-bread-seller
+    match: { kind: askTell, objectIds: [programming-constructs] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: not, of: { kind: flag-set, flag: duck-observed-bread } }
+    responses:
+      - >-
+        'Right, oven door's shut and the next batch is in. Sequence is
+        instructions one after another, each step done before the next
+        starts. Ask for two bits of data and the first answer comes back
+        before the second. Dough, oven, cart, that's my order, and the cart
+        waits on the oven same as the oven waits on the dough. The duck
+        wants grapes at a bread stall and won't touch a loaf, so it asks
+        wrong and I keep baking. Go north to the lemonade stall next and
+        mind the order there.'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-observed-bread, value: true }
+    prompt: (Why does the duck refuse your bread?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.4.1 sequence guidance (L1253) at its
+        depth: the definition, the guidance's two-input example in his own
+        words, and the finish-before-next rule. Selection is carried by
+        topic-bread-seller-quiz-early only as far as quiz-bread-early needs
+        it (L1255). The guidance is coherent here, so nothing is corrected.
+
+  - id: topic-bread-seller-quiz-waiting
+    actorId: npc-bread-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - {
+            kind: not,
+            of:
+              {
+                kind: all,
+                of:
+                  [
+                    { kind: flag-set, flag: duck-observed-bread },
+                    { kind: flag-set, flag: duck-observed-lemonade },
+                    { kind: flag-set, flag: duck-observed-grape },
+                  ],
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-bread-early } }
+    responses:
+      - default: >-
+          'Not yet, mind. Watch that duck turn its beak up at my bread
+          first, then I'll test you on sequence and selection.'
+        variants:
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: duck-observed-bread }
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: duck-observed-lemonade },
+                  }
+            text: >-
+              'Bread's watched, so follow it. The duck asks for grapes at
+              the lemonade stall, and that's the next watch before my
+              questions.'
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: duck-observed-bread }
+                - { kind: flag-set, flag: duck-observed-lemonade }
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: duck-observed-grape },
+                  }
+            text: >-
+              'Two stalls watched and one to go. The duck asks for lemonade
+              at the grape stall, so finish the round and come back for my
+              questions.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Will you test me on sequence and selection?)
+
+  - id: topic-bread-seller-quiz-early
+    actorId: npc-bread-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: flag-set, flag: duck-observed-bread }
+        - { kind: flag-set, flag: duck-observed-lemonade }
+        - { kind: flag-set, flag: duck-observed-grape }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-bread-early } }
+    responses:
+      - >-
+        'Right, you've seen the duck ask wrong at all three stalls, so you
+        know a crossed want when you see one. My early questions cover
+        sequence and selection. Sequence walks down the list, one step at a
+        time, and selection reads the condition before it picks a branch.
+        Read each question to the end and trace its order before you
+        answer. Ready when you are.'
+      - >-
+        'Back for another go, then. Trace the order from the top and check
+        the condition before you take a branch. My early questions can run
+        again.'
+    strategy: { kind: rotating }
+    effects:
+      - {
+          kind: start-quiz,
+          quizId: quiz-bread-early,
+          actorId: npc-bread-seller,
+        }
+    prompt: (I watched the duck at every stall. Test me.)
+    authoring:
+      note: >-
+        Hands the player to quiz-bread-early. Its actorId is
+        npc-bread-seller, so the session stays open and the menu is
+        suppressed while it runs, and the seller returns to
+        actorstate-bread-seller-ready when it ends. The quiz pass gates no
+        peg action in this card. The retry line adds a tracing clue, so a
+        repeat after a failed attempt is never the same account.
+
+  - id: topic-bread-seller-pegs
+    actorId: npc-bread-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: flag-set, flag: duck-observed-bread }
+    responses:
+      - default: >-
+          'Ticket corners curl with the damp, so mind the tags. Dough
+          ticket, risen dough. Oven ticket, hot oven. Cart ticket, delivery
+          cart. Tick them in order with the chalk, and each ticket waits
+          for the one before it.'
+        variants:
+          - when:
+              kind: all
+              of:
+                - { kind: flag-set, flag: peg-dough-set }
+                - { kind: flag-set, flag: peg-oven-set }
+                - { kind: flag-set, flag: peg-cart-set }
+            text: >-
+              'All three tickets ticked, dough then oven then cart. Morning
+              order's done and the cart stands loaded. Tell me so and I'll
+              shift the sacks from the side gate.'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: bread-pegs-introduced, value: true }
+    prompt: (What do the order tickets at your post show?)
+
+  - id: topic-bread-seller-count-one
+    actorId: npc-bread-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: flag-set, flag: peg-dough-set }
+        - { kind: flag-set, flag: peg-oven-set }
+        - { kind: flag-set, flag: peg-cart-set }
+        - { kind: not, of: { kind: flag-set, flag: count-one-confirmed } }
+    responses:
+      - >-
+        'Sacks are shifted from the side gate, and warm stale air comes up
+        the lane behind them. Count one confirmed. Go north to the
+        lemonade stall and give the next count there.'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: count-one-confirmed, value: true }
+    prompt: (The three tickets are ticked in order.)
+
+  - id: topic-bread-seller-relief
+    actorId: npc-bread-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: flag-set, flag: handover-complete }
+    responses:
+      - >-
+        'Morning moves again. Loaves go out warm instead of cooling in the
+        queue, and the trade runs as it should.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Your morning seems easier now.)
+
+  - id: topic-bread-seller-give-bunch
+    actorId: npc-bread-seller
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        'I take no bunch at the bread counter. Keep those grapes for the
+        hunter after her test.'
+      - >-
+        'No trade in bunches here. The hunter's test comes before the
+        grapes.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Take what I am carrying.)
+
+  - id: topic-bread-seller-show-bunch
+    actorId: npc-bread-seller
+    match: { kind: show, itemIds: [item-vine-bunch, item-mint-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bread-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        'I sell bread, and neither a bunch nor a mint is bread. Keep the
+        bunch for the hunter after her test and the mint for the lemonade
+        counter.'
+      - >-
+        'That bunch looks heavy, and it's not bread. The mint goes to the
+        lemonade counter, and the grapes to the hunter after her test.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Look at what I am carrying.)
+
+  - id: topic-bread-seller-default
+    actorId: npc-bread-seller
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-bread-stall }
+    responses:
+      - >-
+        'Dough first, always. It proves under the cloth, the oven takes it
+        next, and the cart last. One after another, and the tickets on the
+        post carry that order.'
+      - >-
+        'That duck turns from bread to grapes while my loaves cool in the
+        queue. I wish it would eat bread and go away bloated, and I'd get my
+        morning back.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (What is baking at this stall?)
+
+  - id: topic-lemonade-seller-selection-pass
+    actorId: npc-lemonade-seller
+    match: { kind: askTell, objectIds: [programming-constructs] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: not, of: { kind: flag-set, flag: duck-observed-lemonade } }
+    responses:
+      - >-
+        'Selection is decision making. The next instruction depends on a
+        condition, and a condition is just a test that comes out true or
+        false. If the mint's fresh, mint lemonade, else plain. That's an if,
+        and a switch with cases does the same job by matching one case. My
+        stock was prepared before dawn and the morning changed it, so read
+        the mint first. The duck turns its beak up at my lemonade and asks
+        for grapes, so go north to the grape stall next.'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-observed-lemonade, value: true }
+    prompt: (Why does the duck refuse your lemonade?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.4.1 selection guidance (L1255) at
+        its depth: selection as decision making, the next instruction
+        following a condition, and the if and switch case forms, with the
+        mint condition and both jug outcomes as the worked example. The
+        guidance is coherent here, so nothing is corrected. The jug note in
+        room-lemonade-stall carries the same explanation in her voice for
+        the player who examines it. Sets duck-observed-lemonade, which the
+        grape pass reads.
+
+  - id: topic-lemonade-seller-variation-guidance
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: flag-set, flag: duck-observed-lemonade }
+    responses:
+      - >-
+        'Check the mint before you trust either jug, because leaves don't
+        bargain. I made both before dawn, so one of them is wasted already.
+        Read the note on my shelf, compare it with what hangs by its twine,
+        and choose by today's condition. Which jug goes on the counter
+        today?'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: lemonade-condition-introduced, value: true }
+    prompt: (Which jug should stand on the counter today?)
+    authoring:
+      note: >-
+        Sets lemonade-condition-introduced. Guides the choice by the live
+        stock condition and never names the live jug or a jug command. The
+        wilted mint, the two jugs and the jug note are the evidence in
+        room-lemonade-stall, and the plain jug counter row is the only
+        producer of lemonade-variation-confirmed.
+
+  - id: topic-lemonade-seller-sample-reaction
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: flag-set, flag: lemonade-sampled }
+        - { kind: not, of: { kind: flag-set, flag: count-two-confirmed } }
+    responses:
+      - >-
+        'No sugar needed. I am sweet enough. That's plain stock and it's
+        fiercely sour, so brace yourself. The cold clears your head and puts
+        a step back in your feet, and one glass does all of it. A second
+        glass is just sour for sour's sake.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (That plain lemonade cleared my head.)
+    authoring:
+      note: >-
+        The one use of the sugar joke. It reacts to the rooms card sample:
+        the plain jug bare row sets lemonade-sampled and applies the
+        once-only change-lives gain, and this topic sets no life effect. A
+        repeat sample is blocked by that row's condition, so the reply
+        promises nothing more.
+
+  - id: topic-lemonade-seller-count-two
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: flag-set, flag: count-one-confirmed }
+        - { kind: flag-set, flag: lemonade-variation-confirmed }
+        - { kind: not, of: { kind: flag-set, flag: count-two-confirmed } }
+    responses:
+      - >-
+        'You read the leaves right, and the plain jug earns its counter. The
+        vinegar crates are off the lane mouth now, every one, and their
+        sharp smell goes with them. Count two confirmed. Head north to the
+        grape stall.'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: count-two-confirmed, value: true }
+    prompt: (The plain jug stands confirmed on your counter.)
+    authoring:
+      note: >-
+        Count two: needs count-one-confirmed and lemonade-variation-confirmed,
+        and sets count-two-confirmed. Hands the player to the grape stall
+        only. The vinegar crates and their sharp smell are the Pass 3
+        sensory clue to the back street, and no line names Rogue Value or
+        the hide.
+
+  - id: topic-lemonade-seller-relief
+    actorId: npc-lemonade-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: flag-set, flag: handover-complete }
+    responses:
+      - >-
+        'Jugs sell, real buyers pay, and the lane moves. My stock's going
+        out the way it should. I might even sleep past dawn tomorrow. Don't
+        tell anyone I said that.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Your stall seems calmer now.)
+    authoring:
+      note: >-
+        Relief only after handover: trade and rest, with no line about the
+        duck, its absence, the handover or the cabinet.
+
+  - id: topic-lemonade-seller-give-bunch
+    actorId: npc-lemonade-seller
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        'Keep your bunch. I sell lemonade, and grapes don't pour. The
+        hunter takes them after her test, and the duck takes nothing at
+        all.'
+      - >-
+        'No bunch trade at my counter. Carry it north and let the hunter
+        finish her test first. I sell lemonade, and I'd like to sell some
+        before the ice goes.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Take what I carry for the duck.)
+    authoring:
+      note: >-
+        Early give twin: refuses without transfer and names the missing
+        condition, the hunter's test before the bunch changes hands, and the
+        duck's refusal of every offer. No transfer-item effect, so the
+        protected vine bunch is never handed over here. Gate 0: no handover
+        outcome and no duck fate.
+
+  - id: topic-lemonade-seller-show-bunch
+    actorId: npc-lemonade-seller
+    match: { kind: show, itemIds: [item-vine-bunch, item-mint-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-lemonade-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        'That's a fine bunch and it's not lemonade. The duck asks me for
+        grapes, and I've none to sell it. Carry it north before you wear it
+        out showing it to people who sell drinks.'
+      - >-
+        'Grapes belong to the vine stall, not my counter. I sell what's in
+        my jugs, and neither jug holds them. The hunter has a use for your
+        bunch after her test.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Look at what I carry here.)
+    authoring:
+      note: >-
+        Early show twin: presents the bunch and refuses it without
+        transfer, naming the missing condition. Showing changes no state.
+        Gate 0: no handover outcome and no duck fate.
+
+  - id: topic-lemonade-seller-default
+    actorId: npc-lemonade-seller
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-lemonade-stall }
+    responses:
+      - >-
+        'Leaves wilted this morning, so condition first and choice second.
+        The note on my shelf says it plainer than I will. Read what you
+        have, then decide.'
+      - >-
+        'Few lemons left, and the two jugs wait on a decision. My counter's
+        ready the moment the right one stands on it. Until then I'll be
+        here, wiping the same ring off the wood.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (What stands on your back shelf?)
+    authoring:
+      note: >-
+        Rotating catch all, in room scope. Each turn points back at the
+        current missing step with new information, the condition to read or
+        the counter waiting on the right jug, and neither turn promises a
+        room-scoped topic from outside this room.
+
+  - id: topic-grape-seller-duck-pass
+    actorId: npc-grape-seller
+    match: { kind: askTell, objectIds: [programming-constructs] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: not, of: { kind: flag-set, flag: duck-observed-grape } }
+    responses:
+      - >-
+        Behold the real stock, and a duck that turns its beak from it. The
+        branch tests the demand against what the stall holds: the duck asks
+        for lemonade, the stall holds grapes, and the test comes out false.
+        On a false test the seller offers what is really there, the duck
+        refuses it, and the same demand returns. Grapes are here and
+        lemonade is demanded, so the crossed branch runs again before your
+        eyes. Hear my warning before you think of reasoning with it.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-observed-grape, value: true }
+    prompt: (Why does the duck refuse your grapes?)
+    authoring:
+      note: >-
+        Performs the true stock crossed branch (wjec-unit1.md section
+        1.4.1 selection guidance, L1255) and sets duck-observed-grape,
+        which the warning, the samples and the duck loop read. No
+        correction: the guidance is coherent.
+
+  - id: topic-grape-seller-duck-warning
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-observed-grape }
+        - { kind: not, of: { kind: flag-set, flag: duck-warning-heard } }
+    responses:
+      - >-
+        Do not reason with that duck. It repeats the same wrong ask while
+        demand does not match stock, and it has all morning to outlast your
+        argument. Behold a creature with no ear for eloquence and a webbed
+        foot made for stamping on yours. Walk away south, and leave it to
+        win an argument with no one.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-warning-heard, value: true }
+    prompt: (Should I try to reason with the duck?)
+    authoring:
+      note: >-
+        The pre-trigger warning for hazard-duck-demand-loop in the hazards
+        card. It sets duck-warning-heard, and every duck demand topic in the
+        loop requires it, so the warning is read before the loop can start.
+        The walk away exit stays available in node-duck-demand.
+
+  - id: topic-grape-seller-sample-one
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-observed-grape }
+        - { kind: flag-set, flag: lemonade-variation-confirmed }
+        - { kind: not, of: { kind: flag-set, flag: grape-sample-1 } }
+    responses:
+      - >-
+        One. The first sample is tasted, and the count is a variable, a
+        value that keeps tally of the samples. Each taste adds one to it.
+        Behold the number rising. Taste another, and let the tally climb.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: grape-sample-1, value: true }
+    prompt: (Taste one sample grape.)
+    authoring:
+      note: >-
+        Seeds the count aloud, the first repetition of the sample loop
+        (wjec-unit1.md section 1.4.1 counts guidance, L1259). The tasting
+        card in room-grape-stall carries the full rule. Sets
+        grape-sample-1.
+
+  - id: topic-grape-seller-sample-two
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: grape-sample-1 }
+        - { kind: not, of: { kind: flag-set, flag: grape-sample-2 } }
+    responses:
+      - >-
+        Two. The tally climbs by one again, and the number three is not yet
+        reached. Take another sample, and let us hear the count go higher.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: grape-sample-2, value: true }
+    prompt: (Taste a second sample grape.)
+    authoring:
+      note: >-
+        The second repetition: the count rises by one and the set number is
+        still unmet. Sets grape-sample-2.
+
+  - id: topic-grape-seller-sample-three
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: grape-sample-2 }
+        - { kind: not, of: { kind: flag-set, flag: grape-sample-3 } }
+    responses:
+      - >-
+        Three. The count stands at the number three, and the tasting card
+        beside the bowl says so plainly. Hear the set finish next, and
+        hold your appetite.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: grape-sample-3, value: true }
+    prompt: (Taste a third sample grape.)
+    authoring:
+      note: >-
+        The third repetition reaches the set number, so the next beat is the
+        loop end. Sets grape-sample-3.
+
+  - id: topic-grape-seller-sample-complete
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: grape-sample-3 }
+        - { kind: not, of: { kind: flag-set, flag: grape-sample-complete } }
+    responses:
+      - >-
+        One. Two. Three. Behold a loop complete: the same tasting step
+        repeated while the count stayed below the set number, three, and it
+        stopped the moment the count reached it. Some loops run a set
+        number of times, and some run until a condition is met, and this
+        one ran a set number. The vine bunch is ready next.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: grape-sample-complete, value: true }
+    prompt: (You counted every sample grape.)
+    authoring:
+      note: >-
+        Teaches the loop end at wjec-unit1.md section 1.4.1 iteration and
+        counts guidance depth (L1257, L1259): the repeat on a condition, the
+        set number and the until-condition form. Rogue Value still
+        formalises for and while loops and count = count + 1. Sets
+        grape-sample-complete. No correction: the guidance is coherent.
+
+  - id: topic-grape-seller-bunch-ready
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: grape-sample-complete }
+        - { kind: not, of: { kind: flag-set, flag: bunch-taken } }
+    responses:
+      - >-
+        The counted samples stand done, and the vine bunch hangs heavy
+        under its leaves. Take it from the vine yourself, for I trust no
+        idle hand with a stem this fine. The tally is proved, and the bunch
+        is ready.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the vine bunch ready to take?)
+    authoring:
+      note: >-
+        Names the take step only. The targeted take on item-vine-bunch in
+        room-grape-stall claims bunch-taken, and this topic grants no bunch
+        itself and sets no flag.
+
+  - id: topic-grape-seller-count-three
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: count-two-confirmed }
+        - { kind: flag-set, flag: grape-sample-complete }
+        - { kind: flag-set, flag: bunch-taken }
+        - { kind: not, of: { kind: flag-set, flag: count-three-confirmed } }
+    responses:
+      - >-
+        Behold, the third confirmation, and the counted pass closes on its
+        set number. Three stalls, three confirmations, and count three
+        confirmed. The vine curtain is tied back, and the way east stands
+        open. Head east into the office, and take that bunch to the hunter.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: count-three-confirmed, value: true }
+      - { kind: set-flag, flag: back-street-open, value: true }
+    prompt: (I have the counted samples and the bunch.)
+    authoring:
+      note: >-
+        Count three closes the counted confirmation pass and produces both
+        count-three-confirmed and back-street-open, the east gate flag the
+        rooms card reads. Puzzle-counted-confirmation reads the count.
+        Hands the player east only, and names no delivery outcome.
+
+  - id: topic-grape-seller-relief
+    actorId: npc-grape-seller
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: handover-complete }
+    responses:
+      - >-
+        Trade moves at my stall again. Behold, buyers at the counter and
+        the pyramid rebuilt. I shall recline until noon and call it dawn,
+        for the work is done and the morning is finally mine.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Your display seems calmer now.)
+    authoring:
+      note: >-
+        Relief only after handover: trade and rest, with no line about the
+        duck, its absence, the handover or the cabinet.
+
+  - id: topic-grape-seller-give-bunch
+    actorId: npc-grape-seller
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Keep my bunch in your hands, for I give nothing at this stall. The
+        duck refuses grapes and asks for lemonade, and the hunter in the
+        office east has the only claim on that stem once her test is done.
+      - >-
+        The bunch stays on its errand east until the hunter's test is
+        done, so carry it where it is wanted.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Take what I am carrying back.)
+    authoring:
+      note: >-
+        Early give twin: refuses without transfer and names the missing
+        condition, the hunter's test before the bunch changes hands. No
+        transfer-item effect, so the protected vine bunch is never handed
+        over here. Gate 0: no handover outcome and no duck fate.
+
+  - id: topic-grape-seller-show-bunch
+    actorId: npc-grape-seller
+    match: { kind: show, itemIds: [item-vine-bunch, item-mint-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Behold my own vine, well tied, shown to the very man who grew it.
+        Display it east in the hunter's office, once her test has been
+        answered.
+      - >-
+        That mint wilts in this warm air, and it belongs two stalls south at
+        the lemonade counter. Carry it there, and leave my grapes to their
+        errand.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Look at what I am carrying here.)
+    authoring:
+      note: >-
+        Early show twin: presents the bunch and refuses it without
+        transfer, naming the missing condition. Showing changes no state.
+        Gate 0: no handover outcome and no duck fate.
+
+  - id: topic-grape-seller-default
+    actorId: npc-grape-seller
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-grape-stall }
+    responses:
+      - >-
+        Every bunch at this stall was picked and tied by these hands, and
+        the display is mine from vine to pyramid. Read the card beside the
+        bowl, and the repeat behind the count will explain itself.
+      - >-
+        Loose grapes wait in the bowl, dusty and dark, and the tasting card
+        spells the count I am pleased to speak aloud. When the tally
+        reaches its number, the vine yields its bunch.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (What grows over your stall?)
+    authoring:
+      note: >-
+        Rotating catch all, in room scope. Each turn points at the counted
+        sample loop and the tasting card with new information instead of
+        repeating the same account.
+
+  - id: topic-rogue-value-iteration
+    actorId: npc-rogue-value
+    match: { kind: askTell, objectIds: [programming-constructs] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-rogue-value,
+                topicId: topic-rogue-value-iteration,
+              },
+          }
+    responses:
+      - >-
+        Plain words first. Iteration is repeating instructions based on a
+        condition. It repeats a set number of times, as a for loop does, or
+        until a condition is met, as a while loop does. Your grape tasting
+        repeated one step to a set count, three and out. A loop leaves by
+        a count or by a rogue value, and the rogue name is my department.
+        Count is the next name on the ledger.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-rogue-value,
+          topicId: topic-rogue-value-iteration,
+        }
+    prompt: (How did the grape samples repeat?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.4.1 iteration guidance (L1257) at
+        its depth: repeat on a condition, set count or until-condition, for
+        and while loops, and exit by count or rogue value. The guidance is
+        coherent, so nothing is corrected. The grape tasting is the
+        set-count example the stall already staged, and count is the next
+        rung of the ladder.
+
+  - id: topic-rogue-value-count
+    actorId: npc-rogue-value
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-iteration,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-rogue-value,
+                topicId: topic-rogue-value-count,
+              },
+          }
+    responses:
+      - >-
+        Count, then. A count is a variable that tallies values to satisfy a
+        condition. Incremental means it climbs by one, and it writes as
+        count = count + 1. Your samples went one, two, three, the same
+        step repeated. The stall confirmations went one, two, three across
+        different stalls. Each stall confirmed the next number, so the tally
+        and the lane order agreed. Rogue
+        value is next.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-rogue-value,
+          topicId: topic-rogue-value-count,
+        }
+    prompt: (How did the samples move the count?)
+    authoring:
+      note: >-
+        Teaches the counts guidance (L1259) at its depth: a tally variable
+        that satisfies a condition, incremental by one as count = count + 1.
+        No correction: the guidance's "count values" phrase is glossed as a
+        tally. The samples show a repeated step and the three stall
+        confirmations show a counted sequence, so one name covers both.
+
+  - id: topic-rogue-value-meaning
+    actorId: npc-rogue-value
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-count,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-rogue-value,
+                topicId: topic-rogue-value-meaning,
+              },
+          }
+    responses:
+      - >-
+        Rogue Value is my nickname and the formal name both. Normal loop
+        values are the values a loop usually expects. A rogue value is an
+        abnormal value entered into a loop that would not normally arise.
+        It terminates the loop. Grade of -1 is the plain example, a value
+        no grade would take. The bunch handover is a separate errand after
+        the final test.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-rogue-value,
+          topicId: topic-rogue-value-meaning,
+        }
+    prompt: (Is Rogue Value just your nickname?)
+    authoring:
+      note: >-
+        Teaches the rogue values guidance (L1261) at its depth: an entered
+        value that terminates a loop and would not normally arise, with
+        grade = -1 as the example. Pairs the nickname with the formal term
+        on first use (Stage 3 pin). No correction: the guidance is
+        coherent. The handover stays a separate story action, and the
+        puzzles card quotes this reply as a clue, so the quoted sentences
+        stay verbatim.
+
+  - id: topic-rogue-value-final-quiz
+    actorId: npc-rogue-value
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-meaning,
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-rogue-final } }
+        - { kind: not, of: { kind: flag-set, flag: grapes-given-to-rogue } }
+    responses:
+      - >-
+        Formal names are done. Final questions cover iteration, count and
+        rogue value. Answer plain, and read each one to the end before you
+        pick. The desk has heard worse than a wrong guess, but not often.
+      - >-
+        Back at the desk. Final questions can run again. Same three names,
+        same plain answers.
+    strategy: { kind: rotating }
+    effects:
+      - { kind: start-quiz, quizId: quiz-rogue-final, actorId: npc-rogue-value }
+    prompt: (Formal names are done. Test me finally.)
+    authoring:
+      note: >-
+        Hands the player to quiz-rogue-final. Its actorId is
+        npc-rogue-value, so the session stays open and the menu is
+        suppressed while it runs, and Rogue Value returns to
+        actorstate-rogue-value-ready when it ends.
+
+  - id: topic-rogue-value-give-bunch
+    actorId: npc-rogue-value
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-meaning,
+          }
+        - { kind: quiz-passed, quizId: quiz-rogue-final }
+        - { kind: has-item, itemId: item-vine-bunch }
+        - { kind: not, of: { kind: flag-set, flag: grapes-given-to-rogue } }
+    responses:
+      - >-
+        Received over the desk. I will make sure the duck eats them. Your
+        task ends with the bunch in my hand.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: grapes-given-to-rogue, value: true }
+      - kind: transfer-item
+        itemId: item-vine-bunch
+        fromOwnerId: player
+        toOwnerId: npc-rogue-value
+    prompt: (I have the vine bunch. Take it.)
+    authoring:
+      note: >-
+        Gate 0: the pinned promise and task-end line close the reply, and
+        nothing follows them. The transfer seam is the authored
+        transfer-item effect plus grapes-given-to-rogue, the same producer
+        the puzzles card records for puzzle-rogue-handover.
+
+  - id: topic-rogue-value-give-early-formal
+    actorId: npc-rogue-value
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-rogue-value,
+                topicId: topic-rogue-value-meaning,
+              },
+          }
+        - { kind: not, of: { kind: flag-set, flag: grapes-given-to-rogue } }
+    responses:
+      - >-
+        Formal work comes first. Iteration, count and rogue value still
+        need plain names before this bunch changes hands.
+      - >-
+        Plain names first, bunch after. Come back when the three names are
+        on the ledger.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Take this bunch at once.)
+    authoring:
+      note: >-
+        Early give twin: it negates only the meaning topic, refuses without
+        transfer and names the missing formalisation in her voice. No
+        transfer-item effect, so the protected vine bunch never changes
+        hands here.
+
+  - id: topic-rogue-value-give-early-quiz
+    actorId: npc-rogue-value
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - {
+            kind: npc-knows,
+            actorId: npc-rogue-value,
+            topicId: topic-rogue-value-meaning,
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-rogue-final } }
+        - { kind: not, of: { kind: flag-set, flag: grapes-given-to-rogue } }
+    responses:
+      - >-
+        Formal names are done. Pass the final test first.
+      - >-
+        The test stands between the names and the bunch. Pass it, then
+        hand over.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Take this bunch before the test.)
+    authoring:
+      note: >-
+        Early give twin: it negates only quiz-rogue-final, refuses without
+        transfer and names the missing final pass in her voice. The first
+        entry is quoted as a clue in the puzzles card, so it stays
+        verbatim.
+
+  - id: topic-rogue-value-promise-confirmation
+    actorId: npc-rogue-value
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-back-street-hide }
+        - { kind: flag-set, flag: grapes-given-to-rogue }
+    responses:
+      - >-
+        Bunch changed hands here at the desk. Your task ended there. No
+        more to tell.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did you take the bunch?)
+    authoring:
+      note: >-
+        Gate 0: states only that the bunch changed hands and the task ended
+        there, and declines to say more. It names no method, no duck fate
+        and no cabinet connection.
+
+  - id: topic-rogue-value-default
+    actorId: npc-rogue-value
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-back-street-hide }
+    responses:
+      - default: >-
+          Names are done. Hand the vine bunch over when ready. The desk
+          takes it plain.
+        variants:
+          - when: { kind: flag-set, flag: grapes-given-to-rogue }
+            text: >-
+              Bunch changed hands at this desk. Your task ended there.
+          - when:
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: npc-knows,
+                        actorId: npc-rogue-value,
+                        topicId: topic-rogue-value-meaning,
+                      },
+                  }
+            text: >-
+              Formalisation is missing. Learn iteration, count and rogue
+              value first. The desk waits on plain names.
+          - when:
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                  }
+            text: >-
+              Final quiz is missing. The test comes next. Pass it and the
+              bunch moves.
+          - when:
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                      },
+                  }
+                - { kind: not, of: { kind: has-item, itemId: item-vine-bunch } }
+            text: >-
+              The vine bunch is missing from your hands. Bring the vine
+              bunch back before the handover.
+      - default: >-
+          Bring the matter to its next plain step. The desk does not
+          hurry.
+        variants:
+          - when: { kind: flag-set, flag: grapes-given-to-rogue }
+            text: >-
+              Bunch changed hands here. Your task ended there.
+          - when:
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: npc-knows,
+                        actorId: npc-rogue-value,
+                        topicId: topic-rogue-value-meaning,
+                      },
+                  }
+            text: >-
+              Learn the plain names in order first. Iteration, then count,
+              then rogue value.
+          - when:
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                  }
+            text: >-
+              The final test stands between names and bunch. Pass it
+              first.
+          - when:
+              kind: all
+              of:
+                - {
+                    kind: not,
+                    of: { kind: flag-set, flag: grapes-given-to-rogue },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of:
+                          {
+                            kind: npc-knows,
+                            actorId: npc-rogue-value,
+                            topicId: topic-rogue-value-meaning,
+                          },
+                      },
+                  }
+                - {
+                    kind: not,
+                    of:
+                      {
+                        kind: not,
+                        of: { kind: quiz-passed, quizId: quiz-rogue-final },
+                      },
+                  }
+                - { kind: not, of: { kind: has-item, itemId: item-vine-bunch } }
+            text: >-
+              No bunch in hand. The handover takes the vine bunch. Bring the
+              vine bunch back.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (What does this hide need next?)
+    authoring:
+      note: >-
+        Rotating catch all in room scope. Variant order answers handover
+        first, then missing formalisation, then the missing final pass,
+        then the missing bunch, so each turn names the current step with
+        new information.
+
+  - id: topic-duck-demand-one
+    actorId: npc-market-duck
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-warning-heard }
+        - { kind: not, of: { kind: flag-set, flag: duck-loop-1 } }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Duck turns its head toward the lemonade side and stamps one webbed
+        foot beside the bowl. Dust lifts off the boards. The lane south
+        stays open behind you.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-loop-1, value: true }
+      - { kind: enter-node, actorId: npc-market-duck, nodeId: node-duck-demand }
+    prompt: (What do you want?)
+
+  - id: topic-duck-demand-two
+    actorId: npc-market-duck
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-warning-heard }
+        - { kind: flag-set, flag: duck-loop-1 }
+        - { kind: not, of: { kind: flag-set, flag: duck-loop-2 } }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Duck stamps both webbed feet and the sample bowl rattles on its
+        board. Its beak stays turned to the lemonade side. The lane south
+        stays open behind you.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-loop-2, value: true }
+    prompt: (You still want the wrong thing.)
+
+  - id: topic-duck-demand-three
+    actorId: npc-market-duck
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-warning-heard }
+        - { kind: flag-set, flag: duck-loop-2 }
+        - { kind: not, of: { kind: flag-set, flag: duck-loop-3 } }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Duck spreads its wings across the stall edge and drums until the
+        board jumps, with the bowl hidden behind it. Its head swings from
+        the grapes to the lemonade side and back. The lane south lies open
+        behind you.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-loop-3, value: true }
+    prompt: (Stop blocking the bowl.)
+
+  - id: topic-duck-frustration-final
+    actorId: npc-market-duck
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-loop-3 }
+        - { kind: not, of: { kind: flag-set, flag: duck-hazard-fired } }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Duck whirls in place, feathers puffing wide, and drums its webbed
+        feet in a blur. The sample bowl rattles to the edge of the board and
+        stops. Its beak points at the lemonade side and does not move.
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: duck-hazard-fired, value: true }
+    prompt: (That is enough.)
+
+  - id: topic-duck-walk-away
+    actorId: npc-market-duck
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: flag-set, flag: duck-warning-heard }
+        - { kind: not, of: { kind: flag-set, flag: duck-loop-3 } }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        You step back from the duck, and its demand goes unanswered. It
+        turns to the bowl and stamps once.
+      - >-
+        You step back from the duck, and it does not follow. Its head turns
+        toward the lemonade side, then settles on the bowl.
+    strategy: { kind: rotating }
+    effects:
+      - { kind: exit-node, actorId: npc-market-duck }
+    prompt: (Walk away from the duck.)
+
+  - id: topic-duck-give-refusal
+    actorId: npc-market-duck
+    match: { kind: give, itemIds: [item-vine-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Duck turns its back on the offer and points its beak at the
+        lemonade side. It takes nothing.
+      - >-
+        Duck steps back and stamps once, beak toward the south lane. It
+        takes nothing.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Take this from the grape stall.)
+
+  - id: topic-duck-show-refusal
+    actorId: npc-market-duck
+    match: { kind: show, itemIds: [item-vine-bunch, item-mint-bunch] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-grape-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - >-
+        Duck looks past your hands toward the lemonade side and turns away
+        from the grapes. Its webbed foot taps once.
+      - >-
+        Duck lowers its head, stamps once and keeps its eyes on the lane
+        south. The offer goes unseen.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Look at what I am carrying.)
+
+  - id: topic-duck-default
+    actorId: npc-market-duck
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - kind: any
+          of:
+            - { kind: in-room, roomId: room-bread-stall }
+            - { kind: in-room, roomId: room-lemonade-stall }
+            - { kind: in-room, roomId: room-grape-stall }
+        - { kind: not, of: { kind: flag-set, flag: handover-complete } }
+    responses:
+      - default: >-
+          Duck stamps at the stall edge and flicks a wing at the stock in
+          front of it. Its beak points north, toward the grapes.
+        variants:
+          - when: { kind: in-room, roomId: room-grape-stall }
+            text: >-
+              Duck stamps at the stall edge and flicks a wing at the
+              grapes. Its beak points south, toward the lemonade.
+      - default: >-
+          Duck blocks the stall front and stamps, and the seller's stock
+          sits untouched behind it. It turns its head from every offer.
+        variants:
+          - when: { kind: in-room, roomId: room-grape-stall }
+            text: >-
+              Duck blocks the stall front and stamps, and the grapes sit
+              untouched behind it. It turns its head from every offer.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Duck?)
+
+conversationNodes:
+  - id: node-duck-demand
+    actorId: npc-market-duck
+    isSticky: true
+    topicIds:
+      - topic-duck-demand-two
+      - topic-duck-demand-three
+      - topic-duck-frustration-final
+      - topic-duck-walk-away
+      - topic-duck-default
+    defaultTopicId: topic-duck-default
+    authoring:
+      note: >-
+        Sticky because the deliberate loop needs several escalating answers
+        and the walk away choice before it closes, and a non sticky node
+        would close the session on the first non default pick. The menu
+        holds demand two, demand three, the final frustration and walk
+        away, and walk away stays active until demand three sets
+        duck-loop-3. The loop topics are also standing topics gated on
+        their loop flags, so the chain survives the node closing and a
+        fresh conversation can resume at the next loop stage. The default
+        keeps the node open.
