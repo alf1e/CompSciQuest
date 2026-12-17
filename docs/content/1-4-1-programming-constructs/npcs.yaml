@@ -8,6 +8,30 @@ topicIds: [programming-constructs]
 authoring:
   conventions:
     - >-
+      Premise (The Duck Song): the market duck waddles from stall to stall
+      all morning asking each seller for the wrong stock, and he is a he.
+      At the bread and lemonade stalls he plants his webbed feet and asks
+      'Hey! Got any grapes?'. At the grape stall under the heavy vine he
+      asks 'Hey! Got any lemonade?' and refuses the grapes. He refuses
+      what each stall actually sells, holding up each morning queue in
+      turn; at the grape stall he digs in and stays, so that queue stays
+      stopped. The bread and lemonade rooms show him asking, being refused
+      and waddling on up the lane, and the player follows him north. Later
+      entries in those rooms show the stall after he has moved on. Both
+      exits of the bread and lemonade stalls stay shut until that stall's
+      seller account has been heard, so the duck's advance up the lane and
+      the flag order match. He is addressable only at the grape stall,
+      where the frustration loop and hazard live, so his default topic is
+      scoped there. The lemonade
+      seller walked him up to the grape stall once to get grapes and
+      watched him refuse them and ask for lemonade, so every seller is
+      exasperated, not mystified, and the first seller
+      replies answer for the exchange the player has just watched. The duck
+      speaks only his repeated demand and short refusals in a flat,
+      cheerful voice, with stamping, head turns, wing flicks and stall
+      blocking as his physical beats. He never teaches, quizzes or accepts
+      an offer.
+    - >-
       Thin batch for the pinned pass order bread, lemonade, grape, then the
       hide. Every actor starts in a silent ready state with no greeting.
       Every actor carries an in-room catch all. No conversation nodes exist
@@ -73,50 +97,58 @@ actors:
     authoring:
       role: >-
         The baker at the first stall in room-bread-stall, who works dough,
-        oven and cart before dawn trade. Without his morning order the
-        loaves never leave the stall in sequence and the lane queue stays
-        stuck behind the duck. He answers to the morning round, and he sets
-        the three order tickets to the bake timetable he keeps in his head.
-        He is the first voice a customer hears on the lane, so the lane's
+        oven and cart on his morning round. Every morning the market duck
+        plants himself at the counter and asks for grapes, and the baker
+        turns him away while the queue waits behind. Without the baker's
+        morning order the loaves never leave the stall in sequence and the
+        queue stays stuck. He answers to the morning round, and he sets the
+        three order tickets to the bake timetable he keeps in his head. He
+        is the first voice a customer hears on the lane, so the lane's
         order is learned at his counter.
       motivation: >-
         He wants an ordinary trading morning back, with loaves selling warm
-        instead of cooling behind the duck queue, and would trade his wish
-        that the duck eat bread and go away bloated for one clear queue. He
-        believes each step must finish before the next one starts. He keeps
-        working through the duck rather than arguing with it, because the
-        loaves will not wait for an argument.
+        instead of cooling in a queue of customers stopped behind the duck.
+        He would trade his wish that the duck eat bread and waddle off
+        bloated for one clear queue. He believes each step must finish
+        before the next one starts, and that the only answer to a duck
+        asking for grapes at a bread stall is a flat no. He keeps working
+        through the interruption because the loaves will not wait for it.
       relationship: >-
-        With the market duck, which asks for grapes at his bread stall and
-        refuses bread. The duck wants grapes, the seller wants bread sold
-        and the queue moving, and that opposition shapes his route account.
-        He treats the duck as a fixed item on the morning round rather than
-        a mystery, and he says where it asks for what in plain terms.
+        With the market duck, who plants himself at the bread counter every
+        morning and asks for grapes. The baker wants bread sold and the
+        queue moving, and the duck wants grapes and refuses every loaf
+        offered, so the baker tells him no in the same words each time. He
+        treats the duck as a fixture of the morning round rather than a
+        mystery, and he says where the duck asks for what in plain terms.
       voice: >-
         Matter of fact and dry, in short plain sentences with contractions
         common. Light South Wales idiom appears sparingly and never as
         phonetic caricature, a "mind" or a "fair play" at most. Second
         person present to the player as an early customer who can help at
         the post. He lands each reply on one practical detail and never
-        dresses the trade up. Truths he never says: the player feeds bread
-        to the duck, grapes are his to give, any handover outcome, or any
-        cabinet contents.
+        dresses the trade up. His refusal to the duck is flat and final,
+        and he gives it no ceremony. Truths he never says: the player feeds
+        bread to the duck, grapes are his to give, any handover outcome, or
+        any cabinet contents.
       voiceSamples:
         toneMode: comic and whimsical, matter of fact and dry
         addressForm: second person present, the pupil as an early customer
         sampleLine: >-
-          Duck asks for grapes at my bread stall, mind. Bread it refuses.
+          Duck asks for grapes at my bread stall, mind. Bread he refuses.
           Loaves cool while I wait.
         recurringPhrase: One after another.
       note: >-
         Owns sequence teaching, the early quiz start after all three stall
-        observations, peg guidance and count one. Sequence constraint:
-        pass one runs bread, then lemonade, then grape, and the early quiz
-        never gates the peg work. His chain is observation and sequence
-        teaching, early retrieval, ticket order guidance, count one and
-        relief, and a repeat after a pass or a quiz adds a clue or changes
-        stance instead of repeating the same account. Must never say the
-        duck eats bread in play or that his wish is a course fact.
+        observations, peg guidance and count one. His chain is the duck's
+        visit and sequence teaching, early retrieval, ticket order
+        guidance, count one and relief, and a repeat after a pass or a quiz
+        adds a clue or changes stance instead of repeating the same
+        account. Both exits of room-bread-stall are gated on
+        duck-observed-bread, which the sequence account sets, so the
+        player hears the account before going north or stepping back.
+        Sequence constraint: pass one runs bread, then lemonade, then
+        grape, and the early quiz never gates the peg work. Must never say
+        the duck eats bread in play or that his wish is a course fact.
 
   - id: npc-lemonade-seller
     aliases: [lemonade seller]
@@ -126,34 +158,42 @@ actors:
       role: >-
         The seller at the second stall in room-lemonade-stall, who prepares
         plain and mint lemonade before dawn and sets stock on the counter.
-        Without her condition choice the wrong jug stands for buyers and
-        the selection beat has no live correct branch. She answers to the
-        morning queue she keeps losing, and every real buyer in the lane
-        waits behind it.
+        Every morning the market duck plants himself at her stall and asks
+        for grapes, and the queue of buyers waits behind him. Without her
+        condition choice the wrong jug stands for buyers and the selection
+        beat has no live correct branch. She answers to the morning queue
+        she keeps losing, and every real buyer in the lane waits behind it.
       motivation: >-
         She wants lost morning sales back instead of sleepless preparation
-        wasted on a duck that refuses lemonade and asks for grapes. She
+        wasted on a duck who refuses her lemonade and asks for grapes. She
         would trade her sourest joke for one plain sale, and she saves that
-        joke for the customer who actually samples the stock. She believes
-        the next step follows the condition in front of her, so she reads
-        the mint before she trusts a jug and never talks up a drink the
-        stock cannot back.
+        joke for the customer who actually samples the stock. She has
+        already walked the duck to the grape stall once to get him grapes,
+        and watched him refuse them there and ask for lemonade, so she
+        knows the loop cannot be cured by giving him what he asks. She
+        believes the next step follows the condition in front of her, so
+        she reads the mint before she trusts a jug and never talks up a
+        drink the stock cannot back.
       relationship: >-
-        With the market duck, which refuses her lemonade at her own stall
-        and asks for grapes. She wants the duck to buy or leave the queue,
-        the duck wants grapes, and her crossed account carries that split.
-        She treats the duck as a customer who has already decided and keeps
-        her temper on the stock rather than the bird, stating the refusal
-        plainly and turning back to the counter she prepared.
+        With the market duck, who refuses her lemonade at her own stall and
+        asks for grapes. She wants the duck to buy a jug or leave the
+        queue, the duck wants grapes she has none to sell, and her crossed
+        account carries that split. She treated him once as a customer who
+        could be walked to the right stall, and he refused the grapes there
+        and asked for lemonade, so now she treats him as a customer who has
+        already decided and keeps her temper on the stock rather than the
+        bird.
       voice: >-
         Sour and dry, with short tart sentences and contractions common.
         Second person present to the player as a thirsty customer. She
         starts from the stock, the counter or the customer in front of her,
         and turns back to the work she did before dawn. Her humour is
         defensive: a flat complaint, then a practical turn. The sugar joke
-        belongs to the sample reaction only, used once. Truths she never
-        says: mint lemonade is correct today, she has grapes to sell, the
-        duck accepts lemonade, or any handover outcome.
+        belongs to the sample reaction only, used once. Her refusal to the
+        duck is flat and final, with the walk to the grape stall named once
+        as the last thing she tried. Truths she never says: mint lemonade
+        is correct today, she has grapes to sell, the duck accepts
+        lemonade, or any handover outcome.
       voiceSamples:
         toneMode: comic and whimsical, sour and dry
         addressForm: second person present, the pupil as a thirsty customer
@@ -164,11 +204,14 @@ actors:
         reaction and count two. Sequence constraint: count two needs
         count-one-confirmed and lemonade-variation-confirmed, and hands
         the player to the grape stall only. Pass structure with no new
-        topic: observation and selection teaching, variation guidance,
+        topic: the duck's visit and selection teaching, variation guidance,
         count-two confirmation and relief, with a rotating catch all that
         points back to the missing step. The sample is the rooms card plain
         jug bare row, which sets lemonade-sampled and applies the once-only
         life gain; she reacts to it and never sets a life effect herself.
+        Both exits of room-lemonade-stall are gated on
+        duck-observed-lemonade, which the selection account sets, so the
+        player hears the account before climbing north or stepping back.
         Must never state a jug command in the variation guidance and never
         calls wilted mint fresh.
 
@@ -180,24 +223,29 @@ actors:
       role: >-
         The grape seller at the third stall in room-grape-stall, who grows
         grapes on the vine over his own stall and picks and displays every
-        bunch himself. Without his picking and counting the real bunch
-        never reaches the player, and without his crossed account the
-        duck's true-stock branch has no voice at this stall. He answers to
-        the morning trade and to no servant, because none works for him.
+        bunch himself. Every morning the market duck plants himself at the
+        counter and asks for lemonade, and the queue waits behind him.
+        Without his picking and counting the real bunch never reaches the
+        player, and without his crossed account the duck's true-stock
+        branch has no voice at this stall. He answers to the morning trade
+        and to no servant, because none works for him.
       motivation: >-
         He wants a buyer who takes his grapes presented with grand care,
-        and would trade his recline by the vine for one duck that asks for
+        and would trade his recline by the vine for one duck who asks for
         the right stock. His sleepless picking and display work is wasted
-        when the buyer turns from the grapes to demand lemonade, so he
-        wants the bunch used for its proper purpose once the sample count
-        proves the loop. He believes true stock should trade when it is
-        shown properly, even though he does all the work himself.
+        when the duck refuses the grapes under his own vine and asks for
+        lemonade, so he wants the bunch used for its proper purpose once
+        the sample count proves the loop. He believes true stock should
+        trade when it is shown properly, even though he does all the work
+        himself.
       relationship: >-
-        With the market duck, which asks him for lemonade and refuses his
-        grapes at the stall where grapes hang overhead. He wants the duck
-        to hear reason and take grapes, the duck wants lemonade, and his
-        account stays crossed. He treats the duck as a demand that repeats
-        while it is unmatched, never as a customer who can be talked round.
+        With the market duck, who asks him for lemonade and refuses his
+        grapes at the stall where grapes hang overhead. The lemonade seller
+        walked the duck here once to get grapes and he refused them before
+        the whole lane. He wants the duck to hear reason and take grapes,
+        the duck wants lemonade, and his account stays crossed. He treats
+        the duck as a demand that repeats while it is unmatched, never as
+        a customer who can be talked round.
       voice: >-
         Flamboyant and dramatic, with grand longer sentences and a
         theatrical address to the player as audience, while teaching lines
@@ -249,11 +297,11 @@ actors:
         an abnormal entered value, and she treats the crossed routine as a
         cold case that repeats until the stopping value shows.
       relationship: >-
-        With the market duck, whose crossed routine repeats while it is
-        missing from the lane. The duck keeps asking wrong, she wants the
-        bunch in her hands, and the player carries it between them. She
-        treats the duck as quarry presence, never as a customer to be
-        talked round, and she does not leave the desk to argue with it.
+        With the market duck, whose crossed routine has held up the lane
+        all morning. The duck keeps asking wrong, she wants the bunch in
+        her hands, and the player carries it between them. She treats the
+        duck as quarry presence, never as a customer to be talked round,
+        and she does not leave the desk to argue with it.
       voice: >-
         Laconic hardboiled reportage, with short fragments and short
         declarations, and sparse period nouns from the office, the desk,
@@ -290,49 +338,70 @@ actors:
     initialStateId: actorstate-market-duck-ready
     authoring:
       role: >-
-        The duck at the stall edges in room-bread-stall, room-lemonade-stall
-        and room-grape-stall, demanding the wrong stock at each with head
-        turns, wing flicks and stamping. Without its fixed route the sellers
-        would have an ordinary trading morning, and the lane queue would not
-        stall behind it. It answers to no seller at any stall.
+        The duck at the front of the queue in room-bread-stall,
+        room-lemonade-stall and room-grape-stall, waddling from stall to
+        stall all morning to ask each seller for the wrong stock. At the
+        bread and lemonade stalls he plants his webbed feet and asks,
+        'Hey! Got any grapes?' At the grape stall under the heavy vine he
+        asks, 'Hey! Got any lemonade?' Without his fixed route the sellers
+        would have an ordinary trading morning, and each queue would not
+        stall behind him. He answers to no seller at any stall.
       motivation: >-
-        It wants the wrong drink or fruit at each stall, grapes where bread
-        and lemonade are sold and lemonade where the grapes hang, and it
-        trades nothing for any substitute offered. Its demand repeats while
-        the condition stays unchanged and grows louder while the player
-        stays. It believes a demand repeated is a demand heard, and it has
-        all morning to outlast an argument.
+        He wants the wrong drink or fruit at each stall, grapes where bread
+        and lemonade are sold and lemonade where the grapes hang, and he
+        refuses every substitute and every offer of what the stall actually
+        sells. He waddles on to the next stall whenever a seller turns him
+        away, and he digs in at the grape stall. He believes a demand
+        repeated is a demand heard, and he has all morning to outlast an
+        argument. His demand repeats while the condition stays unchanged and
+        grows louder while the player stays.
       relationship: >-
-        With the grape seller, whose grapes it refuses while demanding
-        lemonade under his own vine. The seller wants his grapes taken, the
-        duck wants lemonade, and the player standing nearby feeds the
-        frustration loop until the player walks away. Every seller gets the
-        same crossed demand, so the whole lane waits on the same bird.
+        With the lemonade seller, who walked him up to the grape stall once
+        to get him grapes and then watched him refuse them and ask for
+        lemonade, and with every seller whose queue he holds up. The sellers
+        want their queues moving, the duck wants the wrong stock, and each
+        stall gives him the same flat no. The player standing nearby feeds
+        the frustration loop at the grape stall until the player walks away.
+        Every seller gets the same crossed demand, so the whole lane waits
+        on the same bird.
       voice: >-
-        Nonverbal only. Demand, refusal and frustration are carried by head
-        turns, wing flicks, stamping and blocking, and every reply is
-        third-person present-tense narration of gesture and posture with no
-        speech at all. Sentences stay short and flat, one concrete image
-        each, and the duck is never given words, a thought or a lesson.
-        Truths it never conveys: words, teaching, quiz acceptance, or
+        He speaks only his repeated demand and short, flat refusals in the
+        cheerfully oblivious manner of The Duck Song: 'Hey! Got any grapes?'
+        at the bread and lemonade stalls, and 'Hey! Got any lemonade?' at
+        the grape stall. Each reply gives his short present-tense speech plus
+        one physical beat in flat narration, and he never teaches, explains,
+        answers a question with anything but the demand, or accepts a give
+        or show offer. His physical beats stay head turns, wing flicks,
+        stamping and blocking the stall front. Truths he never conveys: any
+        line beyond his demand and refusal, teaching, quiz acceptance, or
         acceptance of any give or show offer.
       voiceSamples:
-        toneMode: comic and whimsical, deadpan nonverbal
-        addressForm: no speech, the pupil addressed in present narration
+        toneMode: comic and whimsical, flat cheerful repetition
+        addressForm: speaks his demand aloud, the pupil addressed in present narration
         sampleLine: >-
-          The duck stamps one webbed foot beside the bowl and turns its
-          head toward the lemonade side of the lane.
+          'Hey! Got any grapes?'
+        recurringPhrase: Hey! Got any grapes?
       note: >-
         Owns the gated frustration loop after duck-warning-heard, the walk
-        away exit and the final frustration flag. Sequence constraint:
-        demand one sets duck-loop-1 and enters node-duck-demand, demand two
-        sets duck-loop-2, demand three sets duck-loop-3, and only the final
-        topic sets duck-hazard-fired, which hazard-duck-demand-loop in the
-        hazards card consumes. Walk away carries exit-node and stays
-        available until duck-loop-3 is set. Every loop topic also carries
-        not handover-complete, so the duck is unaddressable at the grape
-        stall after handover. Must never speak, teach, start a quiz, or
-        accept a give or show transfer.
+        away exit and the final frustration flag. The room descriptions
+        stage him at each stall front asking for the wrong stock; the bread
+        and lemonade rooms show him waddling on up the lane after a seller
+        turns him away, and the grape room shows him staying. The bread and
+        lemonade rooms switch to their moved-on variants on the
+        duck-observed-bread and duck-observed-lemonade account flags only,
+        and the Market Square variant shows where he is, so he is never
+        staged at two stalls at once. He is addressable only at the grape stall, where his
+        default reply and the demand topics repeat the wrong demand in his
+        own voice.
+        Sequence constraint: demand one sets duck-loop-1 and enters
+        node-duck-demand, demand two sets duck-loop-2, demand three sets
+        duck-loop-3, and only the final topic sets duck-hazard-fired, which
+        hazard-duck-demand-loop in the hazards card consumes. Walk away
+        carries exit-node and stays available until duck-loop-3 is set.
+        Every loop topic also carries not handover-complete, so the duck is
+        unaddressable at the grape stall after handover. Must never teach,
+        start a quiz, accept a give or show transfer, or speak beyond his
+        repeated demand and short refusal.
 
 actorStates:
   - id: actorstate-bread-seller-ready
@@ -354,8 +423,8 @@ actorStates:
       shade does the morning's work, and her eyes do the rest.
   - id: actorstate-market-duck-ready
     stateDesc: >-
-      Market duck at the stall edge, webbed feet planted and beak turned
-      from the stock on offer.
+      Market duck at the stall front, webbed feet planted, asking for the
+      wrong stock in a flat, cheerful voice.
 
 conversationTopics:
   - id: topic-bread-seller-sequence-pass
@@ -373,13 +442,13 @@ conversationTopics:
         starts. Ask for two bits of data and the first answer comes back
         before the second. Dough, oven, cart, that's my order, and the cart
         waits on the oven same as the oven waits on the dough. The duck
-        wants grapes at a bread stall and won't touch a loaf, so it asks
+        wants grapes at a bread stall and won't touch a loaf, so he asks
         wrong and I keep baking. Go north to the lemonade stall next and
         mind the order there.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-observed-bread, value: true }
-    prompt: (Why does the duck refuse your bread?)
+    prompt: (Why did the duck refuse your bread?)
     authoring:
       note: >-
         Teaches wjec-unit1.md section 1.4.1 sequence guidance (L1253) at its
@@ -411,8 +480,10 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-bread-early } }
     responses:
       - default: >-
-          'Not yet, mind. Watch that duck turn its beak up at my bread
-          first, then I'll test you on sequence and selection.'
+          'Not yet, mind. You saw the duck ask me for grapes. Hear why he
+          left my bread untouched first, then follow him north and watch him
+          at the next two stalls before I test you on sequence and
+          selection.'
         variants:
           - when:
               kind: all
@@ -583,7 +654,7 @@ conversationTopics:
         bunch for the hunter after her test and the mint for the lemonade
         counter.'
       - >-
-        'That bunch looks heavy, and it's not bread. The mint goes to the
+        'That's not bread, and I've loaves to sell. The mint goes to the
         lemonade counter, and the grapes to the hunter after her test.'
     strategy: { kind: rotating }
     effects: []
@@ -600,7 +671,7 @@ conversationTopics:
         post carry that order.'
       - >-
         'That duck turns from bread to grapes while my loaves cool in the
-        queue. I wish it would eat bread and go away bloated, and I'd get my
+        queue. I wish he would eat bread and go away bloated, and I'd get my
         morning back.'
     strategy: { kind: rotating }
     effects: []
@@ -616,17 +687,19 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: duck-observed-lemonade } }
     responses:
       - >-
-        'Selection is decision making. The next instruction depends on a
-        condition, and a condition is just a test that comes out true or
-        false. If the mint's fresh, mint lemonade, else plain. That's an if,
-        and a switch with cases does the same job by matching one case. My
-        stock was prepared before dawn and the morning changed it, so read
-        the mint first. The duck turns its beak up at my lemonade and asks
-        for grapes, so go north to the grape stall next.'
+        'Leaves wilted before noon, and here he is asking me for grapes. I
+        prepared both jugs before dawn and the morning turned my mint, so
+        read the stock before you pour. Selection is decision making, and
+        the next instruction depends on a condition. A condition is a test
+        that comes out true or false. If the mint's fresh, mint lemonade,
+        else plain. That's an if, and a switch with cases does the same job
+        by matching one case. The duck left my lemonade standing and
+        asked for grapes, so climb north to the grape stall next and hear
+        what he makes of the bunch.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-observed-lemonade, value: true }
-    prompt: (Why does the duck refuse your lemonade?)
+    prompt: (Why did the duck refuse your lemonade?)
     authoring:
       note: >-
         Teaches wjec-unit1.md section 1.4.1 selection guidance (L1255) at
@@ -635,8 +708,11 @@ conversationTopics:
         mint condition and both jug outcomes as the worked example. The
         guidance is coherent here, so nothing is corrected. The jug note in
         room-lemonade-stall carries the same explanation in her voice for
-        the player who examines it. Sets duck-observed-lemonade, which the
-        grape pass reads.
+        the player who examines it. Sets duck-observed-lemonade, which gates
+        both exits of room-lemonade-stall, selects the market square and
+        lemonade stall variants, activates
+        topic-lemonade-seller-variation-guidance, and is the second of the
+        three observation flags topic-bread-seller-quiz-early requires.
 
   - id: topic-lemonade-seller-variation-guidance
     actorId: npc-lemonade-seller
@@ -738,7 +814,7 @@ conversationTopics:
     authoring:
       note: >-
         Relief only after handover: trade and rest, with no line about the
-        duck, its absence, the handover or the cabinet.
+        duck, his absence, the handover or the cabinet.
 
   - id: topic-lemonade-seller-give-bunch
     actorId: npc-lemonade-seller
@@ -778,21 +854,22 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        'That's a fine bunch and it's not lemonade. The duck asks me for
-        grapes, and I've none to sell it. Carry it north before you wear it
-        out showing it to people who sell drinks.'
+        'That's not lemonade, and I sell only what's in my jugs. The duck
+        asks me for grapes, and I've none to sell him. Put that away before
+        you wear it out showing it to people who sell drinks.'
       - >-
-        'Grapes belong to the vine stall, not my counter. I sell what's in
-        my jugs, and neither jug holds them. The hunter has a use for your
-        bunch after her test.'
+        'I've a counter to run, not a show to watch. The bunch belongs to
+        the hunter after her test, and the wilted mint is fit for nothing.
+        Neither fills a jug of lemonade.'
     strategy: { kind: rotating }
     effects: []
     prompt: (Look at what I carry here.)
     authoring:
       note: >-
-        Early show twin: presents the bunch and refuses it without
-        transfer, naming the missing condition. Showing changes no state.
-        Gate 0: no handover outcome and no duck fate.
+        Early show twin: presents the vine bunch or the mint bunch and
+        refuses it without transfer. Each reply stays valid for either
+        item; reply 2 names the hunter's test for the bunch. Showing changes
+        no state. Gate 0: no handover outcome and no duck fate.
 
   - id: topic-lemonade-seller-default
     actorId: npc-lemonade-seller
@@ -827,13 +904,13 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: duck-observed-grape } }
     responses:
       - >-
-        Behold the real stock, and a duck that turns its beak from it. The
+        Behold the real stock, and a duck that turns his bill from it. The
         branch tests the demand against what the stall holds: the duck asks
         for lemonade, the stall holds grapes, and the test comes out false.
         On a false test the seller offers what is really there, the duck
         refuses it, and the same demand returns. Grapes are here and
         lemonade is demanded, so the crossed branch runs again before your
-        eyes. Hear my warning before you think of reasoning with it.
+        eyes. Hear my warning before you think of reasoning with him.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-observed-grape, value: true }
@@ -856,10 +933,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: duck-warning-heard } }
     responses:
       - >-
-        Do not reason with that duck. It repeats the same wrong ask while
-        demand does not match stock, and it has all morning to outlast your
+        Do not reason with that duck. He repeats the same wrong ask while
+        demand does not match stock, and he has all morning to outlast your
         argument. Behold a creature with no ear for eloquence and a webbed
-        foot made for stamping on yours. Walk away south, and leave it to
+        foot made for stamping on yours. Walk away south, and leave him to
         win an argument with no one.
     strategy: { kind: once }
     effects:
@@ -1021,7 +1098,7 @@ conversationTopics:
       note: >-
         Count three closes the counted confirmation pass and produces both
         count-three-confirmed and back-street-open, the east gate flag the
-        rooms card reads. Puzzle-counted-confirmation reads the count.
+        rooms card reads. puzzle-market-count-route reads the count.
         Hands the player east only, and names no delivery outcome.
 
   - id: topic-grape-seller-relief
@@ -1043,7 +1120,7 @@ conversationTopics:
     authoring:
       note: >-
         Relief only after handover: trade and rest, with no line about the
-        duck, its absence, the handover or the cabinet.
+        duck, his absence, the handover or the cabinet.
 
   - id: topic-grape-seller-give-bunch
     actorId: npc-grape-seller
@@ -1081,21 +1158,24 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Behold my own vine, well tied, shown to the very man who grew it.
-        Display it east in the hunter's office, once her test has been
-        answered.
+        Behold goods for other counters. My bunch is bound east for the
+        hunter's office once her test is answered, and the wilted mint is
+        bound south for the lemonade counter. Neither is for display at my
+        stall.
       - >-
-        That mint wilts in this warm air, and it belongs two stalls south at
-        the lemonade counter. Carry it there, and leave my grapes to their
-        errand.
+        My stall trades in grapes alone. Whatever you are showing, the
+        bunch belongs east with the hunter once her test is done, and the
+        mint belongs south at the lemonade counter. Put it away.
     strategy: { kind: rotating }
     effects: []
     prompt: (Look at what I am carrying here.)
     authoring:
       note: >-
-        Early show twin: presents the bunch and refuses it without
-        transfer, naming the missing condition. Showing changes no state.
-        Gate 0: no handover outcome and no duck fate.
+        Early show twin: presents the vine bunch or the mint bunch and
+        refuses it without transfer. Each reply stays valid for either
+        item and gives the one-stall-south mint direction correctly.
+        Showing changes no state. Gate 0: no handover outcome and no duck
+        fate.
 
   - id: topic-grape-seller-default
     actorId: npc-grape-seller
@@ -1602,9 +1682,9 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Duck turns its head toward the lemonade side and stamps one webbed
-        foot beside the bowl. Dust lifts off the boards. The lane south
-        stays open behind you.
+        'Hey! Got any lemonade?' The duck stamps one webbed foot beside the
+        bowl and turns his head toward the lemonade side of the lane. Dust
+        lifts off the boards. The lane south stays open behind you.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-loop-1, value: true }
@@ -1624,9 +1704,9 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Duck stamps both webbed feet and the sample bowl rattles on its
-        board. Its beak stays turned to the lemonade side. The lane south
-        stays open behind you.
+        'Hey! Got any lemonade?' The duck stamps both webbed feet and the
+        sample bowl rattles on its board. His bill stays turned toward the
+        lemonade side of the lane. The lane south stays open behind you.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-loop-2, value: true }
@@ -1645,10 +1725,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Duck spreads its wings across the stall edge and drums until the
-        board jumps, with the bowl hidden behind it. Its head swings from
-        the grapes to the lemonade side and back. The lane south lies open
-        behind you.
+        'Hey! Got any lemonade?' The duck spreads his wings across the
+        stall edge and drums until the board jumps, with the bowl hidden
+        behind him. His head swings from the grapes to the lemonade side
+        and back. The lane south lies open behind you.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-loop-3, value: true }
@@ -1666,9 +1746,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Duck whirls in place, feathers puffing wide, and drums its webbed
-        feet in a blur. The sample bowl rattles to the edge of the board and
-        stops. Its beak points at the lemonade side and does not move.
+        'Hey! Got any lemonade?' The duck whirls in place, feathers puffing
+        wide, and drums his webbed feet in a blur. The sample bowl rattles
+        to the edge of the board and stops. His bill points toward the
+        lemonade side of the lane and does not move.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: duck-hazard-fired, value: true }
@@ -1686,10 +1767,10 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        You step back from the duck, and its demand goes unanswered. It
+        You step back from the duck, and his demand goes unanswered. He
         turns to the bowl and stamps once.
       - >-
-        You step back from the duck, and it does not follow. Its head turns
+        You step back from the duck, and he does not follow. His head turns
         toward the lemonade side, then settles on the bowl.
     strategy: { kind: rotating }
     effects:
@@ -1706,11 +1787,11 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Duck turns its back on the offer and points its beak at the
-        lemonade side. It takes nothing.
+        'Hey! Got any lemonade?' The duck turns his back on the offer and
+        points his bill toward the lemonade side. He takes nothing.
       - >-
-        Duck steps back and stamps once, beak toward the south lane. It
-        takes nothing.
+        'Hey! Got any lemonade?' The duck steps back and stamps once, bill
+        toward the south lane. He takes nothing.
     strategy: { kind: rotating }
     effects: []
     prompt: (Take this from the grape stall.)
@@ -1725,11 +1806,12 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
       - >-
-        Duck looks past your hands toward the lemonade side and turns away
-        from the grapes. Its webbed foot taps once.
+        'Hey! Got any lemonade?' The duck looks past your hands toward the
+        lemonade side and turns his bill from the offer. His webbed foot
+        taps once.
       - >-
-        Duck lowers its head, stamps once and keeps its eyes on the lane
-        south. The offer goes unseen.
+        'Hey! Got any lemonade?' The duck lowers his head, stamps once and
+        keeps his eyes on the lane south. The offer goes unseen.
     strategy: { kind: rotating }
     effects: []
     prompt: (Look at what I am carrying.)
@@ -1740,29 +1822,17 @@ conversationTopics:
     isActive:
       kind: all
       of:
-        - kind: any
-          of:
-            - { kind: in-room, roomId: room-bread-stall }
-            - { kind: in-room, roomId: room-lemonade-stall }
-            - { kind: in-room, roomId: room-grape-stall }
+        - { kind: in-room, roomId: room-grape-stall }
         - { kind: not, of: { kind: flag-set, flag: handover-complete } }
     responses:
-      - default: >-
-          Duck stamps at the stall edge and flicks a wing at the stock in
-          front of it. Its beak points north, toward the grapes.
-        variants:
-          - when: { kind: in-room, roomId: room-grape-stall }
-            text: >-
-              Duck stamps at the stall edge and flicks a wing at the
-              grapes. Its beak points south, toward the lemonade.
-      - default: >-
-          Duck blocks the stall front and stamps, and the seller's stock
-          sits untouched behind it. It turns its head from every offer.
-        variants:
-          - when: { kind: in-room, roomId: room-grape-stall }
-            text: >-
-              Duck blocks the stall front and stamps, and the grapes sit
-              untouched behind it. It turns its head from every offer.
+      - >-
+        'Hey! Got any lemonade?' The duck stamps at the stall front and
+        flicks a wing at the grapes. His bill points south, toward the
+        lemonade.
+      - >-
+        'Hey! Got any lemonade?' The duck blocks the stall front and stamps,
+        and the grapes sit untouched behind him. He turns his head from every
+        offer.
     strategy: { kind: rotating }
     effects: []
     prompt: (Duck?)

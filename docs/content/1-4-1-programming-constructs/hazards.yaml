@@ -19,11 +19,12 @@ hazards:
     effects:
       - kind: message
         text: >-
-          The duck's webbed feet drum the boards in a blur, and your own
-          heart pounds in answer. One life lost. The stall spins, the
-          drumming fades, and you are back at the vine archway with every
-          earlier step still done. Leave the duck to its argument, and walk
-          away south.
+          The duck's webbed feet drum the boards in a blur, and 'Hey! Got
+          any lemonade?' rings out over the stall. One life lost. The stall
+          spins, the drumming fades, and you are back in the market square
+          with every earlier step still done. Leave the duck to his
+          argument, and walk back north up the lane only when you are
+          ready to face him.
       - {
           kind: change-lives,
           delta: -1,
@@ -32,7 +33,7 @@ hazards:
       - {
           kind: move-player,
           roomId: room-vine-archway,
-          reason: 'returned to the vine archway after the duck demand loop',
+          reason: 'returned to the market square after the duck demand loop',
         }
     once: true
     authoring:
@@ -40,11 +41,11 @@ hazards:
         H1. topic-grape-seller-duck-warning in the npcs card is the
         pre-trigger warning. It is active only in room-grape-stall after
         duck-observed-grape and before duck-warning-heard, and its response
-        reads: "Do not reason with that duck. It repeats the same wrong ask
-        while demand does not match stock, and it has all morning to outlast
+        reads: "Do not reason with that duck. He repeats the same wrong ask
+        while demand does not match stock, and he has all morning to outlast
         your argument. Behold a creature with no ear for eloquence and a
-        webbed foot made for stamping on yours. Walk away south, and leave it
-        to win an argument with no one." It sets
+        webbed foot made for stamping on yours. Walk away south, and leave
+        him to win an argument with no one." It sets
         duck-warning-heard, and every duck demand topic in the loop chain
         requires that flag, so the player reads the warning before the loop
         can start and before this hazard can fire.
@@ -81,13 +82,14 @@ hazards:
         were. once: true bounds the loss to one life, and
         duck-hazard-fired is left set so the final topic stays inactive
         and repeat conversation attempts cannot farm further life loss.
-        The message keeps the duck nonverbal. It drums its webbed feet,
-        the player's heart pounds in answer, the stall spins, and the
-        player lands at the vine archway. It never describes the duck's
+        The message carries the duck's repeated demand and his drumming:
+        the stall spins, the drumming fades, and the player lands in the
+        market square. The next-step line points back north up the lane
+        for the player's new position. It never describes the duck's
         fate, a delivery, an eating outcome or a cabinet content. The
         failure text names the duck loop at the grape stall, echoes the
-        seller warning, and lands the player at the vine archway with
+        seller warning, and lands the player in the market square with
         every earlier flag intact. The duck performs the iteration routine
         (wjec-unit1.md section 1.4.1, L1257) without teaching it: the same
-        demand repeats while its condition stays unchanged, and leaving
+        demand repeats while his condition stays unchanged, and leaving
         ends the repeat.

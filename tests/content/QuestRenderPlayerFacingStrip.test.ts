@@ -60,6 +60,9 @@ import {
 } from '../fixtures/questRenderPlayerFacingStrip';
 import { stdoutOf, type RenderRun } from '../fixtures/questRender';
 
+// The one document heading is the only Markdown heading in the render.
+const DOCUMENT_HEADING = '# 9.9.9 Stripworks Walkthrough (player-facing)';
+
 // The guard rule checks the structural output case-insensitively for these
 // five tokens (quests.md §8 `Guard rule`).
 const GUARD_TOKENS = [
@@ -155,7 +158,9 @@ describe('player-facing strips (quests.md §8 Player-facing mode)', () => {
 
     // No --ids appendix and no context header (any heading or step label).
     expect(output).not.toContain('--ids');
-    expect(output).not.toMatch(/^#{1,6} /mu);
+    expect(output.split('\n').filter((line) => line.startsWith('#'))).toEqual([
+      DOCUMENT_HEADING,
+    ]);
     expect(run.exitCode).toBe(0);
     expect(run.stderr).toEqual([]);
   });
@@ -288,7 +293,9 @@ describe('player-facing strips (quests.md §8 Player-facing mode)', () => {
     expect(output).not.toContain(GUARD_SCENERY_VARIANT_TEXT);
 
     expect(output).not.toContain('--ids');
-    expect(output).not.toMatch(/^#{1,6} /mu);
+    expect(output.split('\n').filter((line) => line.startsWith('#'))).toEqual([
+      DOCUMENT_HEADING,
+    ]);
     expect(output).not.toMatch(/^Exit\b/mu);
     expect(output).not.toMatch(/^State [^:\n]+:/mu);
   });

@@ -76,12 +76,15 @@ describe('player-facing any-order note (quests.md §8 print item 9, PF-41)', () 
     expect(areaNote).toBeLessThan(requireLine(area, HALL_SCENE));
     expect(areaNote).toBeGreaterThan(requireLine(area, QUIZ_SCENE));
 
-    // A group render opens with the note, before its first scene.
+    // A group render opens with the document heading, then the note, before
+    // its first scene.
     const groupNote = requireLine(group, ANY_ORDER_LINE);
     expect(groupNote).toBeLessThan(requireLine(group, HALL_SCENE));
-    expect(groupNote).toBe(
-      linesOf(group).findIndex((line) => line.trim().length > 0),
+    const nonEmpty = linesOf(group).filter((line) => line.trim().length > 0);
+    expect(nonEmpty[0]).toBe(
+      '# 2.2.4 Player Facing Surfaces Walkthrough (player-facing)',
     );
+    expect(nonEmpty[1]).toBe(ANY_ORDER_LINE);
   });
 });
 

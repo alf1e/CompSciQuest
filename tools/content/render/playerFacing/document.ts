@@ -1,8 +1,9 @@
 // The player-facing document (quests.md §8 `Player-facing mode`, `Flag
 // grammar`). It emits scenes only: no quest, group, chain or step heading, no
-// root field, no trace line and no spec-topic, status or teaching line. A
-// multi-chain group gains one plain reading note before its first scene, and
-// the hazard plan is computed over the rendered scenes alone.
+// root field, no trace line and no spec-topic, status or teaching line. The
+// caller adds the one document-level top-level heading. A multi-chain group
+// gains one plain reading note before its first scene, and the hazard plan is
+// computed over the rendered scenes alone.
 
 import type { Finding } from '../../contracts.ts';
 import { actionEntries } from '../actions.ts';

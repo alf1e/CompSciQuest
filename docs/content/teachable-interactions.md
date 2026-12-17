@@ -47,9 +47,10 @@ a point already taught. In both jobs the teaching comes first.
   structure stays diegetic (N3): the character presents it as something in the
   world they show, print or chalk up. Plain prose remains right for a short point.
   Structure is a tool, not an obligation.
-- **Room descriptions stay under N8.** A room that cues a topic keeps its
-  two-paragraph prose shape. The formats above belong to teachable interactions,
-  not to room prose.
+- **Room descriptions follow N8.** A room that cues a topic keeps its
+  room-prose shape, with dialogue on separate lines or paragraphs where it aids
+  readability. The formats above belong to teachable interactions, not to room
+  prose.
 
 **Example:** The capacity auditor stamps a storage ladder into your notebook:
 

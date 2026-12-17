@@ -339,3 +339,49 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 Hard limits: read-only. No edits, no shell except the permitted `graphify` read and query commands, no web, no subagents. Never rewrite card text or author or edit the walkthrough trace. Never silently accept a card. Never invent a course fact. Do not review accuracy, scope or terminology, including cross-card factual contradictions; `pck-reviewer` owns those.
 
 If a check cannot be performed because the needed source is missing, return a finding stating what could not be verified rather than guessing a result. If two owning documents conflict, cite both and escalate to the editor rather than choosing silently. Reviewers do not enter the revision loop: return findings only and let the editor route them to the owning writer.
+
+## 11. Key questions to inform your review
+
+Work through these questions for every card in scope. They prompt C1–C10 in §7 and add no new rule IDs. An Example passes the question. A Non-example is the pattern to flag. Quotes are short excerpts from the named card or `docs/content/pattern-log.md`. Re-check each quote against the current card before using it as a precedent. A finding is lost when its rule clause in §7 cannot be cited for the exact passage, field or edge it concerns.
+
+### Q1. Does every sentence stay in voice and pass one reading? (C2)
+
+Apply the prime directive one sentence at a time: second person present, plain phrasing over compressed or ambiguous wording, no semicolons, dashes or em dashes in player prose, no parser-error phrasing. One flair beat before the fact, presence not labels. A sentence that needs a second reading is at least major. Scene-level comprehension ("the reader cannot follow the story, stakes or next step") is a referral to `narrative-reviewer`, not a C2 finding.
+
+- **Example:** `room-arrival` in `docs/content/entry-interface/rooms.yaml` opens with one concrete beat, "One paper finger taps the mark.", then gives the guidance bullets. Flair first, fact immediately after, nothing compressed.
+- **Non-example:** The pattern-log non-example "It offers an east route, not a door." The contrast does all the work and the sentence stays flat (`docs/content/pattern-log.md`, "Flair before the fact"). Flag flat contrast constructions of this shape under C2, quoting the sentence.
+
+### Q2. Does the passage do its kind job, judged whole? (C1, C5)
+
+Apply every rule that owns the card kind, cited by ID. For A3, A4 and N9, review the reply as a whole: a setup sentence is allowed, so flag a reply with no clear point or with two takeaways, not a sentence that supports the point. Check the authoring fields the kind requires are present, and that no hint, reply or item text reveals an answer before selection.
+
+- **Example:** `q-or-01` in `docs/content/1-6-logical-operators/quizzes.yaml` carries its full authoring set: `assessmentObjective: AO1`, `difficulty: easy`, and a recorded misconception, "Learners let the 0 input veto the row". One question, one demand, fields auditable.
+- **Non-example pattern to flag:** a reply carrying two takeaways, a hint that reveals the answer, or a required authoring field (misconception, difficulty, clues, telegraph) missing where the kind requires it. Quote the passage and name the missing field or second takeaway.
+
+### Q3. Can the player act fairly before they are tested? (C4)
+
+Apply `docs/content/difficulty-and-fairness.md`: goal, blocker and tools identifiable; clues discoverable before they are needed, two per puzzle gate; hints escalate by level without revealing the answer; hazard telegraph visible before harm and consequences readable; no maze, guess-the-verb or guess-the-noun gate; retry friction proportionate. Every puzzle has a hint sequence targeting it.
+
+- **Example:** The Signal Vault in `docs/content/1-2-1-data-representation/rooms.yaml` telegraphs first: "Labels flake. Shelf labels must be sealed with the capacity rule." The hazard text then states the remedy and the cost of re-entry before the player commits.
+- **Non-example:** The pattern-log non-example "Items here: type legend, bin warden. You can talk to the bin warden." That is a labelled inventory, not a world (`docs/content/pattern-log.md`, "Presence, not labels"). Interactables must be discoverable in physical prose, or the clue is effectively absent.
+
+### Q4. Do formats and data resolve, on first mention only? (C3, C6)
+
+Check every field, not only room descriptions: N10 markers on first mention only, every ID resolving, no markers outside room descriptions, no emphasis in hints, quiz prompts, options or explanations, prose still working when styling is flattened. Field names match the subsystem docs, optional fields omitted, IDs and aliases as approved, shared condition/trigger/effect unions only, duck contract honoured, and for T5 the overlap proof with a named state where both topics live.
+
+- **Example:** `room-1-4-concourse` in `docs/content/1-4-concourse/rooms.yaml` marks interactables in the prose on first mention, "${npc:npc-the-ai} has rebuilt this front hall", "${item:item-1-4-treatise}", with each marker resolving to a declared entry.
+- **Non-example pattern to flag:** a marker repeated on second mention, an unresolved marker ID, rhetorical emphasis, emphasis inside a hint or quiz option, or a menu label whose prompt maps to the wrong topic. Name the field, the entry ID and the unresolved or mis-mapped target.
+
+### Q5. Is every `authoring:` claim true in the playable text? (C7, C8, C9)
+
+Check presence and agreement, not factual support: the evidence note names the section and the specific claim, the mapped `spec-topics.yaml` entry carries the same section, and every clue, telegraph, misconception and `useNotes` action named in `authoring:` really appears in the room, NPC or item text it points to. Across the batch, check alias collisions, verbatim-repeated clues, repeated sentence patterns across NPCs and non-factual continuity. A clue that exists only in `authoring:` is major. Factual contradictions and evidence support are referrals to `pck-reviewer`, not C8 findings.
+
+- **Example:** The calibration dial's blocked text in `docs/content/assistance-ward/rooms.yaml` makes its sources playable truth: "DESCRIBE comes from Nia and the lyrics sheet, READ from Mateo and the computer screen", and so on for all five records, ending "Complete any missing record, then try again."
+- **Non-example:** The two market sellers in the draft `docs/content/1-4-1-programming-constructs/npcs.yaml` settle into the same sentence pattern across NPCs (definition, stall process, duck, "go north" close), the C8 pattern-repetition check in §7. Flag the repeated pattern across both entries, not either seller alone.
+
+### Q6. On the final pass, does the trace actually run? (C10)
+
+Apply only when the brief supplies the whole card set and the trace. Verify step by step: verbs and nouns resolve, the gate condition matches the card, expected text matches, the clue needed was discoverable earlier on the path, every declared room, exit, item, topic, quiz, puzzle, hazard and hint target is reachable, no soft-lock, and the duck is reachable but never required. No trace supplied means a "V4 could not be verified" finding, never a guess.
+
+- **Example:** The assistance tally token is declared optional in play: "The tally token on the counter is optional carrying practice, not part of the record" (`docs/content/assistance-ward/hints.yaml`). Optional things stay optional on the trace.
+- **Non-example pattern to flag:** a declared room, topic, item or trigger that is neither on the trace nor accounted for as reachable in play. Name the missing step or accounting line. Accounted off-trace flavour is not a finding: `topic-boole-coal-fire` is deliberately unrefed in `docs/content/1-6-logical-operators/quests.yaml`, yet `docs/content/walkthrough.md` lists it under "Off-trace flavour reachable in play", which satisfies the C10 reachable-or-triggerable test.

@@ -54,12 +54,12 @@ quizzes:
       - kind: move-player
         roomId: room-vine-archway
         reason: >-
-          A failed attempt sends you back to the vine archway at the lane
+          A failed attempt sends you back to the market square at the lane
           mouth.
       - kind: message
         text: >-
           One after another, and the order slipped somewhere. One life
-          lighter, and the lane puts you back at the archway. Read each
+          lighter, and the lane puts you back in the market square. Read each
           question to the end before you answer, then come back to my counter
           and we'll run the early questions from the top.
     hintSequenceId: hint-bread-early-quiz
@@ -149,12 +149,12 @@ quizzes:
       - kind: move-player
         roomId: room-vine-archway
         reason: >-
-          A failed attempt sends you back to the vine archway at the lane
+          A failed attempt sends you back to the market square at the lane
           mouth.
       - kind: message
         text: >-
-          One life lighter, and the lane puts you back at the archway. The
-          desk keeps your progress, so come back when you are ready. Ask
+          One life lighter, and the lane puts you back in the market square.
+          The desk keeps your progress, so come back when you are ready. Ask
           again and I run the three names from the top.
     hintSequenceId: hint-rogue-final-quiz
     authoring:

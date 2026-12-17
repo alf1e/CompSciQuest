@@ -11,6 +11,7 @@ import { hazardPlacementLines } from './artefacts/hazards-hints.ts';
 import { artefactLines } from './artefacts/rooms-items.ts';
 import { entryStateLines } from './entryState.ts';
 import { renderPlayerFacingDocument } from './playerFacing/document.ts';
+import { playerFacingHeading } from './playerFacing/heading.ts';
 import {
   findGroup,
   findStep,
@@ -499,12 +500,16 @@ export function renderDocument(
   quests: readonly QuestNode[],
   index: RenderIndex,
 ): DocumentResult {
-  // Player-facing scaffolds its own empty-area line and never emits a heading,
-  // so it dispatches before the default empty-quests branch.
+  // Player-facing emits scenes only; the document frame adds its one
+  // top-level heading here so scenes stay free of headings. It dispatches
+  // before the default empty-quests branch.
   if (selection.playerFacing === true) {
     const playerFacing = renderPlayerFacingDocument(selection, quests, index);
     return {
-      lines: normalizeLines(playerFacing.lines),
+      lines: normalizeLines([
+        playerFacingHeading(selection.areaId),
+        ...playerFacing.lines,
+      ]),
       findings: playerFacing.findings,
     };
   }

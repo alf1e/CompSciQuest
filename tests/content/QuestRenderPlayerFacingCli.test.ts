@@ -83,8 +83,13 @@ function expectSceneOrder(
   }
 }
 
+const CLI_HEADING = '# Pf Cli Area Walkthrough (player-facing)';
+
 function expectSceneOnly(out: string, printedIds: readonly string[]): void {
-  expect(out).not.toMatch(/^#{1,6} /mu);
+  // The document frame carries one top-level heading; scenes carry none.
+  const lines = out.split('\n');
+  expect(lines[0]).toBe(CLI_HEADING);
+  expect(lines.filter((line) => line.startsWith('#'))).toEqual([CLI_HEADING]);
   expect(out).not.toMatch(/^(?:Quest|Group|Chain|Step|Room):/mu);
   expect(out).not.toContain('Narrative point:');
   expect(out).not.toContain('Outline:');
@@ -330,7 +335,7 @@ describe('content:render player-facing CLI (quests.md §8 Player-facing mode)', 
     expect(out).not.toContain('Arriving state:');
   });
 
-  it('PF-02: --player-facing with no slice flag prints every scene in quest order with no headings or root fields', () => {
+  it('PF-02: --player-facing with no slice flag prints every scene in quest order under one document heading', () => {
     const result = render(
       ['render', CLI_AREA_ID, '--player-facing'],
       cliRenderIo(),
@@ -506,7 +511,7 @@ describe('content:render player-facing CLI (quests.md §8 Player-facing mode)', 
     );
 
     expectOk(result);
-    expect(result.stdout).toEqual([NO_PLAYER_FACING_SCENES]);
+    expect(result.stdout).toEqual([CLI_HEADING, '', NO_PLAYER_FACING_SCENES]);
     const out = stdoutOf(result);
     expect(out).not.toContain(`# ${CLI_AREA_ID}`);
     expect(out).not.toContain('No quests authored for this area.');

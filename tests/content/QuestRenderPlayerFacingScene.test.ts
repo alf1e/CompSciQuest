@@ -76,8 +76,11 @@ describe('player-facing arriving-state clue (quests.md §8, PF-05)', () => {
       'Arriving state: The Quiet Court. Room text: plain.',
       'Arriving state: The Blank Room. Room text: none.',
     ]);
-    // The arriving clue opens the scene; no heading or other line leads it.
+    // The document heading leads the file; the arriving clue opens the first scene.
     expect(linesOf(out)[0]).toBe(
+      '# 2.2.2 Player Facing Scene Walkthrough (player-facing)',
+    );
+    expect(linesOf(out)[2]).toBe(
       'Arriving state: The Vault of Signs. Room text 2 of 3.',
     );
     for (const name of [
@@ -141,9 +144,11 @@ describe('player-facing opening prose (quests.md §8 items 1-2, Text resolution,
     expect(out).not.toContain('npc-pf-scene-ghost');
     expect(out).not.toMatch(/gill sans font \(/u);
 
-    // No heading, variant header, default label, condition bullet or
-    // other-variants line, and the prose is wrapped at 100 columns.
-    expect(linesOf(out).some((line) => line.startsWith('#'))).toBe(false);
+    // Only the document heading prints; no scene heading, variant header,
+    // default label, condition bullet or other-variants line appears.
+    expect(linesOf(out).filter((line) => line.startsWith('#'))).toEqual([
+      '# 2.2.2 Player Facing Scene Walkthrough (player-facing)',
+    ]);
     expect(out).not.toContain('**Variant**');
     expect(out).not.toContain('**Default**');
     expect(out).not.toContain('When:');

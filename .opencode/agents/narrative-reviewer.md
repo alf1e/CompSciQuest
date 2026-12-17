@@ -189,3 +189,42 @@ Hard limits: read-only. No edits, no shell, no web, no subagents, no graphs. Nev
 Exemptions kept from the deletion test: negative constraints that must never be spoken, proofs, ID ratification and evidence notes are not player copy and are not findings when they sit only in `authoring:`.
 
 If a scene cannot be restated because the render is incomplete, return a finding stating what could not be verified rather than guessing. If two owning documents conflict, cite both and escalate to the editor rather than choosing silently. Reviewers do not enter the revision loop: return findings only and let the editor route them to the owning writer.
+
+## 11. Key questions to inform your review
+
+Work through these questions for every scene. They prompt the checks in §6 and add no new finding tags. An Example passes the question. A Non-example is the pattern to flag, with the reading a 12 year old reaches. Quotes are short excerpts from the named card. Re-check each quote in the current render before using it as a precedent.
+
+### Q1. Premise explained and foreshadowed (NR4, NR1)
+
+Is the premise adequately explained and foreshadowed, so that no dialogue option comes out of the blue because the room text has not explained the events that led to it?
+
+- **Example:** `docs/content/entry-interface/rooms.yaml` (`room-arrival`) tells the player to `talk-to ai` and choose "Why am I here?". The reply in `docs/content/entry-interface/npcs.yaml` (`topic-ai-why-here`) then states the goal, "You'll stay inside my world until you've shown me that you understand every topic in Unit 1 perfectly", and names both routes. The player can restate the premise, the goal and the next action before choosing.
+- **Non-example:** In `docs/content/1-2-1-data-representation/npcs.yaml`, `topic-predecessor-duck-handover` offers "(What duck have you saved for me?)" in `room-relay-hall`. The hall text introduces Bit only as "Bit stands by the bench, watching the bins." No duck, pocket or saving is mentioned. A 12 year old choosing it cold cannot say why Bit saved a duck for them. Earlier hints sit on the pocket itself, not in the hall text: examining it gives "Something soft shifts inside", and trying to take it gives the refusal "Bit keeps his ducks where he can count them". A player who talks to Bit first still meets the prompt cold.
+
+### Q2. Takeaway clear after one reading (NR2)
+
+Is the takeaway from each description or interaction clear after one reading, rather than buried after filler?
+
+- **Example:** `room-counting-deck` in `docs/content/1-2-1-data-representation/rooms.yaml` opens, "A stuck lamp drips carried ones into a tray. A carried one is the extra one that moves into the next column." The teaching point lands in the second sentence, before the surveyor, the tally rod and the exits enter. The reader can restate what a carry is at once.
+- **Non-example:** In `room-entrance-hall` (`docs/content/1-6-logical-operators/rooms.yaml`), the actionable sentence "the brass valve key that turns the pressure down belongs downstairs in the servants' hall" arrives after the portrait, the pendulum, the dinner digression and the warm rail, and is then followed by the bell rope, the pipe and "The house is listening." A 12 year old restates the dressed hall and the digressing professor, and may miss the instruction to go down for the key.
+
+### Q3. Each scene follows from the last (NR3)
+
+Does each scene follow from the last, so the player is never left wondering why an event took place because its cause was not clearly described?
+
+- **Example:** At the Prompt Press (`docs/content/1-6-logical-operators/rooms.yaml`, `room-prompt-press`), "A printed sheet lies on the bed under the platen." The professor's caught state has him hold "the printed prompt the way a man holds a bill he did not expect", and his reply names the cause: "Mine is the sheet you printed at the press". Only then does the unmasked state follow, waistcoat undone, "I'm going to stop performing". Each event follows from the cause the prose just stated.
+- **Non-example:** Bit's introduction in `room-relay-hall` (Q1) names him with no role, problem or want. His first default reply in the same NPC card is fragmented: "someone filed that tally for me before I got here. The form says... no, the form is wrong." It never states why he watches the bins or what he wants from the player. The restatement line for Bit fails on a first read. His later archive-packed variant, "I was the pupil who came before you", resolves him, so this is a minor, not a blocker.
+
+### Q4. Dialogue matches the intended voice (NR1)
+
+Does each NPC's dialogue match the voice and relationship recorded in `authoring:`, rather than every character speaking in the same style? Flag only a mismatch with the recorded intent. Uniform or awkward prose craft with no intent mismatch is a referral to `content-critic`.
+
+- **Example:** The operators in `docs/content/1-6-logical-operators/npcs.yaml` speak as their tables dictate. XOR (`topic-xor-trial-clue`) uses short declaratives: "One course... Take one and you have 1. Take both and you have 0". OR (`topic-or-default`) uses long, loose sentences: "Whatever you think, love... if you cannot decide I shall put out both". Swap the speakers and both lines break. That matches their `authoring:` voices.
+- **Non-example:** In the draft `docs/content/1-4-1-programming-constructs/npcs.yaml`, the subject content differs by design and must differ: the bread seller owns sequence teaching and dough, oven and cart order, the lemonade seller owns selection teaching and mint and plain jugs. The voice shape does not differ. Both definition replies settle into the same shape, definition, stall process, duck, then a "go north" close ("Go north to the lemonade stall next", "go north to the grape stall next") in the same plain cadence. The lemonade seller also misses her recorded opener. Her `authoring:` voice says she "starts from the stock, the counter or the customer in front of her", with "a flat complaint, then a practical turn", but `topic-lemonade-seller-selection-pass` opens "Selection is decision making" and reaches stock only at "My stock was prepared before dawn". Her sugar joke rightly stays out of this reply, as `authoring:` reserves it for the sample reaction only. Flag the shared cadence and the opener, not the topics or routes.
+
+### Q5. Words earning their place (NR2)
+
+Has the writer used more words than needed? Clarity always comes before brevity, but are there cuts that would improve clarity without sacrificing description or meaning? Report wordiness under NR2 only where it buries or blocks the takeaway. Wordiness that leaves the takeaway clear is a referral to `content-critic` (N9).
+
+- **Example:** The type legend in `docs/content/1-2-1-data-representation/rooms.yaml` (`item-type-legend`) states "The legend names five kinds, one for every sample", then gives one line per kind, "Boolean: a switch state, true or false", "Integer: a whole number", "Real: a decimal number". Each line carries a kind the player must act on at the bins. No line can be cut without losing a kind.
+- **Non-example:** `room-1-4-concourse` in `docs/content/1-4-concourse/rooms.yaml` opens with two sentences of stacked detail (lattice light in eight-point stars, turquoise panels, cedar and brass smells, a hum that never stops) before the premise arrives: "has rebuilt this front hall as a madrassa" and "named the room for the House of Wisdom". The later sentence "Everything in the room has been set exactly so" adds no checkable fact. One sensory beat would keep the flair and bring the premise sooner. Name the deletable sentences in the finding, as in Q2.

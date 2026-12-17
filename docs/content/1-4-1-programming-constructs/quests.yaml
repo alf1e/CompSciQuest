@@ -7,7 +7,11 @@ areaId: 1-4-1-programming-constructs
 status: draft
 authoring:
   note: >-
-    Thin linear trace for the pinned market lane route. Step IDs are
+    Thin linear trace for the pinned market lane route. The premise is the
+    Duck Song loop recorded in the area card's definition.authoring.arc:
+    one duck waddles from stall to stall asking each seller for the wrong
+    stock and refusing what each stall sells, until the lane work and the
+    handover break the loop. Step IDs are
     ratified with the approved thin-card design, 2026-12-16 (D2). Primary
     artefacts have one home
     each: the five puzzles, the two quizzes, hazard-duck-demand-loop refed
@@ -27,33 +31,45 @@ quests:
   - id: quest-market-lane
     title: The Market Lane
     premise: >-
-      The three market sellers want an ordinary trading morning back. The
-      market duck asks for the wrong stock at each stall and refuses the
-      stock on sale, so each seller stays stuck. Rogue Value waits in the
-      office for the vine bunch once the formal names and final questions
-      stand done.
+      The market lane is stuck in a Duck Song loop. A duck waddles from
+      stall to stall all morning asking each seller for the wrong stock:
+      'Hey! Got any grapes?' at the bread and lemonade stalls, and 'Hey!
+      Got any lemonade?' at the grape stall. He refuses what each stall
+      actually sells, holding up each morning queue in turn; at the grape
+      stall he digs in and stays, so that queue stays stopped. The lemonade
+      seller already walked him to the grape stall once to get grapes, and he
+      refused them and asked for lemonade there. The three
+      sellers want an ordinary trading morning back, and Rogue Value waits
+      in the office for the vine bunch once the formal names and final
+      questions stand done.
     goal: >-
       The bread ticket order, the lemonade variation and the grape sample
       count stand done. The stall counts stand confirmed one, two and
       three in lane order, the final questions stand passed and the vine
       bunch handover stands complete.
     outline: >-
-      Work the three stalls in sequence, selection and counted iteration,
-      confirm the lane counts, pass the final questions and complete the
-      handover in the office.
+      Follow the duck's loop up the lane and work the three stalls in
+      sequence, selection and counted iteration, confirm the lane counts in
+      order, pass the final questions and complete the handover in the
+      office.
     startingPoint: >-
-      You enter the Vine Archway from the House of Wisdom concourse at the
-      start of the market lane. No stall task stands done and Rogue Value
-      waits unseen in the office behind the vine curtain.
+      You enter the Market Square from the House of Wisdom concourse at the
+      lane mouth. The three stalls stand along the lane ahead, their queues
+      held up by the duck, who has worked the row since dawn. No stall task
+      stands done and Rogue Value waits unseen in the office behind the
+      vine curtain.
     midpoint: >-
-      The crossed routine is not one refusal but a repeated pattern across
-      the stalls. Sequence, selection and a counted repetition must each
-      stand done before the lane counts can advance in order and the
-      formal names can be learned in the office.
+      The crossed routine is not one refusal but the same Duck Song demand
+      repeated at every stall. At the grape stall the duck stops and digs
+      in, refusing the grapes and asking for lemonade. Sequence, selection
+      and a counted repetition must each stand done before the lane counts
+      can advance in order and the formal names can be learned in the
+      office.
     payoff: >-
       The handover stands complete in the office and the east door latch
-      is released. The cabinet room beyond the office can be entered. On
-      the return through the stalls, each seller speaks a relief line.
+      is released. The cabinet room beyond the office can be entered. The
+      duck's loop is over and trade moves again on the return through the
+      stalls, where each seller speaks a relief line.
     room: room-vine-archway
     specTopics: [programming-constructs]
     teaching: >-
@@ -70,19 +86,18 @@ quests:
       - id: step-enter-vine-archway
         narrativePoint: startingPoint
         room: room-vine-archway
-        outline: Enter the Vine Archway north from the House of Wisdom concourse.
+        outline: Enter the Market Square north from the House of Wisdom concourse through the vine archway.
         refs:
           rooms: [room-1-4-concourse]
 
       - id: step-bread-duck-observation
         narrativePoint: startingPoint
         room: room-bread-stall
-        outline: Watch the duck ask the bread seller for grapes, hear the bread seller account and examine the bread duck prints.
+        outline: See the duck ask the baker for grapes and waddle on, hear his account and examine the bread duck prints.
         refs:
           items: [item-bread-duck-prints]
-          actors: [npc-bread-seller, npc-market-duck]
-          actorStates:
-            [actorstate-bread-seller-ready, actorstate-market-duck-ready]
+          actors: [npc-bread-seller]
+          actorStates: [actorstate-bread-seller-ready]
           topics:
             [
               topic-bread-seller-sequence-pass,
@@ -95,12 +110,11 @@ quests:
       - id: step-lemonade-duck-observation
         narrativePoint: startingPoint
         room: room-lemonade-stall
-        outline: Watch the duck ask the lemonade seller for grapes, hear her account and examine the prints.
+        outline: See the duck ask the lemonade seller for grapes and waddle on, hear her account and examine the prints.
         refs:
           items: [item-lemonade-duck-prints]
-          actors: [npc-lemonade-seller, npc-market-duck]
-          actorStates:
-            [actorstate-lemonade-seller-ready, actorstate-market-duck-ready]
+          actors: [npc-lemonade-seller]
+          actorStates: [actorstate-lemonade-seller-ready]
           topics:
             [
               topic-lemonade-seller-selection-pass,
@@ -112,7 +126,7 @@ quests:
       - id: step-grape-duck-observation
         narrativePoint: startingPoint
         room: room-grape-stall
-        outline: Watch the duck ask the grape seller for lemonade, hear his account and take the duck warning.
+        outline: See the duck ask for lemonade and refuse the grapes, hear the grape seller account and take the duck warning.
         refs:
           items: [item-grape-duck-prints]
           actors: [npc-grape-seller, npc-market-duck]
