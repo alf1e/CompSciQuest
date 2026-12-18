@@ -139,6 +139,17 @@ async function seedFromLiveSave(
   if (raw === null) throw new Error('New Game did not write a live save');
   const envelope = JSON.parse(raw) as { state: SeedState };
   edit(envelope.state);
+  // Save validation needs a reachable state (storage-schema.md §8.1): a
+  // passed quiz was attempted at least once.
+  const prefix = 'quiz-passed:';
+  for (const flag of Object.keys(envelope.state.flags)) {
+    const quizId = flag.slice(prefix.length);
+    if (
+      flag.startsWith(prefix) &&
+      envelope.state.quizAttempts[quizId] === undefined
+    )
+      envelope.state.quizAttempts[quizId] = 1;
+  }
   await seedStorage(page, {
     save: JSON.stringify({
       version: 1,

@@ -14,6 +14,7 @@ import {
   LOCAL_WORLD_ID,
 } from '../fixtures/localBundle';
 import { SAVE_KEY, envelopeText, makeStateDto } from '../fixtures/persistence';
+import { endStateDto } from '../fixtures/saveIntegrity';
 import { CURSOR_KEY, autoKey, manualKey } from '../fixtures/slots';
 import {
   ROTATED_SEED,
@@ -150,7 +151,7 @@ describe('Area arrival autosave (storage-schema.md §11, §12)', () => {
   it('C-05: slot save and load stay available in an end state without advancing the turn', async () => {
     // A slot save writes the current state, so the load is checked against a
     // directly seeded slot. The save assertion uses its own setup.
-    const seeded = makeStateDto({ turn: 2, status: 'won' });
+    const seeded = { ...endStateDto('won'), turn: 2 };
     const loadSetup = await makeSetup({
       state: makeState({ turn: 7, status: 'won' }),
       storageEntries: { [manualKey(3)]: envelopeText(seeded) },
@@ -225,6 +226,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
   it('E-02: slot load rebinds the state, refreshes views and writes no storage key', async () => {
     // The slot DTO is validated against the injected bundle, so its position
     // uses the world, area and room IDs declared by that bundle.
+    // The player has entered the saved room (storage-schema.md §8.1).
     const base = makeStateDto();
     const restored = makeStateDto({
       turn: 9,
@@ -236,6 +238,10 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
           roomId: LOCAL_NORTH_ROOM_ID,
         },
       },
+      progress: base.progress.map((entry) => ({
+        ...entry,
+        visitedRooms: [...entry.visitedRooms, LOCAL_NORTH_ROOM_ID],
+      })),
     });
     const setup = await makeSetup({
       storageEntries: { [manualKey(4)]: envelopeText(restored) },

@@ -91,14 +91,20 @@ function seededGame(): AuthoredFixture & {
     }),
   });
   const current = readSave(fixture.game, fixture.storage).dto.state;
+  // A save must be reachable (storage-schema.md §8.1): lives stay within the
+  // world's maximum and the saved room is one the player has entered.
   const savedState: GameStateDto = {
     ...current,
     turn: 12,
     player: {
       ...current.player,
-      lives: 4,
+      lives: 2,
       position: { ...current.player.position, roomId: 'room-switch-gallery' },
     },
+    progress: current.progress.map((entry) => ({
+      ...entry,
+      visitedRooms: [...entry.visitedRooms, 'room-switch-gallery'],
+    })),
   };
   fixture.storage.write(SAVE_KEY, JSON.stringify(makeEnvelope(savedState)));
   return { ...fixture, savedState };

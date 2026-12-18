@@ -331,12 +331,25 @@ describe('authored hint persistence and score separation', () => {
       ],
       cooldownTurns: 2,
     };
+    // Restore caps an area's score at what the save shows was earned
+    // (storage-schema.md §7), so a solved puzzle worth 5 backs the 5 points.
     const bundle: ContentBundle = {
       ...authoredBundle,
       hints: catalogueOf([penalised]),
+      puzzles: catalogueOf(
+        authoredBundle.puzzles.all.map((puzzle) =>
+          puzzle.id === 'puzzle-bin-the-values'
+            ? { ...puzzle, score: 5 }
+            : puzzle,
+        ),
+      ),
     };
     const command: Command = { kind: 'hint', targetId: 'hint-test' };
-    const fixture = hintFixture(command, freshState(), bundle);
+    const state = freshState();
+    (state.puzzles as Record<string, { phase: 'solved' }>)[
+      'puzzle-bin-the-values'
+    ] = { phase: 'solved' };
+    const fixture = hintFixture(command, state, bundle);
     const batch = fixture.game.submit('hint');
     expect(batch).toContainEqual({
       type: 'hint-penalty-applied',

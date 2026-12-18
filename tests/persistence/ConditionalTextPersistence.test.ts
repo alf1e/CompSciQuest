@@ -49,7 +49,7 @@ function persistBundle(): ContentBundle {
 }
 
 function persistState(flags: Readonly<Record<string, boolean>>): GameState {
-  return ctRoomState({
+  const state = ctRoomState({
     roomId: SAME_ID,
     flags,
     roomInventory: { [SAME_ID]: [PERSIST_ITEM_ID] },
@@ -57,6 +57,12 @@ function persistState(flags: Readonly<Record<string, boolean>>): GameState {
     // SaveManager.load validation records no quiz attempts.
     quizAttempts: {},
   });
+  // Validation also requires the player to have entered the saved room
+  // (storage-schema.md §8.1).
+  const { areaId } = state.player.position;
+  const row = state.progress.find((entry) => entry.areaId === areaId);
+  (row?.visitedRooms as string[] | undefined)?.push(SAME_ID);
+  return state;
 }
 
 // Every record key at any depth of a parsed DTO, so a persisted variant

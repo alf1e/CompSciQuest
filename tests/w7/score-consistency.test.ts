@@ -315,7 +315,24 @@ describe('W7R-SCORE-01 real ScoreTracker totals', () => {
   );
 
   it('W7R-SCORE-01: save and restore derive the runtime score without persisting score', () => {
-    const { bundle, state, expectedTotal } = awardFixture(true);
+    const fixture = awardFixture(true);
+    const { state, expectedTotal } = fixture;
+    // Restore bounds each area's score by what the save shows was earned, so
+    // the saved state records the solve and a passed quiz backs the starting
+    // score (storage-schema.md §7).
+    const bundle: ContentBundle = {
+      ...fixture.bundle,
+      quizzes: catalogueOf(
+        fixture.bundle.quizzes.all.map((quiz) => ({
+          ...quiz,
+          score: INITIAL_SCORE,
+        })),
+      ),
+    };
+    (state.puzzles as Record<string, { phase: 'solved' }>)[SCORED_PUZZLE] = {
+      phase: 'solved',
+    };
+    (state.flags as Record<string, boolean>)['quiz-passed:quiz-1'] = true;
     const storage = new MemoryStorage();
     const saveManager = createSaveManager({
       bundle,
