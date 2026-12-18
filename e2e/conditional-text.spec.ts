@@ -154,7 +154,6 @@ async function startInStudyWithSigils(page: Page): Promise<void> {
   };
   state.player.inventory = [...SIGIL_IDS];
   state.player.lives = 3;
-  state.flags = { ...state.flags, 'tutorial-complete': true };
   for (const room of Object.values(state.rooms)) {
     room.inventory = room.inventory.filter(
       (id) => !(SIGIL_IDS as readonly string[]).includes(id),

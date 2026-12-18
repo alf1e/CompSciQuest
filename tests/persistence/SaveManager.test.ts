@@ -138,6 +138,12 @@ describe('SaveManager persistence contracts', () => {
         'room-stub-start': { inventory: [] },
         'room-stub-north': { inventory: ['lamp'] },
       },
+      // A lamp moved by hand rests in a room the player has entered
+      // (storage-schema.md §8.1).
+      progress: makeStateDto().progress.map((entry) => ({
+        ...entry,
+        visitedRooms: [...entry.visitedRooms, 'room-stub-north'],
+      })),
     });
     const transferredResult = manager.validate(envelopeText(transferred));
 

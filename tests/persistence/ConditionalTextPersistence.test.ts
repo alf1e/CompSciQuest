@@ -21,6 +21,7 @@ import { block, ctItem, litVariant } from '../fixtures/conditionalItems';
 import {
   LIT_FLAG,
   SAME_ID,
+  START_ID,
   ctBundle as ctRoomBundle,
   ctState as ctRoomState,
   lookMessageOf,
@@ -44,6 +45,14 @@ function persistBundle(): ContentBundle {
     portable: true,
     description: block(ITEM_DEFAULT, [litVariant(ITEM_VARIANT)]),
     initialRoom: SAME_ID,
+    // Something in content must be able to light the lamp, or a save with the
+    // flag set is not one play could reach (storage-schema.md §8.1).
+    targetedUses: [
+      {
+        roomId: SAME_ID,
+        effects: [{ kind: 'set-flag', flag: LIT_FLAG, value: true }],
+      },
+    ],
   });
   return { ...ctRoomBundle(), items: catalogueOf([lamp]) };
 }
@@ -61,7 +70,7 @@ function persistState(flags: Readonly<Record<string, boolean>>): GameState {
   // (storage-schema.md §8.1).
   const { areaId } = state.player.position;
   const row = state.progress.find((entry) => entry.areaId === areaId);
-  (row?.visitedRooms as string[] | undefined)?.push(SAME_ID);
+  (row?.visitedRooms as string[] | undefined)?.push(START_ID, SAME_ID);
   return state;
 }
 

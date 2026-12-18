@@ -10,7 +10,12 @@ import { createInitial } from '../../src/core/GameState';
 import type { GameStateDto } from '../../src/core/GameState';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { TurnContext } from '../../src/core/TurnContext';
-import { authoredBundle, authoredGame, readSave } from '../fixtures/authored';
+import {
+  authoredBundle,
+  authoredGame,
+  authoredState,
+  readSave,
+} from '../fixtures/authored';
 import {
   FixedClock,
   MemoryStorage,
@@ -181,12 +186,15 @@ describe('save integrity: quiz progress (writeup hack 3)', () => {
     (_, index) => !(first?.correctOptionIds ?? []).includes(index),
   );
 
+  // The quiz's actor stands in the switch gallery, so the save walks there.
+  const atGallery = authoredState({ roomId: 'room-switch-gallery' }).toDto();
+
   function withQuiz(quizState: GameStateDto['quiz']): string {
-    return edited((state) => ({
-      ...state,
+    return envelopeText({
+      ...atGallery,
       quiz: quizState,
       quizAttempts: { [quizId]: 1 },
-    }));
+    });
   }
 
   it('SAVE-INT-09: an honest quiz in progress loads', () => {

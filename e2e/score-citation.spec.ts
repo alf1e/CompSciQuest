@@ -7,6 +7,7 @@ import { expect, test } from 'playwright/test';
 import { areas } from '../src/content/authored/areas';
 import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
+import { completeSave } from './saveCompletion';
 import { evidenceForProgress } from './saveEvidence';
 
 const csqUrl = process.env['CSQ_E2E_URL'];
@@ -61,42 +62,45 @@ test('ENG25-CITATION-01: authored topic titles and status render without a spec 
       earnedScore: 0,
     },
   ]);
-  const save = JSON.stringify({
-    version: 1,
-    savedAt: '2026-11-24T12:06:00.000Z',
-    state: {
-      player: {
-        position: { worldId, areaId: area.id, roomId },
-        inventory: [],
-        lives: 3,
-      },
-      rooms: Object.fromEntries(
-        area.roomIds.map((id) => [id, { inventory: [] }]),
-      ),
-      npcs: {},
-      hazards: {},
-      puzzles: evidence.puzzles,
-      hints: {},
-      quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
-      quizAttempts: evidence.quizAttempts,
-      flags: evidence.flags,
-      progress: [
-        {
-          worldId,
-          areaId: area.id,
-          visitedRooms: [roomId],
-          completedTopics: chosen.map((topic) => topic.id),
-          earnedScore: 0,
-          maxScore: 0,
+  const rooms = Object.fromEntries(
+    area.roomIds.map((id) => [id, { inventory: [] }]),
+  );
+  const save = completeSave(
+    JSON.stringify({
+      version: 1,
+      savedAt: '2026-11-24T12:06:00.000Z',
+      state: {
+        player: {
+          position: { worldId, areaId: area.id, roomId },
+          inventory: [],
+          lives: 3,
         },
-      ],
-      turn: 0,
-      status: 'playing',
-      schedule: [],
-      rngSeed: 1,
-      counters: {},
-    },
-  });
+        rooms,
+        npcs: {},
+        hazards: {},
+        puzzles: evidence.puzzles,
+        hints: {},
+        quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
+        quizAttempts: evidence.quizAttempts,
+        flags: evidence.flags,
+        progress: [
+          {
+            worldId,
+            areaId: area.id,
+            visitedRooms: [roomId],
+            completedTopics: chosen.map((topic) => topic.id),
+            earnedScore: 0,
+            maxScore: 0,
+          },
+        ],
+        turn: 0,
+        status: 'playing',
+        schedule: [],
+        rngSeed: 1,
+        counters: {},
+      },
+    }),
+  );
 
   // Fresh storage for every test; one seeded valid v1 save restores the
   // authored topic progress deterministically without inventing content IDs.

@@ -333,6 +333,19 @@ describe('W7R-SCORE-01 real ScoreTracker totals', () => {
       phase: 'solved',
     };
     (state.flags as Record<string, boolean>)['quiz-passed:quiz-1'] = true;
+    // A solve and a pass complete their topics, so the save shows them too.
+    const solved = bundle.puzzles.getById(SCORED_PUZZLE);
+    const passed = bundle.quizzes.getById('quiz-1');
+    const topics = [
+      ...(solved?.topicId === undefined ? [] : [solved.topicId]),
+      ...[...(solved?.onSolve ?? []), ...(passed?.onPass ?? [])].flatMap(
+        (effect) => (effect.kind === 'complete-topic' ? [effect.topicId] : []),
+      ),
+    ];
+    const row = state.progress[0] as { completedTopics: string[] } | undefined;
+    for (const topicId of topics)
+      if (row !== undefined && !row.completedTopics.includes(topicId))
+        row.completedTopics.push(topicId);
     const storage = new MemoryStorage();
     const saveManager = createSaveManager({
       bundle,

@@ -166,6 +166,15 @@ export function ctBundle(): ContentBundle {
   });
   return {
     ...base,
+    // The world starts in area A, so saves walk out from the start room
+    // (storage-schema.md §8.1).
+    worlds: catalogueOf(
+      base.worlds.all.map((world) => ({
+        ...world,
+        areaIds: [AREA_A, AREA_B],
+        startAreaId: AREA_A,
+      })),
+    ),
     areas: catalogueOf([
       {
         id: AREA_A,

@@ -9,6 +9,7 @@ import { areas } from '../src/content/authored/areas';
 import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
 import { makeSave } from './helpers';
+import { completeSave } from './saveCompletion';
 import { evidenceForProgress } from './saveEvidence';
 
 const csqUrl = process.env['CSQ_E2E_URL'];
@@ -78,6 +79,7 @@ async function expectCurrentCard(
   max: number,
   rooms: number,
   headlineScore: number,
+  visited: number = CURRENT_VISITED,
 ): Promise<void> {
   const lines = await panelLines(page);
   const headers = areaHeaders();
@@ -89,7 +91,7 @@ async function expectCurrentCard(
     lines.filter((line) => line === `Area score: ${earned} / ${max}`),
   ).toHaveLength(1);
   expect(lines.filter((line) => line.startsWith('Rooms visited:'))).toEqual([
-    `Rooms visited: ${CURRENT_VISITED} / ${rooms}`,
+    `Rooms visited: ${visited} / ${rooms}`,
   ]);
   for (const other of areas) {
     if (other.id === areaId) continue;
@@ -170,42 +172,53 @@ function saveWithCurrentArea(areaId: string, roomId: string): string {
   // Save validation needs evidence for each completed topic and earned score
   // (storage-schema.md §7, §8.1).
   const evidence = evidenceForProgress(PROGRESS);
-  return JSON.stringify({
-    version: 1,
-    savedAt: '2026-11-26T12:00:00.000Z',
-    state: {
-      player: {
-        position: { worldId, areaId, roomId },
-        inventory: [],
-        lives: 3,
+  const rooms = Object.fromEntries(
+    PROGRESS.flatMap((row) => row.roomIds.map((id) => [id, { inventory: [] }])),
+  );
+  return completeSave(
+    JSON.stringify({
+      version: 1,
+      savedAt: '2026-11-26T12:00:00.000Z',
+      state: {
+        player: {
+          position: { worldId, areaId, roomId },
+          inventory: [],
+          lives: 3,
+        },
+        rooms,
+        npcs: {},
+        hazards: {},
+        puzzles: evidence.puzzles,
+        hints: {},
+        quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
+        quizAttempts: evidence.quizAttempts,
+        flags: evidence.flags,
+        progress: PROGRESS.map((row) => ({
+          worldId,
+          areaId: row.areaId,
+          visitedRooms: [...row.roomIds],
+          completedTopics: [...row.completedTopics],
+          earnedScore: row.earnedScore,
+          maxScore: row.maxScore,
+        })),
+        turn: 12,
+        status: 'playing',
+        schedule: [],
+        rngSeed: 1,
+        counters: {},
       },
-      rooms: Object.fromEntries(
-        PROGRESS.flatMap((row) =>
-          row.roomIds.map((id) => [id, { inventory: [] }]),
-        ),
-      ),
-      npcs: {},
-      hazards: {},
-      puzzles: evidence.puzzles,
-      hints: {},
-      quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
-      quizAttempts: evidence.quizAttempts,
-      flags: evidence.flags,
-      progress: PROGRESS.map((row) => ({
-        worldId,
-        areaId: row.areaId,
-        visitedRooms: [...row.roomIds],
-        completedTopics: [...row.completedTopics],
-        earnedScore: row.earnedScore,
-        maxScore: row.maxScore,
-      })),
-      turn: 12,
-      status: 'playing',
-      schedule: [],
-      rngSeed: 1,
-      counters: {},
-    },
-  });
+    }),
+  );
+}
+
+// The completed save walks every room it claims from the start, so the
+// current area's visited count is read from the seeded save itself.
+function visitedIn(save: string, areaId: string): number {
+  const { state } = JSON.parse(save) as {
+    state: { progress: { areaId: string; visitedRooms: string[] }[] };
+  };
+  const row = state.progress.find((entry) => entry.areaId === areaId);
+  return row?.visitedRooms.length ?? 0;
 }
 
 async function seed(page: Page, save?: string): Promise<void> {
@@ -223,10 +236,11 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
   page,
 }) => {
   const errors = consoleErrors(page);
-  await seed(
-    page,
-    saveWithCurrentArea('area-1-6-logical-operators', 'room-entrance-hall'),
+  const save = saveWithCurrentArea(
+    'area-1-6-logical-operators',
+    'room-entrance-hall',
   );
+  await seed(page, save);
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -240,6 +254,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
     authoredAreaMaxScore(boole.id),
     boole.roomIds.length,
     TOTAL_SCORE,
+    visitedIn(save, boole.id),
   );
   const topic = specTopics.find(
     (candidate) => candidate.id === 'logical-operators',
@@ -266,6 +281,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
     authoredAreaMaxScore(boole.id),
     boole.roomIds.length,
     TOTAL_SCORE,
+    visitedIn(save, boole.id),
   );
   expect(errors).toEqual([]);
 });

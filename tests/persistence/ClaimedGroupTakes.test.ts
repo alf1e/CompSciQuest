@@ -70,8 +70,24 @@ function studyBundle(
           : area,
       ),
     ),
+    // The start room leads to the claim room, so a save there is reachable
+    // (storage-schema.md §8.1).
     rooms: catalogueOf([
-      ...makeBundle().rooms.all,
+      ...makeBundle().rooms.all.map((room) =>
+        room.id === 'room-stub-start'
+          ? {
+              ...room,
+              exits: [
+                ...room.exits,
+                {
+                  direction: 'north' as const,
+                  targetRoomId: CLAIM_ROOM,
+                  preconditions: [],
+                },
+              ],
+            }
+          : room,
+      ),
       {
         id: CLAIM_ROOM,
         title: 'Back stairs',
