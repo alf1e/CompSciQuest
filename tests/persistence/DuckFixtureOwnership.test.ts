@@ -16,6 +16,7 @@ import {
   loadSaveManager,
   type SaveManagerDependencies,
 } from '../fixtures/persistence';
+import { startProgress } from '../fixtures/saveIntegrity';
 import { scopedAliases } from '../fixtures/aliases';
 import {
   applyEffects,
@@ -48,7 +49,7 @@ function cleanDto() {
     },
     flags: {},
     quizAttempts: {},
-    progress: [],
+    progress: startProgress(),
   });
 }
 

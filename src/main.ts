@@ -132,6 +132,12 @@ function seededRandom(): Random {
   };
 }
 
+// A fresh game starts from an unpredictable seed so question order differs
+// between new games. Reloads still reproduce, because the seed is saved.
+function browserSeed(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
+}
+
 function browserDownload(filename: string, text: string): void {
   const blob = new Blob([text], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -178,6 +184,7 @@ function startBrowserApp(): void {
     random,
     bus,
     downloadFile: browserDownload,
+    freshSeed: browserSeed,
   });
   // Both read-aloud ports are required and constructed here, the composition
   // root. The registry is CSS.highlights, never the CSS namespace object

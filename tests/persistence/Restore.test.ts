@@ -17,6 +17,7 @@ import {
   makeStateDto,
   makeTopic,
 } from '../fixtures/persistence';
+import { endStateDto } from '../fixtures/saveIntegrity';
 
 const OPTIONAL_TOPIC_ID = 'topic-tutorial';
 const OPTIONAL_QUIZ_ID = 'quiz-assistance-orientation';
@@ -70,7 +71,7 @@ describe('restore-time derivation', () => {
         makeGameDependencies({ saveManager: manager, bus }),
       );
 
-      game.continueGame(makeEnvelope(makeStateDto({ status })));
+      game.continueGame(makeEnvelope(endStateDto(status)));
 
       expect(game.getViewData().status).toBe(status);
       expect(
@@ -178,7 +179,7 @@ describe('restore-time derivation', () => {
       const { game, bus } = await bootGame();
       const before = bus.events.length;
 
-      game.continueGame(makeEnvelope(makeStateDto({ status })));
+      game.continueGame(makeEnvelope(endStateDto(status)));
 
       expect(game.getViewData().status).toBe(status);
       const batch = bus.events.slice(before);

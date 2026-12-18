@@ -396,7 +396,7 @@ describe('SaveManager slot contracts', () => {
         {
           worldId: 'world-stub',
           areaId: 'area-stub',
-          visitedRooms: [],
+          visitedRooms: ['room-stub-start'],
           completedTopics: [],
           earnedScore: 3,
           maxScore: 10,

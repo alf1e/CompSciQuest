@@ -28,8 +28,13 @@ export type ComposedReaction = (
 export function createComposedReaction(
   dependencies: ComposedReactionDependencies,
 ): ComposedReaction {
+  // Timers count turns, not reaction passes: a turn may run a second pass, and
+  // only its first pass ticks the scheduler (shared-rules.md §2, §6).
+  let lastTickedTurn: number | undefined;
   return (context, events): readonly GameEvent[] => {
-    const tickEvents = dependencies.scheduler.tick(context);
+    const isNewTurn = context.state.turn !== lastTickedTurn;
+    lastTickedTurn = context.state.turn;
+    const tickEvents = isNewTurn ? dependencies.scheduler.tick(context) : [];
     return [
       ...tickEvents,
       // Hazards also see this pass's fire-time scheduler events; every other

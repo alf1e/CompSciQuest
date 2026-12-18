@@ -25,6 +25,7 @@ import {
   transcript,
   watchConsole,
 } from './helpers';
+import { withVisit } from './saveEvidence';
 
 const WORLD = worlds[0]?.id ?? '';
 const ENTRANCE_HALL_ROOM = 'room-entrance-hall';
@@ -117,8 +118,16 @@ interface Craft {
 
 // Craft a save from the live template the way the confirmed QA flows did:
 // position and lives set, flags and progress rows replaced, no quiz
-// active. Nothing is edited again after Continue.
+// active. Nothing is edited again after Continue. Save validation needs a
+// reachable state (storage-schema.md §8.1), so the crafted room is recorded
+// as entered and each passed quiz as attempted once.
 function saveAt(state: SaveState, craft: Craft): string {
+  const prefix = 'quiz-passed:';
+  const attempts = Object.fromEntries(
+    Object.keys(craft.flags)
+      .filter((flag) => flag.startsWith(prefix))
+      .map((flag) => [flag.slice(prefix.length), 1]),
+  );
   return JSON.stringify({
     version: 1,
     savedAt: '2026-11-24T12:06:00.000Z',
@@ -134,9 +143,13 @@ function saveAt(state: SaveState, craft: Craft): string {
         lives: craft.lives,
       },
       flags: { ...craft.flags },
-      progress: craft.progress,
+      progress: withVisit(craft.progress, {
+        worldId: WORLD,
+        areaId: craft.areaId,
+        roomId: craft.roomId,
+      }),
       quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
-      quizAttempts: {},
+      quizAttempts: attempts,
     },
   });
 }

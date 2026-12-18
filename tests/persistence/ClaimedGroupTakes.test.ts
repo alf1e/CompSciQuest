@@ -54,13 +54,22 @@ const CLAIM_ROOM = ROOM_BACK_STAIRS;
 // bypass the restore-time repair this row tests.
 const SLOT_KEY = 'compsciquest:slot:v1:manual:1';
 
-// The claim room is declared so SaveManager.validate accepts the stub position
-// and room key (storage-schema.md §8.1 reference checks).
+// The claim room is declared, and belongs to the stub area, so
+// SaveManager.validate accepts the stub position and room key
+// (storage-schema.md §8.1 reference and reachability checks).
 function studyBundle(
   items: readonly ItemDefinition[] = booleItems('soup'),
 ): ContentBundle {
+  const base = booleBundle(items);
   return {
-    ...booleBundle(items),
+    ...base,
+    areas: catalogueOf(
+      base.areas.all.map((area) =>
+        area.id === 'area-stub'
+          ? { ...area, roomIds: [...area.roomIds, CLAIM_ROOM] }
+          : area,
+      ),
+    ),
     rooms: catalogueOf([
       ...makeBundle().rooms.all,
       {
@@ -135,6 +144,10 @@ function legacyText(options: {
       },
       rooms: { [CLAIM_ROOM]: { inventory: [...options.roomInventory] } },
       flags: options.flag ? { [GROUP_FLAG]: true } : {},
+      progress: makeStateDto().progress.map((entry) => ({
+        ...entry,
+        visitedRooms: [...entry.visitedRooms, CLAIM_ROOM],
+      })),
     }),
   };
   if ('claimedGroupTakes' in options) {
@@ -152,6 +165,8 @@ describe('persisted group claims', () => {
       roomId: CLAIM_ROOM,
       roomInventory: { [CLAIM_ROOM]: [SOUP_ID] },
     });
+    // The player has entered the claim room, as a validated save requires.
+    (state.progress[0]?.visitedRooms as string[] | undefined)?.push(CLAIM_ROOM);
     expect(runBooleCommand(table, 'take soup', state, bundle).messages).toEqual(
       [TAKEN],
     );

@@ -20,6 +20,7 @@ import {
   MemoryStorage,
   SAVE_KEY,
 } from '../fixtures/persistence';
+import { startProgress } from '../fixtures/saveIntegrity';
 import {
   applyEffects,
   collectedFlag,
@@ -381,7 +382,7 @@ describe('duck collection record (areas.md §3; shared-rules.md §5)', () => {
       rooms: { [START_ROOM_ID]: { inventory: [] } },
       flags: { [collectedFlag(DUCK_ITEM_ID)]: true },
       quizAttempts: {},
-      progress: [],
+      progress: startProgress(),
     });
     const result = saveManager.validate(envelopeText(dto));
     expect(result.ok).toBe(true);
@@ -406,7 +407,7 @@ describe('duck collection record (areas.md §3; shared-rules.md §5)', () => {
       rooms: { [START_ROOM_ID]: { inventory: [] } },
       flags: {},
       quizAttempts: {},
-      progress: [],
+      progress: startProgress(),
     });
     const result = saveManager.validate(envelopeText(dto));
     expect(result.ok).toBe(true);

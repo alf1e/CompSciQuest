@@ -5,6 +5,7 @@
 // no real storage, clock, random source or DOM is used.
 import { describe, expect, it } from 'vitest';
 import { FIXED_ISO, envelopeText, makeStateDto } from '../fixtures/persistence';
+import { endStateDto } from '../fixtures/saveIntegrity';
 import { manualKey } from '../fixtures/slots';
 import { hasEndEvent, makeSetup, messageTexts } from '../fixtures/slotGame';
 
@@ -122,7 +123,7 @@ describe('Canonical slot copy (application-and-ui.md §4.1)', () => {
     for (const status of ['won', 'lost'] as const) {
       const setup = await makeSetup({
         storageEntries: {
-          [manualKey(1)]: envelopeText(makeStateDto({ turn: 5, status })),
+          [manualKey(1)]: envelopeText({ ...endStateDto(status), turn: 5 }),
         },
       });
 
