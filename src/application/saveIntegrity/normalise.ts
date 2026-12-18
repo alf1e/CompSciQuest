@@ -61,13 +61,36 @@ function earnedBound(
   return bound;
 }
 
+// The lowest a score can go: every hint shown in the save, each time at the
+// heaviest penalty its sequence declares. Penalties land on whichever area
+// the player stands in, so every area shares the same floor.
+function penaltyFloor(state: GameStateDto, bundle: ContentBundle): number {
+  let floor = 0;
+  for (const hint of bundle.hints.all) {
+    const shows = Math.max(
+      state.counters[`hints-shown:${hint.id}`] ?? 0,
+      state.hints[hint.id]?.levelsShown.length ?? 0,
+    );
+    const heaviest = Math.max(
+      0,
+      ...hint.levels.map((level) => Math.abs(level.scorePenalty ?? 0)),
+    );
+    floor -= shows * heaviest;
+  }
+  return floor;
+}
+
 function boundedProgress(
   state: GameStateDto,
   bundle: ContentBundle,
 ): readonly AreaProgress[] {
+  const floor = penaltyFloor(state, bundle);
   return state.progress.map((entry) => {
     const bound = earnedBound(state, bundle, entry);
-    return entry.earnedScore > bound ? { ...entry, earnedScore: bound } : entry;
+    const earnedScore = Math.min(bound, Math.max(floor, entry.earnedScore));
+    return earnedScore === entry.earnedScore
+      ? entry
+      : { ...entry, earnedScore };
   });
 }
 

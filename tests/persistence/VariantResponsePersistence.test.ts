@@ -39,6 +39,13 @@ describe('variant response persistence (plan §4.2)', () => {
           }),
           [litResponse],
         ),
+        // A writer for the flag, never active, so a save holding the flag is
+        // one content could produce (storage-schema.md §8.1).
+        topic({
+          id: 'topic-fixture-light-lamp',
+          isActive: { kind: 'not', of: { kind: 'all', of: [] } },
+          effects: [{ kind: 'set-flag', flag: LIT_FLAG, value: true }],
+        }),
       ],
     });
     const { game, storage } = authoredGame({

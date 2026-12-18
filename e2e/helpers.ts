@@ -10,6 +10,7 @@ import { quizzes } from '../src/content/authored/quizzes';
 import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
 import { evidenceFor, wonTopicIds, withVisit } from './saveEvidence';
+import { completeSave, completeState } from './saveCompletion';
 
 export const SAVE_KEY = 'compsciquest:save:v1';
 export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
@@ -106,6 +107,10 @@ const adjacentRoomId = authoredStartRoom.exits[0]?.targetRoomId;
 // reference-checked field. Items and NPCs stay empty; puzzles, quizzes and
 // topics hold only the evidence a seeded score or end state needs.
 export function makeState(seed: StateSeed = {}): Record<string, unknown> {
+  return completeState(baseState(seed));
+}
+
+function baseState(seed: StateSeed): Record<string, unknown> {
   const evidence = evidenceFor(seed);
   const wonTopics = seed.status === 'won' ? wonTopicIds() : [];
   const roomIds = [
@@ -195,7 +200,7 @@ export async function seedStorage(
       }
     },
     {
-      save: seed.save ?? undefined,
+      save: typeof seed.save === 'string' ? completeSave(seed.save) : undefined,
       quarantine: seed.quarantine ?? undefined,
       saveKey: SAVE_KEY,
       quarantineKey: QUARANTINE_KEY,

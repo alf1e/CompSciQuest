@@ -102,6 +102,12 @@ function addSource(
   }
 }
 
+export function solvedTopic(puzzle: {
+  readonly topicId?: string;
+}): readonly string[] {
+  return puzzle.topicId === undefined ? [] : [puzzle.topicId];
+}
+
 const topicCache = new WeakMap<ContentBundle, TopicSources>();
 
 // Where each spec topic can be completed from. Only puzzles and quizzes
@@ -111,8 +117,13 @@ export function topicSources(bundle: ContentBundle): TopicSources {
   if (cached !== undefined) return cached;
   const puzzles = new Map<string, string[]>();
   const quizzes = new Map<string, string[]>();
+  // A solve also completes the puzzle's own topic (PuzzleSystem solveEffects).
   for (const puzzle of bundle.puzzles.all)
-    addSource(puzzles, completedBy(puzzle.onSolve), puzzle.id);
+    addSource(
+      puzzles,
+      [...completedBy(puzzle.onSolve), ...solvedTopic(puzzle)],
+      puzzle.id,
+    );
   for (const quiz of bundle.quizzes.all)
     addSource(quizzes, completedBy(quiz.onPass), quiz.id);
   const others = [
@@ -137,11 +148,23 @@ export function topicSources(bundle: ContentBundle): TopicSources {
 }
 
 // The most lives a player can legitimately hold: the world's starting lives or
-// the largest area-completion refill.
+// the largest area-completion refill, plus every life content can award on
+// top. Each award is a one-off (a sampled lemonade, a destroyed cartridge).
 export function maxLives(bundle: ContentBundle): number {
-  return Math.max(
-    0,
-    ...bundle.worlds.all.map((world) => world.lives),
-    ...bundle.areas.all.map((area) => area.lives),
+  let bonus = 0;
+  walk(catalogueEntries(bundle), (node) => {
+    if (
+      node['kind'] === 'change-lives' &&
+      typeof node['delta'] === 'number' &&
+      node['delta'] > 0
+    )
+      bonus += node['delta'];
+  });
+  return (
+    Math.max(
+      0,
+      ...bundle.worlds.all.map((world) => world.lives),
+      ...bundle.areas.all.map((area) => area.lives),
+    ) + bonus
   );
 }

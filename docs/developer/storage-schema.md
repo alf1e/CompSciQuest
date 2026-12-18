@@ -200,7 +200,9 @@ before constructing `GameState` (owner:
    `earnedScore` is first capped at what the save shows was earned in that
    area: the score of each visited room with a covered topic, each solved
    puzzle and each passed quiz whose topic is covered with evidence. Hint
-   penalties only lower a score, so they never raise the cap.
+   penalties only lower a score, so they never raise the cap. It is also
+   raised to a floor: minus each hint's shows (`hints-shown:` counter or
+   levels shown) times that hint's heaviest `scorePenalty`.
 2. **Maxima** — for each `AreaProgress` with spec topics, refresh `maxScore`
    from `SpecTopicCatalogue.getByAreaId(worldId, areaId)` (the lookup is
    defined in
@@ -298,7 +300,7 @@ not refilled on load
   - every number is a whole number, not `NaN` or `Infinity`. Counts, turns,
     timer countdowns and quiz fields are not negative, `rngSeed` is an
     unsigned 32-bit integer, `player.lives` is at most the largest world or
-    area `lives` value, each `quizAttempts` value is at most the quiz's
+    area `lives` value plus every life content can award, each `quizAttempts` value is at most the quiz's
     `attemptsAllowed`, and each hint level shown is a declared level;
   - the player's room belongs to the saved area, the area to the saved world,
     and the room is in some `visitedRooms`; every `visitedRooms` entry belongs
@@ -316,7 +318,33 @@ not refilled on load
   - every `collected:<itemId>` flag names a duck, and a duck still where it
     started counts only once the player has entered the room that holds it;
   - every completed topic that a puzzle or quiz can complete has a solved
-    puzzle or a passed quiz that completes it.
+    puzzle or a passed quiz that completes it, through its effects or the
+    puzzle's own `topicId`.
+
+  It then reads the rest of the save as evidence of what play did
+  ([`evidence.ts`](../../src/application/saveIntegrity/evidence.ts)). Visits,
+  solves, passes and completed topics only grow, and a flag nothing clears
+  only stays set, so a condition on one of them that is false now was never
+  true. It checks:
+  - every visited room can be walked to from the world's start room through
+    visited rooms only, by exits whose gates could have been open, or by a
+    `move-player` effect whose room, hazard, quiz or puzzle could have run
+    ([`reachability.ts`](../../src/application/saveIntegrity/reachability.ts));
+  - every solved puzzle has requirements that could all have held, and its
+    solve left its traces: the topics it completes and every flag it sets
+    that nothing clears;
+  - every passed quiz left the same traces from `onPass`, and every attempted
+    quiz has a starting topic whose `isActive` could have held;
+  - every flag is one content or the engine can write (a `set-flag` or
+    `claim-group-take` effect, a reset list, `open:` or `unlocked:` on a
+    declared item, `quiz-passed:` or `collected:`). A set flag needs a writer
+    the save shows could have run: a solved puzzle, a passed quiz, a visited
+    room with any item the row needs carried, or the open or unlock verb
+    beside an item the player reached with a key it could hold;
+  - an item away from where content starts it is portable, started somewhere
+    the player reached, and rests in a visited room, unless an authored
+    effect grants, transfers or removes it
+    ([`items.ts`](../../src/application/saveIntegrity/items.ts)).
 
   A save is player-owned data in a static site, so these checks raise the cost
   of editing a save but cannot make it impossible.

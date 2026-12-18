@@ -74,22 +74,50 @@ export interface AuthoredStateOptions extends Partial<GameStateDto> {
   readonly heldItems?: readonly string[];
 }
 
-// The default progress records the placed room as entered, as play would, so
-// a fixture placed anywhere is a save SaveManager accepts (storage-schema.md
-// §8.1). A fixture that passes its own progress keeps it unchanged.
-function visitedProgress(
-  initial: GameStateDto,
-  position: GameStateDto['player']['position'],
+// The shortest walk by exits from the world start to `roomId`, gates
+// ignored, so a fixture placed anywhere has entered every room on the way.
+function walkTo(roomId: string): readonly string[] {
+  const start = authoredBundle.areas.getById(
+    authoredBundle.worlds.all[0]?.startAreaId ?? '',
+  )?.startRoomId;
+  if (start === undefined) return [roomId];
+  const previous = new Map<string, string | undefined>([[start, undefined]]);
+  const queue = [start];
+  while (queue.length > 0) {
+    const current = queue.shift() as string;
+    if (current === roomId) break;
+    const exits = authoredBundle.rooms.getById(current)?.exits ?? [];
+    for (const exit of exits) {
+      if (previous.has(exit.targetRoomId)) continue;
+      previous.set(exit.targetRoomId, current);
+      queue.push(exit.targetRoomId);
+    }
+  }
+  if (!previous.has(roomId)) return [roomId];
+  const path: string[] = [];
+  for (let at = previous.has(roomId) ? roomId : undefined; at !== undefined;) {
+    path.unshift(at);
+    at = previous.get(at);
+  }
+  return path;
+}
+
+function withVisit(
+  progress: GameStateDto['progress'],
+  roomId: string,
 ): GameStateDto['progress'] {
-  const { worldId, areaId, roomId } = position;
-  const isPlacedArea = (row: GameStateDto['progress'][number]): boolean =>
-    row.worldId === worldId && row.areaId === areaId;
-  if (initial.progress.every((row) => !isPlacedArea(row))) {
+  const area = authoredBundle.areas.all.find((entry) =>
+    entry.roomIds.includes(roomId),
+  );
+  if (area === undefined) return progress;
+  const isArea = (row: GameStateDto['progress'][number]): boolean =>
+    row.worldId === area.worldId && row.areaId === area.id;
+  if (progress.every((row) => !isArea(row))) {
     return [
-      ...initial.progress,
+      ...progress,
       {
-        worldId,
-        areaId,
+        worldId: area.worldId,
+        areaId: area.id,
         visitedRooms: [roomId],
         completedTopics: [],
         earnedScore: 0,
@@ -97,11 +125,25 @@ function visitedProgress(
       },
     ];
   }
-  return initial.progress.map((row) =>
-    isPlacedArea(row) && !row.visitedRooms.includes(roomId)
+  return progress.map((row) =>
+    isArea(row) && !row.visitedRooms.includes(roomId)
       ? { ...row, visitedRooms: [...row.visitedRooms, roomId] }
       : row,
   );
+}
+
+// The default progress records every room on the walk to the placed room as
+// entered, as play would, so a fixture placed anywhere ungated is a save
+// SaveManager accepts (storage-schema.md §8.1). A fixture that passes its own
+// progress keeps it unchanged.
+function visitedProgress(
+  initial: GameStateDto,
+  position: GameStateDto['player']['position'],
+): GameStateDto['progress'] {
+  let progress = initial.progress;
+  for (const roomId of walkTo(position.roomId))
+    progress = withVisit(progress, roomId);
+  return progress;
 }
 
 export function authoredState(

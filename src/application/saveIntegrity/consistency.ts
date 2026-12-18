@@ -5,10 +5,19 @@ import type { ContentBundle } from '../../content/ContentBundle';
 import { collectionTally } from '../../core/collection/CollectionTally';
 import type { GameStateDto } from '../../core/GameState';
 import { declaredScheduleEvents, topicSources } from './contentIndex';
+import { evidenceOf } from './evidence';
+import { hasKnownFlags } from './flags';
+import { hasPlausibleItems } from './items';
+import { enclosingLocation, ownerOf } from './ownership';
+import {
+  hasPlausibleAttempts,
+  hasPlausibleSolves,
+  hasSolveTraces,
+} from './progress';
+import { hasReachableVisits } from './reachability';
 
 const QUIZ_PASSED = 'quiz-passed:';
 const COLLECTED = collectionTally.collectedFlag('');
-const MAX_OWNER_DEPTH = 8;
 
 function visitedRoomIds(state: GameStateDto): ReadonlySet<string> {
   return new Set(state.progress.flatMap((entry) => entry.visitedRooms));
@@ -144,30 +153,6 @@ function hasConsistentQuizFlags(
   });
 }
 
-function ownerOf(state: GameStateDto, itemId: string): string | undefined {
-  if (state.player.inventory.includes(itemId)) return 'player';
-  for (const [actorId, npc] of Object.entries(state.npcs))
-    if (npc.inventory.includes(itemId)) return actorId;
-  for (const [ownerId, room] of Object.entries(state.rooms))
-    if (room.inventory.includes(itemId)) return ownerId;
-  return undefined;
-}
-
-// Follows containers outwards to the room (or holder) that has the item.
-function enclosingLocation(
-  state: GameStateDto,
-  bundle: ContentBundle,
-  ownerId: string,
-): string | undefined {
-  let current: string | undefined = ownerId;
-  for (let depth = 0; depth < MAX_OWNER_DEPTH; depth += 1) {
-    if (current === undefined || bundle.items.getById(current) === undefined)
-      return current;
-    current = ownerOf(state, current);
-  }
-  return undefined;
-}
-
 // A duck counts as collected only once it has left the place it started, or
 // the player has at least reached the room that place is in.
 function hasConsistentCollection(
@@ -217,6 +202,20 @@ export function hasConsistentState(
     hasDeclaredSchedule(state, bundle) &&
     hasConsistentQuizFlags(state, bundle) &&
     hasConsistentCollection(state, bundle) &&
-    hasEarnedTopics(state, bundle)
+    hasEarnedTopics(state, bundle) &&
+    hasPlayedProgress(state, bundle)
+  );
+}
+
+// The checks that read the whole save as evidence of what play did.
+function hasPlayedProgress(state: GameStateDto, bundle: ContentBundle) {
+  const evidence = evidenceOf(state, bundle);
+  return (
+    hasReachableVisits(evidence) &&
+    hasPlausibleSolves(evidence) &&
+    hasPlausibleAttempts(evidence) &&
+    hasSolveTraces(evidence) &&
+    hasKnownFlags(evidence) &&
+    hasPlausibleItems(evidence)
   );
 }

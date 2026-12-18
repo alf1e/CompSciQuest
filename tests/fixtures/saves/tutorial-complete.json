@@ -449,9 +449,7 @@
       "answers": []
     },
     "quizAttempts": {},
-    "flags": {
-      "tutorial-complete": true
-    },
+    "flags": {},
     "progress": [
       {
         "worldId": "world-wjec-gcse-computer-science-2025-spec",

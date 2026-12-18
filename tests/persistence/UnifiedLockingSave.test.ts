@@ -106,9 +106,9 @@ describe('unified locking save validation (UL-52..UL-59)', () => {
     const manager = await loadSaveManager(managerDependencies());
     for (const value of [true, false]) {
       const result = manager.validate(
-        envelopeText(makeStateDto({ flags: { 'unlocked:key': value } })),
+        envelopeText(makeStateDto({ flags: { 'unlocked:lamp': value } })),
       );
-      expect(result.ok, `unlocked:key = ${String(value)}`).toBe(true);
+      expect(result.ok, `unlocked:lamp = ${String(value)}`).toBe(true);
     }
   });
 
@@ -145,12 +145,9 @@ describe('unified locking save validation (UL-52..UL-59)', () => {
     }
   });
 
-  it('UL-57: old door/container prefixes are not migrated, not validated and carry no lock state', async () => {
+  it('UL-57: old door/container prefixes are not migrated and are rejected as unknown flags', async () => {
     const manager = await loadSaveManager(managerDependencies());
     const dto = makeStateDto({
-      // Undeclared item IDs: if the old door-only reference check (or any
-      // shim for the retired prefixes) were still active, this would be
-      // invalid-content instead of passing as an ignored extra flag.
       flags: {
         'door-open:item-nope': true,
         'container-open:item-nope': true,
@@ -159,15 +156,12 @@ describe('unified locking save validation (UL-52..UL-59)', () => {
       },
     });
 
-    // Unknown extra flags stay ignored by validation (storage-schema.md §8.1)...
-    const result = manager.validate(envelopeText(dto));
-    expect(result.ok).toBe(true);
-    if (!result.ok) throw new Error('legacy flags must not fail validation');
-
-    // ...and restore performs no shim: the unified keys stay absent.
-    const restored = manager.restore(result.dto);
-    expect(restored.flags['open:item-nope']).toBeUndefined();
-    expect(restored.flags['unlocked:item-nope']).toBeUndefined();
+    // No content or engine writes these keys, so validation rejects them as
+    // unknown flags (storage-schema.md §8.1) rather than migrating them.
+    expect(manager.validate(envelopeText(dto))).toEqual({
+      ok: false,
+      reason: 'invalid-content',
+    });
   });
 
   it('UL-58: open/unlocked on a declared non-fixture passes; the check is declared-item membership only', async () => {
@@ -183,9 +177,9 @@ describe('unified locking save validation (UL-52..UL-59)', () => {
     const manager = await loadSaveManager(managerDependencies());
     const flags = {
       'open:lamp': true,
-      'unlocked:lamp': false,
+      'unlocked:lamp': true,
       'open:key': false,
-      'unlocked:key': true,
+      'unlocked:key': false,
     };
 
     const result = manager.validate(envelopeText(makeStateDto({ flags })));
